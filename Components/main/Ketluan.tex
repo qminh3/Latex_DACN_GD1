@@ -1,0 +1,52 @@
+\chapter{Kết luận và hướng phát triển}
+Sau quá trình phân tích nghiệp vụ, thiết kế kiến trúc và đề xuất giải pháp kỹ thuật chi tiết ở các
+chương trước, chương này sẽ tổng kết lại những kết quả nghiên cứu chính mà đề tài đã đạt được. Đồng
+thời, chương này cũng nhìn nhận khách quan những hạn chế còn tồn tại và xác định lộ trình cụ thể để
+phát triển đề tài thành Đồ án Tốt nghiệp hoàn chỉnh trong giai đoạn tiếp theo.
+\section{Tổng kết các kết quả nghiên cứu}
+Trong khuôn khổ Đồ án Chuyên ngành, đề tài \textit{“Hệ thống quản lý và tìm kiếm trạm sạc xe điện trên nền tảng web”} đã hoàn thành các mục tiêu nghiên cứu được đặt ra ban đầu. Nhóm đã tiếp cận bài toán một cách có hệ thống, bắt đầu từ việc khảo sát thực trạng phát triển xe điện và hạ tầng trạm sạc tại Việt Nam, phân tích các thách thức cốt lõi như sự phân mảnh nền tảng, thiếu minh bạch thông tin trạng thái trạm, hiện tượng \textit{range anxiety} của người dùng, đến việc đề xuất và thiết kế một giải pháp hệ thống khả thi.
+
+Các kết quả đạt được có thể được tổng hợp qua ba khía cạnh chính:
+\\
+\textbf{Thứ nhất, về cơ sở lý luận và công nghệ nền tảng:}  
+Đề tài đã phân tích rõ khoảng trống giữa các hệ thống trạm sạc hiện có tại Việt Nam, vốn chủ yếu vận hành theo mô hình khép kín của từng nhà cung cấp (CPO), và nhu cầu về một nền tảng quản lý tập trung, minh bạch và dễ mở rộng. Trên cơ sở đó, nhóm đã lựa chọn mô hình kiến trúc nhiều tầng kết hợp client--server và định hướng dịch vụ, cùng bộ công nghệ hiện đại bao gồm Next.js cho frontend, Spring Boot cho backend, PostgreSQL cho tầng dữ liệu và OpenStreetMap cho hiển thị bản đồ.
+
+\textbf{Thứ hai, về thiết kế kiến trúc và giải pháp kỹ thuật:}  
+Nhóm đã xây dựng được bộ hồ sơ thiết kế tương đối đầy đủ, bao gồm mô hình kiến trúc hệ thống, sơ đồ lớp, sơ đồ trình tự và đặc tả yêu cầu chức năng cũng như phi chức năng. Hệ thống được thiết kế hướng đối tượng, phân tách rõ các tầng và vai trò người dùng (End-user, Doanh nghiệp vận hành, Quản trị viên), đảm bảo tính mở rộng, dễ bảo trì và phản ánh đúng nghiệp vụ thực tế của bài toán quản lý trạm sạc xe điện.
+
+\textbf{Thứ ba, về định hướng triển khai:}  
+Đề tài đã đề xuất được kiến trúc triển khai dựa trên container hóa với Docker, điều phối bằng Kubernetes và tích hợp quy trình CI/CD thông qua GitHub Actions. Điều này tạo nền tảng kỹ thuật vững chắc cho việc hiện thực hóa hệ thống trong môi trường thực tế, đồng thời cho phép mở rộng quy mô và tích hợp các chức năng nâng cao trong tương lai.
+
+\section{Đánh giá}
+\subsection*{Ưu điểm}
+\addcontentsline{toc}{subsection}{Ưu điểm}
+
+\begin{itemize}
+	\item \textbf{Tính khoa học và logic cao:} Đề tài được triển khai theo quy trình nghiên cứu rõ ràng, xuất phát từ phân tích thực trạng và nhu cầu thực tế, đảm bảo sự liên kết chặt chẽ giữa bài toán đặt ra và giải pháp kỹ thuật.
+	\item \textbf{Tính toàn vẹn của thiết kế:} Hệ thống được mô tả đầy đủ từ mức kiến trúc tổng thể đến thiết kế chi tiết, giúp đảm bảo tính nhất quán và khả năng triển khai trong các giai đoạn tiếp theo.
+	\item \textbf{Tính thực tiễn cao:} Các chức năng như tìm kiếm trạm sạc theo bản đồ, lọc theo trạng thái thời gian thực, đánh giá trạm và đề xuất vị trí mới phản ánh đúng nhu cầu của người dùng xe điện tại Việt Nam.
+\end{itemize}
+
+\subsection*{Hạn chế}
+\addcontentsline{toc}{subsection}{Hạn chế}
+
+\begin{itemize}
+	\item \textbf{Phạm vi hiện thực:} Đề tài hiện mới dừng lại ở mức thiết kế và mô hình hóa hệ thống, chưa triển khai đầy đủ và kiểm chứng hiệu năng trong môi trường vận hành thực tế.
+	\item \textbf{Chưa tích hợp các chức năng nâng cao:} Một số chức năng như thanh toán trực tuyến, đặt chỗ trước hoặc tích hợp dữ liệu IoT mới được đề xuất ở mức định hướng, chưa được hiện thực và đánh giá chi tiết.
+\end{itemize}
+
+\section{Định hướng phát triển cho đồ án tốt nghiệp}
+
+Kế thừa nền tảng lý thuyết và thiết kế đã xây dựng, trong giai đoạn Đồ án Tốt nghiệp, nhóm dự kiến tập trung vào các định hướng phát triển chính sau:
+
+\begin{enumerate}
+	\item \textbf{Hiện thực hệ thống:} Triển khai đầy đủ các module frontend và backend theo thiết kế đã đề xuất, xây dựng các API thực tế và kết nối với cơ sở dữ liệu.
+	\item \textbf{Tích hợp và kiểm thử:} Thực hiện kiểm thử chức năng, kiểm thử hiệu năng và kiểm thử khả năng mở rộng nhằm đánh giá mức độ đáp ứng các yêu cầu phi chức năng đã đặt ra.
+	\item \textbf{Mở rộng chức năng:} Bổ sung các module thanh toán, đặt chỗ trước trạm sạc và thu thập dữ liệu vận hành phục vụ phân tích và quy hoạch hạ tầng.
+\end{enumerate}
+
+\section{Kết luận chung}
+
+Đồ án chuyên ngành đã đặt nền móng quan trọng cho việc phát triển hệ thống quản lý và tìm kiếm trạm sạc xe điện, phù hợp với xu hướng giao thông xanh hiện nay. Với thái độ làm việc nghiêm túc và cách tiếp cận khoa học, nhóm tin rằng đề tài hoàn toàn có thể được hiện thực hóa thành công ở giai đoạn kế tiếp. Hệ thống không chỉ thỏa mãn các tiêu chuẩn học thuật của chương trình đào tạo mà còn mang tính thực tiễn cao, hướng tới sự phát triển bền vững của hệ sinh thái xe điện.
+
+Nhóm nhận thức rằng đồ án vẫn còn những điểm cần hoàn thiện, song đây sẽ là cơ sở vững chắc cho các dự án mở rộng sau này. Chúng em xin gửi lời cảm ơn chân thành đến ThS. Trần Trương Tuấn Phát đã tận tình hướng dẫn. Mong rằng đề tài sẽ đóng góp tích cực vào sự phát triển của ngành xe điện Việt Nam

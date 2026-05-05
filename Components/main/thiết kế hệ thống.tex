@@ -1,0 +1,1410 @@
+\newpage
+\chapter{Mô hình hóa hệ thống}
+
+
+\section{Sơ đồ Use Case}
+\subsection{Sơ đồ Use Case tổng quát hệ thống}
+\begin{figure}[H] 
+	\centering
+	\includegraphics[width=0.7\textwidth]{Images/usecase/UseCase_tong_quan.png}
+	\caption{Sơ đồ Use Case tổng quát của hệ thống}
+	\label{fig:usecase_tong_quan} % Đổi label
+\end{figure}
+\noindent \textbf{Mô tả:} Sơ đồ Use Case tổng thể minh họa toàn bộ các tác nhân và chức năng chính trong hệ thống tìm kiếm và quản lý trạm sạc xe điện.
+
+\noindent \textbf{Phân nhóm chức năng theo tác nhân.}
+Để đảm bảo ranh giới trách nhiệm rõ ràng và hỗ trợ phân quyền (RBAC), các chức năng được phân nhóm theo ba tác nhân chính như Bảng~\ref{tab:actor_scope}.
+
+\begin{table}[H]
+	\centering
+	\caption{Phạm vi chức năng theo tác nhân}
+	\label{tab:actor_scope}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabularx}{\textwidth}{|p{3.2cm}|X|}
+		\hline
+		\textbf{Tác nhân} & \textbf{Nhóm chức năng chính} \\
+		\hline
+		End-user (Chủ xe) &
+		Tìm kiếm trạm trên bản đồ; lọc theo đầu sạc/công suất/trạng thái; xem chi tiết trạm/cổng; đánh giá và phản hồi; lưu trạm yêu thích; (tùy phạm vi) đặt chỗ trước. \\
+		\hline
+		CPO/Business &
+		Đăng ký và chờ phê duyệt; quản lý trạm/cổng; cập nhật trạng thái vận hành; xem lịch sử phiên sạc; xử lý phản hồi; thống kê vận hành/doanh thu. \\
+		\hline
+		Admin &
+		Duyệt CPO và trạm mới; quản lý người dùng; kiểm duyệt dữ liệu; theo dõi hệ thống; xử lý đề xuất vị trí trạm từ cộng đồng. \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+
+\noindent Sơ đồ này thể hiện mối quan hệ tương tác giữa ba nhóm tác nhân chính và các chức năng cốt lõi, đóng vai trò là cái nhìn tổng quan để liên kết các use-case chi tiết về vận hành và quản trị hệ thống.
+
+
+
+\subsection{Sơ đồ Use Case đối với người dùng cuối (End-user)}
+
+	\subsubsection{Sơ đồ Use Case người dùng cuối}
+	\begin{figure}[H] 
+		\centering
+		% Đảm bảo đường dẫn ảnh đúng
+		\includegraphics[width=0.6\textwidth]{Images/usecase/usecase_user.png}
+		\caption{Sơ đồ Use Case cho người dùng}
+		\label{fig:usecase_kh} 
+	\end{figure}
+	\begin{minipage}{\textwidth}
+	\item
+	\subsubsection{Đặc tả use-case cho chức năng đăng ký tài khoản}
+
+	\begin{table}[H] % Dùng H để cố định vị trí nếu có gói float, hoặc dùng h!
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Đăng ký tài khoản \\
+			\hline
+			\textbf{Mã UC} & UC01 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Người dùng tạo tài khoản mới bằng cách cung cấp các thông tin bắt buộc (ví dụ: họ tên, email, mật khẩu). Sau khi đăng ký thành công, người dùng có thể sử dụng tài khoản này để đăng nhập và truy cập các chức năng trong hệ thống. \\
+			\hline
+			\textbf{Tiền điều kiện} & Người dùng chưa có tài khoản, hệ thống hoạt động và có kết nối mạng. \\
+			\hline
+			\textbf{Hậu điều kiện} & Tài khoản mới được lưu vào hệ thống. Người dùng có thể đăng nhập bằng thông tin vừa đăng ký. \\
+			\hline
+			\textbf{Kích hoạt} & Người dùng nhấn chọn nút \textbf{Đăng ký} trên giao diện ứng dụng. \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Ứng dụng hiển thị biểu mẫu đăng ký.
+				\item Người dùng nhập thông tin yêu cầu.
+				\item Người dùng nhấn nút \textbf{Đăng ký}.
+				\item Hệ thống kiểm tra tính hợp lệ của thông tin.
+				\item Nếu hợp lệ, hệ thống tạo tài khoản mới và hiển thị thông báo thành công.
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			2a. Người dùng hủy thao tác đăng ký $\rightarrow$ hệ thống quay lại giao diện chính. \\
+			\hline
+			\textbf{Luồng ngoại lệ} & 
+			\begin{itemize}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item 4a. Thông tin không đầy đủ $\rightarrow$ hệ thống báo lỗi và yêu cầu bổ sung.
+				\item 4b. Thông tin không hợp lệ (ví dụ: email sai định dạng) $\rightarrow$ hệ thống báo lỗi và yêu cầu chỉnh sửa.
+				\item 4c. Tài khoản đã tồn tại $\rightarrow$ hệ thống yêu cầu sử dụng email khác.
+			\end{itemize} \\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng Đăng ký tài khoản}
+		\label{tab:uc01}
+	\end{table}
+	\end{minipage}
+	\clearpage % <-- QUAN TRỌNG: Ngắt trang để đảm bảo bảng sau có đủ chỗ hiển thị
+	\subsubsection{Đặc tả use-case cho chức năng đăng nhập}
+	
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Đăng nhập \\
+			\hline
+			\textbf{Mã UC} & UC02 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Người dùng đăng nhập vào hệ thống bằng tài khoản đã được đăng ký. Nếu thông tin chính xác, hệ thống cho phép truy cập vào các chức năng được phân quyền. \\
+			\hline
+			\textbf{Tiền điều kiện} & Người dùng đã có tài khoản hợp lệ trong hệ thống. \\
+			\hline
+			\textbf{Hậu điều kiện} & Người dùng đăng nhập thành công và có thể sử dụng các chức năng trong ứng dụng. \\
+			\hline
+			\textbf{Kích hoạt} & Người dùng nhấn chọn nút \textbf{Đăng nhập} trên giao diện ứng dụng. \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Ứng dụng hiển thị biểu mẫu đăng nhập.
+				\item Người dùng nhập tên đăng nhập và mật khẩu.
+				\item Người dùng nhấn nút \textbf{Đăng nhập}. % Đã xóa dấu chấm thừa
+				\item Hệ thống kiểm tra thông tin đăng nhập.
+				\item Nếu thông tin chính xác, hệ thống cho phép truy cập và hiển thị thông báo thành công.
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			2a. Người dùng hủy thao tác đăng nhập $\rightarrow$ hệ thống quay lại giao diện chính. \\ % <-- Đã sửa mũi tên thành code LaTeX
+			\hline
+			\textbf{Luồng ngoại lệ} & 
+			\begin{itemize}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item 1a. Người dùng quên mật khẩu $\rightarrow$ hệ thống cho phép nhập email, gửi mã xác nhận và tạo mật khẩu mới.
+				\item 4a. Thông tin không đầy đủ hoặc sai $\rightarrow$ hệ thống báo lỗi và yêu cầu nhập lại.
+				\item 4b. Tài khoản chưa tồn tại $\rightarrow$ hệ thống báo lỗi và yêu cầu đăng ký trước.
+			\end{itemize} \\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng Đăng nhập tài khoản}
+		\label{tab:uc02}
+	\end{table}
+	\clearpage % <-- QUAN TRỌNG: Ngắt trang để đảm bảo bảng sau có đủ chỗ hiển thị
+		\subsubsection{Đặc tả use-case cho chức năng xem thông tin cá nhân}
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Xem thông tin cá nhân \\
+			\hline
+			\textbf{Mã UC} & UC03 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Cho phép khách hàng xem các thông tin cá nhân đã đăng ký. \\
+			\hline
+			\textbf{Tiền điều kiện} & Khách hàng đã đăng nhập vào hệ thống. \\
+			\hline
+			\textbf{Hậu điều kiện} & Thông tin cá nhân hiển thị trên giao diện. \\
+			\hline
+			\textbf{Kích hoạt} & NKhách hàng chọn mục \textbf{Thông tin cá nhân.} \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item . Hệ thống hiển thị thông tin cá nhân (họ tên, email, số điện thoại, địa
+				chỉ, ảnh đại diện).
+				
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			Không có. \\ % <-- Đã sửa mũi tên thành code LaTeX
+			\hline
+			\textbf{Luồng ngoại lệ} & 
+			Không có. \\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng xem thông tin cá nhân}
+		\label{tab:uc03}
+	\end{table}
+	\subsubsection{Đặc tả use-case cho chức năng cập nhật thông tin cá nhân}
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Cập nhập thông tin cá nhân\\
+			\hline
+			\textbf{Mã UC} & UC04 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Cho phép khách hàng cập nhật các thông tin cá nhân như họ tên, địa
+			chỉ, số điện thoại. \\
+			\hline
+			\textbf{Tiền điều kiện} &Khách hàng đã đăng nhập và đang ở trang thông tin cá nhân \\
+			\hline
+			\textbf{Hậu điều kiện} & Thông tin cá nhân được cập nhật vào hệ thống. \\
+			\hline
+			\textbf{Kích hoạt} &Khách hàng chọn\textbf{ Chỉnh sửa thông tin.} \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Hệ thống hiển thị form chỉnh sửa.
+				\item  Khách hàng nhập thông tin cần thay đổi.
+				\item Khách hàng nhấn \textbf{Lưu.}
+				\item  Hệ thống xác thực dữ liệu và lưu lại.
+				\item  Hệ thống thông báo cập nhật thành công.
+				
+				
+				
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			2a. Khách hàng chọn Hủy → quay về trang thông tin cá nhân, không
+			thay đổi dữ liệu. \\ % <-- Đã sửa mũi tên thành code LaTeX
+			\hline
+			\textbf{Luồng ngoại lệ} & 
+			Thông tin nhập không hợp lệ: hệ thống báo lỗi và yêu cầu nhập lại \\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng cập nhật thông tin cá nhân}
+		\label{tab:uc04}
+	\end{table}
+	\subsubsection{Đặc tả use-case cho chức năng đổi mật khẩu}
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Đổi mật khẩu\\
+			\hline
+			\textbf{Mã UC} & UC05 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Cho phép người dùng đổi mật khẩu \\
+			\hline
+			\textbf{Tiền điều kiện} & Người dùng đã đăng nhập và truy cập mục Đổi mật khẩu.\\
+			\hline
+			\textbf{Hậu điều kiện} & Mật khẩu được thay đổi thành công. \\
+			\hline
+			\textbf{Kích hoạt} &Người dùng chọn \textbf{ Đổi mật khẩu.} \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Hệ thống hiển thị form đổi mật khẩu.
+				\item  Khách hàng nhập mật khẩu hiện tại và mật khẩu mới.
+				\item Khách hàng nhấn \textbf{Lưu.}
+				\item   Hệ thống kiểm tra tính hợp lệ.
+				\item  Hệ thống lưu và thông báo đổi mật khẩu thành công.
+				
+				
+				
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			2a. Khách hàng nhấn Hủy → quay lại trang thông tin cá nhân. \\ % <-- Đã sửa mũi tên thành code LaTeX
+			\hline
+			\textbf{Luồng ngoại lệ} &\begin{itemize}
+				\item 2b. Mật khẩu hiện tại sai: báo lỗi và yêu cầu nhập lại.
+				\item  2c. Mật khẩu mới không hợp lệ: báo lỗi và yêu cầu nhập lại.
+			\end{itemize}
+			
+			\\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng đổi mật khẩu}
+		\label{tab:uc05}
+	\end{table}
+		\subsubsection{Đặc tả use-case cho chức năng cập nhật ảnh đại diện}
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		\begin{tabularx}{\textwidth}{|l|X|}
+			\hline
+			\textbf{Tên Use Case} & Cập nhật ảnh đại diện\\
+			\hline
+			\textbf{Mã UC} & UC06 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Cho phép khách hàng tải lên và thay đổi ảnh đại diện tài khoản. \\
+			\hline
+			\textbf{Tiền điều kiện} & Người dùng đã đăng nhập .\\
+			\hline
+			\textbf{Hậu điều kiện} & Ảnh đại diện được thay đổi trên hệ thống. \\
+			\hline
+			\textbf{Kích hoạt} &Người dùng chọn \textbf{ Cập nhật ảnh đại diện} \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Hệ thống hiển thị giao diện chọn ảnh.
+				\item  Khách hàng chọn ảnh từ thiết bị.
+				\item Hệ thống hiển thị ảnh xem trước.
+				\item  Khách hàng nhấn Xác nhận
+				\item  Hệ thống lưu ảnh và hiển thị thành công.
+				
+				
+				
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			2a. Khách hàng nhấn \textbf{Hủy} → quay lại trang thông tin cá nhân. \\ % <-- Đã sửa mũi tên thành code LaTeX
+			\hline
+			\textbf{Luồng ngoại lệ} &
+			2b. File ảnh không hợp lệ (sai định dạng, quá dung lượng): hệ thống
+			thông báo lỗi.
+			
+			\\
+			\hline
+		\end{tabularx}
+		\caption{Đặc tả use-case cho chức năng cập nhật ảnh đại diện}
+		\label{tab:uc06}
+	\end{table}
+
+	\subsubsection{Đặc tả use-case tìm kiếm trạm sạc}
+
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3} 
+		% CHUYỂN TỪ TABULARX SANG TABULAR THƯỜNG ĐỂ TRÁNH TIMEOUT
+		\begin{tabular}{|p{3.5cm}|p{11.5cm}|}
+			\hline
+			\textbf{Tên Use Case} & Tìm kiếm trạm sạc\\
+			\hline
+			\textbf{Mã UC} & UC07 \\
+			\hline
+			\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+			\hline
+			\textbf{Mô tả} & Tìm trạm sạc gần nhất phù hợp nhu cầu. \\
+			\hline
+			\textbf{Tiền điều kiện} & Người dùng đã đăng nhập và cấp quyền truy cập vị trí.\\
+			\hline
+			\textbf{Hậu điều kiện} & Hiển thị danh sách trạm phù hợp. \\
+			\hline
+			\textbf{Kích hoạt} & Người dùng chọn \textbf{Tìm kiếm} trên màn hình hiển thị. \\
+			\hline
+			\textbf{Luồng sự kiện chính} & 
+			\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+				\item Hệ thống lấy vị trí hiện tại.
+				\item Hiển thị bản đồ trạm sạc.
+				\item Hiển thị danh sách trạm.
+				\item Người dùng chọn trạm để xem chi tiết.
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng thay thế} & 
+			\textbf{Luồng phụ 1: Theo địa chỉ}
+			\begin{enumerate}[leftmargin=*, nosep]
+				\item Nhập địa chỉ vào ô tìm kiếm.
+				\item Hệ thống gợi ý và hiển thị kết quả.
+			\end{enumerate}
+			\vspace{2pt}
+			\textbf{Luồng phụ 2: Bộ lọc}
+			\begin{enumerate}[leftmargin=*, nosep]
+				\item Chọn bộ lọc (Trạng thái, Tiện ích).
+				\item Áp dụng lọc.
+			\end{enumerate} \\
+			\hline
+			\textbf{Luồng ngoại lệ} & 
+			\begin{itemize}[leftmargin=*, nosep]
+				\item 1a. Không có GPS $\rightarrow$ Yêu cầu bật vị trí.
+				\item 2a. Không thấy trạm $\rightarrow$ Thông báo mở rộng phạm vi.
+			\end{itemize} \\
+			\hline
+		\end{tabular} % Nhớ đổi \end{tabularx} thành \end{tabular}
+\caption{Đặc tả use-case tìm kiếm trạm sạc}
+\label{tab:uc07}
+\end{table}
+\subsubsection{Đặc tả use-case xem chi tiết trạm sạc}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Xem chi tiết trạm sạc\\
+	\hline
+	\textbf{Mã UC} & UC08 \\
+	\hline
+	\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+	\hline
+	\textbf{Mô tả} & Người dùng xem thông tin chi tiết về một trạm sạc cụ thể. \\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemsize}
+		\item Người dùng đã đăng nhập
+		\item Đã tìm kiếm và chọn một trạm
+	\end{itemsize}\\
+	\hline
+	\textbf{Hậu điều kiện} & Thông tin chi tiết trạm được hiển thị. \\
+	\hline
+	\textbf{Kích hoạt} & Người dùng chọn \textbf{ Trạm sạc} được hiển thị trên màn hình. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị thông tin trạm:
+		\begin{itemize}
+			\item Tên và địa chỉ trạm.
+			\item Khoảng cách từ vị trí hiện tại.
+			\item Số lượng cổng sạc và trạng thái.
+			\item Tiện ích xung quanh.
+			\item Đánh giá và nhận xét.
+		\end{itemize}
+		\item  Hiển thị vị trí trên bản đồ
+		\item Hiển thị ảnh thực tế của trạm	
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ % <-- Đã sửa mũi tên thành code LaTeX
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	Không có.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng xem chi tiết trạm sạc}
+\label{tab:uc08}
+\end{table}
+\subsubsection{Đặc tả use-case đánh giá trạm sạc}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Đánh giá trạm sạc\\
+	\hline
+	\textbf{Mã UC} & UC09 \\
+	\hline
+	\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+	\hline
+	\textbf{Mô tả} & Người dùng gửi đánh giá (số sao) và bình luận về trải nghiệm sạc để giúp cải thiện chất lượng dịch vụ. \\
+	\hline
+	\textbf{Tiền điều kiện} & Người dùng chưa đánh giá phiên sạc này. \\
+	\hline
+	\textbf{Hậu điều kiện} &Đánh giá được lưu vào hệ thống và hiển thị công khai (nếu được duyệt). \\
+	\hline
+	\textbf{Kích hoạt} & Người dùng chọn \textbf{ Trạm sạc} và nhập ô đánh giá. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị form đánh giá.
+		
+		\item Người dùng chọn số sao (1-5 sao) và nhập nội dung nhận xét (tùy chọn).
+		\item Người dùng nhấn \textbf{"Gửi"}.
+		\item Hệ thống ghi nhận đánh giá và tính lại điểm trung bình của trạm sạc.
+		\item Hệ thống thông báo "Cảm ơn bạn đã phản hồi".
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Nội dung chứa từ ngữ cấm: Hệ thống báo lỗi và yêu cầu sửa lại nội dung. \\ % <-- Đã sửa mũi tên thành code LaTeX
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	Không có.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng đánh giá trạm sạc}
+\label{tab:uc09}
+\end{table}
+\subsubsection{Đặc tả use-case đề xuất vị trí trạm mới}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Đề xuất vị trí Trạm sạc mới\\
+	\hline
+	\textbf{Mã UC} & UC010 \\
+	\hline
+	\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+	\hline
+	\textbf{Mô tả} & Người dùng đề xuất các địa điểm tiềm năng (chung cư, bãi xe, quán cafe) nên lắp đặt trạm sạc. \\
+	\hline
+	\textbf{Tiền điều kiện} & Người dùng đã đăng nhập. \\
+	\hline
+	\textbf{Hậu điều kiện} &Yêu cầu đề xuất được gửi tới Admin/CPO để xem xét. \\
+	\hline
+	\textbf{Kích hoạt} & Người dùng chọn \textbf{ Đề xuất } trên giao diện. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị bản đồ.
+		
+		\item Người dùng nhập vị trí mong muốn trên bản đồ.
+		\item Người dùng điền thông tin bổ sung: Loại địa điểm (Nhà riêng/Công cộng), Lý do đề xuất, Hình ảnh thực tế (nếu có).
+		\item Người dùng nhấn \textbf{"Gửi đề xuất"}.
+		
+		\item Hệ thống lưu thông tin và gửi thông báo xác nhận cho người dùng.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ % <-- Đã sửa mũi tên thành code LaTeX
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	Không có.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng đề xuất vị trí trạm sạc}
+\label{tab:uc010}
+\end{table}
+\subsubsection{Đặc tả use-case dẫn đường đến trạm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Dẫn đường đến trạm\\
+	\hline
+	\textbf{Mã UC} & UC011 \\
+	\hline
+	\textbf{Tác nhân} & Người dùng xe điện (End-user) \\
+	\hline
+	\textbf{Mô tả} & Hỗ trợ chỉ dẫn đường đi từ vị trí hiện tại đến trạm sạc. \\
+	\hline
+	\textbf{Tiền điều kiện} & Đã tìm kiếm được trạm. \\
+	\hline
+	\textbf{Hậu điều kiện} & Mở ứng dụng bản đồ dẫn đường. \\
+	\hline
+	\textbf{Kích hoạt} & Người dùng chọn \textbf{Dẫn đường } trên chi tiết trạm sạc. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị bản đồ.
+		\item Hiển thị đường đi của người dùng đến trạm sạc.
+		
+		\item Người dùng nhấn \textbf{"Dẫn đường"}.
+		
+		\item Hệ thống lưu dẫn đường cho người dùng.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ % <-- Đã sửa mũi tên thành code LaTeX
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	Không có.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng dẫn đường đến trạm sạc}
+\label{tab:uc011}
+\end{table}
+
+
+
+
+
+
+\subsection{Sơ đồ Use Case của Doanh nghiệp}
+
+\subsubsection{Sơ đồ Use Case  của Doanh nghiệp}
+\begin{figure}[H] 
+\centering
+
+\includegraphics[width=0.8\textwidth]{Images/usecase/DN_USECASE.png}
+\caption{Sơ đồ use-case cho doanh nghiệp}
+\label{fig:usecase_dn} 
+\end{figure}
+
+\item\textbf{Đặc tả use-case Đăng ký doanh nghiệp}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Đăng ký doanh nghiệp\\
+	\hline
+	\textbf{Mã UC} & UC012 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Doanh nghiệp gửi hồ sơ đăng ký tham gia hệ thống với vai trò đơn vị vận hành trạm sạc. Sau khi gửi, hồ sơ sẽ được Admin xử lý \\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp chưa có tài khoản trên hệ thống.
+		\item Hệ thống hoạt động bình thường.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & \begin{itemize}
+		\item Hồ sơ doanh nghiệp được lưu với trạng thái “Chờ xác thực”.
+		\item hông tin liên hệ của doanh nghiệp được ghi nhận để Admin liên hệ khi cần.
+	\end{itemize} \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp truy cập \textbf{Đăng ký doanh nghiệp}. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị form đăng ký (tên doanh nghiệp,  email, số điện thoại, password ).
+		\item Doanh nghiệp nhập đầy đủ thông tin và nhấn “Gửi đăng ký”.
+		
+		\item Hệ thống kiểm tra tính hợp lệ của dữ liệu (không trống, đúng định dạng).
+		
+		\item Hệ thống lưu hồ sơ ở trạng thái “Chờ xác thực” và hiển thị thông báo “Đăng ký thành công, vui lòng chờ Admin phê duyệt”.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	2a. Doanh nghiệp hủy thao tác đăng ký → hệ thống quay lại giao diện
+	chính. \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	2a. Thiếu thông tin bắt buộc → Hệ thống hiển thị thông báo lỗi tại các trường thiếu và yêu cầu nhập lại.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng Đăng ký doanh nghiệp}
+\label{tab:uc012}
+\end{table}
+\subsubsection{Đặc tả use-case đăng nhập doanh nghiệp}
+
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Đăng nhập hệ thống\\
+	\hline
+	\textbf{Mã UC} & UC013 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Đăng nhập với quyền doanh nghiệp để truy cập các chức năng quản lý.\\
+	\hline
+	\textbf{Tiền điều kiện} & Doanh nghiệp có tài khoản được duyệt. \\
+	\hline
+	\textbf{Hậu điều kiện} & Đăng nhập thành công vào dashboard. \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp truy cập \textbf{Đăng nhập} trên màn hình. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Nhập Email và Mật khẩu.
+		\item  Nhấn \textbf{Đăng nhập}
+		\item Hệ thống kiểm tra thông tin.
+		\item Chuyển hướng vào trang Dashboard chính.
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\textbf{3a. Thông tin không đúng:}
+	\begin{enumerate}
+		\item Hiển thị lỗi
+		\item Quay lại bước 1
+	\end{enumerate}
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng đăng nhập doanh nghiệp}
+\label{tab:uc013}
+\end{table}
+
+\subsubsection{Đặc tả use-case Quản lý trạm sạc}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Quản lý trạm sạc\\
+	\hline
+	\textbf{Mã UC} & UC014 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Quản lý danh sách trạm sạc thuộc sở hữu của doanh nghiệp. Use Case này bao gồm các chức năng con: \textbf{Thêm trạm sạc}, \textbf{Điều chỉnh thông tin trạm}, \textbf{Xóa trạm sạc}.\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		\item Tài khoản doanh nghiệp đang ở trạng thái hoạt động
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Danh sách trạm sạc của doanh nghiệp trong hệ thống được cập nhật đúng với các thao tác (thêm / sửa / xóa). \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp truy cập \textbf{Quản lý trạm sạc} trên màn hình. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị danh sách trạm sạc hiện có của doanh nghiệp.
+		\item  Doanh nghiệp lựa chọn thao tác:
+		\begin{itemize}
+			\item Thêm trạm sạc mới → (bao gồm UseCase \textbf{Thêm trạm sạc}).
+			\item Điều chỉnh thông tin trạm → (bao gồm UseCase \textbf{Điều chỉnh thông tin trạm}).
+			\item Xóa trạm sạc → (bao gồm UseCase \textbf{Xóa trạm sạc}).
+		\end{itemize}
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	Lỗi truy vấn dữ liệu → Hệ thống thông báo “Không tải được danh sách trạm, vui lòng thử lại”.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case cho chức năng quản lý trạm sạc}
+\label{tab:uc014}
+\end{table}
+\subsubsection{Đặc tả use-case Thêm trạm sạc}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Thêm trạm sạc\\
+	\hline
+	\textbf{Mã UC} & UC015 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Thêm mới một trạm sạc vào hệ thống\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		\item Doanh nghiệp đang ở màn hình \textbf{Quản lý trạm sạc}.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Một bản ghi trạm sạc được gửi cho ADMIN để xác thực trạm sạc \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp truy cập \textbf{Thêm trạm sạc mới} trên màn hình hiển thị. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Hệ thống hiển thị form nhập thông tin trạm: tên trạm, địa chỉ, tọa độ , số lượng cổng sạc, giờ hoạt động, mô tả.
+		\item  Doanh nghiệp nhập đầy đủ thông tin và nhấn “Lưu”.
+		
+		\item Hệ thống kiểm tra dữ liệu hợp lệ.
+		\item Hệ thống lưu trạm mới vào và hiển thị thông báo “Thêm trạm thành công, đang chờ ADMIN xác nhận”.		
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 2a. Bỏ trống trường bắt buộc → Hệ thống báo lỗi và yêu cầu nhập lại.
+		\item 3a. Tọa độ không hợp lệ hoặc không chọn được trên bản đồ → Hệ thống yêu cầu người dùng chọn lại vị trí.
+	\end{itemize}
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case thêm trạm sạc}
+\label{tab:uc015}
+\end{table}
+\subsubsection{Đặc tả use-case Điều chỉnh thông tin trạm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Điều chỉnh thông tin trạm\\
+	\hline
+	\textbf{Mã UC} & UC016 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} &Điều chỉnh thông tin của một trạm sạc đã tồn tại (địa chỉ, tên, giờ hoạt động, mô tả,..).\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		\item Trạm cần chỉnh sửa đã tồn tại trong hệ thống.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Thông tin trạm sạc được cập nhật trong DB. \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp chọn trạm sạc trên trang quản lý trạm sạc \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Doanh nghiệp truy cập danh sách trạm sạc.
+		\item  Chọn một trạm sạc cần chỉnh sửa.
+		
+		\item Doanh nghiệp thay đổi các trường cần chỉnh sửa.
+		\item Doanh nghiệp nhấn “Lưu”.
+		\item Hệ thống kiểm tra dữ liệu hợp lệ và cập nhật vào DataBase.		
+		\item Hệ thống hiển thị thông báo \textbf{“Cập nhật thành công”}.
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 4a. Thay đổi thông tin khiến dữ liệu không hợp lệ (vd: bỏ trống tên trạm) → Hệ thống báo lỗi và yêu cầu sửa lại.
+		\item 6a. Lỗi kết nối DB → Hệ thống báo “Không thể cập nhật, vui lòng thử lại”.
+	\end{itemize}
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Điều chỉnh thông tin trạm}
+\label{tab:uc016}
+\end{table}
+
+\subsubsection{Đặc tả use-case Xóa trạm sạc}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Xóa trạm sạc\\
+	\hline
+	\textbf{Mã UC} & UC016 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} &Xóa (hoặc vô hiệu hóa) một trạm sạc khi doanh nghiệp không còn vận hành trạm đó.\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		\item Trạm tồn tại và thuộc quyền quản lý của doanh nghiệp.
+		\item Không có phiên sạc đang hoạt động tại trạm.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Trạm bị xóa khỏi danh sách hiển thị. \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp chọn trạm sạc cần xóa trên trang danh sách trạm sạc. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item Doanh nghiệp truy cập danh sách trạm sạc.
+		\item  Chọn một trạm sạc cần xóa.
+		\item Nhấn \textbf{“Xóa trạm”}.
+		\item Hệ thống hiển thị hộp thoại xác nhận xóa.
+		\item Doanh nghiệp xác nhận “Đồng ý xóa”.
+		\item Hệ thống cập nhật DataBase.		
+		\item Hệ thống thông báo \textbf{“Xóa trạm thành công”}.
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 3a. Trạm vẫn đang có phiên sạc diễn ra → Hệ thống từ chối xóa và hiển thị thông báo “Không thể xóa trạm đang có phiên sạc hoạt động”.
+		\item 6a. Lỗi DataBase → Hệ thống báo “Xóa thất bại, vui lòng thử lại”
+	\end{itemize}
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Xóa trạm sạc}
+\label{tab:uc017}
+\end{table}
+
+\subsubsection{Đặc tả use-case Xem thống kê}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Xem thống kê\\
+	\hline
+	\textbf{Mã UC} & UC017 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Xem các báo cáo về hiệu quả kinh doanh của hệ thống trạm sạc.\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Báo cáo được hiển thị và có thể xuất file. \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp chọn mục \textbf{Thống kê báo cáo} \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item  Chọn menu \textbf{Thống kê}.
+		\item  Chọn loại báo cáo (Doanh thu, Số lượt sạc,.).
+		\item Chọn khoảng thời gian.
+		\item Hệ thống hiển thị dữ liệu trực quan.
+		
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	4a. Không có dữ liệu trong khoảng thời gian → Hệ thống hiển thị “Không có dữ liệu thống kê cho khoảng thời gian đã chọn”.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Xem thống kê}
+\label{tab:uc018}
+\end{table}
+
+\subsubsection{Đặc tả use-case Xem vị trí có nhu cầu cao}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Xem vị trí có nhu cầu cao\\
+	\hline
+	\textbf{Mã UC} & UC018 \\
+	\hline
+	\textbf{Tác nhân} & Doanh nghiệp \\
+	\hline
+	\textbf{Mô tả} & Xem các khu vực có nhu cầu cao về sạc điện, dựa trên dữ liệu đề xuất từ người dùng hoặc phân tích lịch sử sử dụng, để hỗ trợ quyết định mở thêm trạm.\\
+	\hline
+	\textbf{Tiền điều kiện} & \begin{itemize}
+		\item Doanh nghiệp đã đăng nhập hệ thống.
+		\item Hệ thống đã thu thập dữ liệu đề xuất vị trí từ người dùng, và dữ liệu phân tích nhu cầu.
+		
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Doanh nghiệp nắm được danh sách/khu vực tiềm năng để quy hoạch trạm mới. \\
+	\hline
+	\textbf{Kích hoạt} & Doanh nghiệp chọn mục \textbf{Xem vị trí có nhu cầu cao} \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep, topsep=0pt, partopsep=0pt]
+		\item  Hệ thống hiển thị vị trí với các khu vực được highlight .
+		\item  Doanh nghiệp có thể click vào một khu vực để xem chi tiết:
+		\begin{itemize}
+			\item Số lượng đề xuất của người dùng.
+			\item Khoảng cách tới các trạm hiện có.
+		\end{itemize}
+		\item Doanh nghiệp đánh dấu khu vực vào danh sách.
+		
+		
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	1a. Chưa có dữ liệu đề xuất hoặc phân tích → Hệ thống hiển thị thông báo “Chưa đủ dữ liệu để xác định khu vực có nhu cầu cao”.
+	\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Xem vị trí có nhu cầu cao}
+\label{tab:uc019}
+\end{table}
+
+
+
+
+\subsection{Sơ đồ Use Case của người quản trị (Admin)}
+
+\subsubsection{Sơ đồ Use Case quản trị viên}
+
+\begin{figure}[H] 
+\centering
+
+\includegraphics[width=0.8\textwidth]{Images/usecase/ADMIN_UC.png}
+\caption{Sơ đồ Use Case cho quản trị viên}
+\label{fig:usecase_AD} 
+\end{figure}
+\subsubsection{Đặc tả use-case Đăng nhập hệ thống (Admin)}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Đăng nhập hệ thống (Admin) \\
+	\hline
+	\textbf{Mã UC} & UC019 \\
+	\hline
+	\textbf{Tác nhân} & Quản trị viên (Admin) \\
+	\hline
+	\textbf{Mô tả} & Quản trị viên đăng nhập vào hệ thống bằng tài khoản quản trị để thực hiện các chức năng quản lý. \\
+	\hline
+	\textbf{Tiền điều kiện} & 
+	\begin{itemize}
+		\item Có tài khoản Admin hợp lệ.
+		\item Truy cập được trang web quản trị.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & Quản trị viên vào được giao diện quản trị hệ thống. \\
+	\hline
+	\textbf{Kích hoạt} & Admin nhập thông tin đăng nhập trên trang login dành cho quản trị. \\
+	\hline
+	\textbf{Luồng sự kiện chính} &
+	\begin{enumerate}[leftmargin=*, nosep]
+		\item Admin nhập email/tên đăng nhập và mật khẩu.
+		\item Nhấn \textbf{Đăng nhập}
+		\item Hệ thống kiểm tra thông tin đăng nhập. 
+		\item Chuyển đến trang Dashboard Admin.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & Không có \\
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	3a. Tên đăng nhập hoặc mật khẩu không đúng → Hệ thống hiển thị thông báo lỗi, cho phép nhập lại. \\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Đăng nhập hệ thống (Admin)}
+\label{tab:uc-a01}
+\end{table}
+
+
+
+\subsubsection{Đặc tả use-case Quản lý người dùng}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Quản lý người dùng\\
+	\hline
+	\textbf{Mã UC} & UC020 \\
+	\hline
+	\textbf{Tác nhân} & Admin \\
+	\hline
+	\textbf{Mô tả} & 
+	Admin xem danh sách tài khoản người dùng và thực hiện các thao tác khóa, mở khóa tài khoản khi phát hiện vi phạm hoặc theo yêu cầu hỗ trợ.\\
+	\hline
+	\textbf{Tiền điều kiện} & 
+	\begin{itemize}
+		\item Admin đã đăng nhập hệ thống.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & 
+	Trạng thái tài khoản người dùng (hoạt động / bị khóa) được cập nhật trong hệ thống. \\
+	\hline
+	\textbf{Kích hoạt} & 
+	Admin chọn mục \textbf{Quản lý người dùng}. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep]
+		\item Hệ thống hiển thị danh sách tài khoản người dùng.
+		\item Admin sử dụng bộ lọc hoặc ô tìm kiếm để tìm người dùng cần quản lý.
+		\item Admin chọn một tài khoản trong danh sách.
+		\item Hệ thống hiển thị thông tin chi tiết của tài khoản (email, trạng thái, ngày tạo, …).
+		\item Admin chọn thao tác \textbf{Khóa} hoặc \textbf{Mở khóa} tài khoản.
+		\item Hệ thống yêu cầu xác nhận thao tác.
+		\item Admin xác nhận, hệ thống cập nhật trạng thái tài khoản và hiển thị thông báo thành công.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có. \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 2a. Không tìm thấy người dùng phù hợp với tiêu chí tìm kiếm $\rightarrow$ Hệ thống hiển thị thông báo “Không tìm thấy người dùng”.
+		\item 7a. Lỗi kết nối cơ sở dữ liệu khi cập nhật trạng thái $\rightarrow$ Hệ thống báo lỗi “Không thể cập nhật, vui lòng thử lại”.
+	\end{itemize}\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Quản lý người dùng}
+\label{tab:uc020_admin_user}
+\end{table}
+
+
+
+\subsubsection{Đặc tả use-case Quản lý doanh nghiệp}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Quản lý doanh nghiệp\\
+	\hline
+	\textbf{Mã UC} & UC021 \\
+	\hline
+	\textbf{Tác nhân} & Admin \\
+	\hline
+	\textbf{Mô tả} & 
+	Admin quản lý hồ sơ các doanh nghiệp (CPO) trên hệ thống, bao gồm xem thông tin chi tiết, khóa/mở khóa tài khoản và thực hiện nghiệp vụ duyệt doanh nghiệp mới (use-case \textbf{Duyệt doanh nghiệp mới} mở rộng).\\
+	\hline
+	\textbf{Tiền điều kiện} & 
+	\begin{itemize}
+		\item Admin đã đăng nhập hệ thống.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & 
+	Trạng thái các doanh nghiệp được cập nhật (hoạt động, bị khóa, đã duyệt, bị từ chối). \\
+	\hline
+	\textbf{Kích hoạt} & 
+	Admin chọn mục \textbf{Quản lý doanh nghiệp}. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep]
+		\item Hệ thống hiển thị danh sách doanh nghiệp, bao gồm trạng thái hiện tại của từng doanh nghiệp.
+		\item Admin sử dụng bộ lọc/tìm kiếm để chọn doanh nghiệp cần quản lý.
+		\item Admin chọn một doanh nghiệp trong danh sách.
+		\item Hệ thống hiển thị thông tin chi tiết doanh nghiệp: tên, địa chỉ, email, trạng thái, \ldots
+		\item Admin có thể:
+		\begin{itemize}
+			\item Khóa/Mở khóa doanh nghiệp.
+			\item Chuyển sang luồng \textbf{Duyệt doanh nghiệp mới} nếu doanh nghiệp đang ở trạng thái “Chờ duyệt”.
+		\end{itemize}
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có. \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 2a. Không tìm thấy doanh nghiệp theo tiêu chí tìm kiếm $\rightarrow$ Hệ thống báo “Không tìm thấy doanh nghiệp”.
+		\item 5a. Lỗi khi cập nhật trạng thái doanh nghiệp $\rightarrow$ Hệ thống thông báo “Không thể cập nhật, vui lòng thử lại sau”.
+	\end{itemize}\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Quản lý doanh nghiệp}
+\label{tab:uc021_admin_cpo}
+\end{table}
+\subsubsection{Đặc tả use-case Duyệt doanh nghiệp mới}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Duyệt doanh nghiệp mới\\
+	\hline
+	\textbf{Mã UC} & UC022 \\
+	\hline
+	\textbf{Tác nhân} & Admin \\
+	\hline
+	\textbf{Mô tả} & 
+	Admin xem và phê duyệt hoặc từ chối các hồ sơ doanh nghiệp đăng ký mới. .\\
+	\hline
+	\textbf{Tiền điều kiện} & 
+	\begin{itemize}
+		\item Tồn tại doanh nghiệp có trạng thái “Chờ duyệt”.
+		\item Admin đã truy cập màn hình Quản lý doanh nghiệp.
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & 
+	Doanh nghiệp được chuyển sang trạng thái “Đã duyệt” hoặc “Bị từ chối”, kèm lý do. \\
+	\hline
+	\textbf{Kích hoạt} & 
+	Trong use-case \textbf{Quản lý doanh nghiệp}, Admin chọn một doanh nghiệp ở trạng thái “Chờ duyệt”. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep]
+		\item Hệ thống hiển thị chi tiết hồ sơ doanh nghiệp đăng ký mới.
+		\item Admin kiểm tra thông tin doanh nghiệp đăng ký mới.
+		\item Admin chọn một trong hai thao tác: \textbf{Phê duyệt} hoặc \textbf{Từ chối}.
+		\item Nếu chọn \textbf{Từ chối}, hệ thống yêu cầu nhập lý do.
+		\item Hệ thống cập nhật trạng thái doanh nghiệp tương ứng và lưu lại lý do (nếu có).
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có. \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 5a. Lỗi ghi dữ liệu khi cập nhật trạng thái $\rightarrow$ Hệ thống báo lỗi và không thay đổi trạng thái doanh nghiệp.
+	\end{itemize}\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Duyệt doanh nghiệp mới}
+\label{tab:uc022_admin_approve_cpo}
+\end{table}
+\subsubsection{Đặc tả use-case Cấu hình hệ thống}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} 
+\begin{tabularx}{\textwidth}{|l|X|}
+	\hline
+	\textbf{Tên Use Case} & Cấu hình hệ thống\\
+	\hline
+	\textbf{Mã UC} & UC023 \\
+	\hline
+	\textbf{Tác nhân} & Admin \\
+	\hline
+	\textbf{Mô tả} & 
+	Admin thiết lập và thay đổi các tham số cấu hình toàn hệ thống, như khóa API bản đồ, tham số cảnh báo \ldots\\
+	\hline
+	\textbf{Tiền điều kiện} & 
+	\begin{itemize}
+		\item Admin đã đăng nhập hệ thống.
+		\item Admin có quyền cấu hình .
+	\end{itemize} \\
+	\hline
+	\textbf{Hậu điều kiện} & 
+	Tham số cấu hình hệ thống được cập nhật và lưu trữ trong cơ sở dữ liệu. \\
+	\hline
+	\textbf{Kích hoạt} & 
+	Admin chọn mục \textbf{Cấu hình hệ thống}. \\
+	\hline
+	\textbf{Luồng sự kiện chính} & 
+	\begin{enumerate}[leftmargin=*, nosep]
+		\item Hệ thống hiển thị danh sách các nhóm tham số cấu hình.
+		\item Admin chọn nhóm cấu hình cần chỉnh sửa (ví dụ: Bản đồ, Thông báo \ldots).
+		\item Hệ thống hiển thị chi tiết các tham số trong nhóm.
+		\item Admin thay đổi giá trị tham số mong muốn.
+		\item Admin nhấn \textbf{Lưu cấu hình}.
+		\item Hệ thống kiểm tra tính hợp lệ (ví dụ: không rỗng, đúng định dạng \ldots).
+		\item Hệ thống lưu cấu hình mới và thông báo “Cập nhật thành công”.
+	\end{enumerate} \\
+	\hline
+	\textbf{Luồng thay thế} & 
+	Không có. \\ 
+	\hline
+	\textbf{Luồng ngoại lệ} &
+	\begin{itemize}
+		\item 6a. Tham số nhập không hợp lệ $\rightarrow$ Hệ thống hiển thị cảnh báo và không cho lưu.
+		\item 7a. Lỗi lưu cấu hình $\rightarrow$ Hệ thống báo “Không thể lưu cấu hình, vui lòng thử lại”.
+	\end{itemize}\\
+	\hline
+\end{tabularx}
+\caption{Đặc tả use-case Cấu hình hệ thống}
+\label{tab:uc023_admin_config}
+\end{table}
+
+
+
+\section{Sơ đồ hoạt động}
+\subsection{Người dùng (User)}
+\subsubsection{Biểu đồ hoạt động xem bản đồ và tìm kiếm trạm sạc}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/diagram/active1.png}
+	\caption{Biểu đồ hoạt động xem bản đồ và tìm kiếm trạm sạc}
+	\label{fig:activity-tim-kiem-tram-sac}
+\end{figure}
+
+\textbf{Mô tả:}  
+
+Người dùng sau khi truy cập ứng dụng sẽ xem được bản đồ, hệ thống ban đầu trả về bản đồ tại vị trí của người dùng hoặc vị trí mặc định cùng các trạm sạc lân cận trong khu vực đó, người dùng có thê thực hiện thêm các thao tác như tìm kiếm theo tên khu vực, lọc theo các thuộc tính của loại sạc, theo đánh giá,... và chọn một trạ, sạc cụ thể để xem chi tiết, người dùng còn có thể sử dụng chức năng chỉ đường để xác định khoảng cách và ước tính thời gian di chuyển.
+
+\subsubsection{Biểu đồ hoạt động đánh giá và lưu trạm sạc}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/diagram/active2.png}
+	\caption{Biểu đồ hoạt động đánh giá và lưu trạm sạc}
+	\label{fig:activity-danh-gia-luu-tram}
+\end{figure}
+
+\textbf{Mô tả:}  
+Người dùng cần đăng nhập vào hệ thống để sử dụng các chức năng nâng cao. Sau khi tìm kiếm và lựa chọn trạm sạc phù hợp, người dùng có thể thực hiện các thao tác sau:
+\begin{itemize}
+	\item \textbf{Đánh giá trạm sạc}: đưa ra nhận xét và mức độ hài lòng dựa trên trải nghiệm thực tế.
+	\item \textbf{Lưu trạm sạc}: lưu lại các trạm sạc yêu thích nhằm thuận tiện cho việc tra cứu và sử dụng trong tương lai.
+\end{itemize}
+
+\subsubsection{Biểu đồ hoạt động đề xuất vị trí đặt trạm sạc mới}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/diagram/active3.png}
+	\caption{Biểu đồ hoạt động đề xuất vị trí đặt trạm sạc mới}
+	\label{fig:activity-de-xuat-tram-sac}
+\end{figure}
+
+\textbf{Mô tả:}  
+Người dùng đăng nhập vào hệ thống và sử dụng chức năng đề xuất vị trí trạm sạc. Tại đây, người dùng nhập các thông tin cần thiết như vị trí đề xuất, loại sạc, số lượng cổng sạc và các thông tin liên quan khác. Hệ thống ghi nhận đề xuất để phục vụ cho việc phân tích và phát triển hạ tầng trạm sạc trong tương lai.
+\\
+\noindent \textbf{Nhận xét luồng nghiệp vụ (User).}
+Luồng hoạt động của End-user cần thể hiện rõ các điểm quyết định quan trọng: (i) trạm/cổng có khả dụng hay không, (ii) dữ liệu trạng thái có cập nhật kịp thời hay không, và (iii) người dùng có đủ điều kiện thực hiện hành động (đăng nhập để đánh giá/đề xuất). 
+Trong trường hợp trạm ở trạng thái ``Full'' hoặc ``Out-of-service'', hệ thống cần đề xuất lựa chọn thay thế theo bán kính gần nhất hoặc theo tiêu chí tương đương nhằm giảm thời gian thử--sai và giảm ``range anxiety''.
+
+\subsection{Doanh nghiệp (Business)}
+
+\subsubsection{Biểu đồ hoạt động tổng quát cho doanh nghiệp}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/diagram/active4.png}
+	\caption{Biểu đồ hoạt động tổng quát cho doanh nghiệp}
+	\label{fig:activity-business}
+\end{figure}
+
+\textbf{Mô tả:}  
+Sau khi đăng nhập vào hệ thống, doanh nghiệp có thể thực hiện các chức năng quản lý trạm sạc, bao gồm cập nhật thông tin trạm, theo dõi trạng thái hoạt động và xem các số liệu thống kê. Hệ thống thu thập và tổng hợp dữ liệu từ người dùng nhằm hỗ trợ doanh nghiệp đánh giá hiệu quả vận hành và tối ưu hóa việc tổ chức, quản lý hạ tầng trạm sạc.
+\\
+\noindent \textbf{Nhận xét luồng nghiệp vụ (Business/CPO).}
+Đối với CPO, cập nhật trạng thái là nghiệp vụ có tần suất cao và ảnh hưởng trực tiếp đến trải nghiệm người dùng. Do đó luồng cần có nhánh ngoại lệ khi trạm mất kết nối hoặc thiết bị báo lỗi. Khi phát sinh lỗi, hệ thống ghi nhận log và kích hoạt cơ chế cảnh báo (notification) để giảm downtime và đảm bảo tính sẵn sàng (Availability).
+
+
+
+
+
+
+
+\chapter{Kiến trúc hệ thống}
+
+Hệ thống quản lý và tìm kiếm trạm sạc xe điện được thiết kế theo mô hình kiến trúc nhiều tầng (\textit{multi-tier architecture}), kết hợp giữa kiến trúc \textit{client--server} và định hướng triển khai theo hướng dịch vụ (\textit{service-oriented / microservice-ready}).  
+Cách tiếp cận này nhằm đảm bảo các yêu cầu về khả năng mở rộng, dễ bảo trì, khả năng tích hợp và phù hợp với môi trường triển khai thực tế.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/systemArc.png}
+	\caption{Kiến trúc tổng thể của hệ thống}
+	\label{fig:system_architecture}
+\end{figure}
+
+\section{Tổng quan kiến trúc}
+
+Về tổng thể, hệ thống bao gồm các thành phần chính sau:
+\begin{itemize}
+	\item Người dùng (End-user, Doanh nghiệp vận hành)
+	\item Tầng giao diện người dùng (User Interface)
+	\item Tầng xử lý nghiệp vụ (Backend / Application Layer)
+	\item Tầng dữ liệu (Database Layer)
+	\item Dịch vụ bản đồ (Map Service)
+	\item Hạ tầng triển khai và CI/CD
+\end{itemize}
+Các thành phần được triển khai độc lập, giao tiếp với nhau thông qua giao thức HTTP/REST và được đóng gói dưới dạng container, giúp hệ thống linh hoạt trong việc mở rộng và nâng cấp.
+
+
+
+\section{Tầng giao diện người dùng (User Interface)}
+
+Tầng giao diện người dùng được xây dựng bằng \textbf{React} kết hợp với framework \textbf{Next.js}.  
+Tầng này chịu trách nhiệm trực tiếp tương tác với người dùng cuối, bao gồm:
+
+\begin{itemize}
+	\item Hiển thị giao diện tìm kiếm, lọc và xem chi tiết trạm sạc
+	\item Hiển thị bản đồ và vị trí trạm sạc theo thời gian thực
+	\item Gửi và nhận dữ liệu thông qua các REST API từ backend
+\end{itemize}
+
+Việc sử dụng Next.js cho phép hệ thống hỗ trợ \textit{Server-Side Rendering (SSR)}, giúp cải thiện hiệu năng tải trang, tăng khả năng tối ưu SEO và nâng cao trải nghiệm người dùng, đặc biệt đối với các trang bản đồ và tìm kiếm.
+
+
+
+\section{Tầng xử lý nghiệp vụ (Backend)}
+
+Tầng backend được phát triển bằng \textbf{Spring Boot}, đóng vai trò trung tâm trong việc xử lý các nghiệp vụ của hệ thống.  
+Backend cung cấp các REST API cho frontend và đảm nhiệm các chức năng chính sau:
+
+\begin{itemize}
+	\item Xử lý logic nghiệp vụ liên quan đến người dùng, trạm sạc, điểm sạc và phiên sạc
+	\item Thực hiện xác thực và phân quyền người dùng
+	\item Quản lý truy cập và tương tác với cơ sở dữ liệu
+\end{itemize}
+
+Spring Boot được lựa chọn nhờ khả năng mở rộng tốt, hệ sinh thái phong phú và hỗ trợ mạnh mẽ cho kiến trúc RESTful, giúp hệ thống dễ dàng tích hợp thêm các dịch vụ trong tương lai.
+
+\section{Tầng dữ liệu (Database)}
+
+Hệ thống sử dụng \textbf{PostgreSQL} làm hệ quản trị cơ sở dữ liệu quan hệ chính.  
+Cơ sở dữ liệu chịu trách nhiệm:
+
+\begin{itemize}
+	\item Lưu trữ dữ liệu người dùng, trạm sạc, điểm sạc và phiên sạc
+	\item Đảm bảo tính toàn vẹn dữ liệu thông qua các ràng buộc khóa chính, khóa ngoại
+	\item Hỗ trợ truy vấn phức tạp và mở rộng dữ liệu trong tương lai
+\end{itemize}
+
+Cơ sở dữ liệu chỉ được truy cập trực tiếp thông qua backend, giúp đảm bảo an toàn dữ liệu và tuân thủ nguyên tắc phân tầng.
+
+\section{Dịch vụ bản đồ (Map Service)}
+
+Hệ thống tích hợp dịch vụ bản đồ \textbf{OpenStreetMap} để hiển thị thông tin địa lý của các trạm sạc.  
+Dịch vụ bản đồ hỗ trợ:
+
+\begin{itemize}
+	\item Hiển thị vị trí trạm sạc trên bản đồ
+	\item Hỗ trợ tìm kiếm trạm sạc theo khu vực
+	\item Cung cấp trải nghiệm trực quan cho người dùng
+\end{itemize}
+
+Frontend giao tiếp trực tiếp với dịch vụ bản đồ nhằm giảm tải cho backend và tăng hiệu năng hiển thị.
+
+\section{Hạ tầng triển khai và container hóa}
+
+Toàn bộ hệ thống được container hóa bằng \textbf{Docker}, trong đó:
+\begin{itemize}
+	\item Frontend, backend và database được đóng gói thành các container riêng biệt
+	\item Đảm bảo môi trường triển khai nhất quán giữa các giai đoạn phát triển và vận hành
+\end{itemize}
+
+Các container được quản lý và điều phối bởi \textbf{Kubernetes}, cho phép hệ thống:
+\begin{itemize}
+	\item Tự động mở rộng tài nguyên khi tải tăng
+	\item Quản lý và phân bổ tài nguyên hiệu quả
+	\item Tăng khả năng chịu lỗi và tính sẵn sàng
+\end{itemize}
+
+\section{CI/CD và quy trình triển khai}
+
+Hệ thống áp dụng quy trình \textbf{CI/CD} thông qua \textbf{GitHub Actions} nhằm tự động hóa quá trình phát triển và triển khai:
+
+\begin{itemize}
+	\item Tự động build và kiểm thử mã nguồn khi có thay đổi
+	\item Đóng gói ứng dụng thành Docker image và đẩy lên registry
+	\item Triển khai tự động lên môi trường Kubernetes
+\end{itemize}
+
+Quy trình này giúp giảm thiểu lỗi thủ công, tăng độ ổn định và rút ngắn chu kỳ phát triển phần mềm.
+
+
+\section{Luồng tương tác tổng quát}
+
+Luồng tương tác chính của hệ thống được mô tả như sau:
+\begin{enumerate}
+	\item Người dùng thao tác trên giao diện React/Next.js
+	\item Frontend gửi yêu cầu REST API đến backend Spring Boot
+	\item Backend xử lý nghiệp vụ và truy vấn cơ sở dữ liệu PostgreSQL
+	\item Kết quả được trả về frontend và hiển thị cho người dùng
+	\item Dữ liệu vị trí được hiển thị thông qua dịch vụ OpenStreetMap
+\end{enumerate}
+

@@ -1,0 +1,224 @@
+\chapter{Kiến thức nền tảng}
+Trong phần này, nhóm sẽ trình bày các công nghệ sẽ được sử dụng trong quá trình hiện thực hiện thống, cũng như phân tích các lý do để chọn các công nghệ đó để hiện thực. Các phần chính sẽ thể hiện là mô hình phát triển web, Front-end,Back-end, Database.
+\section{Cơ sở lý thuyết}
+\subsection{ Mô hình kiến trúc (MVC)}
+Hệ thống được thiết kế theo mô hình kiến trúc MVC (Model--View--Controller). Đây là mô hình phổ biến trong phát triển web do giúp \textbf{tách biệt trách nhiệm}, tăng \textbf{khả năng bảo trì} và \textbf{mở rộng}. Trong bối cảnh hệ thống trạm sạc, MVC hỗ trợ tổ chức rõ ràng giữa lớp giao diện (hiển thị bản đồ, danh sách trạm), lớp xử lý nghiệp vụ (lọc trạm, phân quyền, đặt chỗ), và lớp dữ liệu (trạm, cổng sạc, phiên sạc).
+
+\begin{itemize}
+	\item \textbf{Model}: quản lý dữ liệu và nghiệp vụ liên quan đến dữ liệu (ví dụ: trạm sạc, cổng sạc, người dùng, phiên sạc), đồng thời chịu trách nhiệm tương tác với cơ sở dữ liệu.
+	\item \textbf{View}: hiển thị giao diện cho người dùng (bản đồ, trang chi tiết trạm, dashboard quản trị) và nhận thao tác từ người dùng.
+	\item \textbf{Controller}: tiếp nhận yêu cầu (HTTP request/API call), kiểm tra hợp lệ, điều phối xử lý nghiệp vụ, gọi Model và trả kết quả để View hiển thị.
+\end{itemize}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/Blank diagram.png}
+    \caption{Mô hình MVC và luồng xử lý tổng quát}
+    \label{fig:my_image}
+\end{figure}
+\noindent \textbf{Quy trình hoạt động của MVC} có thể mô tả theo các bước:
+\begin{enumerate}
+	\item Người dùng thao tác trên giao diện (View) và gửi yêu cầu đến hệ thống.
+	\item Controller tiếp nhận yêu cầu, kiểm tra tham số và quyền truy cập, sau đó gọi Model để truy xuất hoặc cập nhật dữ liệu.
+	\item Model xử lý nghiệp vụ và thao tác với cơ sở dữ liệu, trả kết quả về Controller.
+	\item Controller định dạng dữ liệu phản hồi và trả về View để hiển thị cho người dùng.
+\end{enumerate}
+
+\noindent \textbf{Lý do chọn MVC:}
+\begin{itemize}
+	\item \textbf{Dễ bảo trì:} thay đổi giao diện bản đồ hoặc dashboard không ảnh hưởng trực tiếp đến logic nghiệp vụ và dữ liệu.
+	\item \textbf{Dễ mở rộng:} có thể thêm chức năng (đặt chỗ, phản hồi, báo cáo) bằng cách mở rộng controller/service mà ít tác động phần còn lại.
+	\item \textbf{Phù hợp client--server:} frontend và backend tách rời, giao tiếp qua API.
+\end{itemize}
+
+\noindent \textbf{Hạn chế:}
+\begin{itemize}
+	\item Nếu không thiết kế tốt, Controller dễ bị ``phình'' (fat controller); do đó cần tách logic sang Service layer.
+	\item Yêu cầu đội phát triển tuân thủ cấu trúc dự án và quy ước rõ ràng.
+\end{itemize}
+
+\subsection{RESTful API}
+REST (Representational State Transfer) là phong cách kiến trúc dùng để thiết kế API, trong đó tài nguyên (resource) được định danh qua URI và thao tác thông qua các phương thức HTTP chuẩn. RESTful API phù hợp với hệ thống vì cho phép frontend (Next.js) và backend (Spring Boot) giao tiếp rõ ràng, dễ mở rộng sang ứng dụng mobile hoặc đối tác tích hợp trong tương lai.
+
+\subsubsection{Các đặc trưng cốt lõi của REST}
+\begin{itemize}
+	\item \textbf{Stateless:} mỗi request chứa đầy đủ thông tin cần thiết; server không phụ thuộc trạng thái phiên của request trước đó.
+	\item \textbf{Resource-oriented:} thiết kế theo tài nguyên (ví dụ: \texttt{/stations}, \texttt{/connectors}, \texttt{/sessions}).
+	\item \textbf{Chuẩn hóa HTTP:} sử dụng phương thức HTTP và mã trạng thái (status code) để biểu đạt kết quả.
+	\end{itemize
+\subsubsection{Phương thức HTTP và mục đích sử dụng}
+\begin{itemize}
+	\item \textbf{GET:} truy vấn tài nguyên (danh sách trạm, chi tiết trạm).
+	\item \textbf{POST:} tạo mới tài nguyên (đăng ký, tạo trạm, tạo đánh giá).
+	\item \textbf{PUT/PATCH:} cập nhật tài nguyên (cập nhật thông tin trạm, cập nhật trạng thái cổng).
+	\item \textbf{DELETE:} xóa hoặc vô hiệu hóa tài nguyên.
+\end{itemize}
+
+Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một số status code để nhận biết:
+\begin{itemize}
+    \item 200 - OK - Trả về thành công
+    \item 201 - CREATED - Trả về khi một tài nguyên được tạo thành công.
+    \item 204 - NO CONTENT - Trả về khi xóa tài nguyên thành công
+    \item 400 - BAD REQUEST - Yêu cầu không không hợp lệ
+    \item 401 - UNAUTHORIZED - Yêu cầu cần được xác thực
+    \item 403 - FORBIDDEN - Yêu cầu bị từ chối, không cho phép thực hiện.
+    \item 404 - NOT FOUND - Không tìm thấy tài nguyên từ URI.
+    \item 405 - METHOD NOT ALLOWED - Phương thức không cho phép với user hiện tại
+
+\end{itemize}
+\subsubsection{Lý do chọn RESTful API cho đề tài}
+\begin{itemize}
+	\item \textbf{Dễ tài liệu hóa và kiểm thử:} có thể sử dụng Swagger/OpenAPI để chuẩn hóa tài liệu API.
+	\item \textbf{Phù hợp phân quyền:} dễ áp dụng RBAC theo endpoint và phương thức.
+	\item \textbf{Dễ mở rộng tích hợp:} các đối tác hoặc ứng dụng khác có thể truy cập API theo chuẩn chung.
+\end{itemize}
+\section{Công nghệ hiện thực}
+\subsection{Frontend - NextJS}
+Next.js là framework dựa trên React, hỗ trợ kết hợp nhiều cơ chế kết xuất như SSR (Server-Side Rendering), SSG (Static Site Generation) và CSR (Client-Side Rendering). Đối với hệ thống trạm sạc, Next.js phù hợp vì giao diện chứa nhiều nội dung động (bản đồ, trạng thái trạm/cổng) nhưng vẫn cần tối ưu SEO cho các trang thông tin công khai (giới thiệu trạm, danh sách trạm theo khu vực).
+
+\subsubsection{Lý do lựa chọn Next.js}
+\begin{itemize}
+	\item \textbf{Hiệu năng và SEO:} SSR/SSG giúp trang tải nhanh và thân thiện công cụ tìm kiếm cho nội dung công khai.
+	\item \textbf{Routing và tổ chức dự án rõ ràng:} hỗ trợ phân tách trang người dùng, trang CPO và trang Admin.
+	\item \textbf{Trải nghiệm UI tốt:} thuận lợi tích hợp bản đồ (Leaflet/Map SDK), filter, realtime refresh.
+	\item \textbf{Hệ sinh thái mạnh:} dễ tích hợp TypeScript, UI library, form validation và state management.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.55\textwidth]{Images/nextjs.png}
+	\caption{Logo Next.js}
+	\label{fig:logo_nextjs}
+\end{figure}
+\indent Với những ưu điểm trên, Next.js trở thành lựa chọn hợp lý cho các dự án phát triển ứng dụng hiện đại, không chỉ gồm các sản phẩm thương mại mà còn các dự án nghiên cứu.
+\subsection{Backend - Java Spring Boot}
+\subsubsection{Tổng quan}
+Spring Boot là framework xây dựng trên Spring Framework, hỗ trợ phát triển backend nhanh với cấu hình mặc định, thuận tiện triển khai RESTful API, tích hợp ORM (JPA/Hibernate) và cơ chế bảo mật (Spring Security).
+
+\subsubsection{Lý do lựa chọn Spring Boot}
+\begin{itemize}
+	\item \textbf{Chuẩn hóa nghiệp vụ và kiến trúc:} dễ tổ chức theo tầng Controller--Service--Repository, hạn chế ``fat controller''.
+	\item \textbf{Bảo mật và phân quyền:} Spring Security hỗ trợ xác thực (JWT/session) và RBAC cho các vai trò End-user/CPO/Admin.
+	\item \textbf{Tích hợp cơ sở dữ liệu tốt:} JPA/Hibernate giúp thao tác dữ liệu quan hệ nhất quán, giảm lỗi truy vấn thủ công.
+	\item \textbf{Dễ mở rộng:} phù hợp khi bổ sung báo cáo, thống kê, hàng đợi xử lý (nếu phát triển thêm).
+\end{itemize}
+
+\subsubsection{Các tính năng nổi bật}
+\begin{itemize}
+    \item Tự động cấu hình ( Auto Configuration ): giảm thiểu cấu hình thủ công.
+    \item  Tích hợp RESTfull API: Dễ dàng tạo và quản lý các API phục vụ cho frontend.
+ \item ORM và JPA: Hỗ trợ tương tác cơ sở dữ liệu thông qua đối tượng,
+\item  Bảo mật: Tích hợp sẵn Spring Security giúp bảo vệ API và dữ liệu.
+
+\end{itemize}
+\subsubsection{Phân tích ưu và nhược điểm}
+\textbf{\textit{Ưu điểm}}
+\begin{itemize}
+    \item Triển khai nhanh, cấu hình đơn giản.
+\item Hiệu năng cao, dễ mở rộng
+\item Dễ tích hợp với các công nghệ như PostgreSQL, Redis hoặc Kafka.
+\item Hỗ trợ mạnh mẽ cho mô hình Microservices.
+
+\end{itemize}
+\textbf{\textit{Nhược điểm}}
+\begin{itemize}
+    \item Ứng dụng có kích thước lớn hơn so với các framework nhẹ như Flask.
+\item Cấu hình bảo mật đôi khi phức tạp với người mới.
+\end{itemize}
+\textbf{\textit{Ứng dụng trong hệ thống}}: Spring Boot chịu trách nhiệm xử lý logic nghiệp vụ như quản lý người dùng, trạm sạc, tra cứu thông tin trạm sạc và xác thực. Hệ thống API RESTful được xây dựng để giao tiếp giữa frontend NextJS và cơ sở dữ liệu PostgreSQL.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/springboot.png}
+    \caption{Springboot}
+    \label{fig:my_image}
+\end{figure}
+\subsection{Database - PostgreSQL}
+\subsubsection{Tổng Quan}
+PostgreSQL là một hệ quản trị cơ sở dữ liệu quan hệ (RDBMS) mã nguồn mở mạnh mẽ, tuân thủ chặt chẽ chuẩn SQL và được đánh giá cao về tính ổn định, độ tin cậy và khả năng mở rộng. PostgreSQL hỗ trợ nhiều kiểu dữ liệu nâng cao như JSON, mảng, UUID, cùng các truy vấn phức tạp và cơ chế khóa giao dịch an toàn (ACID compliance).
+\\
+\indent Ngoài ra, PostgreSQL còn cho phép mở rộng linh hoạt thông qua các extension, giúp hệ thống dễ dàng tích hợp các tính năng chuyên biệt như tìm kiếm toàn văn, xử lý không gian (PostGIS), hay vector hóa dữ liệu (pgvector).
+\subsubsection{Các tính năng nổi bật}
+\begin{itemize}
+    \item \textbf{\textit{Tuân thủ chuẩn SQL}}: Hỗ trợ đầy đủ các lệnh và cú pháp SQL nâng cao.
+\item \textbf{\textit{Hiệu suất cao:}} Khả năng xử lý lượng dữ liệu lớn với tốc độ và độ ổn định cao.
+\item \textbf{\textit{Mở rộng linh hoạt}}: Cho phép tạo hàm, kiểu dữ liệu và chỉ mục tùy chỉnh.
+\item \textbf{\textit{Hỗ trợ JSON và TSVector}}: Kết hợp linh hoạt giữa dữ liệu có cấu trúc và phi cấu trúc
+\item \textbf{\textit{Bảo mật mạnh mẽ}}: Hỗ trợ xác thực người dùng, mã hóa kết nối và kiểm soát truy cập chi tiết.
+\end{itemize}
+\subsubsection{Phân tích ưu và nhược điểm}
+\textbf{\textit{Ưu điểm}}
+\begin{itemize}
+    \item Cấu trúc mạnh mẽ, đáng tin cậy, phù hợp với các hệ thống có quy mô lớn.
+ \item  Hiệu suất cao, khả năng mở rộng tốt và hỗ trợ truy vấn phức tạp.
+ \item  Có nhiều công cụ và thư viện hỗ trợ trong cộng đồng mã nguồn mở.
+ \item  Tích hợp tốt với các ứng dụng backend như Java Spring Boot.
+
+\end{itemize}
+\textbf{\textit{Nhược điểm}}
+\begin{itemize}
+    \item Cấu hình ban đầu phức tạp hơn so với MySQL hoặc SQLite.
+ \item  Cần hiểu biết sâu về cơ chế tối ưu truy vấn và quản lý chỉ mục để đạt hiệu suất cao.
+\end{itemize}
+\\
+\begin{figure}[H] % Dùng H viết hoa để ép vị trí
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/postgre.png}
+    \caption{Logo hệ quản trị cơ sở dữ liệu PostgreSQL}
+    \label{fig:logo_postgresql} % Đổi label cho khác nhau
+\end{figure}
+
+\begin{figure}[H] % Dùng H viết hoa
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/kiến trúc.png}
+    \caption{Sơ đồ kiến trúc tổng thể của hệ thống}
+    \label{fig:kientruc_hethong} % Đổi label để không bị trùng
+\end{figure}
+\noindent \textbf{\textit{Ứng dụng trong hệ thống}}: Cơ sở dữ liệu PostgreSQL được sử dụng làm nền tảng lưu trữ và quản lý dữ liệu trung tâm của hệ thống. Các bảng dữ liệu được thiết kế tuân thủ chuẩn quan hệ, đảm bảo tính toàn vẹn và hiệu quả trong truy xuất. PostgreSQL đồng thời hỗ trợ các chức năng như indexing, trigger và stored procedure để tối ưu hóa hiệu năng xử lý dữ liệu.
+
+\subsection{OpenStreetMap (OSM)}
+OpenStreetMap (OSM) là nền tảng bản đồ mở được cộng đồng xây dựng và duy trì, cung cấp dữ liệu địa lý theo giấy phép mở. OSM phù hợp với đề tài do không phụ thuộc giấy phép thương mại và có thể tích hợp linh hoạt vào ứng dụng web.
+
+\subsubsection{Lý do lựa chọn OpenStreetMap}
+\begin{itemize}
+	\item \textbf{Chi phí và tính mở:} phù hợp mô hình đồ án, không yêu cầu chi phí bản quyền cao.
+	\item \textbf{Tích hợp linh hoạt:} dễ dùng với các thư viện bản đồ web (ví dụ Leaflet), hiển thị marker và vùng tìm kiếm.
+	\item \textbf{Khả năng mở rộng:} có thể kết hợp dịch vụ geocoding/routing theo nhu cầu (Nominatim/OSRM hoặc dịch vụ tương đương).
+\end{itemize}
+
+\subsubsection{Hạn chế và hướng xử lý}
+\begin{itemize}
+	\item \textbf{Giới hạn tần suất và chính sách tile:} cần tuân thủ chính sách sử dụng, hạn chế request, và cân nhắc cache.
+	\item \textbf{Chất lượng dữ liệu theo khu vực:} dữ liệu phụ thuộc cộng đồng; do đó hệ thống cần cho phép CPO/Admin cập nhật thông tin trạm chính xác.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.55\textwidth]{Images/open_streetMap.png}
+	\caption{Logo OpenStreetMap}
+	\label{fig:logo_osm}
+\end{figure}
+\section{Bảng đối chiếu lựa chọn công nghệ (Technology Justification Matrix)}
+Bảng~\ref{tab:tech_choice} tổng hợp các lý do chính cho việc lựa chọn stack công nghệ, đối chiếu theo các tiêu chí phù hợp bài toán.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng đối chiếu lựa chọn công nghệ}
+	\label{tab:tech_choice}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabularx}{\textwidth}{|p{3.2cm}|X|X|}
+		\hline
+		\textbf{Thành phần} & \textbf{Lựa chọn} & \textbf{Lý do phù hợp bài toán} \\
+		\hline
+		Kiến trúc & MVC + Client--Server & Tách trách nhiệm rõ ràng; dễ mở rộng; phù hợp phát triển API và nhiều vai trò người dùng. \\
+		\hline
+		Giao tiếp & RESTful API & Chuẩn hóa endpoint; dễ tài liệu hóa; dễ áp dụng RBAC; thuận lợi tích hợp đối tác. \\
+		\hline
+		Frontend & Next.js & SSR/CSR linh hoạt; phù hợp trang bản đồ; tối ưu hiệu năng và SEO; hệ sinh thái React mạnh. \\
+		\hline
+		Backend & Spring Boot & Dễ tổ chức theo tầng; hỗ trợ bảo mật mạnh; tích hợp DB tốt; phù hợp hệ thống nghiệp vụ. \\
+		\hline
+		Database & PostgreSQL & ACID, ràng buộc dữ liệu mạnh; truy vấn phức tạp; có thể mở rộng PostGIS cho truy vấn vị trí. \\
+		\hline
+		Bản đồ & OpenStreetMap & Chi phí thấp; tính mở; tích hợp linh hoạt; phù hợp đồ án và khả năng mở rộng. \\
+		\hline
+	\end{tabularx}
+\end{table}

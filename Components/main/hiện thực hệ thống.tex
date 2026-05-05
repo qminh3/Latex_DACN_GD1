@@ -1,0 +1,478 @@
+\newpage
+\chapter{ Thiết kế và hiện thực hết thống}
+\section{ Thiết kế ứng dụng}
+
+\subsection{Thiết kế các lớp dịch vụ (services) cho hệ thống Backend}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/class/services.png}
+	\caption{Biểu đồ lớp các dịch vụ phía Backend}
+	\label{fig:class-backend-services}
+\end{figure}
+\subsubsection{Tổng quan tầng Service}
+Tầng Service đóng vai trò trung gian giữa tầng điều khiển (Controller) và tầng truy cập dữ liệu (Repository), chịu trách nhiệm hiện thực các nghiệp vụ cốt lõi của hệ thống. Việc thiết kế tầng Service giúp tách biệt logic nghiệp vụ khỏi xử lý HTTP và giao diện người dùng, từ đó nâng cao khả năng bảo trì, mở rộng và kiểm thử hệ thống.
+
+Trong hệ thống quản lý và tìm kiếm trạm sạc xe điện, các lớp Service được phân tách theo vai trò người dùng (End-user, Business/CPO) và theo nhóm nghiệp vụ (xác thực tài khoản, tìm kiếm trạm, quản lý trạm, đề xuất vị trí), tuân thủ nguyên tắc \textit{separation of concerns}.
+
+%--------------------------------------------------
+
+\subsubsection{UserAccountService}
+\texttt{UserAccountService} là lớp dịch vụ chịu trách nhiệm xử lý các nghiệp vụ liên quan đến \textbf{tài khoản người dùng cuối (End-user)}.
+
+\textbf{Trách nhiệm chính:}
+\begin{itemize}
+	\item Đăng ký tài khoản người dùng mới.
+	\item Xác thực thông tin đăng nhập của người dùng.
+\end{itemize}
+
+\textbf{Thuộc tính:}
+\begin{itemize}
+	\item \texttt{userRepo: UserRepository} – dùng để truy xuất và lưu trữ dữ liệu tài khoản người dùng trong cơ sở dữ liệu.
+\end{itemize}
+
+\textbf{Các phương thức:}
+\begin{itemize}
+	\item \texttt{register(UserDTO): boolean} – kiểm tra trùng lặp thông tin đăng ký, mã hóa mật khẩu và lưu tài khoản mới.
+	\item \texttt{login(username: String, password: String): boolean} – xác thực thông tin đăng nhập bằng cách so sánh mật khẩu người dùng nhập với dữ liệu đã được mã hóa trong hệ thống.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+Việc tách riêng \texttt{UserAccountService} giúp cô lập nghiệp vụ xác thực của người dùng cuối, tránh ảnh hưởng đến các nghiệp vụ khác như tìm kiếm trạm hoặc đề xuất vị trí trạm sạc.
+
+%--------------------------------------------------
+
+\subsubsection{BusinessAccountService}
+\texttt{BusinessAccountService} chịu trách nhiệm xử lý các nghiệp vụ liên quan đến \textbf{tài khoản doanh nghiệp vận hành trạm sạc (CPO/Business)}.
+
+\textbf{Trách nhiệm chính:}
+\begin{itemize}
+	\item Đăng ký tài khoản doanh nghiệp vận hành.
+	\item Xác thực đăng nhập cho doanh nghiệp.
+\end{itemize}
+
+\textbf{Thuộc tính:}
+\begin{itemize}
+	\item \texttt{businessRepo: BusinessRepository} – quản lý dữ liệu tài khoản doanh nghiệp.
+\end{itemize}
+
+\textbf{Các phương thức:}
+\begin{itemize}
+	\item \texttt{register(UserDTO): boolean} – lưu thông tin doanh nghiệp mới vào hệ thống.
+	\item \texttt{login(username: String, password: String): boolean} – xác thực thông tin đăng nhập của doanh nghiệp để truy cập dashboard quản lý.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+Việc tách \texttt{BusinessAccountService} khỏi \texttt{UserAccountService} cho phép hệ thống áp dụng các chính sách phân quyền (RBAC) khác nhau giữa End-user và CPO, đồng thời thuận lợi mở rộng các nghiệp vụ quản trị trong tương lai.
+
+%--------------------------------------------------
+
+\subsubsection{ClientStationService}
+\texttt{ClientStationService} là lớp dịch vụ phục vụ \textbf{người dùng cuối}, tập trung vào các nghiệp vụ tra cứu và tương tác với trạm sạc.
+
+\textbf{Trách nhiệm chính:}
+\begin{itemize}
+	\item Tìm kiếm trạm sạc theo từ khóa hoặc bộ lọc.
+	\item Xem chi tiết thông tin trạm sạc.
+	\item Hỗ trợ định tuyến đến trạm sạc.
+	\item Ghi nhận đánh giá trạm sạc.
+\end{itemize}
+
+\textbf{Thuộc tính:}
+\begin{itemize}
+	\item \texttt{stationRepo: StationRepository} – truy xuất dữ liệu trạm sạc.
+\end{itemize}
+
+\textbf{Các phương thức:}
+\begin{itemize}
+	\item \texttt{findStationsByKeywords(keyword: String): List<StationDTO}} – tìm kiếm trạm theo tên, địa chỉ hoặc mô tả.
+\item \texttt{findStationsByFilter(province, ward, village: String): List<StationDTO}} – lọc trạm theo khu vực hành chính.
+\item \texttt{viewStationDetail(station: Station): Station} – lấy thông tin chi tiết của trạm sạc.
+\item \texttt{routeToStation(station: Station): Route} – hỗ trợ định tuyến từ vị trí hiện tại đến trạm sạc.
+\item \texttt{rateStation(station: Station)} – ghi nhận đánh giá và phản hồi của người dùng về trạm sạc.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+\texttt{ClientStationService} tập trung toàn bộ nghiệp vụ phục vụ trải nghiệm người dùng cuối, giúp giảm \textit{range anxiety} và nâng cao khả năng tiếp cận trạm sạc một cách thuận tiện.
+
+%--------------------------------------------------
+
+\subsubsection{BusinessStationService}
+\texttt{BusinessStationService} là lớp dịch vụ dành cho \textbf{doanh nghiệp vận hành (CPO)}, phục vụ quản lý và theo dõi hoạt động của các trạm sạc.
+
+\textbf{Trách nhiệm chính:}
+\begin{itemize}
+\item Thêm mới trạm sạc.
+\item Cập nhật thông tin trạm sạc.
+\item Xem thống kê vận hành của trạm.
+\end{itemize}
+
+\textbf{Thuộc tính:}
+\begin{itemize}
+\item \texttt{stationRepo: StationRepository} – lưu trữ và cập nhật dữ liệu trạm sạc.
+\end{itemize}
+
+\textbf{Các phương thức:}
+\begin{itemize}
+\item \texttt{addStation(station: StationDTO): void} – tạo mới trạm sạc thuộc doanh nghiệp.
+\item \texttt{updateStation(stationId: String, station: StationDTO): void} – cập nhật thông tin trạm sạc.
+\item \texttt{viewStatistic(): StationDTO} – cung cấp thông tin thống kê phục vụ phân tích vận hành.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+Lớp dịch vụ này giúp doanh nghiệp quản lý trạm một cách tập trung, hỗ trợ tối ưu vận hành và ra quyết định đầu tư mở rộng mạng lưới trạm sạc.
+
+%--------------------------------------------------
+
+\subsubsection{SuggestionService}
+\texttt{SuggestionService} chịu trách nhiệm xử lý các \textbf{đề xuất từ người dùng}, đặc biệt là đề xuất vị trí lắp đặt trạm sạc mới.
+
+\textbf{Trách nhiệm chính:}
+\begin{itemize}
+\item Tiếp nhận và lưu trữ đề xuất vị trí trạm sạc từ cộng đồng người dùng.
+\end{itemize}
+
+\textbf{Thuộc tính:}
+\begin{itemize}
+\item \texttt{stationRepo: StationRepository} – được sử dụng để kiểm tra thông tin trạm liên quan (nếu có).
+\end{itemize}
+
+\textbf{Phương thức:}
+\begin{itemize}
+\item \texttt{createSuggestion(suggestion: Suggestion): void} – lưu đề xuất với trạng thái chờ duyệt.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+Việc tách riêng \texttt{SuggestionService} giúp hệ thống thu thập ý kiến cộng đồng, hỗ trợ quy hoạch và mở rộng hạ tầng trạm sạc một cách phù hợp với nhu cầu thực tế.
+
+%--------------------------------------------------
+
+\subsubsection{SecurityFilterChain}
+\texttt{SecurityFilterChain} là thành phần của Spring Security, hoạt động như một lớp bảo vệ trước khi request được chuyển đến các Controller và Service.
+
+\textbf{Chức năng chính:}
+\begin{itemize}
+\item Xác thực người dùng (authentication).
+\item Phân quyền truy cập theo vai trò (authorization).
+\item Ngăn chặn các request trái phép truy cập vào các chức năng nhạy cảm.
+\end{itemize}
+
+\textbf{Ý nghĩa thiết kế:}  
+Việc đặt \texttt{SecurityFilterChain} trước tầng Controller giúp tăng cường bảo mật cho hệ thống, đảm bảo chỉ những người dùng có quyền hợp lệ mới có thể truy cập các chức năng tương ứng.
+
+\subsection{Các thực thể chính của hệ thống}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/class/entity.png}
+	\caption{Biểu đồ lớp các thực thể chính}
+	\label{fig:class-core-entities}
+\end{figure}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{longtable}{p{3cm} p{5cm} p{7cm}}
+	\caption{Mô tả các lớp trong hệ thống quản lý trạm sạc}\\
+	\toprule
+	\textbf{Tên lớp} & \textbf{Các thuộc tính chính} & \textbf{Mô tả} \\
+	\midrule
+	\endfirsthead
+	
+	\toprule
+	\textbf{Tên lớp} & \textbf{Các thuộc tính chính} & \textbf{Mô tả} \\
+	\midrule
+	\endhead
+	
+	\midrule
+	\endfoot
+	
+	\bottomrule
+	\endlastfoot
+	
+	User &
+	id, role, name, email, password &
+	Lưu thông tin người dùng hệ thống. Người dùng có thể là cá nhân hoặc đại diện doanh nghiệp, thực hiện các chức năng như đánh giá trạm sạc và gửi đề xuất trạm mới. \\
+	
+	EnterpriseProfile &
+	enterpriseId, userId, companyName, taxCode, address &
+	Lưu thông tin doanh nghiệp gắn với một người dùng. Lớp này dùng để phân biệt người dùng cá nhân và doanh nghiệp vận hành trạm sạc. \\
+	
+	Station &
+	id, name, operatorId, addressInfo, totalPoints, status &
+	Lưu thông tin trạm sạc điện. Mỗi trạm thuộc quyền quản lý của một doanh nghiệp và bao gồm nhiều điểm sạc. \\
+	
+	ChargingPoint &
+	id, stationId, status &
+	Đại diện cho một điểm sạc trong trạm. Mỗi điểm sạc chỉ có thể phục vụ một phiên sạc tại một thời điểm. \\
+	
+	Connector &
+	id, pointId, type, maxPowerKW, voltageV &
+	Lưu thông tin đầu nối sạc vật lý, xác định khả năng tương thích với xe điện dựa trên loại đầu cắm, công suất và điện áp. \\
+	
+	ChargingSession &
+	id, chargingPointId, connectorId, startedAt, endedAt, status &
+	Lưu thông tin phiên sạc, bao gồm thời gian bắt đầu, kết thúc và trạng thái, phục vụ việc theo dõi lịch sử sử dụng. \\
+	
+	Rating &
+	id, score, description &
+	Lưu đánh giá của người dùng đối với trạm sạc, bao gồm số điểm và nội dung nhận xét. \\
+	
+	Suggestion &
+	id, addressInfo, detail &
+	Lưu đề xuất vị trí trạm sạc mới do người dùng gửi nhằm hỗ trợ mở rộng mạng lưới trạm sạc. \\
+	
+	AddressInfo &
+	longitude, latitude, district, ward, addressLine &
+	Lưu thông tin vị trí và địa chỉ, được dùng chung cho trạm sạc và đề xuất trạm nhằm tránh trùng lặp dữ liệu. \\
+	
+\end{longtable}
+\noindent \textbf{Lý do tách Station và Connector:} một trạm có nhiều cổng với trạng thái khác nhau, do đó cần mô hình hóa trạng thái ở cấp cổng để tăng độ chính xác dữ liệu và giảm sai lệch khi hiển thị ``còn chỗ''.
+
+
+\subsection{Lý do thiết kế (Design Rationale)}
+
+Thiết kế sơ đồ lớp của hệ thống quản lý trạm sạc xe điện được xây dựng dựa trên các nguyên tắc thiết kế hướng đối tượng (Object-Oriented Design), nhằm đảm bảo các tiêu chí: dễ mở rộng, dễ bảo trì, phản ánh đúng nghiệp vụ thực tế và phù hợp với hệ thống có quy mô lớn trong tương lai.
+
+Các quyết định thiết kế chính được trình bày và phân tích chi tiết như sau.
+
+\subsubsection{Tách lớp để giảm mức độ phụ thuộc (Low Coupling)}
+
+Các thực thể trong hệ thống được tách thành các lớp riêng biệt như \textit{Station}, \textit{ChargingPoint}, \textit{Connector}, \textit{ChargingSession}, \textit{User} và \textit{AddressInfo}.  
+Việc tách lớp này giúp giảm mức độ phụ thuộc chặt chẽ (coupling) giữa các thành phần trong hệ thống, từ đó mang lại các lợi ích sau:
+
+\begin{itemize}
+	\item Cho phép thay đổi hoặc mở rộng một thành phần mà không ảnh hưởng đến các thành phần còn lại
+	\item Tăng khả năng tái sử dụng mã nguồn và hỗ trợ kiểm thử độc lập từng lớp
+	\item Giảm độ phức tạp khi bảo trì và phát triển hệ thống trong dài hạn
+\end{itemize}
+
+Ví dụ, thông tin địa chỉ được tách thành lớp \textit{AddressInfo} thay vì gắn trực tiếp vào \textit{Station} hoặc \textit{Suggestion}, giúp tránh trùng lặp dữ liệu và tăng khả năng tái sử dụng.
+
+\subsubsection{Sử dụng kế thừa và liên kết để tái sử dụng (Reuse)}
+
+Trong hệ thống, lớp \textit{User} đóng vai trò là lớp cơ sở đại diện cho các loại người dùng khác nhau. Thông tin doanh nghiệp vận hành trạm sạc không được xây dựng thành một lớp người dùng riêng biệt, mà được tách thành lớp \textit{EnterpriseProfile} liên kết một--một (1--1) với \textit{User}.
+
+Thiết kế này cho phép:
+\begin{itemize}
+	\item Tái sử dụng các thuộc tính và hành vi chung của người dùng (đăng nhập, phân quyền, lịch sử hoạt động)
+	\item Linh hoạt mở rộng thêm các loại người dùng mới (ví dụ: quản trị viên, đối tác tích hợp) mà không cần thay đổi cấu trúc tổng thể
+\end{itemize}
+
+Cách tiếp cận này giúp hệ thống tránh việc nhân bản các lớp người dùng, đồng thời duy trì cấu trúc dữ liệu gọn gàng và dễ quản lý.
+
+
+subsubsection{Sử dụng quan hệ Composition để đảm bảo vòng đời đối tượng}
+
+Quan hệ \textit{composition} được áp dụng trong các trường hợp mà các đối tượng con phụ thuộc chặt chẽ vào vòng đời của đối tượng cha, cụ thể:
+
+\begin{itemize}
+	\item \textit{Station} -- \textit{ChargingPoint}
+	\item \textit{ChargingPoint} -- \textit{Connector}
+\end{itemize}
+
+Trong thực tế, một điểm sạc (\textit{ChargingPoint}) không thể tồn tại nếu trạm sạc (\textit{Station}) bị xóa. Tương tự, một đầu sạc (\textit{Connector}) chỉ tồn tại khi điểm sạc tương ứng còn hoạt động.  
+Việc sử dụng composition phản ánh đúng bản chất nghiệp vụ, đồng thời giúp đảm bảo tính toàn vẹn dữ liệu trong cơ sở dữ liệu và tránh các trạng thái không hợp lệ.
+
+
+\subsection{Kịch bản minh họa}
+
+\textbf{Kịch bản: Người dùng thực hiện một phiên sạc}
+
+Luồng hoạt động sau minh họa cách các lớp trong hệ thống phối hợp để xử lý một phiên sạc thực tế:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/diagram/search.png}
+	\caption{Biểu đồ trình tự cho kịch bản người dùng thực hiện một phiên sạc}
+	\label{fig:sequence-charging-session}
+\end{figure}
+\begin{enumerate}
+	\item Người dùng (\textit{User}) tìm kiếm trạm sạc (\textit{Station}) theo vị trí địa lý (\textit{AddressInfo})
+	\item Người dùng chọn một trạm sạc và hệ thống hiển thị danh sách các điểm sạc (\textit{ChargingPoint}) cùng các loại đầu sạc (\textit{Connector}) khả dụng
+	\item Người dùng kết nối xe và sử dụng một \textit{Connector}
+	\item Hệ thống tạo một phiên sạc mới (\textit{ChargingSession})
+	\item Trạng thái của \textit{ChargingPoint} được cập nhật sang ``đang sử dụng''
+	\item Khi phiên sạc kết thúc, \textit{ChargingSession} được cập nhật thời gian kết thúc và trạng thái hoàn thành
+\end{enumerate}
+
+\textbf{Tương tác giữa các lớp}
+
+Trong kịch bản trên, các lớp tương tác theo thứ tự:
+
+\begin{center}
+	User $\rightarrow$ Station $\rightarrow$ ChargingPoint $\rightarrow$ Connector $\rightarrow$ ChargingSession
+\end{center}
+
+Luồng tương tác này đảm bảo mỗi phiên sạc được quản lý độc lập, có thể truy vết lịch sử sử dụng và phục vụ cho mục đích thống kê, phân tích dữ liệu trong tương lai.
+\\
+\textbf{Kịch bản 2: Doanh nghiệp thêm trạm sạc mới}
+\textbf{Mục tiêu:} Doanh nghiệp tạo mới một trạm sạc (Station), bao gồm địa chỉ (AddressInfo),
+các điểm sạc (ChargingPoint) và các đầu sạc (Connector). Trạm mới được tạo ở trạng thái
+\textit{PENDING\_APPROVAL} để chờ quản trị viên (Admin) xác thực trước khi công khai.
+
+\textbf{Luồng hoạt động tổng quát:}
+\begin{enumerate}
+	\item Doanh nghiệp (\textit{Enterprise}) gửi yêu cầu tạo mới trạm sạc (\textit{Station}).
+	\item Hệ thống tạo danh sách các điểm sạc (\textit{ChargingPoint}) theo cấu hình đầu vào.
+	\item Với mỗi điểm sạc, hệ thống tạo các đầu sạc tương ứng (\textit{Connector}).
+	\item Hệ thống gửi thông báo tới Admin để tiến hành xác thực trạm sạc.
+\end{enumerate}
+
+\subsection{Hạn chế và hướng mở rộng}
+
+\subsubsection{Hạn chế}
+
+Mặc dù sơ đồ lớp đã mô tả tương đối đầy đủ các thực thể và mối quan hệ cốt lõi của hệ thống quản lý trạm sạc xe điện, thiết kế hiện tại vẫn tồn tại một số hạn chế nhất định do phạm vi và mục tiêu của đề tài:
+
+\begin{itemize}
+	\item Sơ đồ lớp tập trung vào mô hình dữ liệu nghiệp vụ, chưa thể hiện chi tiết mối quan hệ và sự tương tác với các lớp dịch vụ (Service) và tầng điều khiển (Controller), vốn sẽ được mô tả rõ hơn ở các sơ đồ động như Sequence Diagram và kiến trúc hệ thống.
+	
+	\item Chưa mô hình hóa cơ chế thanh toán và xác thực nâng cao (ví dụ: ví điện tử, xác thực hai lớp, phân quyền chi tiết theo vai trò), do các chức năng này phụ thuộc nhiều vào hệ thống bên thứ ba và yêu cầu hạ tầng triển khai thực tế.
+	
+	\item Các trạng thái của phiên sạc (\textit{ChargingSession}) mới chỉ dừng ở mức khái quát, chưa phản ánh đầy đủ các tình huống thực tế như tạm dừng sạc, lỗi thiết bị, hoặc hủy phiên giữa chừng.
+\end{itemize}
+
+Các hạn chế trên được chấp nhận trong phạm vi đề tài nhằm đảm bảo tính khả thi, tập trung vào các chức năng cốt lõi và phù hợp với thời gian thực hiện.
+
+\subsubsection{Hướng mở rộng}
+
+Với kiến trúc và thiết kế hướng đối tượng hiện tại, hệ thống có khả năng mở rộng linh hoạt trong tương lai theo nhiều hướng khác nhau:
+
+\begin{itemize}
+	\item Bổ sung lớp \textit{Payment} để hỗ trợ thanh toán trực tuyến, tích hợp các cổng thanh toán phổ biến (ví điện tử, thẻ ngân hàng), đồng thời phục vụ đối soát chi phí và báo cáo doanh thu.
+	
+	\item Thêm lớp \textit{Reservation} cho phép người dùng đặt trước điểm sạc trong một khoảng thời gian nhất định, góp phần giảm tình trạng chờ đợi và nâng cao trải nghiệm người dùng.
+	
+	\item Mở rộng lớp \textit{ChargingSession} để lưu trữ chi tiết dữ liệu tiêu thụ điện năng, công suất theo thời gian, và trạng thái phiên sạc, từ đó hỗ trợ phân tích hành vi sử dụng và tối ưu vận hành.
+	
+	\item Tích hợp dữ liệu thời gian thực từ các thiết bị IoT tại trạm sạc nhằm giám sát trạng thái thiết bị, phát hiện sự cố sớm và nâng cao độ tin cậy của hệ thống.
+\end{itemize}
+
+Thiết kế hiện tại được xây dựng theo hướng mở và tuân thủ các nguyên tắc thiết kế hướng đối tượng, cho phép triển khai các mở rộng nêu trên mà không cần thay đổi lớn cấu trúc tổng thể của hệ thống.
+
+
+\section{ Thiết kế cơ sở dữ liệu}
+\textbf{Mô tả: } Cơ sở dữ liệu của hệ thống được thiết kế nhằm đảm bảo khả năng lưu trữ, quản lý và truy xuất hiệu quả các thông tin liên quan đến người dùng, trạm sạc, thiết bị sạc và các hoạt động vận hành của hệ thống. Quá trình thiết kế được thực hiện dựa trên phân tích yêu cầu nghiệp vụ và mô hình lớp (Class Diagram), sau đó được chuyển đổi sang mô hình thực thể – liên kết (Entity–Relationship Diagram – ERD) để phục vụ cho việc xây dựng cơ sở dữ liệu quan hệ.
+\\
+Mô hình ERD xác định rõ các thực thể chính của hệ thống như User, Station, ChargingPoint, Connector, ChargingSession, Rating, Suggestion và EnterpriseProfile, cùng với các thuộc tính đặc trưng và mối quan hệ giữa chúng. Mỗi thực thể đều được định nghĩa khóa chính (Primary Key) để đảm bảo tính định danh duy nhất, đồng thời các khóa ngoại (Foreign Key) được sử dụng nhằm thể hiện mối quan hệ và ràng buộc toàn vẹn dữ liệu giữa các bảng.
+
+\subsection{Sơ đồ mối quan hệ giữa các thực thể(ERD)}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Images/diagram/EV-ERD.png}
+	\caption{Sơ đồ mối quan hệ giữa các thực thể}
+\end{figure}
+\newpage
+\subsection{Sơ đồ luận lý}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{Images/diagram/ERD_physic.png}
+	\caption{Sơ đồ luận lý cho các thực thể}
+\end{figure}
+\newpage
+
+\subsection{Sơ đồ vật lý}
+
+\textbf{Bảng User}: Lưu trữ thông tin tài khoản người dùng, bao gồm dữ liệu đăng nhập và vai trò trong hệ thống. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh người dùng \\
+name & VARCHAR(100) & Tên người dùng \\
+email & VARCHAR(150) & Email đăng nhập, duy nhất \\
+password & VARCHAR(255) & Mật khẩu đã mã hóa \\
+role & VARCHAR(50) & Vai trò người dùng (admin, user, operator) \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Charging\_station}: Quản lý thông tin các trạm sạc, bao gồm tên, địa chỉ, số lượng điểm sạc và trạng thái hoạt động. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh trạm sạc \\
+name & VARCHAR(150) & Tên trạm sạc \\
+addressInfor & VARCHAR(255) & Thông tin địa chỉ \\
+total\_points & INT & Tổng số điểm sạc tại trạm \\
+status & VARCHAR(50) & Trạng thái hoạt động của trạm \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Charging\_point}: Lưu trữ thông tin chi tiết các điểm sạc thuộc từng trạm sạc, bao gồm đơn vị vận hành và trạng thái. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh điểm sạc \\
+station\_ID & INT (FK) & Tham chiếu tới Charging\_station(ID) \\
+operator\_ID & INT (FK) & Tham chiếu tới Enterprise\_profile(ID) \\
+total\_points & INT & Số lượng đầu sạc tại điểm \\
+status & VARCHAR(50) & Trạng thái điểm sạc \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Connector}: Quản lý các đầu nối sạc tại mỗi điểm sạc, bao gồm loại đầu nối, công suất và điện áp. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh đầu nối \\
+Point\_ID & INT (FK) & Tham chiếu tới Charging\_point(ID) \\
+Type & VARCHAR(50) & Loại đầu nối (Type 1, Type 2, CCS, CHAdeMO) \\
+maxPowerKW & FLOAT & Công suất tối đa (kW) \\
+voltageV & INT & Điện áp hoạt động (V) \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Charging\_session}: Lưu trữ thông tin các phiên sạc, bao gồm thời gian bắt đầu, kết thúc và trạng thái phiên sạc. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh phiên sạc \\
+connector\_id & INT (FK) & Tham chiếu tới Connector(ID) \\
+point\_id & INT (FK) & Tham chiếu tới Charging\_point(ID) \\
+start\_at & DATETIME & Thời điểm bắt đầu sạc \\
+end\_at & DATETIME & Thời điểm kết thúc sạc \\
+status & VARCHAR(50) & Trạng thái phiên sạc \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Rating}: Ghi nhận đánh giá và phản hồi của người dùng đối với các trạm sạc. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh đánh giá \\
+user\_ID & INT (FK) & Người dùng đánh giá \\
+station\_ID & INT (FK) & Trạm sạc được đánh giá \\
+point & INT & Điểm đánh giá (1–5) \\
+description & TEXT & Nội dung đánh giá \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Suggestion}: Lưu trữ các đề xuất, kiến nghị của người dùng liên quan đến trạm sạc và vị trí đề xuất. \\
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh đề xuất \\
+user\_ID & INT (FK) & Người gửi đề xuất \\
+station\_ID & INT (FK) & Trạm sạc liên quan \\
+detail & TEXT & Nội dung đề xuất \\
+addressInfo & VARCHAR(255) & Địa điểm đề xuất \\
+\hline
+\end{longtable}
+
+\textbf{Bảng Enterprise\_profile}: Quản lý thông tin doanh nghiệp vận hành trạm sạc, bao gồm tên công ty, mã số thuế và địa chỉ.
+\begin{longtable}{|p{4cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+ID & INT (PK) & Khóa chính, định danh doanh nghiệp \\
+User\_ID & INT (FK) & Tham chiếu tới User(ID) \\
+company\_name & VARCHAR(150) & Tên doanh nghiệp \\
+tax\_code & VARCHAR(50) & Mã số thuế \\
+address & VARCHAR(255) & Địa chỉ doanh nghiệp \\
+\hline
+\end{longtable}

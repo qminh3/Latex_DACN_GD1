@@ -1,0 +1,209 @@
+\chapter{Kế hoạch thực hiện đồ án tốt nghiệp}
+
+
+\section{Sơ đồ lịch trình Gantt tổng thể}
+
+Sơ đồ lịch trình Gantt tổng thể cho giai đoạn hiện thực được trình bày trong Hình \ref{fig:gantt_overall}. Sơ đồ này thể hiện cách phân bổ thời gian và trình tự thực hiện các công việc trong suốt 13 tuần.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/gran_v1.png}
+	\caption{Sơ đồ lịch trình Gantt tổng thể cho giai đoạn hiện thực đồ án }
+	\label{fig:gantt_overall}
+\end{figure}
+\section{Giai đoạn 1: Chuẩn bị môi trường và nền tảng kỹ thuật}
+
+\textbf{Mục tiêu:}  
+Thiết lập môi trường phát triển thống nhất cho toàn nhóm, khởi tạo cấu trúc dự án và đảm bảo các công cụ kỹ thuật sẵn sàng cho quá trình hiện thực.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Thiết lập môi trường phát triển &
+	Cài đặt NextJS, Spring Boot, PostgreSQL, Git &
+	1 tuần &
+	Môi trường phát triển hoàn chỉnh \\
+	\hline
+	Khởi tạo cấu trúc dự án &
+	Tạo khung frontend và backend theo kiến trúc MVC &
+	1 tuần &
+	Bộ khung dự án sẵn sàng phát triển \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 2: Hiện thực cơ sở dữ liệu và mô hình dữ liệu}
+
+\textbf{Mục tiêu:}  
+Chuyển đổi thiết kế class diagram và ERD thành cơ sở dữ liệu thực tế, đảm bảo khả năng lưu trữ và truy xuất dữ liệu hiệu quả.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Thiết kế schema CSDL &
+	Tạo bảng, khóa chính, khóa ngoại trong PostgreSQL &
+	1 tuần &
+	CSDL hoàn chỉnh, đúng thiết kế \\
+	\hline
+	Tạo dữ liệu mẫu &
+	Sinh dữ liệu test cho user, trạm sạc, phiên sạc &
+	0.5 tuần &
+	Có dữ liệu phục vụ phát triển và test \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 3: Hiện thực Backend}
+
+\textbf{Mục tiêu:}  
+Xây dựng hệ thống RESTful API xử lý nghiệp vụ, đảm bảo bảo mật, phân quyền và hỗ trợ đầy đủ các chức năng đã phân tích.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Xác thực và phân quyền &
+	Đăng nhập, JWT, phân quyền User/Business/Admin &
+	1.5 tuần &
+	Hệ thống đăng nhập an toàn \\
+	\hline
+	API cho người dùng &
+	Tìm kiếm, lọc trạm, đánh giá, đặt chỗ &
+	1.5 tuần &
+	API phục vụ người dùng cuối \\
+	\hline
+	API cho doanh nghiệp &
+	Quản lý trạm, cổng sạc, thống kê &
+	1.5 tuần &
+	API quản lý trạm sạc \\
+	\hline
+	API cho admin &
+	Duyệt doanh nghiệp, quản lý hệ thống &
+	1 tuần &
+	API quản trị hệ thống \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 4: Hiện thực Frontend}
+
+\textbf{Mục tiêu:}  
+Xây dựng giao diện web trực quan, thân thiện với người dùng và kết nối với backend thông qua API.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Giao diện người dùng &
+	Trang bản đồ, tìm kiếm, chi tiết trạm &
+	1.5 tuần &
+	UI cho người dùng cuối \\
+	\hline
+	Giao diện doanh nghiệp &
+	Dashboard quản lý trạm, thống kê &
+	1 tuần &
+	UI quản lý doanh nghiệp \\
+	\hline
+	Giao diện admin &
+	Quản lý người dùng, duyệt trạm &
+	1 tuần &
+	UI quản trị viên \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 5: Tích hợp bản đồ và dữ liệu thời gian thực}
+
+\textbf{Mục tiêu:}  
+Tích hợp bản đồ OpenStreetMap và mô phỏng trạng thái hoạt động của trạm sạc theo thời gian thực.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Tích hợp OpenStreetMap &
+	Hiển thị trạm sạc, định vị và dẫn đường &
+	1 tuần &
+	Bản đồ hoạt động ổn định \\
+	\hline
+	Giả lập real-time &
+	Mô phỏng trạng thái cổng sạc &
+	0.5 tuần &
+	Trạng thái trạm cập nhật động \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 6: Kiểm thử và đánh giá hệ thống}
+
+\textbf{Mục tiêu:}  
+Đảm bảo hệ thống hoạt động đúng chức năng, ổn định và đáp ứng yêu cầu phi chức năng.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Kiểm thử chức năng &
+	Test toàn bộ use-case &
+	1 tuần &
+	Phát hiện và sửa lỗi \\
+	\hline
+	Kiểm thử hiệu năng &
+	Đánh giá thời gian phản hồi và bảo mật &
+	0.5 tuần &
+	Hệ thống đạt yêu cầu chất lượng \\
+	\hline
+\end{longtable}
+
+\section{Giai đoạn 7: Triển khai thử nghiệm và hoàn thiện báo cáo}
+
+\textbf{Mục tiêu:}  
+Triển khai phiên bản thử nghiệm và hoàn thiện báo cáo giai đoạn hiện thực.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Tên công việc} & \textbf{Mô tả} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Triển khai thử nghiệm &
+	Deploy hệ thống demo &
+	0.5 tuần &
+	Phiên bản prototype hoàn chỉnh \\
+	\hline
+	Hoàn thiện báo cáo &
+	Cập nhật tài liệu và đánh giá &
+	0.5 tuần &
+	Báo cáo giai đoạn hai hoàn chỉnh \\
+	\hline
+\end{longtable}
+

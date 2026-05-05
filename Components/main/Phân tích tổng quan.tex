@@ -1,0 +1,471 @@
+\chapter{Phân tích tổng quan và khảo sát hệ thống liên quan}
+\section{Mục tiêu của chương}
+Chương này trình bày kết quả khảo sát các hệ thống quản lý tài sản, kho vật tư và mua sắm đang được sử dụng tại các trường đại học và đơn vị sự nghiệp công lập tại Việt Nam (cập nhật đến tháng 5/2026). Trên cơ sở khảo sát thực tế và phân tích các giải pháp hiện có, chương thực hiện đánh giá ưu điểm, hạn chế của từng hệ thống và tiến hành phân tích khoảng trống (Gap Analysis).
+Từ đó, nhóm chuyển hóa các phát hiện thành hai nhóm yêu cầu chính của hệ thống UNIASSET:
+\begin{enumerate}[label=(\roman*)]
+	\item \textbf{Yêu cầu chức năng (Functional Requirements -- FR)}: Các chức năng cụ thể mà hệ thống cần phải thực hiện, bao gồm bốn phân hệ cốt lõi: Quản lý Ngân sách, Quản lý Mua sắm & Đấu thầu, Quản lý Kho & Tài sản, và Quản lý Vận hành & Bảo trì.
+	\item \textbf{Yêu cầu phi chức năng (Non-Functional Requirements -- NFR)}: Các yêu cầu về hiệu năng, bảo mật, khả năng mở rộng, tính khả dụng, tuân thủ pháp lý và trải nghiệm người dùng.
+\end{enumerate}
+Dữ liệu khảo sát được tổng hợp từ các nguồn uy tín gồm: tài liệu chính thức của các nhà cung cấp phần mềm (GSOFT, SinnovaSoft, MISA), quy trình thực tế tại một số trường đại học công lập (UEH, ĐH Ngoại ngữ - ĐHQG Hà Nội…), các văn bản pháp luật hiện hành và kinh nghiệm triển khai thực tiễn. Việc phân tích này nhằm đảm bảo hệ thống UNIASSET không chỉ giải quyết được các hạn chế của các giải pháp hiện tại mà còn phù hợp với đặc thù quản trị của trường đại học Việt Nam, đồng thời tuân thủ nghiêm ngặt Luật Quản lý tài sản công và Luật Đấu thầu.
+\section{Khảo sát các hệ thống liên quan}
+
+Để có cơ sở xây dựng hệ thống quản lý tài sản, kho vật tư và thanh toán tích hợp cho trường đại học, nhóm tiến hành khảo sát và phân tích bốn giải pháp phần mềm đang được triển khai thực tế trên thị trường Việt Nam và quốc tế. Việc khảo sát này nhằm xác định điểm mạnh, điểm yếu của từng hệ thống, từ đó rút ra bài học thiết kế cho đề tài.
+
+% ================= gAMSPro =================
+\subsection{gAMSPro 4.0 (GSOFT)}
+
+\subsubsection{Giới thiệu}
+gAMSPro 4.0 là phần mềm quản lý tài sản do công ty GSOFT phát triển tại Việt Nam, tập trung vào quản lý tài sản cố định (TSCĐ) và công cụ lao động (CCLD) theo chuẩn kế toán Việt Nam. Hệ thống hỗ trợ toàn bộ vòng đời tài sản từ nhập mới, khấu hao đến thanh lý.
+
+Điểm nổi bật của gAMSPro là giao diện tiếng Việt thân thiện, phù hợp với người dùng trong các đơn vị sự nghiệp công lập. Phần mềm hỗ trợ in nhãn mã vạch, lập báo cáo thuyết minh TSCĐ theo mẫu quy định của Bộ Tài chính và tích hợp một phần với phần mềm kế toán MISA Mimosa.
+\subsubsection{Các tính năng chính}
+\begin{itemize}
+	\item \textbf{Quản lý TSCĐ/CCLD toàn vòng đời}: nhập mới, cấp phát, điều chuyển, khấu hao và thanh lý tài sản.
+	\item \textbf{In nhãn mã vạch}: hỗ trợ in nhãn dán lên tài sản để quét kiểm kê nhanh.
+	\item \textbf{Báo cáo thuyết minh TSCĐ:} xuất báo cáo theo đúng mẫu Thông tư 107/2017/TT-BTC
+	\item \textbf{Kiểm kê tài sản định kỳ:} lập biên bản kiểm kê, ghi nhận chênh lệch thừa/thiếu.
+	\item \textbf{Phân quyền người dùng:} phân quyền theo vai trò (kế toán, thủ kho, quản trị).
+\end{itemize}
+
+\subsubsection{Phân tích SWOT}
+
+\begin{table}[H]
+	\centering
+	\caption{SWOT Analysis of gAMSPro 4.0}
+	\begin{tabularx}{\textwidth}{|X|X|}
+		\hline
+		\textbf{Strengths} & \textbf{Weaknesses} \\ \hline
+		Giao diện tiếng Việt dễ sử dụng.\newline
+		Tuân thủ chuẩn kế toán VAS.\newline
+		Đã triển khai thực tế tại nhiều đơn vị.\newline
+		Chi phí triển khai hợp lý.
+		&
+		Không có kiểm soát ngân sách realtime.\newline
+		Không hỗ trợ quy trình đấu thầu.\newline
+		Thiếu module quản lý kho vật tư.\newline
+		Workflow phê duyệt cứng nhắc.
+		\\ \hline
+		
+		\textbf{Opportunities} & \textbf{Threats} \\ \hline
+		Nhu cầu số hóa tài sản công tăng cao.\newline
+		Bắt buộc tuân thủ Luật QLTS 2017.\newline
+		Có thể mở rộng sang mua sắm và kho.
+		&
+		Cạnh tranh từ MISA và ERP.\newline
+		Xu hướng chuyển sang hệ thống tích hợp.\newline
+		Khó cạnh tranh nếu không nâng cấp.
+		\\ \hline
+	\end{tabularx}
+\end{table}
+
+\subsubsection{Nhận xét}
+gAMSPro là lựa chọn phù hợp cho các đơn vị chỉ cần quản lý TSCĐ đơn thuần. Tuy nhiên, hệ thống chưa giải quyết được bài toán kiểm soát ngân sách và quy trình mua sắm – đấu thầu vốn là nghiệp vụ trọng tâm trong quản trị trường đại học công lập. Đây là khoảng trống mà đề tài này hướng đến lấp đầy.
+
+% ================= MISA =================
+\subsection{MISA QLTS}
+
+\subsubsection{Giới thiệu}
+MISA QLTS là module quản lý tài sản thuộc bộ sản phẩm MISA, tích hợp chặt chẽ với phần mềm kế toán MISA Mimosa.NET đang được sử dụng rộng rãi tại hầu hết các đơn vị sự nghiệp công lập Việt Nam. Với lợi thế là một phần của hệ sinh thái MISA, phần mềm cho phép đồng bộ trực tiếp dữ liệu tài sản với sổ kế toán tài chính mà không cần nhập liệu hai lần.
+MISA QLTS được Bộ Tài chính công nhận và khuyến nghị sử dụng tại các đơn vị công lập. Đây là phần mềm được triển khai phổ biến nhất trong nhóm các công cụ quản lý tài sản tại các trường đại học công lập Việt Nam tính đến năm 2024-2025.
+\subsubsection{Các tính năng chính}
+
+
+
+\begin{itemize}
+	\item \textbf{Quản lý TSCĐ/CCLD toàn vòng đời:} nhập mới, điều chuyển, thu hồi, khấu hao tự động, thanh lý
+	\item \textbf{Tích hợp kế toán:} đồng bộ hạch toán khấu hao và tăng/giảm tài sản sang sổ cái tổng hợp MISA
+	\item \textbf{Báo cáo tài sản:} thẻ TSCĐ, bảng tổng hợp khấu hao, báo cáo kiểm kê
+	\item \textbf{Khấu hao tự động:} hỗ trợ nhiều phương pháp (đường thẳng, số dư giảm dần)
+	\item \textbf{Hỗ trợ đấu thầu một phần:} lưu trữ thông tin hợp đồng mua sắm
+	\item \textbf{Phân quyền người dùng:} theo vai trò kế toán, thủ kho, quản lý
+\end{itemize}
+
+% ================= SWOT MISA =================
+\subsubsection{Phân tích SWOT}
+
+\begin{table}[H]
+	\centering
+	\caption{SWOT Analysis of MISA QLTS}
+	\begin{tabularx}{\textwidth}{|X|X|}
+		\hline
+		\textbf{Strengths} & \textbf{Weaknesses} \\ \hline
+		Tích hợp sâu với hệ sinh thái MISA.\newline
+		Được Bộ Tài chính công nhận.\newline
+		Hạch toán kế toán tự động.\newline
+		Giao diện quen thuộc với người dùng.
+		&
+		Không có kiểm soát ngân sách realtime.\newline
+		Đấu thầu chỉ dừng ở lưu hợp đồng.\newline
+		Workflow đơn giản, khó tùy chỉnh.\newline
+		Không có ứng dụng mobile kiểm kê.
+		\\ \hline
+		
+		\textbf{Opportunities} & \textbf{Threats} \\ \hline
+		Xu hướng số hóa mạnh tại đơn vị công.\newline
+		Có thể mở rộng module mua sắm.\newline
+		Nhu cầu kiểm soát ngân sách tăng.
+		&
+		Phụ thuộc hệ sinh thái MISA.\newline
+		Cạnh tranh từ ERP quốc tế.\newline
+		Khó mở rộng đấu thầu đầy đủ.
+		\\ \hline
+	\end{tabularx}
+\end{table}
+\subsubsection{Nhận xét}
+ISA QLTS là lựa chọn tối ưu cho đơn vị đã dùng MISA kế toán và chỉ cần quản lý TSCĐ. Tuy nhiên, hệ thống không đáp ứng được yêu cầu kiểm soát ngân sách theo thời gian thực, không hỗ trợ toàn bộ quy trình đấu thầu theo Luật Đấu thầu 2023, và không có app di động phục vụ kiểm kê tại hiện trường – những điểm mà trường đại học công lập đang rất cần.
+
+% ================= SINNOVA =================
+\subsection{SINNOVA-EAM}
+
+\subsubsection{Giới thiệu}
+SINNOVA-EAM (Enterprise Asset Management) là hệ thống quản lý tài sản doanh nghiệp xây dựng theo mô hình EAM quốc tế, hướng đến các tổ chức có nhu cầu quản lý tài sản kỹ thuật phức tạp như nhà máy sản xuất, bệnh viện và cơ sở hạ tầng quy mô lớn. Hệ thống được phân phối tại Việt Nam bởi một số công ty tư vấn phần mềm trong nước.
+
+SINNOVA-EAM nổi bật với module bảo trì phòng ngừa (Preventive Maintenance), cho phép lên lịch bảo trì định kỳ dựa trên thời gian hoặc số giờ vận hành, giúp giảm thiểu hỏng hóc đột xuất. Hệ thống cũng hỗ trợ quản lý kho phụ tùng linh kiện phục vụ bảo trì.
+
+\paragraph{Các tính năng chính}
+\begin{itemize}
+	\item \textbf{Quản lý tài sản kỹ thuật:} theo dõi trạng thái, vị trí và lịch sử hoạt động của từng thiết bị.
+	\item \textbf{Bảo trì phòng ngừa:} lên lịch bảo trì định kỳ tự động theo thời gian hoặc số giờ vận hành.
+	\item \textbf{Quản lý lệnh công việc:} phân công kỹ thuật viên, theo dõi tiến độ sửa chữa.
+	\item \textbf{Quản lý kho phụ tùng:} nhập xuất linh kiện, cảnh báo thiếu hụt.
+	\item \textbf{Báo cáo hiệu suất tài sản:} OEE, MTBF, MTTR.
+	\item \textbf{Tích hợp IoT cơ bản:} nhận tín hiệu từ cảm biến để kích hoạt bảo trì.
+\end{itemize}
+\subsubsection{Phân tích SWOT}
+\begin{table}[H]
+	\centering
+	\caption{Phân tích SWOT của SINNOVA-EAM}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Strengths (Điểm mạnh)} & \textbf{Weaknesses (Điểm yếu)} \\
+		\midrule
+		\begin{itemize}[leftmargin=*]
+			\item Bảo trì phòng ngừa mạnh, phù hợp thiết bị kỹ thuật phức tạp.
+			\item Quản lý lệnh công việc và phân công nhân sự chuyên nghiệp.
+			\item Báo cáo hiệu suất tài sản theo chuẩn quốc tế (OEE, MTBF).
+			\item Có thể tích hợp IoT để tự động hóa cảnh báo bảo trì.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Không có phân hệ ngân sách và kiểm soát chi tiêu.
+			\item Không hỗ trợ quy trình đấu thầu theo Luật Việt Nam.
+			\item Giao diện phức tạp, khó sử dụng với người dùng phổ thông.
+			\item Chi phí tùy chỉnh cao khi bản địa hóa.
+		\end{itemize}
+		\\
+		\midrule
+		\textbf{Opportunities (Cơ hội)} & \textbf{Threats (Thách thức)} \\
+		\midrule
+		\begin{itemize}[leftmargin=*]
+			\item Nhu cầu bảo trì thiết bị tại trường đại học tăng cao.
+			\item Xu hướng Industry 4.0 và IoT.
+			\item Có thể mở rộng sang lĩnh vực giáo dục.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Không phù hợp người dùng không chuyên kỹ thuật.
+			\item Cạnh tranh từ SAP PM và EAM quốc tế.
+			\item Không đúng phân khúc thị trường giáo dục.
+		\end{itemize}
+		\\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsubsection{Nhận xét}
+SINNOVA-EAM phù hợp với doanh nghiệp sản xuất có nhu cầu bảo trì kỹ thuật phức tạp. Đối với trường đại học công lập, hệ thống này thiếu các nghiệp vụ cốt lõi như ngân sách, đấu thầu, kho và thanh toán nội bộ.
+
+% ================= SAP =================
+\subsection{SAP S/4HANA}
+
+\subsubsection{Giới thiệu}
+SAP S/4HANA là hệ thống ERP thế hệ mới của SAP (Đức), cung cấp các module MM, AA và PM phục vụ quản lý tài sản và mua sắm.
+
+Về mặt kỹ thuật, SAP có thể đáp ứng toàn bộ yêu cầu, nhưng chi phí triển khai rất cao và vượt ngoài khả năng của trường đại học công lập.
+
+
+\subsubsection{Các tính năng chính}
+\begin{itemize}
+	\item \textbf{Quản lý vật tư và mua sắm (MM):} quản lý mua sắm, đấu thầu, hợp đồng.
+	\item \textbf{Kế toán tài sản (AA):} tính khấu hao theo nhiều phương pháp, hạch toán tự động, báo cáo theo chuẩn IFRS/VAS.
+	\item \textbf{Bảo trì thiết bị (PM):} Work Order, Preventive Maintenance, tích hợp IoT.
+	\item \textbf{ Quản lý ngân sách (CO/FM):}  phân bổ và kiểm soát chi tiêu theo trung tâm chi phí.
+	\item \textbf{Báo cáo và phân tích realtime:} dashboard realtime.
+	\item \textbf{Đa quốc gia:} hỗ trợ đa ngôn ngữ, pháp lý.
+\end{itemize}
+\subsubsection{Phân tích SWOT}
+\begin{table}[H]
+	\centering
+	\caption{Phân tích SWOT của SAP S/4HANA}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Strengths (Điểm mạnh)} & \textbf{Weaknesses (Điểm yếu)} \\
+		\midrule
+		\begin{itemize}[leftmargin=*]
+			\item Tích hợp đa phân hệ hoàn chỉnh.
+			\item Chuẩn quốc tế, hỗ trợ đa ngôn ngữ và pháp lý.
+			\item Hệ sinh thái đối tác và tài liệu phong phú.
+			\item Khả năng mở rộng và tùy biến rất cao.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Chi phí bản quyền và triển khai rất cao.
+			\item Không bản địa hóa sẵn cho Luật Việt Nam.
+			\item Yêu cầu đội ngũ chuyên gia SAP.
+			\item Thời gian triển khai dài (12--24 tháng).
+		\end{itemize}
+		\\
+		\midrule
+		\textbf{Opportunities (Cơ hội)} & \textbf{Threats (Thách thức)} \\
+		\midrule
+		\begin{itemize}[leftmargin=*]
+			\item Một số trường lớn đang chuyển sang ERP.
+			\item Có thể triển khai dưới dạng Cloud.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Chi phí vượt ngân sách trường công.
+			\item Độ phức tạp cao, rủi ro triển khai.
+			\item Phụ thuộc nhà cung cấp SAP.
+		\end{itemize}
+		\\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+\subsubsection{Nhận xét}
+SAP S/4HANA là giải pháp kỹ thuật hoàn hảo nhưng hoàn toàn không phù hợp về mặt chi phí và khả năng vận hành tự chủ với các trường đại học công lập Việt Nam. Đây là lý do rõ ràng nhất cho thấy thị trường đang cần một giải pháp tích hợp tầm trung: đủ chức năng, phù hợp pháp lý Việt Nam, chi phí hợp lý và có thể vận hành nội bộ.
+
+\subsection{Tổng kết}
+
+\subsubsection{Điểm tương đồng}
+Qua khảo sát bốn hệ thống tiêu biểu, có thể nhận thấy các điểm chung sau:
+\begin{itemize}
+	\item Tất cả đều hỗ trợ quản lý tài sản cố định ở mức độ cơ bản đến nâng cao.
+	\item Đều có cơ chế phân quyền người dùng theo vai trò.
+	\item Đều hỗ trợ xuất báo cáo tài sản phục vụ kiểm toán.
+	\item Đều ghi nhận lịch sử thay đổi thông tin tài sản ở mức độ nhất định.
+\end{itemize}
+
+\subsubsection{Điểm khác biệt}
+
+\begin{table}[H]
+	\centering
+	\caption{So sánh chi tiết các hệ thống}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+		\hline
+		\textbf{Tiêu chí so sánh} & \textbf{gAMSPro} & \textbf{MISA} & \textbf{SINNOVA} & \textbf{SAP} & \textbf{Đề tài} \\
+		\hline
+		Quản lý TSCĐ/CCLD toàn vòng đời & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+		\hline
+		Quản lý kho vật tư tiêu hao & \texttimes & \texttimes & Phụ tùng & \checkmark & \checkmark \\
+		\hline
+		Kiểm soát ngân sách realtime & \texttimes & \texttimes & \texttimes & \checkmark & \checkmark \\
+		\hline
+		Quy trình đấu thầu (Luật VN 2023) & \texttimes & Một phần & \texttimes & Tùy chỉnh & \checkmark \\
+		\hline
+		Workflow phê duyệt đa cấp linh hoạt & \texttimes & Cứng nhắc & \texttimes & \checkmark & \checkmark \\
+		\hline
+		Quản lý bảo trì cơ sở vật chất & \texttimes & \texttimes & Mạnh & \checkmark & Cơ bản \\
+		\hline
+		Tạm ứng -- Thanh quyết toán & \texttimes & Qua MISA KT & \texttimes & \checkmark & \checkmark \\
+		\hline
+		Ứng dụng di động kiểm kê & \texttimes & \texttimes & \texttimes & \texttimes & \checkmark \\
+		\hline
+		Audit trail đầy đủ & Một phần & \checkmark & Một phần & \checkmark & \checkmark \\
+		\hline
+		Tuân thủ Luật QLTS công 2017 & \checkmark & \checkmark & Một phần & Tùy chỉnh & \checkmark \\
+		\hline
+		Bản địa hóa tiếng Việt & \checkmark & \checkmark & Một phần & \texttimes & \checkmark \\
+		\hline
+		Chi phí triển khai & TB & Thấp--TB & Cao & Rất cao & Thấp--TB \\
+		\hline
+		Khả năng mở rộng API & Hạn chế & Hạn chế & TB & Cao & Cao \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\subsubsection{Đề xuất tính năng cho hệ thống}
+Từ phân tích trên, nhóm xác định các tính năng cần xây dựng để lấp đầy khoảng trống thị trường:
+\begin{itemize}
+	\item \textbf{Kiểm soát ngân sách theo thời gian thực:} tự động trừ ngân sách khi phê duyệt, cảnh báo vượt hạn mức, xử lý race condition bằng Pessimistic Locking.
+	\item \textbf{Quy trình đấu thầu tích hợp:} hỗ trợ toàn bộ vòng đời đấu thầu theo Luật Đấu thầu 2023, từ lập hồ sơ mời thầu đến ký hợp đồng và theo dõi thực hiện.
+	\item \textbf{Workflow phê duyệt đa cấp linh hoạt:} cấu hình được theo đặc thù tổ chức, hỗ trợ ủy quyền và thay thế người duyệt.
+	\item \textbf{Ứng dụng di động kiểm kê:} quét mã QR/barcode tại hiện trường, đồng bộ realtime về server (có thể thực hiện sau).
+	\item \textbf{Quản lý kho vật tư tiêu hao tích hợp:} nhập-xuất-tồn, cảnh báo thiếu hụt, kết nối với quy trình mua sắm.
+	\item \textbf{Tạm ứng và thanh quyết toán:} quản lý phiếu tạm ứng, kiểm soát định mức chi tiêu theo tháng/năm.
+	\item \textbf{Audit trail toàn diện:} ghi lại mọi thao tác phục vụ kiểm toán nhà nước theo yêu cầu pháp lý.
+\end{itemize}
+
+
+\section{Phân tích và đề xuất hệ thống cần hiện thực}
+
+\subsection{Đối tượng người dùng chính}
+Dựa trên kết quả khảo sát thực tế và phân tích các hệ thống liên quan ở mục trên, hệ thống quản lý tài sản, kho vật tư và thanh toán tích hợp được đề xuất phục vụ bảy nhóm người dùng với vai trò và quyền hạn khác nhau, được kiểm soát thông qua cơ chế RBAC (Role-Based Access Control):
+\begin{itemize}
+	\item \textbf{Nhân viên / Cán bộ:} người dùng cuối trực tiếp tạo yêu cầu mua sắm, báo cáo hỏng hóc, đề nghị tạm ứng và thực hiện kiểm kê tài sản tại hiện trường qua ứng dụng di động.
+	\item \textbf{Trưởng đơn vị (Khoa / Phòng ban):} phê duyệt yêu cầu mua sắm và tạm ứng nội bộ, xác nhận cấp phát và thu hồi tài sản trong đơn vị mình.
+	\item \textbf{Phòng Tài chính / Kế toán:} kiểm soát hạn mức ngân sách, xử lý tạm ứng và thanh quyết toán, tính và cập nhật khấu hao tài sản cố định.
+	\item \textbf{Ban Giám hiệu:} phê duyệt các gói mua sắm và đấu thầu có giá trị lớn, phê duyệt kế hoạch mua sắm năm, xem báo cáo tổng hợp toàn trường.
+	\item \textbf{Thủ kho / Phòng Vật tư:} thực hiện nhập -- xuất -- hoàn nhập kho, theo dõi tồn kho và xử lý cảnh báo thiếu hụt, tiếp nhận và bàn giao tài sản.
+	\item \textbf{Phòng Quản trị / CSVC:} tiếp nhận phiếu báo hỏng, lập lịch bảo trì sửa chữa, quản lý hồ sơ bất động sản và công trình xây dựng.
+	\item \textbf{Quản trị viên hệ thống:} quản lý tài khoản, cấu hình phân quyền RBAC, cấu hình luồng phê duyệt động, quản lý danh mục hệ thống.
+\end{itemize}
+
+\subsection{Yêu cầu chức năng (Functional Requirements)}
+
+\subsubsection{Người dùng là Nhân viên / Cán bộ}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Đăng ký và đăng nhập:} Xác thực bằng tài khoản do Quản trị viên cấp, hỗ trợ đổi mật khẩu và lấy lại qua email.
+	\item \textbf{Tạo yêu cầu mua sắm (PR):} Chọn hàng hóa từ danh mục, nhập số lượng và lý do, hệ thống tự kiểm tra sơ bộ ngân sách trước khi gửi.
+	\item \textbf{Theo dõi trạng thái yêu cầu:} Xem tiến trình phê duyệt từng bước (chờ duyệt -- đã duyệt -- từ chối).
+	\item \textbf{Lập phiếu đề nghị tạm ứng / thanh toán:} Khai báo mục đích, số tiền, đính kèm chứng từ.
+	\item \textbf{Báo cáo hỏng hóc:} Tạo phiếu báo hỏng thiết bị, đính kèm ảnh mô tả sự cố.
+	\item \textbf{Kiểm kê tài sản trên app di động:} Quét mã QR/barcode của tài sản, xác nhận trạng thái thực tế (sẽ thực hiện sau).
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}
+	\item \textbf{Nhận thông báo realtime:} Thông báo khi yêu cầu được phê duyệt/từ chối, khi tài sản được cấp phát.
+	\item \textbf{Xem lịch sử giao dịch cá nhân:} Tra cứu toàn bộ yêu cầu mua sắm, tạm ứng đã tạo trong quá khứ.
+\end{itemize}
+
+\subsubsection{Người dùng là Trưởng đơn vị}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Phê duyệt yêu cầu mua sắm:} Xem chi tiết PR, phê duyệt hoặc từ chối kèm ghi chú lý do.
+	\item \textbf{Phê duyệt đề nghị tạm ứng nội bộ:} Kiểm tra tính hợp lệ trước khi chuyển lên Phòng Tài chính.
+	\item \textbf{Xác nhận cấp phát và thu hồi tài sản:} Ký nhận trên hệ thống khi nhận hoặc trả tài sản.
+	\item \textbf{Phê duyệt kết quả kiểm kê:} Xem biên bản kiểm kê và xác nhận chênh lệch.
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}
+	\item \textbf{Xem dashboard ngân sách đơn vị:} Theo dõi số dư, tỷ lệ đã chi và dự báo chi tiêu cuối năm.
+	\item \textbf{Đề xuất điều chuyển ngân sách:} Tạo phiếu đề xuất điều chuyển khi ngân sách danh mục này thừa, danh mục khác thiếu.
+\end{itemize}
+
+\subsubsection{Người dùng là Phòng Tài chính / Kế toán}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Phân bổ và kiểm soát ngân sách:} Thiết lập hạn mức năm cho từng đơn vị và danh mục, hệ thống tự động trừ lùi khi phê duyệt.
+	\item \textbf{Xử lý tạm ứng và thanh quyết toán:} Kiểm tra định mức, xác nhận giải ngân, đối chiếu hoàn ứng.
+	\item \textbf{Ghi nhận hạch toán kế toán:} Xác nhận các nghiệp vụ nhập kho, xuất kho, khấu hao để đồng bộ sang phần mềm kế toán.
+	\item \textbf{Tính và cập nhật khấu hao:} Chạy batch tính khấu hao định kỳ (tháng/quý/năm) cho toàn bộ TSCĐ.
+	\item \textbf{Điều chuyển ngân sách:} Thực hiện điều chuyển sau khi được BGH phê duyệt.
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}
+	\item \textbf{Báo cáo tài chính tổng hợp:} Báo cáo thực chi theo tháng/quý, so sánh kế hoạch và thực tế.
+\end{itemize}
+
+\subsubsection{Người dùng là Ban Giám hiệu}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Phê duyệt kế hoạch mua sắm năm:} Duyệt tổng kế hoạch mua sắm của toàn trường sau khi Phòng TC trình.
+	\item \textbf{Phê duyệt gói đấu thầu giá trị lớn:} Ký duyệt hồ sơ mời thầu, kết quả xét thầu và hợp đồng.
+	\item \textbf{Phê duyệt thanh lý tài sản giá trị lớn:} Xem xét và phê duyệt đề xuất thanh lý TSCĐ hết khấu hao hoặc hỏng nặng.
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}
+	\item \textbf{Dashboard tổng hợp toàn trường:} Xem tổng quan ngân sách đã chi/còn lại, giá trị tài sản theo từng đơn vị, số lượng PO đang xử lý.
+	\item \textbf{Phân tích xu hướng chi tiêu:} Biểu đồ chi tiêu theo tháng, theo danh mục, so sánh với năm trước.
+\end{itemize}
+
+\subsubsection{Người dùng là Thủ kho / Phòng Vật tư}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Nhập kho vật tư:} Khai báo nhập kho sau khi nhận hàng từ PO, đối chiếu số lượng thực tế với đơn hàng.
+	\item \textbf{Xuất kho vật tư:} Xuất kho theo phiếu yêu cầu đã được duyệt, cập nhật tồn kho ngay lập tức.
+	\item \textbf{Hoàn nhập vật tư:} Nhập lại vật tư chưa sử dụng hết từ các đơn vị trả về.
+	\item \textbf{Kiểm kê định kỳ:} Lập biên bản kiểm kê, đối chiếu tồn kho thực tế với sổ sách.
+	\item \textbf{Cảnh báo tồn kho:} Nhận thông báo khi tồn kho dưới mức tối thiểu cài đặt.
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}
+	\item \textbf{Báo cáo nhập xuất tồn:} Xuất báo cáo theo tháng, theo danh mục vật tư, theo đơn vị nhận hàng.
+	\item \textbf{Quản lý nhà cung cấp:} Đánh giá chất lượng giao hàng, tỷ lệ hàng lỗi, thời gian giao hàng.
+\end{itemize}
+
+\subsubsection{Người dùng là Phòng Quản trị / CSVC}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Tiếp nhận phiếu báo hỏng:} Xem danh sách phiếu báo hỏng, phân loại và phân công xử lý.
+	\item \textbf{Lập lịch bảo trì sửa chữa:} Tạo lịch bảo trì định kỳ và lịch sửa chữa đột xuất.
+	\item \textbf{Theo dõi tiến độ xử lý:} Cập nhật trạng thái từng phiếu sửa chữa, ghi nhận chi phí phát sinh.
+	\item \textbf{Nghiệm thu sau sửa chữa:} Ghi nhận kết quả nghiệm thu và đóng phiếu sửa chữa.
+	\item \textbf{Quản lý hồ sơ bất động sản:} Lưu trữ thông tin pháp lý BĐS, theo dõi hợp đồng thuê.
+\end{itemize}
+
+\subsubsection{Người dùng là Quản trị viên hệ thống}
+\textbf{Tính năng cơ bản:}
+\begin{itemize}
+	\item \textbf{Quản lý tài khoản và phân quyền RBAC:} Tạo/sửa/khóa tài khoản, gán vai trò, cấu hình quyền truy cập chi tiết.
+	\item \textbf{Cấu hình luồng phê duyệt động:} Thiết lập chuỗi phê duyệt cho từng loại nghiệp vụ, có thể thay đổi mà không cần lập trình lại.
+	\item \textbf{Quản lý danh mục hệ thống:} Danh mục hàng hóa, nhà cung cấp, loại tài sản, đơn vị tính.
+	\item \textbf{Import dữ liệu ban đầu:} Nhập hàng loạt danh sách tài sản, hàng hóa từ file Excel.
+	\item \textbf{Xem nhật ký hệ thống (Audit Log):} Tra cứu toàn bộ lịch sử thao tác theo người dùng, thời gian.
+\end{itemize}
+
+\subsection{Yêu cầu phi chức năng (Non-Functional Requirements)}
+
+\textbf{Hiệu năng:}
+\begin{itemize}
+	\item Thời gian phản hồi trung bình của API $\leq$ 500ms cho 95\% yêu cầu trong điều kiện tải thông thường.
+	\item Báo cáo tổng hợp và dashboard tải trong $\leq$ 2 giây nhờ cơ chế Redis cache và pre-computation.
+	\item Nghiệp vụ kiểm tra và trừ ngân sách hoàn thành trong $\leq$ 200ms, bao gồm cả DB transaction và lock.
+	\item Hệ thống hỗ trợ tối thiểu 100 người dùng đồng thời mà không giảm quá 20\% hiệu năng.
+\end{itemize}
+
+\textbf{Tính sẵn sàng:}
+\begin{itemize}
+	\item Uptime hệ thống đạt $\geq$ 99.5\% trong giờ hành chính (7h--18h các ngày làm việc).
+	\item Dịch vụ thông báo và xử lý phê duyệt phải hoạt động liên tục, không gián đoạn.
+	\item Dữ liệu được sao lưu tự động mỗi ngày, có thể khôi phục trong vòng 2 giờ sau sự cố.
+\end{itemize}
+
+\textbf{Bảo mật:}
+\begin{itemize}
+	\item Xác thực bằng JWT Token với thời hạn 8 giờ (access) + 7 ngày (refresh); tự động logout sau 30 phút không hoạt động.
+	\item Mật khẩu được hash bằng bcrypt với cost factor 12; dữ liệu nhạy cảm mã hóa AES-256 khi lưu trữ.
+	\item Phân quyền RBAC 7 vai trò theo nguyên tắc Least Privilege -- mỗi API endpoint kiểm tra role cụ thể.
+	\item Toàn bộ đường truyền sử dụng HTTPS/TLS; rate limiting 100 req/phút/IP cho API thông thường.
+	\item Audit trail ghi nhận đầy đủ: người thao tác, thời gian, địa chỉ IP, nội dung thay đổi trước/sau.
+\end{itemize}
+
+\textbf{Độ tin cậy -- Race Condition Ngân sách:}
+
+Đây là yêu cầu phi chức năng đặc thù và quan trọng nhất của hệ thống. Kịch bản race condition xảy ra khi hai người dùng cùng lúc gửi yêu cầu mua sắm trong khi ngân sách chỉ đủ cho một yêu cầu. Hệ thống phải đảm bảo tổng số tiền được phê duyệt không vượt quá hạn mức trong mọi trường hợp, kể cả khi có nhiều request đồng thời.
+\begin{itemize}
+	\item \textbf{Giải pháp:} Sử dụng PostgreSQL \texttt{SELECT FOR UPDATE} để khóa bản ghi ngân sách trong suốt quá trình kiểm tra và cập nhật (Pessimistic Locking).
+	\item \textbf{Đảm bảo:} Toàn bộ thao tác đọc số dư -- kiểm tra -- trừ ngân sách thực hiện trong cùng một DB transaction nguyên tố.
+	\item \textbf{Kiểm thử:} Viết test case với concurrent requests để xác minh không có trường hợp vượt ngân sách.
+\end{itemize}
+
+\textbf{Khả năng mở rộng:}
+\begin{itemize}
+	\item Thiết kế module hóa: mỗi phân hệ độc lập, có thể triển khai theo giai đoạn.
+	\item Sử dụng UUID làm khóa chính để dễ dàng merge dữ liệu, hỗ trợ mở rộng multi-tenant trong tương lai.
+\end{itemize}
+
+\textbf{Tính thân thiện người dùng:}
+\begin{itemize}
+	\item Giao diện tiếng Việt, responsive trên PC và tablet.
+	\item Thời gian đào tạo người dùng cuối (Nhân viên/Cán bộ) không quá 2 giờ cho các tính năng cơ bản.
+\end{itemize}
+
+\subsection{Mô hình vận hành của hệ thống}
+Hệ thống được thiết kế để triển khai nội bộ trong phạm vi một trường đại học công lập, phục vụ các bên liên quan theo mô hình sau:
+\begin{itemize}
+	\item \textbf{Giá trị cung cấp cho nhà trường:} Giảm thời gian xử lý hành chính; kiểm soát chi tiêu chặt chẽ, minh bạch; đáp ứng yêu cầu kiểm toán nhà nước; hỗ trợ ra quyết định dựa trên dữ liệu.
+	\item \textbf{Giá trị cung cấp cho cán bộ nhân viên:} Quy trình phê duyệt điện tử thay thế giấy tờ; theo dõi trạng thái yêu cầu realtime; kiểm kê tài sản bằng ứng dụng di động tiện lợi.
+	\item \textbf{Nguồn lực vận hành:} Hệ thống triển khai trên VPS nội bộ hoặc cloud server; đội ngũ quản trị viên 1--2 người; không yêu cầu đối tác phần mềm thường trực.
+\end{itemize}
+
+\section*{Tiểu kết Chương 3}
+Chương này đã hoàn thành hai nhiệm vụ chính. Thứ nhất, thông qua việc khảo sát và phân tích SWOT bốn hệ thống tiêu biểu (gAMSPro, MISA QLTS, SINNOVA-EAM, SAP S/4HANA), nhóm đã chứng minh rõ khoảng trống thị trường: chưa có giải pháp nào đồng thời đáp ứng đủ bốn tiêu chí gồm tích hợp đa phân hệ, workflow linh hoạt, tuân thủ pháp lý Việt Nam và chi phí phù hợp trường đại học công lập.
+
+Thứ hai, phần phân tích và đề xuất hệ thống đã xác định bảy nhóm người dùng, đặc tả đầy đủ yêu cầu chức năng theo từng vai trò, và xây dựng bộ yêu cầu phi chức năng với các con số đo lường cụ thể -- đặc biệt là yêu cầu xử lý race condition ngân sách bằng Pessimistic Locking, bài toán kỹ thuật cốt lõi phân biệt hệ thống này với các phần mềm hiện có.
