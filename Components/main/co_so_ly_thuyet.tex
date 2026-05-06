@@ -4,7 +4,7 @@ Chương này tập trung trình bày cơ sở lý thuyết và các công ngh�
 \section{Cơ sở lý thuyết}
 \subsubsection{Quản lý tài sản công và quy trình đấu thầu}
 
-Theo Luật Quản lý, sử dụng tài sản công năm 2017, tài sản công tại các đơn vị sự nghiệp công lập bao gồm 
+Theo Luật Quản lý, sử dụng tài sản công năm 2017 \cite{luat-qlts-2017}, tài sản công tại các đơn vị sự nghiệp công lập bao gồm 
 \textbf{tài sản cố định} (nhà cửa, đất đai, máy móc thiết bị) và \textbf{tài sản lưu động} 
 (vật tư tiêu hao, hàng hóa dự trữ). Công tác quản lý tài sản công đòi hỏi kiểm soát chặt chẽ 
 toàn bộ vòng đời tài sản, từ hình thành thông qua mua sắm hoặc đầu tư, đến quá trình sử dụng, 
@@ -17,7 +17,7 @@ Vòng đời tài sản trong hệ thống quản lý được mô hình hóa qu
 		Bảo trì/Bảo dưỡng $\rightarrow$ Điều chuyển hoặc Thanh lý}
 \end{center}
 
-Bên cạnh đó, Luật Đấu thầu năm 2023 quy định chặt chẽ các hình thức lựa chọn nhà thầu 
+Bên cạnh đó, Luật Đấu thầu năm 2023 \cite{luat-dau-thau-2023} quy định chặt chẽ các hình thức lựa chọn nhà thầu 
 dựa trên giá trị gói thầu và tính chất mua sắm, bao gồm chỉ định thầu, chào hàng cạnh tranh 
 và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên tắc 
 \textbf{công khai, minh bạch, cạnh tranh và hiệu quả kinh tế} trong việc sử dụng ngân sách nhà nước.
@@ -67,16 +67,15 @@ REST (Representational State Transfer) là phong cách kiến trúc dùng để 
 	\item \textbf{Stateless:} mỗi request chứa đầy đủ thông tin cần thiết; server không phụ thuộc trạng thái phiên của request trước đó.
 	\item \textbf{Resource-oriented:} thiết kế theo tài nguyên (ví dụ: \texttt{/stations}, \texttt{/connectors}, \texttt{/sessions}).
 	\item \textbf{Chuẩn hóa HTTP:} sử dụng phương thức HTTP và mã trạng thái (status code) để biểu đạt kết quả.
-	\end{itemize
-		\subsubsection{Phương thức HTTP và mục đích sử dụng}
+	\end{itemize}
+\subsubsection{Phương thức HTTP và mục đích sử dụng}
 		\begin{itemize}
 			\item \textbf{GET:} truy vấn tài nguyên (danh sách trạm, chi tiết trạm).
 			\item \textbf{POST:} tạo mới tài nguyên (đăng ký, tạo trạm, tạo đánh giá).
 			\item \textbf{PUT/PATCH:} cập nhật tài nguyên (cập nhật thông tin trạm, cập nhật trạng thái cổng).
 			\item \textbf{DELETE:} xóa hoặc vô hiệu hóa tài nguyên.
 		\end{itemize}
-		
-		Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một số status code để nhận biết:
+Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một số status code để nhận biết:
 		\begin{itemize}
 			\item 200 - OK - Trả về thành công
 			\item 201 - CREATED - Trả về khi một tài nguyên được tạo thành công.
@@ -93,11 +92,10 @@ REST (Representational State Transfer) là phong cách kiến trúc dùng để 
 			\item \textbf{Dễ tài liệu hóa và kiểm thử:} có thể sử dụng Swagger/OpenAPI để chuẩn hóa tài liệu API.
 			\item \textbf{Phù hợp phân quyền:} dễ áp dụng RBAC theo endpoint và phương thức.
 			\item \textbf{Dễ mở rộng tích hợp:} các đối tác hoặc ứng dụng khác có thể truy cập API theo chuẩn chung.
-		\end{itemize}
-\end{itemize}		
+		\end{itemize}		
 \subsection{RBAC – Kiểm soát truy cập dựa trên vai trò}
 
-\textbf{Role-Based Access Control (RBAC)} là mô hình kiểm soát truy cập được chuẩn hóa theo NIST RBAC Model (ANSI/INCITS 359-2004). Trong RBAC, quyền hạn (Permission) được gán cho Vai trò (Role) thay vì gán trực tiếp cho người dùng. Người dùng có thể được gán một hoặc nhiều Role, từ đó thừa hưởng tập quyền tương ứng.
+\textbf{Role-Based Access Control (RBAC)} là mô hình kiểm soát truy cập được chuẩn hóa theo NIST RBAC Model \cite{nist-rbac} (ANSI/INCITS 359-2004). Trong RBAC, quyền hạn (Permission) được gán cho Vai trò (Role) thay vì gán trực tiếp cho người dùng. Người dùng có thể được gán một hoặc nhiều Role, từ đó thừa hưởng tập quyền tương ứng.
 
 \textbf{Cơ chế triển khai trong hệ thống:} 
 Module RBAC được xây dựng nội bộ trong thư mục \texttt{config/lib/permissions}, dưới dạng một bảng ánh xạ giữa (route path, HTTP method) và danh sách các Role được phép truy cập. Cách tiếp cận này cho phép kiểm soát truy cập ở mức endpoint một cách linh hoạt và dễ mở rộng.
@@ -116,20 +114,20 @@ Frontend của hệ thống được xây dựng trên nền tảng ReactJS 18.x
 \subsection{Công nghệ Frontend}
 
 \subsubsection{ReactJS và TypeScript}
-ReactJS là một thư viện JavaScript mã nguồn mở được phát triển bởi Meta (trước đây là Facebook) và được công bố vào năm 2013 (Facebook, 2013)[web:104]. React hiện là một trong những thư viện frontend phổ biến nhất thế giới; theo khảo sát Stack Overflow Developer Survey 2024, tỷ lệ sử dụng đạt khoảng 39,5\% trong cộng đồng lập trình viên (Stack Overflow, 2024)[web:101].
+ReactJS là một thư viện JavaScript mã nguồn mở được phát triển bởi Meta (trước đây là Facebook) và được công bố vào năm 2013 (Facebook, 2013)\cite{react-facebook-2013}. React hiện là một trong những thư viện frontend phổ biến nhất thế giới; theo khảo sát Stack Overflow Developer Survey 2024, tỷ lệ sử dụng đạt khoảng 39,5\% trong cộng đồng lập trình viên (Stack Overflow, 2024)\cite{stackoverflow-survey-2024}.
 
-React tập trung vào việc xây dựng giao diện người dùng (UI) cho các ứng dụng web, đặc biệt là các ứng dụng một trang (Single Page Application -- SPA). Thay vì xây dựng ứng dụng theo cách truyền thống, React áp dụng mô hình \textit{component-based architecture}, cho phép phân tách giao diện thành các thành phần (component) độc lập, có khả năng tái sử dụng cao và dễ dàng bảo trì (React, 2026)[web:102].
+React tập trung vào việc xây dựng giao diện người dùng (UI) cho các ứng dụng web, đặc biệt là các ứng dụng một trang (Single Page Application -- SPA). Thay vì xây dựng ứng dụng theo cách truyền thống, React áp dụng mô hình \textit{component-based architecture}\cite{react-2026}., cho phép phân tách giao diện thành các thành phần (component) độc lập, có khả năng tái sử dụng cao và dễ dàng bảo trì (React, 2026).
 
 \textbf{Các đặc điểm nổi bật của ReactJS:}
 
 \begin{itemize}[leftmargin=1.5em]
-	\item \textbf{Virtual DOM:} React không thao tác trực tiếp lên DOM thật mà duy trì một bản sao ảo (Virtual DOM). Cơ chế \textit{reconciliation} giúp cải thiện đáng kể hiệu năng (Meier, 2023)[web:103].
+	\item \textbf{Virtual DOM:} React không thao tác trực tiếp lên DOM thật mà duy trì một bản sao ảo (Virtual DOM). Cơ chế \textit{reconciliation} giúp cải thiện đáng kể hiệu năng (Meier, 2023)\cite{meier-vdom-2023}.
 	
-	\item \textbf{JSX (JavaScript XML):} Cho phép viết cú pháp giống HTML trực tiếp trong JavaScript (React, 2026)[web:102].
+	\item \textbf{JSX (JavaScript XML):} Cho phép viết cú pháp giống HTML trực tiếp trong JavaScript (React, 2026)\cite{react-2026}.
 	
-	\item \textbf{Quản lý trạng thái:} Từ \texttt{useState} đến Redux Toolkit (Redux, 2026)[web:106].
+	\item \textbf{Quản lý trạng thái:} Từ \texttt{useState} đến Redux Toolkit (Redux, 2026)\cite{redux-2026}.
 	
-	\item \textbf{Hệ sinh thái:} React Router, React Query (TanStack, 2026)[web:107].
+	\item \textbf{Hệ sinh thái:} React Router, React Query (TanStack, 2026)\cite{tanstack-2026}.
 \end{itemize}
 
 TypeScript là ngôn ngữ lập trình do Microsoft phát triển, bổ sung hệ thống kiểu tĩnh (static typing) vào JavaScript. Việc kết hợp React với TypeScript mang lại các lợi ích:
@@ -197,7 +195,7 @@ Các component chính:
 
 \subsubsection{Node.js}
 
-NodeJS hay Node.js là một môi trường chạy JavaScript phía máy chủ, được xây dựng trên Javascript Runtime của Chrome. Ra mắt vào năm 2009 bởi Ryan Dahl, NodeJS đã mở ra khả năng sử dụng JavaScript không chỉ trong trình duyệt mà còn trên server. Chúng ta có thể xây dựng được các ứng dụng mạng một cách nhanh chóng và dễ dàng mở rộng. Sử dụng kỹ thuật điều khiển theo sự kiện, nhập/xuất không đồng bộ để tối thiểu tổng chi phí và tối đa khả năng mở rộng.
+NodeJS hay Node.js là một môi trường chạy JavaScript phía máy chủ\cite{nodejs-2024}, được xây dựng trên Javascript Runtime của Chrome. Ra mắt vào năm 2009 bởi Ryan Dahl, NodeJS đã mở ra khả năng sử dụng JavaScript không chỉ trong trình duyệt mà còn trên server. Chúng ta có thể xây dựng được các ứng dụng mạng một cách nhanh chóng và dễ dàng mở rộng. Sử dụng kỹ thuật điều khiển theo sự kiện, nhập/xuất không đồng bộ để tối thiểu tổng chi phí và tối đa khả năng mở rộng.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.55\textwidth]{Images/nodejs.jpg}
@@ -230,7 +228,7 @@ NodeJS hay Node.js là một môi trường chạy JavaScript phía máy chủ, 
 
 \subsubsection{Express.js}
 
-ExpressJS là một framework ứng dụng web mã nguồn mở và miễn phí được xây dựng dựa trên nền tảng Node.js. Đây là công cụ phổ biến giúp lập trình viên thiết kế và phát triển các ứng dụng web hoặc API một cách nhanh chóng và hiệu quả. ExpressJS yêu cầu lập trình viên chỉ cần nắm vững JavaScript, nhờ đó giúp đơn giản hóa việc xây dựng ứng dụng web và API
+ExpressJS là một framework ứng dụng web mã nguồn mở và miễn phí được xây dựng dựa trên nền tảng Node.js \cite{expressjs-2024}. Đây là công cụ phổ biến giúp lập trình viên thiết kế và phát triển các ứng dụng web hoặc API một cách nhanh chóng và hiệu quả. ExpressJS yêu cầu lập trình viên chỉ cần nắm vững JavaScript, nhờ đó giúp đơn giản hóa việc xây dựng ứng dụng web và API
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.55\textwidth]{Images/express.jpeg}
@@ -265,7 +263,7 @@ Vì ExpressJS là một framework của Node.js, nó cung cấp nhiều module �
 
 \subsubsection{PostgreSQL}
 
-PostgreSQL ) là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở (RDBMS) mạnh mẽ, 
+PostgreSQL ) là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở (RDBMS) \cite{postgresql-2024} mạnh mẽ, 
 tuân thủ chặt chẽ chuẩn SQL và được đánh giá cao về độ ổn định, tính toàn vẹn dữ liệu và khả năng mở rộng. Hệ quản trị này hỗ trợ nhiều kiểu dữ liệu nâng cao như JSONB, UUID, mảng (array), đồng thời cho phép thực hiện các truy vấn phức tạp và đảm bảo tính nhất quán 
 thông qua cơ chế giao dịch ACID.
 
@@ -287,7 +285,7 @@ Nhờ các đặc điểm trên, PostgreSQL đặc biệt phù hợp với các 
 
 \subsubsection{Sequelize ORM}
 
-Sequelize  là thư viện Object-Relational Mapping (ORM) phổ biến trong hệ sinh thái Node.js, 
+Sequelize  là thư viện Object-Relational Mapping (ORM) phổ biến trong hệ sinh thái Node.js \cite{sequelize-2024}, 
 hỗ trợ nhiều hệ quản trị cơ sở dữ liệu như PostgreSQL, MySQL, MSSQL và SQLite. Trong hệ thống này, 
 Sequelize không được sử dụng theo hướng truyền thống (code-first), mà áp dụng mô hình 
 \textbf{Database-first} kết hợp với cơ chế sinh mã tự động (GenDB).

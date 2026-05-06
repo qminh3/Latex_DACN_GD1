@@ -3,7 +3,7 @@
 Chương này trình bày kết quả khảo sát các hệ thống quản lý tài sản, kho vật tư và mua sắm đang được sử dụng tại các trường đại học và đơn vị sự nghiệp công lập tại Việt Nam (cập nhật đến tháng 5/2026). Trên cơ sở khảo sát thực tế và phân tích các giải pháp hiện có, chương thực hiện đánh giá ưu điểm, hạn chế của từng hệ thống và tiến hành phân tích khoảng trống (Gap Analysis).
 Từ đó, nhóm chuyển hóa các phát hiện thành hai nhóm yêu cầu chính của hệ thống UNIASSET:
 \begin{enumerate}[label=(\roman*)]
-	\item \textbf{Yêu cầu chức năng (Functional Requirements -- FR)}: Các chức năng cụ thể mà hệ thống cần phải thực hiện, bao gồm bốn phân hệ cốt lõi: Quản lý Ngân sách, Quản lý Mua sắm & Đấu thầu, Quản lý Kho & Tài sản, và Quản lý Vận hành & Bảo trì.
+	\item \textbf{Yêu cầu chức năng (Functional Requirements -- FR)}: Các chức năng cụ thể mà hệ thống cần phải thực hiện, bao gồm bốn phân hệ cốt lõi: Quản lý Ngân sách, Quản lý Mua sắm \& Đấu thầu, Quản lý Kho \& Tài sản, và Quản lý Vận hành \& Bảo trì.
 	\item \textbf{Yêu cầu phi chức năng (Non-Functional Requirements -- NFR)}: Các yêu cầu về hiệu năng, bảo mật, khả năng mở rộng, tính khả dụng, tuân thủ pháp lý và trải nghiệm người dùng.
 \end{enumerate}
 Dữ liệu khảo sát được tổng hợp từ các nguồn uy tín gồm: tài liệu chính thức của các nhà cung cấp phần mềm (GSOFT, SinnovaSoft, MISA), quy trình thực tế tại một số trường đại học công lập (UEH, ĐH Ngoại ngữ - ĐHQG Hà Nội…), các văn bản pháp luật hiện hành và kinh nghiệm triển khai thực tiễn. Việc phân tích này nhằm đảm bảo hệ thống UNIASSET không chỉ giải quyết được các hạn chế của các giải pháp hiện tại mà còn phù hợp với đặc thù quản trị của trường đại học Việt Nam, đồng thời tuân thủ nghiêm ngặt Luật Quản lý tài sản công và Luật Đấu thầu.
@@ -15,14 +15,14 @@ Dữ liệu khảo sát được tổng hợp từ các nguồn uy tín gồm: t
 \subsection{gAMSPro 4.0 (GSOFT)}
 
 \subsubsection{Giới thiệu}
-gAMSPro 4.0 là phần mềm quản lý tài sản do công ty GSOFT phát triển tại Việt Nam, tập trung vào quản lý tài sản cố định (TSCĐ) và công cụ lao động (CCLD) theo chuẩn kế toán Việt Nam. Hệ thống hỗ trợ toàn bộ vòng đời tài sản từ nhập mới, khấu hao đến thanh lý.
+gAMSPro 4.0 là phần mềm quản lý tài sản do công ty GSOFT phát triển tại Việt Nam \cite{gsoft-gams}, tập trung vào quản lý tài sản cố định (TSCĐ) và công cụ lao động (CCLD) theo chuẩn kế toán Việt Nam. Hệ thống hỗ trợ toàn bộ vòng đời tài sản từ nhập mới, khấu hao đến thanh lý.
 
 Điểm nổi bật của gAMSPro là giao diện tiếng Việt thân thiện, phù hợp với người dùng trong các đơn vị sự nghiệp công lập. Phần mềm hỗ trợ in nhãn mã vạch, lập báo cáo thuyết minh TSCĐ theo mẫu quy định của Bộ Tài chính và tích hợp một phần với phần mềm kế toán MISA Mimosa.
 \subsubsection{Các tính năng chính}
 \begin{itemize}
 	\item \textbf{Quản lý TSCĐ/CCLD toàn vòng đời}: nhập mới, cấp phát, điều chuyển, khấu hao và thanh lý tài sản.
 	\item \textbf{In nhãn mã vạch}: hỗ trợ in nhãn dán lên tài sản để quét kiểm kê nhanh.
-	\item \textbf{Báo cáo thuyết minh TSCĐ:} xuất báo cáo theo đúng mẫu Thông tư 107/2017/TT-BTC
+	\item \textbf{Báo cáo thuyết minh TSCĐ:} xuất báo cáo theo đúng mẫu Thông tư 107/2017/TT-BTC\cite{tt-107-2017}
 	\item \textbf{Kiểm kê tài sản định kỳ:} lập biên bản kiểm kê, ghi nhận chênh lệch thừa/thiếu.
 	\item \textbf{Phân quyền người dùng:} phân quyền theo vai trò (kế toán, thủ kho, quản trị).
 \end{itemize}
@@ -65,7 +65,7 @@ gAMSPro là lựa chọn phù hợp cho các đơn vị chỉ cần quản lý T
 \subsection{MISA QLTS}
 
 \subsubsection{Giới thiệu}
-MISA QLTS là module quản lý tài sản thuộc bộ sản phẩm MISA, tích hợp chặt chẽ với phần mềm kế toán MISA Mimosa.NET đang được sử dụng rộng rãi tại hầu hết các đơn vị sự nghiệp công lập Việt Nam. Với lợi thế là một phần của hệ sinh thái MISA, phần mềm cho phép đồng bộ trực tiếp dữ liệu tài sản với sổ kế toán tài chính mà không cần nhập liệu hai lần.
+MISA QLTS là module quản lý tài sản thuộc bộ sản phẩm MISA\cite{misa-qlts}, tích hợp chặt chẽ với phần mềm kế toán MISA Mimosa.NET đang được sử dụng rộng rãi tại hầu hết các đơn vị sự nghiệp công lập Việt Nam. Với lợi thế là một phần của hệ sinh thái MISA, phần mềm cho phép đồng bộ trực tiếp dữ liệu tài sản với sổ kế toán tài chính mà không cần nhập liệu hai lần.
 MISA QLTS được Bộ Tài chính công nhận và khuyến nghị sử dụng tại các đơn vị công lập. Đây là phần mềm được triển khai phổ biến nhất trong nhóm các công cụ quản lý tài sản tại các trường đại học công lập Việt Nam tính đến năm 2024-2025.
 \subsubsection{Các tính năng chính}
 
@@ -118,7 +118,7 @@ ISA QLTS là lựa chọn tối ưu cho đơn vị đã dùng MISA kế toán v�
 \subsection{SINNOVA-EAM}
 
 \subsubsection{Giới thiệu}
-SINNOVA-EAM (Enterprise Asset Management) là hệ thống quản lý tài sản doanh nghiệp xây dựng theo mô hình EAM quốc tế, hướng đến các tổ chức có nhu cầu quản lý tài sản kỹ thuật phức tạp như nhà máy sản xuất, bệnh viện và cơ sở hạ tầng quy mô lớn. Hệ thống được phân phối tại Việt Nam bởi một số công ty tư vấn phần mềm trong nước.
+SINNOVA-EAM (Enterprise Asset Management) là hệ thống quản lý tài sản doanh nghiệp \cite{sinnova-eam} xây dựng theo mô hình EAM quốc tế, hướng đến các tổ chức có nhu cầu quản lý tài sản kỹ thuật phức tạp như nhà máy sản xuất, bệnh viện và cơ sở hạ tầng quy mô lớn. Hệ thống được phân phối tại Việt Nam bởi một số công ty tư vấn phần mềm trong nước.
 
 SINNOVA-EAM nổi bật với module bảo trì phòng ngừa (Preventive Maintenance), cho phép lên lịch bảo trì định kỳ dựa trên thời gian hoặc số giờ vận hành, giúp giảm thiểu hỏng hóc đột xuất. Hệ thống cũng hỗ trợ quản lý kho phụ tùng linh kiện phục vụ bảo trì.
 
@@ -179,7 +179,7 @@ SINNOVA-EAM phù hợp với doanh nghiệp sản xuất có nhu cầu bảo tr�
 \subsection{SAP S/4HANA}
 
 \subsubsection{Giới thiệu}
-SAP S/4HANA là hệ thống ERP thế hệ mới của SAP (Đức), cung cấp các module MM, AA và PM phục vụ quản lý tài sản và mua sắm.
+SAP S/4HANA là hệ thống ERP thế hệ mới của SAP (Đức)\cite{sap-s4hana}, cung cấp các module MM, AA và PM phục vụ quản lý tài sản và mua sắm.
 
 Về mặt kỹ thuật, SAP có thể đáp ứng toàn bộ yêu cầu, nhưng chi phí triển khai rất cao và vượt ngoài khả năng của trường đại học công lập.
 

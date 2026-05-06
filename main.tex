@@ -42,9 +42,9 @@
 \usetikzlibrary{patterns, calc, angles}
 
 % ===== BIBLIOGRAPHY =====
-\usepackage[backend=biber, style=alphabetic, sorting=ynt]{biblatex}
-\usepackage{csquotes}
-\addbibresource{ref.bib}
+%\usepackage[backend=biber, style=alphabetic, sorting=ynt]{biblatex}
+%\usepackage{csquotes}
+%\addbibresource{ref.bib}
 
 
 % ===== ĐỊNH DẠNG CHAPTER =====
@@ -81,7 +81,7 @@
 \renewcommand{\cftsecpagefont}{\bfseries}
 
 % ===== TÀI LIỆU THAM KHẢO =====
-\AtBeginDocument{\renewcommand*\refname{Tài liệu tham khảo}}
+\AtBeginDocument{\renewcommand*\bibname{Tài liệu tham khảo}}
 
 % ===== HEADER & FOOTER =====
 \setlength{\headheight}{40pt}
@@ -263,8 +263,8 @@
 	
 	% ===== TÀI LIỆU THAM KHẢO =====
 	\cleardoublepage
-	%\input{Components/main/references}
-	\printbibliography[heading=bibintoc]
+	\input{Components/main/references}
+	%\printbibliography[heading=bibintoc]
 
 	
 \end{document}
