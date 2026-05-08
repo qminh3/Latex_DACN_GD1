@@ -1,6 +1,6 @@
 \chapter{Cơ sở lý thuyết và công nghệ nền tảng}
 Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
-Chương này tập trung trình bày cơ sở lý thuyết và các công nghệ nền tảng được lựa chọn để xây dựng hệ thống UNIASSET – Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
+Chương này trình bày cơ sở lý thuyết và các công nghệ nền tảng được lựa chọn để xây dựng hệ thống UNIASSET – Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
 \section{Cơ sở lý thuyết}
 \subsubsection{Quản lý tài sản công và quy trình đấu thầu}
 
@@ -25,11 +25,12 @@ và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên
 Do đó, việc xây dựng hệ thống quản lý tích hợp cần đảm bảo vừa kiểm soát đầy đủ vòng đời tài sản, 
 vừa tự động hóa quy trình mua sắm và đấu thầu theo đúng hành lang pháp lý hiện hành.
 \subsection{ Mô hình kiến trúc (MVC)}
-Hệ thống được thiết kế theo mô hình kiến trúc MVC (Model--View--Controller). Đây là mô hình phổ biến trong phát triển web do giúp \textbf{tách biệt trách nhiệm}, tăng \textbf{khả năng bảo trì} và \textbf{mở rộng}. Trong bối cảnh hệ thống trạm sạc, MVC hỗ trợ tổ chức rõ ràng giữa lớp giao diện (hiển thị bản đồ, danh sách trạm), lớp xử lý nghiệp vụ (lọc trạm, phân quyền, đặt chỗ), và lớp dữ liệu (trạm, cổng sạc, phiên sạc).
+
+Hệ thống UNIASSET được thiết kế theo mô hình kiến trúc MVC  (Model--View--Controller) một trong những mô hình phổ biến và hiệu quả nhất trong phát triển ứng dụng web. MVC giúp tách biệt rõ ràng trách nhiệm giữa các thành phần, từ đó tăng tính bảo trì, mở rộng và khả năng làm việc nhóm.
 
 \begin{itemize}
-	\item \textbf{Model}: quản lý dữ liệu và nghiệp vụ liên quan đến dữ liệu (ví dụ: trạm sạc, cổng sạc, người dùng, phiên sạc), đồng thời chịu trách nhiệm tương tác với cơ sở dữ liệu.
-	\item \textbf{View}: hiển thị giao diện cho người dùng (bản đồ, trang chi tiết trạm, dashboard quản trị) và nhận thao tác từ người dùng.
+	\item \textbf{Model}: Đại diện cho tầng dữ liệu và logic nghiệp vụ. Chứa các quy tắc kinh doanh, tương tác với cơ sở dữ liệu (PostgreSQL qua Sequelize) và đảm bảo tính toàn vẹn dữ liệu.
+	\item \textbf{View}: Tầng giao diện người dùng, được xây dựng bằng ReactJS + Ant Design. Hiển thị dữ liệu và nhận tương tác từ người dùng.
 	\item \textbf{Controller}: tiếp nhận yêu cầu (HTTP request/API call), kiểm tra hợp lệ, điều phối xử lý nghiệp vụ, gọi Model và trả kết quả để View hiển thị.
 \end{itemize}
 \begin{figure}[h!]
@@ -47,11 +48,7 @@ Hệ thống được thiết kế theo mô hình kiến trúc MVC (Model--View-
 \end{enumerate}
 
 \noindent \textbf{Lý do chọn MVC:}
-\begin{itemize}
-	\item \textbf{Dễ bảo trì:} thay đổi giao diện bản đồ hoặc dashboard không ảnh hưởng trực tiếp đến logic nghiệp vụ và dữ liệu.
-	\item \textbf{Dễ mở rộng:} có thể thêm chức năng (đặt chỗ, phản hồi, báo cáo) bằng cách mở rộng controller/service mà ít tác động phần còn lại.
-	\item \textbf{Phù hợp client--server:} frontend và backend tách rời, giao tiếp qua API.
-\end{itemize}
+Phù hợp với kiến trúc client-server, dễ dàng tách biệt frontend và backend, hỗ trợ phát triển song song và bảo trì lâu dài.
 
 \noindent \textbf{Hạn chế:}
 \begin{itemize}
@@ -60,19 +57,19 @@ Hệ thống được thiết kế theo mô hình kiến trúc MVC (Model--View-
 \end{itemize}
 
 \subsection{RESTful API}
-REST (Representational State Transfer) là phong cách kiến trúc dùng để thiết kế API, trong đó tài nguyên (resource) được định danh qua URI và thao tác thông qua các phương thức HTTP chuẩn. RESTful API phù hợp với hệ thống vì cho phép frontend (Next.js) và backend (Spring Boot) giao tiếp rõ ràng, dễ mở rộng sang ứng dụng mobile hoặc đối tác tích hợp trong tương lai.
+REST (Representational State Transfer) là phong cách kiến trúc dùng để thiết kế API, trong đó tài nguyên (resource) được định danh qua URI và thao tác thông qua các phương thức HTTP chuẩn. RESTful API phù hợp với hệ thống vì cho phép frontend (ReactJS) và backend (NodeJs) giao tiếp rõ ràng, dễ mở rộng sang ứng dụng mobile hoặc đối tác tích hợp trong tương lai.
 
 \subsubsection{Các đặc trưng cốt lõi của REST}
 \begin{itemize}
 	\item \textbf{Stateless:} mỗi request chứa đầy đủ thông tin cần thiết; server không phụ thuộc trạng thái phiên của request trước đó.
-	\item \textbf{Resource-oriented:} thiết kế theo tài nguyên (ví dụ: \texttt{/stations}, \texttt{/connectors}, \texttt{/sessions}).
+	\item \textbf{Resource-oriented:} Sử dụng URI để biểu diễn tài nguyên (\texttt{/api/purchase-requests}, \texttt{/api/assets…}).
 	\item \textbf{Chuẩn hóa HTTP:} sử dụng phương thức HTTP và mã trạng thái (status code) để biểu đạt kết quả.
 	\end{itemize}
 \subsubsection{Phương thức HTTP và mục đích sử dụng}
 		\begin{itemize}
-			\item \textbf{GET:} truy vấn tài nguyên (danh sách trạm, chi tiết trạm).
-			\item \textbf{POST:} tạo mới tài nguyên (đăng ký, tạo trạm, tạo đánh giá).
-			\item \textbf{PUT/PATCH:} cập nhật tài nguyên (cập nhật thông tin trạm, cập nhật trạng thái cổng).
+			\item \textbf{GET:} truy vấn tài nguyên.
+			\item \textbf{POST:} tạo mới tài nguyên .
+			\item \textbf{PUT/PATCH:} cập nhật tài nguyên .
 			\item \textbf{DELETE:} xóa hoặc vô hiệu hóa tài nguyên.
 		\end{itemize}
 Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một số status code để nhận biết:
@@ -100,15 +97,25 @@ Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một s�
 \textbf{Cơ chế triển khai trong hệ thống:} 
 Module RBAC được xây dựng nội bộ trong thư mục \texttt{config/lib/permissions}, dưới dạng một bảng ánh xạ giữa (route path, HTTP method) và danh sách các Role được phép truy cập. Cách tiếp cận này cho phép kiểm soát truy cập ở mức endpoint một cách linh hoạt và dễ mở rộng.
 
-\textbf{Luồng kiểm tra truy cập:} 
-Middleware RBAC thực hiện kiểm tra theo ba bước tuần tự: (1) xác thực JWT hợp lệ và chưa hết hạn; (2) kiểm tra Role của người dùng có nằm trong danh sách được phép của endpoint hay không; (3) trong trường hợp cần kiểm soát theo phạm vi dữ liệu (ví dụ: chỉ được duyệt yêu cầu của đơn vị mình), tầng Service sẽ thực hiện kiểm tra bổ sung. Cơ chế này đảm bảo nguyên tắc \textbf{least privilege} và tăng cường tính bảo mật của hệ thống.
+\textbf{Luồng kiểm tra truy cập:}
+
+Middleware RBAC thực hiện kiểm tra theo ba bước tuần tự:
+\begin{enumerate}
+	\item Xác thực JWT hợp lệ và chưa hết hạn.
+	
+	\item Kiểm tra Role của người dùng có nằm trong danh sách được phép truy cập endpoint hay không.
+	
+	\item Trong trường hợp cần kiểm soát theo phạm vi dữ liệu (ví dụ: chỉ được duyệt yêu cầu của đơn vị mình), tầng Service sẽ thực hiện kiểm tra bổ sung.
+\end{enumerate}
+
+Cơ chế này đảm bảo nguyên tắc \textbf{least privilege} và tăng cường tính bảo mật của hệ thống.
 
 \subsection{Single Page Application (SPA)}
 
 \textbf{Single Page Application (SPA)} là kiến trúc ứng dụng web trong đó toàn bộ ứng dụng được tải một lần duy nhất dưới dạng HTML/CSS/JS. Các thay đổi giao diện sau đó được xử lý hoàn toàn phía client thông qua JavaScript, trong khi server chỉ cung cấp dữ liệu thông qua các API call. Cách tiếp cận này giúp giảm thiểu việc tải lại toàn bộ trang và mang lại trải nghiệm người dùng mượt mà hơn so với mô hình Multi-Page Application truyền thống.
 
 \textbf{Triển khai trong hệ thống:} 
-Frontend của hệ thống được xây dựng trên nền tảng ReactJS 18.x, kết hợp với React Router DOM v6 để quản lý điều hướng phía client. Hệ thống hỗ trợ nested routes nhằm tái sử dụng layout, lazy loading cho các module lớn để tối ưu hiệu năng, và cơ chế bảo vệ route (route protection) dựa trên RBAC. Nhờ đó, kiến trúc frontend được phân tách rõ ràng với backend, đồng thời đảm bảo khả năng mở rộng và tối ưu trải nghiệm người dùng.
+Frontend của hệ thống được xây dựng trên nền tảng ReactJS , kết hợp với React Router DOM  để quản lý điều hướng phía client. Hệ thống hỗ trợ nested routes nhằm tái sử dụng layout, lazy loading cho các module lớn để tối ưu hiệu năng, và cơ chế bảo vệ route (route protection) dựa trên RBAC. Nhờ đó, kiến trúc frontend được phân tách rõ ràng với backend, đồng thời đảm bảo khả năng mở rộng và tối ưu trải nghiệm người dùng.
 \section{Công nghệ sử dụng}
 
 \subsection{Công nghệ Frontend}
