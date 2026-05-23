@@ -24,36 +24,99 @@ và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên
 
 Do đó, việc xây dựng hệ thống quản lý tích hợp cần đảm bảo vừa kiểm soát đầy đủ vòng đời tài sản, 
 vừa tự động hóa quy trình mua sắm và đấu thầu theo đúng hành lang pháp lý hiện hành.
-\subsection{ Mô hình kiến trúc (MVC)}
 
-Hệ thống UNIASSET được thiết kế theo mô hình kiến trúc MVC  (Model--View--Controller) một trong những mô hình phổ biến và hiệu quả nhất trong phát triển ứng dụng web. MVC giúp tách biệt rõ ràng trách nhiệm giữa các thành phần, từ đó tăng tính bảo trì, mở rộng và khả năng làm việc nhóm.
+
+\subsection{Mô hình kiến trúc MVC}
+
+Hệ thống UNIASSET được xây dựng dựa trên mô hình kiến trúc MVC (Model--View--Controller) kết hợp với Service Layer và nguyên tắc tổ chức theo module nghiệp vụ. Đây là mô hình phổ biến trong phát triển các hệ thống quản trị doanh nghiệp do khả năng phân tách trách nhiệm rõ ràng giữa giao diện, xử lý nghiệp vụ và dữ liệu, giúp nâng cao khả năng bảo trì, mở rộng và kiểm thử hệ thống.
+
+Trong kiến trúc này, các thành phần chính được tổ chức như sau:
 
 \begin{itemize}
-	\item \textbf{Model}: Đại diện cho tầng dữ liệu và logic nghiệp vụ. Chứa các quy tắc kinh doanh, tương tác với cơ sở dữ liệu (PostgreSQL qua Sequelize) và đảm bảo tính toàn vẹn dữ liệu.
-	\item \textbf{View}: Tầng giao diện người dùng, được xây dựng bằng ReactJS + Ant Design. Hiển thị dữ liệu và nhận tương tác từ người dùng.
-	\item \textbf{Controller}: tiếp nhận yêu cầu (HTTP request/API call), kiểm tra hợp lệ, điều phối xử lý nghiệp vụ, gọi Model và trả kết quả để View hiển thị.
+	
+	\item \textbf{Model}: Đại diện cho cấu trúc dữ liệu của hệ thống và là cầu nối giữa ứng dụng với cơ sở dữ liệu PostgreSQL. 
+	Khác với phương pháp ORM code-first truyền thống, hệ thống áp dụng mô hình \textbf{Database-First} kết hợp cơ chế sinh mã tự động (Code Generation -- GenDB) thông qua công cụ \texttt{sequelize-auto}. 
+	
+	Công cụ này tự động quét cấu trúc cơ sở dữ liệu hiện có (Schema Introspection), đọc metadata của các bảng, cột dữ liệu, khóa chính và khóa ngoại, sau đó chuyển đổi sang các Model TypeScript tương ứng của Sequelize. Ví dụ, kiểu dữ liệu PostgreSQL \texttt{VARCHAR} được ánh xạ sang \texttt{DataType.STRING} của Sequelize và kiểu \texttt{string} trong TypeScript.
+	
+	Quy trình sinh mã gồm ba bước chính:
+	
+	\begin{enumerate}
+		\item \textbf{Schema Introspection}: Quét cấu trúc cơ sở dữ liệu PostgreSQL và thu thập thông tin về bảng, cột và quan hệ dữ liệu.
+		
+		\item \textbf{Template Mapping}: Chuyển đổi các kiểu dữ liệu PostgreSQL sang kiểu dữ liệu Sequelize và TypeScript theo các mẫu được định nghĩa sẵn.
+		
+		\item \textbf{Code Generation}: Sinh ra các file Model TypeScript tương ứng và đưa vào dự án backend.
+	\end{enumerate}
+	
+	Cách tiếp cận này giúp PostgreSQL trở thành \textit{nguồn sự thật duy nhất} (Single Source of Truth), đảm bảo cấu trúc Model luôn đồng bộ với cơ sở dữ liệu thực tế, giảm sai lệch giữa thiết kế và hiện thực hệ thống.
+	
+	\item \textbf{View}: Là tầng giao diện người dùng, được xây dựng bằng ReactJS, TypeScript và thư viện Ant Design. 
+	View chịu trách nhiệm hiển thị dữ liệu, tiếp nhận thao tác của người dùng và gửi yêu cầu đến backend thông qua RESTful API. Các màn hình như quản lý tài sản, quản lý kho vật tư, kế hoạch mua sắm, đấu thầu và dashboard báo cáo đều thuộc tầng này.
+	
+	\item \textbf{Controller}: Là tầng tiếp nhận các HTTP Request từ phía người dùng. 
+	Trong hệ thống UNIASSET, Controller được hiện thực dưới dạng các Route Handler của Express.js. 
+	Nhiệm vụ chính của Controller là tiếp nhận request, kiểm tra dữ liệu đầu vào, kích hoạt các Middleware xác thực JWT, kiểm tra quyền truy cập RBAC và chuyển yêu cầu đến tầng Service để xử lý nghiệp vụ.
+	
+	\item \textbf{Service Layer}: Là tầng xử lý nghiệp vụ trung tâm của hệ thống. 
+	Các nghiệp vụ như phê duyệt nhiều cấp, kiểm tra ngân sách khả dụng, đánh giá hồ sơ dự thầu, quản lý tồn kho, điều chuyển tài sản, ghi nhận lịch sử thao tác và gửi thông báo đều được xử lý tại tầng này. 
+	Việc tách riêng Service Layer giúp Controller luôn gọn nhẹ, tránh hiện tượng \textit{Fat Controller}, đồng thời hỗ trợ kiểm thử và tái sử dụng mã nguồn hiệu quả hơn.
+	
 \end{itemize}
+
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{Images/Blank diagram.png}
 	\caption{Mô hình MVC và luồng xử lý tổng quát}
-	\label{fig:my_image}
+	\label{fig:mvc_architecture}
 \end{figure}
-\noindent \textbf{Quy trình hoạt động của MVC} có thể mô tả theo các bước:
+
+\noindent \textbf{Quy trình xử lý yêu cầu trong kiến trúc MVC} được thực hiện theo các bước sau:
+
 \begin{enumerate}
-	\item Người dùng thao tác trên giao diện (View) và gửi yêu cầu đến hệ thống.
-	\item Controller tiếp nhận yêu cầu, kiểm tra tham số và quyền truy cập, sau đó gọi Model để truy xuất hoặc cập nhật dữ liệu.
-	\item Model xử lý nghiệp vụ và thao tác với cơ sở dữ liệu, trả kết quả về Controller.
-	\item Controller định dạng dữ liệu phản hồi và trả về View để hiển thị cho người dùng.
+	
+	\item Người dùng thao tác trên giao diện ReactJS (View) và gửi yêu cầu thông qua REST API.
+	
+	\item Controller tiếp nhận HTTP Request, thực hiện xác thực JWT, kiểm tra phân quyền RBAC và chuyển yêu cầu đến Service Layer.
+	
+	\item Service Layer xử lý nghiệp vụ, thực hiện các kiểm tra cần thiết như quyền truy cập, trạng thái workflow, ngân sách hoặc quy tắc nghiệp vụ liên quan.
+	
+	\item Model thực hiện truy xuất hoặc cập nhật dữ liệu trên PostgreSQL thông qua Sequelize.
+	
+	\item Kết quả xử lý được trả ngược lại từ Model về Service Layer, sau đó đến Controller.
+	
+	\item Controller chuẩn hóa dữ liệu phản hồi dưới định dạng JSON và gửi về giao diện người dùng để hiển thị.
+	
 \end{enumerate}
 
-\noindent \textbf{Lý do chọn MVC:}
-Phù hợp với kiến trúc client-server, dễ dàng tách biệt frontend và backend, hỗ trợ phát triển song song và bảo trì lâu dài.
+\noindent \textbf{Ưu điểm của kiến trúc MVC trong hệ thống UNIASSET:}
+
+\begin{itemize}
+	
+	\item Tách biệt rõ ràng giữa giao diện, nghiệp vụ và dữ liệu, giúp mã nguồn dễ bảo trì và mở rộng.
+	
+	\item Hỗ trợ phát triển song song giữa nhóm frontend và backend.
+	
+	\item Cho phép kiểm thử độc lập từng tầng của hệ thống.
+	
+	\item Thuận lợi trong việc bổ sung module mới mà không ảnh hưởng đến các chức năng hiện có.
+	
+	\item Mô hình Database-First kết hợp GenDB giúp đồng bộ hoàn toàn giữa cấu trúc cơ sở dữ liệu và Model của ứng dụng.
+	
+	\item Phù hợp với các hệ thống quản trị doanh nghiệp có quy trình nghiệp vụ phức tạp và yêu cầu phân quyền nhiều cấp.
+	
+\end{itemize}
 
 \noindent \textbf{Hạn chế:}
+
 \begin{itemize}
-	\item Nếu không thiết kế tốt, Controller dễ bị ``phình'' (fat controller); do đó cần tách logic sang Service layer.
-	\item Yêu cầu đội phát triển tuân thủ cấu trúc dự án và quy ước rõ ràng.
+	
+	\item Số lượng thành phần và lớp xử lý nhiều hơn so với các ứng dụng đơn giản.
+	
+	\item Quá trình sinh mã Model cần được thực hiện lại khi có thay đổi cấu trúc cơ sở dữ liệu.
+	
+	\item Đòi hỏi nhóm phát triển tuân thủ nghiêm ngặt quy ước tổ chức mã nguồn để đảm bảo tính nhất quán của hệ thống.
+	
 \end{itemize}
 
 \subsection{RESTful API}
@@ -90,25 +153,137 @@ Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một s�
 			\item \textbf{Phù hợp phân quyền:} dễ áp dụng RBAC theo endpoint và phương thức.
 			\item \textbf{Dễ mở rộng tích hợp:} các đối tác hoặc ứng dụng khác có thể truy cập API theo chuẩn chung.
 		\end{itemize}		
-\subsection{RBAC – Kiểm soát truy cập dựa trên vai trò}
+\subsection{RBAC -- Kiểm soát truy cập dựa trên vai trò}
 
-\textbf{Role-Based Access Control (RBAC)} là mô hình kiểm soát truy cập được chuẩn hóa theo NIST RBAC Model \cite{nist-rbac} (ANSI/INCITS 359-2004). Trong RBAC, quyền hạn (Permission) được gán cho Vai trò (Role) thay vì gán trực tiếp cho người dùng. Người dùng có thể được gán một hoặc nhiều Role, từ đó thừa hưởng tập quyền tương ứng.
+\textbf{Role-Based Access Control (RBAC)} là mô hình kiểm soát truy cập dựa trên vai trò được chuẩn hóa bởi Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ (NIST) và được công bố trong tiêu chuẩn ANSI/INCITS 359-2004 \cite{nist-rbac}. 
 
-\textbf{Cơ chế triển khai trong hệ thống:} 
-Module RBAC được xây dựng nội bộ trong thư mục \texttt{config/lib/permissions}, dưới dạng một bảng ánh xạ giữa (route path, HTTP method) và danh sách các Role được phép truy cập. Cách tiếp cận này cho phép kiểm soát truy cập ở mức endpoint một cách linh hoạt và dễ mở rộng.
+Khác với mô hình phân quyền truyền thống gán quyền trực tiếp cho từng người dùng, RBAC thực hiện việc gán các quyền truy cập (\textit{Permission}) cho các vai trò (\textit{Role}), sau đó người dùng (\textit{User}) được gán vào một hoặc nhiều vai trò tương ứng. Thông qua cơ chế này, người dùng sẽ kế thừa toàn bộ quyền của vai trò mà mình được cấp.
 
-\textbf{Luồng kiểm tra truy cập:}
+Mô hình RBAC bao gồm bốn thành phần chính:
 
-Middleware RBAC thực hiện kiểm tra theo ba bước tuần tự:
+\begin{itemize}
+	
+	\item \textbf{User}: Người sử dụng hệ thống.
+	
+	\item \textbf{Role}: Vai trò nghiệp vụ được gán cho người dùng.
+	
+	\item \textbf{Permission}: Các quyền thao tác trên tài nguyên hệ thống.
+	
+	\item \textbf{Session}: Phiên làm việc hiện tại của người dùng sau khi đăng nhập.
+	
+\end{itemize}
+
+Mối quan hệ giữa các thành phần được mô tả như sau:
+
+\begin{center}
+	\textit{User $\rightarrow$ Role $\rightarrow$ Permission}
+\end{center}
+
+Trong hệ thống UNIASSET, RBAC được sử dụng để kiểm soát quyền truy cập đối với các chức năng như quản lý tài sản, quản lý kho vật tư, lập kế hoạch mua sắm, đấu thầu, phê duyệt ngân sách và quản trị hệ thống.
+
+\subsubsection{Các vai trò chính trong hệ thống}
+
+Dựa trên đặc thù nghiệp vụ của trường đại học, hệ thống xây dựng các nhóm vai trò chính sau:
+
+\begin{itemize}
+	
+	\item \textbf{Administrator}: Quản trị hệ thống, quản lý người dùng, phân quyền và cấu hình hệ thống.
+	
+	\item \textbf{Ban giám hiệu}: Thực hiện các phê duyệt cấp cao và theo dõi báo cáo tổng hợp.
+	
+	\item \textbf{Lãnh đạo đơn vị}: Phê duyệt các yêu cầu thuộc phạm vi quản lý của đơn vị.
+	
+	\item \textbf{Cán bộ nghiệp vụ}: Thực hiện các nghiệp vụ chuyên môn như lập kế hoạch mua sắm, quản lý tài sản, quản lý kho hoặc đấu thầu.
+	
+	\item \textbf{Nhà cung cấp}: Tham gia các hoạt động liên quan đến đấu thầu và cung cấp hàng hóa, dịch vụ.
+	
+\end{itemize}
+
+Mỗi vai trò được gán một tập quyền riêng tương ứng với trách nhiệm nghiệp vụ được quy định trong hệ thống.
+
+\subsubsection{Cơ chế triển khai RBAC trong hệ thống}
+
+RBAC được triển khai thông qua cơ chế ánh xạ giữa các endpoint REST API và danh sách vai trò được phép truy cập.
+
+Mỗi endpoint được định nghĩa bởi:
+
+\begin{itemize}
+	
+	\item URL Path
+	
+	\item HTTP Method (GET, POST, PUT, DELETE)
+	
+	\item Danh sách Role được phép truy cập
+	
+\end{itemize}
+
+Ví dụ:
+
+\begin{center}
+	\texttt{POST /api/budget/approve}
+\end{center}
+
+chỉ cho phép các vai trò thuộc nhóm lãnh đạo hoặc người có quyền phê duyệt thực hiện thao tác.
+
+Cách tiếp cận này giúp việc bổ sung hoặc thay đổi quyền truy cập được thực hiện tập trung mà không cần chỉnh sửa logic nghiệp vụ của từng module.
+
+\subsubsection{Quy trình xác thực và phân quyền}
+
+Khi người dùng gửi yêu cầu đến hệ thống, cơ chế kiểm soát truy cập được thực hiện theo các bước:
+
 \begin{enumerate}
-	\item Xác thực JWT hợp lệ và chưa hết hạn.
 	
-	\item Kiểm tra Role của người dùng có nằm trong danh sách được phép truy cập endpoint hay không.
+	\item Người dùng đăng nhập thành công và nhận \textbf{JWT Access Token}.
 	
-	\item Trong trường hợp cần kiểm soát theo phạm vi dữ liệu (ví dụ: chỉ được duyệt yêu cầu của đơn vị mình), tầng Service sẽ thực hiện kiểm tra bổ sung.
+	\item Access Token được gửi kèm trong Header của mỗi HTTP Request.
+	
+	\item Middleware Authentication kiểm tra chữ ký số, thời hạn hiệu lực và thông tin người dùng trong JWT.
+	
+	\item Middleware RBAC kiểm tra vai trò của người dùng có thuộc danh sách được phép truy cập endpoint hay không.
+	
+	\item Nếu vượt qua bước kiểm tra RBAC, yêu cầu được chuyển đến tầng Service để xử lý nghiệp vụ.
+	
+	\item Service Layer thực hiện các kiểm tra bổ sung về phạm vi dữ liệu và quyền sở hữu nghiệp vụ nếu cần thiết.
+	
 \end{enumerate}
 
-Cơ chế này đảm bảo nguyên tắc \textbf{least privilege} và tăng cường tính bảo mật của hệ thống.
+\subsubsection{Kiểm soát truy cập theo phạm vi dữ liệu}
+
+Bên cạnh RBAC, hệ thống còn áp dụng cơ chế kiểm tra phạm vi dữ liệu (\textit{Ownership/Department Check}) nhằm tăng cường mức độ bảo mật.
+
+Ví dụ:
+
+\begin{itemize}
+	
+	\item Trưởng khoa chỉ được phê duyệt các yêu cầu phát sinh từ khoa do mình quản lý.
+	
+	\item Nhân viên kho chỉ được cập nhật dữ liệu thuộc kho được phân công.
+	
+	\item Cán bộ mua sắm chỉ được chỉnh sửa các kế hoạch do đơn vị mình tạo lập.
+	
+\end{itemize}
+
+Việc kết hợp RBAC với kiểm tra phạm vi dữ liệu giúp hạn chế truy cập trái phép ngay cả khi người dùng có cùng vai trò nhưng thuộc các đơn vị khác nhau.
+
+\subsubsection{Ưu điểm của mô hình RBAC}
+
+Việc áp dụng RBAC mang lại nhiều lợi ích cho hệ thống:
+
+\begin{itemize}
+	
+	\item Đơn giản hóa công tác quản lý quyền người dùng.
+	
+	\item Dễ dàng mở rộng khi xuất hiện vai trò mới.
+	
+	\item Đảm bảo nguyên tắc \textit{Least Privilege} (đặc quyền tối thiểu).
+	
+	\item Hạn chế nguy cơ truy cập trái phép vào dữ liệu nhạy cảm.
+	
+	\item Phù hợp với các hệ thống có quy trình phê duyệt nhiều cấp và số lượng người dùng lớn.
+	
+	\item Hỗ trợ tốt cho yêu cầu kiểm toán và truy vết lịch sử thao tác.
+	
+\end{itemize}
 
 \subsection{Single Page Application (SPA)}
 
@@ -128,11 +303,9 @@ React tập trung vào việc xây dựng giao diện người dùng (UI) cho c�
 \textbf{Các đặc điểm nổi bật của ReactJS:}
 
 \begin{itemize}[leftmargin=1.5em]
-	\item \textbf{Virtual DOM:} React không thao tác trực tiếp lên DOM thật mà duy trì một bản sao ảo (Virtual DOM). Cơ chế \textit{reconciliation} giúp cải thiện đáng kể hiệu năng (Meier, 2023)\cite{meier-vdom-2023}.
+	\item \textbf{Virtual DOM:} React không thao tác trực tiếp lên DOM thật mà duy trì một bản sao ảo (Virtual DOM). Cơ chế \textit{reconciliation} giúp cải thiện đáng kể hiệu năng.
 	
 	\item \textbf{JSX (JavaScript XML):} Cho phép viết cú pháp giống HTML trực tiếp trong JavaScript (React, 2026)\cite{react-2026}.
-	
-	\item \textbf{Quản lý trạng thái:} Từ \texttt{useState} đến Redux Toolkit (Redux, 2026)\cite{redux-2026}.
 	
 	\item \textbf{Hệ sinh thái:} React Router, React Query (TanStack, 2026)\cite{tanstack-2026}.
 \end{itemize}
@@ -362,3 +535,22 @@ Các đặc điểm chính:
 \end{itemize}
 
 Cơ chế này giúp giảm lỗi do lệch schema, tăng tốc phát triển và đảm bảo tính nhất quán toàn hệ thống.
+\subsubsection{Cơ chế kiểm soát truy cập dựa trên vai trò (RBAC) và Multi-tenancy}
+\begin{itemize}
+	\item \textbf{RBAC (Role-Based Access Control):} Hệ thống sử dụng mô hình phân quyền RBAC với 3 cấp phê duyệt (L1 – Quản lý, L2 – Trưởng bộ phận, L3 – Giám đốc phòng ban và Ban Giám hiệu). Khi tạo tài khoản, người dùng mặc định nhận role Nhân viên; chỉ Ban Giám hiệu, Giám đốc phòng ban và Trưởng bộ phận mới có quyền nâng role.
+	\item \textbf{Multi-tenant Isolation:} Áp dụng cơ chế cô lập dữ liệu giữa khối nội bộ và khối doanh nghiệp. Nhà thầu chỉ có thể truy cập và thao tác trên dữ liệu liên quan đến gói thầu và hồ sơ năng lực của chính mình (Self-data), không thể xem dữ liệu của các đơn vị khác.
+\end{itemize}
+
+\subsubsection{Công nghệ truyền thông và thông báo}
+\textbf{SMTP (Simple Mail Transfer Protocol)} được sử dụng để tự động hóa việc gửi email thông tin đăng nhập, mật khẩu khởi tạo và các thông báo phê duyệt hồ sơ đến người dùng.
+
+\textbf{Socket.IO} là thư viện hỗ trợ giao tiếp hai chiều theo thời gian thực giữa máy chủ và máy khách thông qua WebSocket (có fallback về long-polling). Trong hệ thống, Socket.IO được sử dụng để phát các sự kiện thông báo khi trạng thái phê duyệt thay đổi, giúp người dùng nhận được cập nhật tức thời mà không cần tải lại trang.
+
+
+\section*{Tiểu kết chương 2}
+
+Chương 2 đã trình bày các cơ sở lý thuyết và công nghệ được lựa chọn để xây dựng hệ thống UNIASSET. Các nội dung chính bao gồm mô hình kiến trúc MVC, RESTful API, cơ chế phân quyền RBAC và mô hình ứng dụng SPA, làm nền tảng cho việc thiết kế và phát triển hệ thống.
+
+Bên cạnh đó, chương cũng giới thiệu các công nghệ được sử dụng trong dự án như ReactJS, TypeScript, Ant Design ở phía frontend; Node.js, Express.js ở phía backend; PostgreSQL làm cơ sở dữ liệu chính cùng các công nghệ hỗ trợ như Redis, JWT. Việc lựa chọn các công nghệ này nhằm đáp ứng yêu cầu về hiệu năng, bảo mật, khả năng mở rộng và phù hợp với đặc thù của hệ thống quản lý tài sản và mua sắm trong môi trường đại học.
+
+Những cơ sở lý thuyết và công nghệ được trình bày trong chương này sẽ là nền tảng cho quá trình phân tích, thiết kế và hiện thực hệ thống ở các chương tiếp theo.

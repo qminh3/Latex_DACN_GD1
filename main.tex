@@ -48,12 +48,16 @@
 
 
 % ===== ĐỊNH DẠNG CHAPTER =====
-\titleformat{\chapter}[hang] 
-{\normalfont\huge\bfseries}
-{\thechapter.}
-{1em}
-{}
-\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\centering\Large}
+{CHƯƠNG \thechapter}
+{0pt}
+{\MakeUppercase}
+
+\titlespacing*{\chapter}
+{0pt}
+{-10pt}
+{15pt}
 
 % ===== PAGE SETUP =====
 \allowdisplaybreaks
@@ -195,7 +199,7 @@
 			\hspace{2.5cm}
 			\begin{tabular}{@{} l @{\hspace{6pt}} c @{\hspace{10pt}} p{9.5cm} @{}}
 				\fontsize{13pt}{16pt}\selectfont \textbf{HỘI ĐỒNG} & : &
-				\fontsize{13pt}{16pt}\selectfont Hội đồng  Đồ án chuyên ngành \\[8pt]
+				\fontsize{13pt}{16pt}\selectfont Hội đồng 1L Đồ án chuyên ngành \\[8pt]
 				
 				\fontsize{13pt}{16pt}\selectfont \textbf{GVHD} & : &
 				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
@@ -258,11 +262,10 @@
 	\newpage
 	\input{Components/main/co_so_ly_thuyet}
 	\input{Components/main/Phân tích tổng quan}
-	%\input{Components/main/Kiến thức cnền tảng}
-	%\input{Components/main/thiết kế hệ thống}
-	%\input{Components/main/hiện thực hệ thống.tex}
-	%\input{Components/main/Kế hoạc dự án.tex}
-	%\input{Components/main/Ketluan.tex}
+	\input{Components/main/thiết kế hệ thống}
+
+	\input{Components/main/Kế hoạc dự án}
+	\input{Components/main/Ketluan.tex}
 	
 	% ===== TÀI LIỆU THAM KHẢO =====
 	\cleardoublepage

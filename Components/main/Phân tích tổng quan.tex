@@ -1,15 +1,128 @@
-\chapter{Phân tích tổng quan và khảo sát hệ thống liên quan}
-\section{Mục tiêu của chương}
-Chương này trình bày kết quả khảo sát các hệ thống quản lý tài sản, kho vật tư và mua sắm đang được sử dụng tại các trường đại học và đơn vị sự nghiệp công lập tại Việt Nam (cập nhật đến tháng 5/2026). Trên cơ sở khảo sát thực tế và phân tích các giải pháp hiện có, chương thực hiện đánh giá ưu điểm, hạn chế của từng hệ thống và tiến hành phân tích khoảng trống (Gap Analysis).
-Từ đó, nhóm chuyển hóa các phát hiện thành hai nhóm yêu cầu chính của hệ thống UNIASSET:
-\begin{enumerate}[label=(\roman*)]
-	\item \textbf{Yêu cầu chức năng (Functional Requirements -- FR)}: Các chức năng cụ thể mà hệ thống cần phải thực hiện, bao gồm bốn phân hệ cốt lõi: Quản lý Ngân sách, Quản lý Mua sắm \& Đấu thầu, Quản lý Kho \& Tài sản, và Quản lý Vận hành \& Bảo trì.
-	\item \textbf{Yêu cầu phi chức năng (Non-Functional Requirements -- NFR)}: Các yêu cầu về hiệu năng, bảo mật, khả năng mở rộng, tính khả dụng, tuân thủ pháp lý và trải nghiệm người dùng.
-\end{enumerate}
-Dữ liệu khảo sát được tổng hợp từ các nguồn uy tín gồm: tài liệu chính thức của các nhà cung cấp phần mềm (GSOFT, SinnovaSoft, MISA), quy trình thực tế tại một số trường đại học công lập (UEH, ĐH Ngoại ngữ - ĐHQG Hà Nội…), các văn bản pháp luật hiện hành và kinh nghiệm triển khai thực tiễn. Việc phân tích này nhằm đảm bảo hệ thống UNIASSET không chỉ giải quyết được các hạn chế của các giải pháp hiện tại mà còn phù hợp với đặc thù quản trị của trường đại học Việt Nam, đồng thời tuân thủ nghiêm ngặt Luật Quản lý tài sản công và Luật Đấu thầu.
-\section{Khảo sát các hệ thống liên quan}
+\chapter{Khảo sát hiện trạng và phân tích yêu cầu hệ thống}
 
-Để có cơ sở xây dựng hệ thống quản lý tài sản, kho vật tư và thanh toán tích hợp cho trường đại học, nhóm tiến hành khảo sát và phân tích bốn giải pháp phần mềm đang được triển khai thực tế trên thị trường Việt Nam và quốc tế. Việc khảo sát này nhằm xác định điểm mạnh, điểm yếu của từng hệ thống, từ đó rút ra bài học thiết kế cho đề tài.
+\section{Mục tiêu của chương}
+
+Chương này trình bày quá trình khảo sát, phân tích hiện trạng và xác định yêu cầu đối với hệ thống UNIASSET -- hệ thống quản lý tài sản, kho vật tư và mua sắm dành cho trường đại học. Nếu Chương 1 tập trung làm rõ bối cảnh nghiên cứu, lý do lựa chọn đề tài, mục tiêu và phạm vi thực hiện, thì chương này đóng vai trò cầu nối giữa bài toán thực tiễn và các yêu cầu cụ thể của hệ thống phần mềm cần xây dựng.
+
+Nội dung của chương được tổ chức thành bốn nhóm chính. Thứ nhất, chương khảo sát và phân tích một số hệ thống, phần mềm và giải pháp liên quan đang được sử dụng trong lĩnh vực quản lý tài sản, quản lý kho vật tư và mua sắm tại các tổ chức giáo dục, cơ quan hành chính và doanh nghiệp. Thứ hai, chương đánh giá những ưu điểm, hạn chế và khoảng trống còn tồn tại của các giải pháp hiện có nhằm xác định những vấn đề cần được cải thiện. Thứ ba, chương phân tích các đối tượng sử dụng, quy trình nghiệp vụ tổng quát và phạm vi chức năng của hệ thống UNIASSET. Cuối cùng, chương xác định và đặc tả các yêu cầu chức năng (Functional Requirements -- FR) và yêu cầu phi chức năng (Non-Functional Requirements -- NFR) làm cơ sở cho quá trình thiết kế và phát triển hệ thống.
+
+Mục tiêu của chương không chỉ dừng lại ở việc khảo sát các giải pháp hiện có mà còn nhằm trả lời các câu hỏi nghiên cứu quan trọng sau:
+
+\begin{itemize}
+	\item Những khó khăn và hạn chế phổ biến trong công tác quản lý tài sản, kho vật tư và mua sắm tại các trường đại học hiện nay là gì?
+	
+	\item Các hệ thống và giải pháp hiện có đã đáp ứng tốt những yêu cầu nghiệp vụ nào và còn tồn tại những hạn chế nào?
+	
+	\item Hệ thống \textbf{UNIASSET} cần tập trung giải quyết những bài toán nghiệp vụ cốt lõi nào để phù hợp với phạm vi và mục tiêu của đề tài?
+	
+	\item Các nhóm người dùng chính của hệ thống là ai và họ tương tác với hệ thống như thế nào?
+	
+	\item Hệ thống cần đáp ứng những yêu cầu chức năng và phi chức năng nào để đảm bảo hiệu quả vận hành, tính bảo mật và khả năng mở rộng?
+\end{itemize}
+
+Thông qua quá trình khảo sát và phân tích, chương này cung cấp cơ sở để xây dựng mô hình nghiệp vụ, xác định phạm vi chức năng và hoàn thiện đặc tả yêu cầu của hệ thống. Kết quả đạt được sẽ là nền tảng cho Chương 4 trong việc xây dựng các mô hình phân tích và thiết kế hệ thống như Use Case Diagram, Activity Diagram, Sequence Diagram, Class Diagram và mô hình cơ sở dữ liệu.
+\section{Khảo sát hiện trạng quản lý tài sản và mua sắm trong trường đại học}
+
+
+\subsection{Đặc điểm nghiệp vụ trong môi trường trường đại học}
+
+Công tác quản lý tài sản, kho vật tư và mua sắm trong môi trường trường đại học có nhiều đặc thù khác biệt so với doanh nghiệp thương mại hoặc tổ chức sản xuất kinh doanh thông thường. Mục tiêu chính của nhà trường không phải tối đa hóa lợi nhuận mà là đảm bảo hiệu quả hoạt động đào tạo, nghiên cứu khoa học và quản trị hành chính. Do đó, tài sản và nguồn lực được quản lý theo các quy định của Nhà nước về tài sản công, ngân sách công và hoạt động mua sắm công.
+
+Tài sản trong trường đại học rất đa dạng, bao gồm tài sản cố định hữu hình, thiết bị giảng dạy, thiết bị phòng thí nghiệm, hạ tầng công nghệ thông tin, công cụ lao động, vật tư tiêu hao và các hạng mục cơ sở vật chất phục vụ vận hành. Mỗi loại tài sản có đặc điểm sử dụng, thời gian khấu hao và phương thức quản lý khác nhau.
+
+Một số nhóm tài sản phổ biến trong trường đại học bao gồm:
+
+\begin{itemize}
+	\item Thiết bị giảng dạy: máy chiếu, bảng tương tác, hệ thống âm thanh, máy tính phòng học.
+	
+	\item Thiết bị nghiên cứu và phòng thí nghiệm: máy đo lường, dụng cụ thí nghiệm, thiết bị chuyên ngành.
+	
+	\item Hạ tầng công nghệ thông tin: máy chủ, máy tính, thiết bị mạng, hệ thống lưu trữ dữ liệu.
+	
+	\item Công cụ lao động và trang thiết bị văn phòng: bàn ghế, tủ hồ sơ, máy in và các thiết bị hành chính.
+	
+	\item Vật tư tiêu hao: giấy in, mực in, hóa chất, linh kiện thay thế và vật tư phục vụ bảo trì.
+\end{itemize}
+
+Các tài sản và vật tư được phân bổ cho nhiều đơn vị sử dụng khác nhau như khoa, phòng ban, trung tâm và đơn vị trực thuộc. Vì vậy, công tác quản lý không chỉ dừng lại ở việc lưu trữ thông tin tài sản mà còn phải theo dõi toàn bộ vòng đời của tài sản, từ mua sắm, tiếp nhận, cấp phát, sử dụng, bảo trì, điều chuyển cho đến thanh lý.
+
+Bên cạnh đó, hoạt động mua sắm trong trường đại học thường chịu sự kiểm soát của ngân sách và các quy định pháp luật liên quan đến mua sắm công. Một yêu cầu mua sắm có thể trải qua nhiều bước xử lý như đề xuất nhu cầu, phê duyệt chuyên môn, kiểm tra ngân sách, lựa chọn nhà cung cấp, tiếp nhận hàng hóa và ghi nhận tài sản hoặc nhập kho. Quy trình này có sự tham gia của nhiều bộ phận khác nhau như đơn vị đề xuất, lãnh đạo phê duyệt, phòng tài chính, phòng quản trị thiết bị và bộ phận kho.
+
+Do phạm vi quản lý rộng và số lượng đối tượng tham gia lớn, việc ứng dụng hệ thống thông tin để quản lý tập trung và tự động hóa quy trình trở thành yêu cầu cần thiết nhằm nâng cao hiệu quả quản trị trong nhà trường.
+
+\subsection{Các vấn đề thường gặp trong mô hình quản lý truyền thống}
+
+Mặc dù nhiều đơn vị đã áp dụng công nghệ thông tin vào quản lý, nhưng phần lớn quy trình nghiệp vụ vẫn được xử lý rời rạc thông qua biểu mẫu giấy, bảng tính Excel hoặc các phần mềm độc lập. Qua khảo sát thực tế và phân tích nghiệp vụ, có thể nhận thấy một số hạn chế phổ biến như sau.
+
+\subsubsection{Dữ liệu phân tán và thiếu đồng bộ}
+
+Thông tin tài sản, vật tư, ngân sách và mua sắm thường được lưu trữ tại nhiều phòng ban khác nhau. Mỗi đơn vị sử dụng một phương thức quản lý riêng dẫn đến tình trạng dữ liệu không đồng nhất và khó đối chiếu.
+
+Ví dụ, phòng tài chính quản lý nguyên giá tài sản, phòng vật tư quản lý tình trạng kho, trong khi các khoa quản lý danh sách thiết bị đang sử dụng. Khi có phát sinh điều chuyển hoặc thay đổi thông tin, các nguồn dữ liệu này có thể không được cập nhật đồng thời, dẫn đến sai lệch trong quá trình kiểm kê và báo cáo.
+
+\subsubsection{Quy trình mua sắm và phê duyệt còn thủ công}
+
+Nhiều đơn vị vẫn sử dụng biểu mẫu giấy hoặc bảng tính điện tử để thực hiện quy trình đề xuất và phê duyệt mua sắm. Hồ sơ phải luân chuyển qua nhiều bộ phận trước khi được xử lý, gây mất thời gian và khó theo dõi trạng thái.
+
+Người đề xuất thường không biết yêu cầu đang ở bước xử lý nào, ai là người chịu trách nhiệm tiếp theo hoặc nguyên nhân khiến hồ sơ bị chậm trễ. Điều này làm giảm tính minh bạch và hiệu quả của quy trình nghiệp vụ.
+
+\subsubsection{Khó kiểm soát tồn kho vật tư}
+
+Đối với các loại vật tư tiêu hao có tần suất nhập xuất cao, việc quản lý thủ công dễ dẫn đến chênh lệch giữa số liệu thực tế và số liệu ghi nhận. Khi dữ liệu không được cập nhật ngay sau mỗi giao dịch, thông tin tồn kho có thể không phản ánh đúng trạng thái hiện tại.
+
+Hệ quả là đơn vị sử dụng có thể gặp tình trạng thiếu vật tư đột xuất hoặc phát sinh mua sắm không cần thiết do dữ liệu tồn kho không chính xác.
+
+\subsubsection{Thiếu khả năng truy vết và kiểm soát thay đổi}
+
+Trong mô hình quản lý truyền thống, việc lưu trữ lịch sử thao tác thường không được thực hiện đầy đủ. Khi xảy ra sai lệch dữ liệu hoặc tranh chấp trách nhiệm, rất khó xác định ai là người thực hiện thay đổi, thay đổi vào thời điểm nào và nội dung thay đổi ra sao.
+
+Đối với môi trường giáo dục công lập, nơi tài sản và ngân sách đều thuộc phạm vi quản lý của Nhà nước, khả năng truy vết và kiểm toán là yêu cầu quan trọng nhằm đảm bảo tính minh bạch và trách nhiệm giải trình.
+
+\subsubsection{Khó theo dõi vòng đời tài sản và công tác bảo trì}
+
+Nhiều đơn vị chỉ quản lý thông tin tài sản tại thời điểm mua sắm mà chưa theo dõi đầy đủ các hoạt động phát sinh trong quá trình sử dụng như bảo trì, sửa chữa, điều chuyển hoặc thanh lý.
+
+Việc thiếu thông tin lịch sử khiến công tác đánh giá hiệu quả sử dụng tài sản gặp nhiều khó khăn và ảnh hưởng đến việc lập kế hoạch đầu tư hoặc thay thế thiết bị trong tương lai.
+
+\subsubsection{Công tác báo cáo và thống kê tốn nhiều thời gian}
+
+Do dữ liệu nằm rải rác ở nhiều nguồn khác nhau, việc tổng hợp báo cáo thường phải thực hiện thủ công. Các báo cáo về tài sản, tồn kho, ngân sách hoặc tình hình mua sắm cần nhiều thời gian đối chiếu và kiểm tra trước khi sử dụng.
+
+Điều này làm giảm khả năng cung cấp thông tin kịp thời cho nhà quản lý, đồng thời ảnh hưởng đến chất lượng của các quyết định điều hành và phân bổ nguồn lực.
+\subsection{Nhu cầu ứng dụng công nghệ thông tin}
+
+Từ những hạn chế của mô hình quản lý truyền thống, có thể thấy nhu cầu xây dựng một hệ thống quản lý tập trung là cần thiết đối với các cơ sở giáo dục đại học. Hệ thống cần hỗ trợ số hóa toàn bộ quy trình nghiệp vụ, kết nối dữ liệu giữa các đơn vị, tự động hóa các bước xử lý và cung cấp khả năng giám sát theo thời gian thực.
+
+Việc ứng dụng công nghệ thông tin không chỉ giúp giảm khối lượng công việc thủ công mà còn nâng cao tính chính xác của dữ liệu, tăng tính minh bạch trong quy trình quản lý và hỗ trợ nhà trường trong công tác ra quyết định dựa trên dữ liệu.
+
+Ngoài ra, hệ thống cần đáp ứng khả năng mở rộng để phù hợp với nhu cầu phát triển lâu dài của nhà trường, đồng thời đảm bảo tuân thủ các quy định của Nhà nước về quản lý tài sản công và hoạt động mua sắm.
+
+\section{Khảo sát các hệ thống liên quan}
+\subsection{Mục tiêu khảo sát}
+
+Để có cơ sở xây dựng hệ thống UNIASSET phù hợp với nhu cầu quản lý thực tế trong môi trường trường đại học, nhóm tiến hành khảo sát và phân tích một số giải pháp phần mềm đang được sử dụng trong lĩnh vực quản lý tài sản, kho vật tư, mua sắm và quản lý nguồn lực doanh nghiệp. Các hệ thống được lựa chọn bao gồm những phần mềm quản lý tài sản chuyên dụng, giải pháp Enterprise Asset Management (EAM) và các hệ thống Enterprise Resource Planning (ERP) có liên quan đến nghiệp vụ quản lý tài sản công và quản trị nguồn lực.
+
+Mục tiêu của quá trình khảo sát là đánh giá mức độ đáp ứng của các hệ thống hiện có đối với những yêu cầu nghiệp vụ đặc thù của trường đại học, đồng thời xác định các ưu điểm có thể kế thừa và những hạn chế cần khắc phục trong hệ thống đề xuất.
+
+Quá trình khảo sát được thực hiện dựa trên các tiêu chí chính sau:
+
+\begin{itemize}
+	\item Khả năng quản lý tài sản trong toàn bộ vòng đời từ tiếp nhận, sử dụng, điều chuyển, bảo trì đến thanh lý;
+	
+	\item Khả năng quản lý kho vật tư và kiểm soát hoạt động nhập -- xuất -- tồn;
+	
+	\item Mức độ hỗ trợ quy trình mua sắm và quản lý nhà cung cấp;
+	
+	\item Khả năng xây dựng và vận hành quy trình phê duyệt nhiều cấp (workflow);
+	
+	\item Mức độ phù hợp với mô hình tổ chức và đặc thù hoạt động của trường đại học;
+	
+	\item Chi phí triển khai, vận hành và mức độ phức tạp khi áp dụng thực tế;
+	
+	\item Khả năng mở rộng, tích hợp và tùy biến theo nhu cầu phát triển trong tương lai.
+\end{itemize}
+
+Việc khảo sát không nhằm xác định một giải pháp tốt hơn tuyệt đối, mà tập trung phân tích những điểm mạnh, điểm yếu và khoảng trống chức năng của từng hệ thống. Kết quả khảo sát sẽ là cơ sở cho việc thực hiện phân tích khoảng trống (Gap Analysis), từ đó xác định các yêu cầu chức năng và phi chức năng cần được hiện thực trong hệ thống UNIASSET nhằm đáp ứng tốt hơn nhu cầu quản lý tài sản, kho vật tư và mua sắm tại các trường đại học.
 
 % ================= gAMSPro =================
 \subsection{gAMSPro 4.0 (GSOFT)}
@@ -31,30 +144,48 @@ gAMSPro 4.0 là phần mềm quản lý tài sản do công ty GSOFT phát tri�
 
 \begin{table}[H]
 	\centering
-	\caption{SWOT Analysis of gAMSPro 4.0}
-	\begin{tabularx}{\textwidth}{|X|X|}
-		\hline
-		\textbf{Strengths} & \textbf{Weaknesses} \\ \hline
-		Giao diện tiếng Việt dễ sử dụng.\newline
-		Tuân thủ chuẩn kế toán VAS.\newline
-		Đã triển khai thực tế tại nhiều đơn vị.\newline
-		Chi phí triển khai hợp lý.
-		&
-		Không có kiểm soát ngân sách realtime.\newline
-		Không hỗ trợ quy trình đấu thầu.\newline
-		Thiếu module quản lý kho vật tư.\newline
-		Workflow phê duyệt cứng nhắc.
-		\\ \hline
+	\caption{Phân tích SWOT của gAMSPro 4.0}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Strengths (Điểm mạnh)} &
+		\textbf{Weaknesses (Điểm yếu)} \\
+		\midrule
 		
-		\textbf{Opportunities} & \textbf{Threats} \\ \hline
-		Nhu cầu số hóa tài sản công tăng cao.\newline
-		Bắt buộc tuân thủ Luật QLTS 2017.\newline
-		Có thể mở rộng sang mua sắm và kho.
+		\begin{itemize}[leftmargin=*]
+			\item Giao diện tiếng Việt thân thiện, dễ sử dụng.
+			\item Tuân thủ các chuẩn kế toán Việt Nam (VAS).
+			\item Đã được triển khai thực tế tại nhiều đơn vị sự nghiệp công lập.
+			\item Chi phí triển khai và vận hành tương đối hợp lý.
+		\end{itemize}
 		&
-		Cạnh tranh từ MISA và ERP.\newline
-		Xu hướng chuyển sang hệ thống tích hợp.\newline
-		Khó cạnh tranh nếu không nâng cấp.
-		\\ \hline
+		\begin{itemize}[leftmargin=*]
+			\item Không hỗ trợ kiểm soát ngân sách theo thời gian thực.
+			\item Chưa hỗ trợ quy trình đấu thầu và mua sắm công.
+			\item Thiếu phân hệ quản lý kho vật tư tiêu hao.
+			\item Luồng phê duyệt còn cứng nhắc, khó tùy chỉnh theo tổ chức.
+		\end{itemize}
+		\\
+		
+		\midrule
+		
+		\textbf{Opportunities (Cơ hội)} &
+		\textbf{Threats (Thách thức)} \\
+		\midrule
+		
+		\begin{itemize}[leftmargin=*]
+			\item Nhu cầu chuyển đổi số trong quản lý tài sản công ngày càng tăng.
+			\item Yêu cầu tuân thủ Luật Quản lý, sử dụng tài sản công năm 2017.
+			\item Có tiềm năng mở rộng sang các phân hệ mua sắm và quản lý kho.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Cạnh tranh từ các giải pháp quản lý tài sản như MISA QLTS.
+			\item Xu hướng chuyển sang các hệ thống ERP tích hợp nhiều phân hệ.
+			\item Khả năng mất lợi thế cạnh tranh nếu không tiếp tục nâng cấp sản phẩm.
+		\end{itemize}
+		\\
+		
+		\bottomrule
 	\end{tabularx}
 \end{table}
 
@@ -85,30 +216,48 @@ MISA QLTS được Bộ Tài chính công nhận và khuyến nghị sử dụng
 
 \begin{table}[H]
 	\centering
-	\caption{SWOT Analysis of MISA QLTS}
-	\begin{tabularx}{\textwidth}{|X|X|}
-		\hline
-		\textbf{Strengths} & \textbf{Weaknesses} \\ \hline
-		Tích hợp sâu với hệ sinh thái MISA.\newline
-		Được Bộ Tài chính công nhận.\newline
-		Hạch toán kế toán tự động.\newline
-		Giao diện quen thuộc với người dùng.
-		&
-		Không có kiểm soát ngân sách realtime.\newline
-		Đấu thầu chỉ dừng ở lưu hợp đồng.\newline
-		Workflow đơn giản, khó tùy chỉnh.\newline
-		Không có ứng dụng mobile kiểm kê.
-		\\ \hline
+	\caption{Phân tích SWOT của MISA QLTS}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Strengths (Điểm mạnh)} &
+		\textbf{Weaknesses (Điểm yếu)} \\
+		\midrule
 		
-		\textbf{Opportunities} & \textbf{Threats} \\ \hline
-		Xu hướng số hóa mạnh tại đơn vị công.\newline
-		Có thể mở rộng module mua sắm.\newline
-		Nhu cầu kiểm soát ngân sách tăng.
+		\begin{itemize}[leftmargin=*]
+			\item Tích hợp sâu với hệ sinh thái MISA.
+			\item Được Bộ Tài chính công nhận và sử dụng rộng rãi.
+			\item Hỗ trợ hạch toán kế toán tự động.
+			\item Giao diện quen thuộc, dễ tiếp cận với người dùng Việt Nam.
+		\end{itemize}
 		&
-		Phụ thuộc hệ sinh thái MISA.\newline
-		Cạnh tranh từ ERP quốc tế.\newline
-		Khó mở rộng đấu thầu đầy đủ.
-		\\ \hline
+		\begin{itemize}[leftmargin=*]
+			\item Không hỗ trợ kiểm soát ngân sách theo thời gian thực.
+			\item Chức năng đấu thầu chỉ dừng ở mức lưu trữ hợp đồng.
+			\item Workflow phê duyệt đơn giản, khó tùy biến theo tổ chức.
+			\item Chưa có ứng dụng di động phục vụ kiểm kê tài sản.
+		\end{itemize}
+		\\
+		
+		\midrule
+		
+		\textbf{Opportunities (Cơ hội)} &
+		\textbf{Threats (Thách thức)} \\
+		\midrule
+		
+		\begin{itemize}[leftmargin=*]
+			\item Xu hướng chuyển đổi số mạnh trong khu vực công.
+			\item Có khả năng mở rộng thêm các phân hệ mua sắm và quản lý tài sản.
+			\item Nhu cầu kiểm soát ngân sách ngày càng tăng tại các đơn vị công lập.
+		\end{itemize}
+		&
+		\begin{itemize}[leftmargin=*]
+			\item Phụ thuộc nhiều vào hệ sinh thái MISA.
+			\item Cạnh tranh từ các hệ thống ERP trong và ngoài nước.
+			\item Khó mở rộng thành giải pháp đấu thầu hoàn chỉnh.
+		\end{itemize}
+		\\
+		
+		\bottomrule
 	\end{tabularx}
 \end{table}
 \subsubsection{Nhận xét}
@@ -235,182 +384,387 @@ Về mặt kỹ thuật, SAP có thể đáp ứng toàn bộ yêu cầu, nhưng
 \subsubsection{Nhận xét}
 SAP S/4HANA là giải pháp kỹ thuật hoàn hảo nhưng hoàn toàn không phù hợp về mặt chi phí và khả năng vận hành tự chủ với các trường đại học công lập Việt Nam. Đây là lý do rõ ràng nhất cho thấy thị trường đang cần một giải pháp tích hợp tầm trung: đủ chức năng, phù hợp pháp lý Việt Nam, chi phí hợp lý và có thể vận hành nội bộ.
 
-\subsection{Tổng kết}
+\section{So sánh các hệ thống liên quan}
 
-\subsubsection{Điểm tương đồng}
-Qua khảo sát bốn hệ thống tiêu biểu, có thể nhận thấy các điểm chung sau:
-\begin{itemize}
-	\item Tất cả đều hỗ trợ quản lý tài sản cố định ở mức độ cơ bản đến nâng cao.
-	\item Đều có cơ chế phân quyền người dùng theo vai trò.
-	\item Đều hỗ trợ xuất báo cáo tài sản phục vụ kiểm toán.
-	\item Đều ghi nhận lịch sử thay đổi thông tin tài sản ở mức độ nhất định.
-\end{itemize}
-
-\subsubsection{Điểm khác biệt}
+Bảng sau tổng hợp mức độ đáp ứng của các hệ thống đã khảo sát theo các tiêu chí chính liên quan đến đề tài.
 
 \begin{table}[H]
 	\centering
-	\caption{So sánh chi tiết các hệ thống}
-	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+	\caption{So sánh tổng hợp các hệ thống liên quan}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\raggedright\arraybackslash}p{3.3cm}|}
 		\hline
-		\textbf{Tiêu chí so sánh} & \textbf{gAMSPro} & \textbf{MISA} & \textbf{SINNOVA} & \textbf{SAP} & \textbf{Đề tài} \\
+		\textbf{Tiêu chí} & \textbf{gAMSPro} & \textbf{MISA QLTS} & \textbf{SINNOVA-EAM} & \textbf{SAP S/4HANA} & \textbf{Định hướng UNIASSET} \\
 		\hline
-		Quản lý TSCĐ/CCLD toàn vòng đời & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+		Quản lý tài sản & Tốt & Tốt & Rất tốt & Rất tốt & Tập trung, phù hợp trường đại học \\
 		\hline
-		Quản lý kho vật tư tiêu hao & \texttimes & \texttimes & Phụ tùng & \checkmark & \checkmark \\
+		Quản lý kho vật tư & Trung bình & Trung bình & Trung bình & Rất tốt & Đủ cho nhập -- xuất -- tồn nội bộ \\
 		\hline
-		Kiểm soát ngân sách realtime & \texttimes & \texttimes & \texttimes & \checkmark & \checkmark \\
+		Quản lý mua sắm & Hạn chế & Hạn chế & Trung bình & Rất tốt & Tập trung vào yêu cầu mua sắm và phê duyệt \\
 		\hline
-		Quy trình đấu thầu (Luật VN 2023) & \texttimes & Một phần & \texttimes & Tùy chỉnh & \checkmark \\
+		Workflow phê duyệt & Trung bình & Trung bình & Khá & Rất tốt & Đơn giản, dễ hiểu, phù hợp đồ án \\
 		\hline
-		Workflow phê duyệt đa cấp linh hoạt & \texttimes & Cứng nhắc & \texttimes & \checkmark & \checkmark \\
+		Báo cáo thống kê & Khá & Tốt & Tốt & Rất tốt & Báo cáo phục vụ quản trị nội bộ \\
 		\hline
-		Quản lý bảo trì cơ sở vật chất & \texttimes & \texttimes & Mạnh & \checkmark & Cơ bản \\
+		Chi phí triển khai & Trung bình & Trung bình & Khá cao & Cao & Tối ưu cho quy mô trường đại học \\
 		\hline
-		Tạm ứng -- Thanh quyết toán & \texttimes & Qua MISA KT & \texttimes & \checkmark & \checkmark \\
+		Mức độ phức tạp & Trung bình & Trung bình & Cao & Rất cao & Vừa phải, dễ sử dụng \\
 		\hline
-		Ứng dụng di động kiểm kê & \texttimes & \texttimes & \texttimes & \texttimes & \checkmark \\
-		\hline
-		Audit trail đầy đủ & Một phần & \checkmark & Một phần & \checkmark & \checkmark \\
-		\hline
-		Tuân thủ Luật QLTS công 2017 & \checkmark & \checkmark & Một phần & Tùy chỉnh & \checkmark \\
-		\hline
-		Bản địa hóa tiếng Việt & \checkmark & \checkmark & Một phần & \texttimes & \checkmark \\
-		\hline
-		Chi phí triển khai & TB & Thấp--TB & Cao & Rất cao & Thấp--TB \\
-		\hline
-		Khả năng mở rộng API & Hạn chế & Hạn chế & TB & Cao & Cao \\
+		Phù hợp phạm vi đồ án & Khá & Khá & Trung bình & Thấp & Cao \\
 		\hline
 	\end{tabularx}
 \end{table}
 
-\subsubsection{Đề xuất tính năng cho hệ thống}
-Từ phân tích trên, nhóm xác định các tính năng cần xây dựng để lấp đầy khoảng trống thị trường:
-\begin{itemize}
-	\item \textbf{Kiểm soát ngân sách theo thời gian thực:} tự động trừ ngân sách khi phê duyệt, cảnh báo vượt hạn mức, xử lý race condition bằng Pessimistic Locking.
-	\item \textbf{Quy trình đấu thầu tích hợp:} hỗ trợ toàn bộ vòng đời đấu thầu theo Luật Đấu thầu 2023, từ lập hồ sơ mời thầu đến ký hợp đồng và theo dõi thực hiện.
-	\item \textbf{Workflow phê duyệt đa cấp linh hoạt:} cấu hình được theo đặc thù tổ chức, hỗ trợ ủy quyền và thay thế người duyệt.
-	\item \textbf{Ứng dụng di động kiểm kê:} quét mã QR/barcode tại hiện trường, đồng bộ realtime về server (có thể thực hiện sau).
-	\item \textbf{Quản lý kho vật tư tiêu hao tích hợp:} nhập-xuất-tồn, cảnh báo thiếu hụt, kết nối với quy trình mua sắm.
-	\item \textbf{Tạm ứng và thanh quyết toán:} quản lý phiếu tạm ứng, kiểm soát định mức chi tiêu theo tháng/năm.
-	\item \textbf{Audit trail toàn diện:} ghi lại mọi thao tác phục vụ kiểm toán nhà nước theo yêu cầu pháp lý.
+Từ bảng so sánh có thể thấy rằng các hệ thống hiện có đều có những thế mạnh riêng. Tuy nhiên, mỗi hệ thống thường tập trung vào một nhóm nghiệp vụ hoặc có mức độ phức tạp cao hơn nhu cầu của đề tài. Do đó, hệ thống UNIASSET được định hướng là một giải pháp có phạm vi vừa đủ, tập trung vào các nghiệp vụ cốt lõi và phù hợp với môi trường trường đại học.
+
+\section{Phân tích khoảng trống và định hướng đề xuất}
+
+\subsection{Khoảng trống từ các hệ thống hiện có}
+
+Qua quá trình khảo sát, có thể xác định một số khoảng trống chính của các giải pháp hiện có khi áp dụng vào bài toán quản lý tài sản, kho vật tư và mua sắm trong trường đại học.
+
+\subsubsection{Thiếu sự kết nối giữa mua sắm, kho và tài sản}
+
+Nhiều hệ thống tập trung mạnh vào quản lý tài sản sau khi tài sản đã được ghi nhận, nhưng chưa thể hiện đầy đủ chuỗi nghiệp vụ từ lúc phát sinh nhu cầu mua sắm, phê duyệt, tiếp nhận hàng hóa, nhập kho và hình thành tài sản.
+
+Trong thực tế, đây là một chuỗi nghiệp vụ quan trọng. Nếu không kết nối các bước này, dữ liệu dễ bị tách rời giữa nhiều bộ phận. Ví dụ, bộ phận mua sắm hoàn tất việc đặt hàng nhưng bộ phận kho chưa cập nhật hàng nhận, hoặc tài sản đã được cấp phát nhưng danh mục tài sản chưa được ghi nhận kịp thời.
+
+\subsubsection{Workflow phê duyệt chưa phù hợp với mô hình quản lý nội bộ của trường đại học}
+
+Mỗi trường đại học có cơ cấu tổ chức và quy trình phê duyệt khác nhau. Một số yêu cầu cần trưởng đơn vị duyệt, một số yêu cầu cần thêm bộ phận tài chính hoặc quản trị thiết bị tham gia. Các phần mềm đóng gói sẵn đôi khi khó tùy chỉnh linh hoạt theo quy trình riêng này.
+
+Do đó, UNIASSET cần hỗ trợ một quy trình phê duyệt đủ rõ ràng nhưng không quá phức tạp, phù hợp với phạm vi đồ án và dễ giải thích trong báo cáo.
+
+\subsubsection{Chi phí và độ phức tạp triển khai cao}
+
+Các hệ thống ERP hoặc EAM chuyên nghiệp có nhiều chức năng mạnh nhưng thường yêu cầu chi phí triển khai, đào tạo và vận hành lớn. Đối với một số trường đại học hoặc đơn vị trực thuộc, một hệ thống quá phức tạp có thể gây khó khăn trong quá trình sử dụng.
+
+Vì vậy, UNIASSET được định hướng theo cách tiếp cận vừa đủ: không phát triển thành một ERP hoàn chỉnh, mà tập trung vào các chức năng cần thiết nhất trong quản lý tài sản, kho vật tư và mua sắm.
+
+\subsubsection{Thiếu sự đơn giản trong trải nghiệm người dùng}
+
+Đối tượng sử dụng hệ thống không chỉ là nhân viên kỹ thuật mà còn bao gồm cán bộ, giảng viên, nhân viên hành chính và quản lý đơn vị. Do đó, hệ thống cần có giao diện dễ dùng, quy trình rõ ràng và giảm số bước thao tác không cần thiết.
+
+\subsection{Định hướng đề xuất cho hệ thống UNIASSET}
+
+Từ các khoảng trống đã phân tích, UNIASSET được định hướng xây dựng theo các nguyên tắc sau:
+
+\begin{itemize}[leftmargin=*]
+	\item Tập trung vào bốn nghiệp vụ chính: tài sản, kho vật tư, mua sắm và phê duyệt.
+	\item Thiết kế quy trình đơn giản, dễ hiểu, phù hợp với môi trường trường đại học.
+	\item Dữ liệu được quản lý tập trung để hạn chế sai lệch và trùng lặp.
+	\item Hỗ trợ phân quyền theo vai trò người dùng.
+	\item Cung cấp báo cáo thống kê cơ bản phục vụ quản trị.
+	\item Có kiến trúc web dễ mở rộng và dễ bảo trì.
 \end{itemize}
+
+Định hướng này giúp hệ thống vừa có tính thực tiễn, vừa phù hợp với phạm vi của một đồ án chuyên ngành.
+
 
 
 \section{Phân tích và đề xuất hệ thống cần hiện thực}
 
 \subsection{Đối tượng người dùng chính}
-Dựa trên kết quả khảo sát thực tế và phân tích các hệ thống liên quan ở mục trên, hệ thống quản lý tài sản, kho vật tư và thanh toán tích hợp được đề xuất phục vụ bảy nhóm người dùng với vai trò và quyền hạn khác nhau, được kiểm soát thông qua cơ chế RBAC (Role-Based Access Control):
-\begin{itemize}
-	\item \textbf{Nhân viên / Cán bộ:} người dùng cuối trực tiếp tạo yêu cầu mua sắm, báo cáo hỏng hóc, đề nghị tạm ứng và thực hiện kiểm kê tài sản tại hiện trường qua ứng dụng di động.
-	\item \textbf{Trưởng đơn vị (Khoa / Phòng ban):} phê duyệt yêu cầu mua sắm và tạm ứng nội bộ, xác nhận cấp phát và thu hồi tài sản trong đơn vị mình.
-	\item \textbf{Phòng Tài chính / Kế toán:} kiểm soát hạn mức ngân sách, xử lý tạm ứng và thanh quyết toán, tính và cập nhật khấu hao tài sản cố định.
-	\item \textbf{Ban Giám hiệu:} phê duyệt các gói mua sắm và đấu thầu có giá trị lớn, phê duyệt kế hoạch mua sắm năm, xem báo cáo tổng hợp toàn trường.
-	\item \textbf{Thủ kho / Phòng Vật tư:} thực hiện nhập -- xuất -- hoàn nhập kho, theo dõi tồn kho và xử lý cảnh báo thiếu hụt, tiếp nhận và bàn giao tài sản.
-	\item \textbf{Phòng Quản trị / CSVC:} tiếp nhận phiếu báo hỏng, lập lịch bảo trì sửa chữa, quản lý hồ sơ bất động sản và công trình xây dựng.
-	\item \textbf{Quản trị viên hệ thống:} quản lý tài khoản, cấu hình phân quyền RBAC, cấu hình luồng phê duyệt động, quản lý danh mục hệ thống.
+\subsubsection{Nguyên tắc thiết kế mô hình phân quyền}
+
+Hệ thống UNIASSET áp dụng mô hình kiểm soát truy cập dựa trên vai trò (RBAC -- Role-Based Access Control) với hai nguyên tắc cốt lõi:
+
+\begin{enumerate}[leftmargin=*]
+	\item \textbf{Phân role theo phòng ban:} Mỗi phòng ban có bốn cấp bậc cố định -- Giám đốc phòng ban, Trưởng bộ phận, Quản lý và Nhân viên. Role không tồn tại độc lập mà luôn gắn với một phòng ban cụ thể.
+	\item \textbf{Tài khoản mặc định là Nhân viên:} Khi Quản trị viên tạo tài khoản mới, người dùng mặc định nhận role \textit{Nhân viên} và được gán vào một phòng ban. Chỉ Ban Giám hiệu, Giám đốc phòng ban và Trưởng bộ phận mới có quyền nâng role cho người khác trong phạm vi quản lý của mình.
+\end{enumerate}
+
+\subsubsection{Hai khối người dùng}
+
+Hệ thống phân tách hai khối người dùng độc lập với giao diện đăng nhập riêng biệt:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Khối Nội bộ} (tab \textit{``Nội bộ''}): Bao gồm toàn bộ cán bộ, giảng viên và nhân viên cơ hữu của trường. Đây là khối người dùng chính, thực hiện toàn bộ nghiệp vụ quản lý tài sản, ngân sách, mua sắm, kho vật tư và bảo trì.
+	\item \textbf{Khối Doanh nghiệp liên kết} (tab \textit{``Doanh nghiệp''}): Bao gồm các công ty, nhà thầu được nhà trường mời tham gia đấu thầu. Tài khoản doanh nghiệp được khởi tạo bởi Quản trị viên hệ thống; Giám đốc công ty liên kết có thể tạo thêm tài khoản cho nhân viên trong phạm vi công ty của mình. Hệ thống không hỗ trợ tự đăng ký.
 \end{itemize}
 
-\subsection{Yêu cầu chức năng (Functional Requirements)}
 
-\subsubsection{Người dùng là Nhân viên / Cán bộ}
-\textbf{Tính năng cơ bản:}
+\begin{table}[H]
+	\centering
+	\caption{Danh sách  actor của hệ thống UNIASSET}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|c|p{3.5cm}|c|p{1.8cm}|X|}
+		\hline
+		\textbf{STT} & \textbf{Tên vai trò} & \textbf{Khối} & \textbf{Cấp phê duyệt} & \textbf{Trách nhiệm chính} \\
+		\hline
+		1 & Ban Giám hiệu / CEO \newline (\texttt{board\_of\_directors}) & Nội bộ & Cao nhất & Phê duyệt kế hoạch năm, khoản chi lớn. Có quyền gán role cho toàn hệ thống. \\
+		\hline
+		2 & Giám đốc phòng ban \newline (\texttt{division\_director}) & Nội bộ & L3 & Phê duyệt yêu cầu cấp phòng. Có quyền gán role trong phòng ban mình. \\
+		\hline
+		3 & Trưởng bộ phận \newline (\texttt{department\_head}) & Nội bộ & L2 & Phê duyệt yêu cầu trong bộ phận. Có quyền gán role nhân viên. \\
+		\hline
+		4 & Quản lý \newline (\texttt{manager}) & Nội bộ & L1 & Điều phối nhóm công việc, theo dõi tiến độ. Không có quyền gán role. \\
+		\hline
+		5 & Nhân viên / Cán bộ \newline (\texttt{employee}) & Nội bộ & -- & \textbf{Mặc định khi tạo tài khoản.} Tạo PR, báo hỏng, đề nghị tạm ứng, kiểm kê tài sản. \\
+		\hline
+		6 & Quản trị viên HT \newline (\texttt{admin}) & Hệ thống & -- & Khởi tạo tài khoản, cấu hình hệ thống, quản lý danh mục, audit log. \\
+		\hline
+		7 & Giám đốc công ty LK \newline (\texttt{partner\_director}) & DN liên kết & Duyệt nội bộ & Nộp HSDT, theo dõi hợp đồng, quản lý nhân viên công ty. \\
+		\hline
+		8 & Nhân viên công ty LK \newline (\texttt{partner\_employee}) & DN liên kết & -- & Soạn thảo HSDT, cập nhật thông tin và năng lực công ty. \\
+		\hline
+	\end{tabularx}
+\end{table}
+\subsection{Chuỗi phê duyệt (Approval Chain)}
+
+Trong các hệ thống quản trị doanh nghiệp và tổ chức công lập, các giao dịch liên quan đến ngân sách, mua sắm tài sản và sử dụng nguồn lực cần được kiểm soát thông qua cơ chế phê duyệt nhiều cấp (\textit{Multi-Level Approval Workflow}). Mục tiêu của cơ chế này là đảm bảo tính minh bạch, trách nhiệm giải trình và hạn chế các rủi ro phát sinh trong quá trình ra quyết định.
+
+Hệ thống UNIASSET áp dụng mô hình chuỗi phê duyệt nhiều cấp nhằm kiểm soát các yêu cầu mua sắm, kế hoạch ngân sách, đề xuất cấp phát tài sản và các nghiệp vụ có liên quan đến việc sử dụng nguồn lực của nhà trường. Mỗi yêu cầu được khởi tạo sẽ trải qua một hoặc nhiều bước phê duyệt tùy thuộc vào loại nghiệp vụ, phạm vi quản lý và quy định nội bộ của đơn vị.
+
+Chuỗi phê duyệt tổng quát trong hệ thống được mô hình hóa như sau:
+
+\begin{center}
+	\textbf{Người đề xuất}
+	$\longrightarrow$
+	\textbf{Quản lý trực tiếp (L1)}
+	$\longrightarrow$
+	\textbf{Trưởng đơn vị (L2)}
+	$\longrightarrow$
+	\textbf{Ban Giám hiệu hoặc cấp có thẩm quyền (L3)}
+\end{center}
+
+Trong đó:
+
 \begin{itemize}
-	\item \textbf{Đăng ký và đăng nhập:} Xác thực bằng tài khoản do Quản trị viên cấp, hỗ trợ đổi mật khẩu và lấy lại qua email.
-	\item \textbf{Tạo yêu cầu mua sắm (PR):} Chọn hàng hóa từ danh mục, nhập số lượng và lý do, hệ thống tự kiểm tra sơ bộ ngân sách trước khi gửi.
-	\item \textbf{Theo dõi trạng thái yêu cầu:} Xem tiến trình phê duyệt từng bước (chờ duyệt -- đã duyệt -- từ chối).
+	
+	\item \textbf{Người đề xuất} là cán bộ hoặc nhân viên có nhu cầu tạo yêu cầu mua sắm, đề xuất ngân sách hoặc yêu cầu sử dụng tài sản.
+	
+	\item \textbf{Quản lý trực tiếp (L1)} chịu trách nhiệm kiểm tra tính cần thiết, mục đích sử dụng và mức độ phù hợp của yêu cầu đối với hoạt động chuyên môn của đơn vị.
+	
+	\item \textbf{Trưởng đơn vị (L2)} thực hiện đánh giá khả năng đáp ứng ngân sách, sự phù hợp với kế hoạch hoạt động của đơn vị và mức độ ưu tiên của yêu cầu.
+	
+	\item \textbf{Ban Giám hiệu hoặc cấp có thẩm quyền (L3)} là cấp phê duyệt cuối cùng đối với các yêu cầu thuộc phạm vi quản lý cấp trường hoặc các giao dịch có ảnh hưởng lớn đến nguồn lực và kế hoạch tài chính của nhà trường.
+	
+\end{itemize}
+
+
+\begin{table}[H]
+	\centering
+	\caption{Các cấp phê duyệt trong hệ thống}
+	\label{tab:approval_chain}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|c|p{4cm}|p{4cm}|X|}
+		\hline
+		\textbf{Cấp} & \textbf{Vai trò} & \textbf{Điều kiện áp dụng} & \textbf{Trách nhiệm} \\
+		\hline
+		
+		L1 &
+		Quản lý trực tiếp &
+		Áp dụng cho tất cả các yêu cầu được tạo trong đơn vị &
+		Kiểm tra tính hợp lệ và sự cần thiết của yêu cầu trước khi chuyển sang cấp tiếp theo. \\
+		
+		\hline
+		
+		L2 &
+		Trưởng đơn vị &
+		Các yêu cầu thuộc phạm vi quản lý của đơn vị &
+		Đánh giá mức độ ưu tiên, khả năng đáp ứng ngân sách và sự phù hợp với kế hoạch hoạt động của đơn vị. \\
+		
+		\hline
+		
+		L3 &
+		Ban Giám hiệu hoặc cấp có thẩm quyền &
+		Các yêu cầu cần phê duyệt ở cấp trường hoặc theo quy định nội bộ &
+		Thực hiện phê duyệt cuối cùng và đưa ra quyết định triển khai. \\
+		
+		\hline
+		
+	\end{tabularx}
+\end{table}
+
+Trong quá trình xử lý, hệ thống duy trì trạng thái của từng yêu cầu nhằm hỗ trợ theo dõi tiến độ và truy vết lịch sử phê duyệt. Các trạng thái chính bao gồm:
+
+\begin{itemize}
+	
+	\item \textbf{Draft}: Yêu cầu đang được soạn thảo.
+	
+	\item \textbf{Pending Approval}: Đang chờ phê duyệt ở một cấp cụ thể.
+	
+	\item \textbf{Approved}: Đã được phê duyệt.
+	
+	\item \textbf{Rejected}: Bị từ chối và yêu cầu bổ sung hoặc chỉnh sửa.
+	
+	\item \textbf{Cancelled}: Bị hủy bởi người tạo hoặc quản trị viên có thẩm quyền.
+	
+\end{itemize}
+
+Bên cạnh cơ chế phân quyền RBAC, hệ thống còn áp dụng kiểm soát phạm vi dữ liệu (\textit{Ownership/Department Check}) nhằm đảm bảo rằng người dùng chỉ được phê duyệt các yêu cầu thuộc phạm vi quản lý của mình. Ví dụ, trưởng khoa chỉ được xem xét các yêu cầu phát sinh từ khoa do mình phụ trách, trong khi Ban Giám hiệu có quyền truy cập và phê duyệt các yêu cầu ở phạm vi toàn trường.
+
+Việc áp dụng mô hình chuỗi phê duyệt nhiều cấp giúp nâng cao tính minh bạch trong quản lý tài sản và ngân sách, đồng thời đảm bảo mọi quyết định đều được xem xét bởi cấp có thẩm quyền phù hợp trước khi được thực hiện.
+
+\subsection{Quy trình cấp tài khoản nhà thầu}
+
+Nhà thầu không thể tự đăng ký tài khoản. Toàn bộ quy trình được kiểm soát nội bộ qua năm bước:
+
+\begin{enumerate}[leftmargin=*]
+	\item \textbf{Tiếp nhận thông tin nhà thầu:} Ban tổ chức đấu thầu thu thập thông tin năng lực nhà thầu qua trang giới thiệu (Landing Page) hoặc phương thức offline, bao gồm tên công ty, mã số thuế, người đại diện, địa chỉ, lĩnh vực hoạt động và email liên hệ.
+	\item \textbf{Quản trị viên hệ thống khởi tạo tài khoản:} Sau khi xác minh, \texttt{admin} tạo tài khoản và gán role \texttt{partner\_director} cho người đại diện công ty. Hệ thống tự động sinh mật khẩu khởi tạo và thiết lập trạng thái bắt buộc đổi mật khẩu lần đầu đăng nhập.
+	\item \textbf{Hệ thống gửi email thông báo tự động:} Module SMTP gửi đường dẫn đăng nhập, tên đăng nhập, mật khẩu tạm thời và thời hạn hiệu lực đến địa chỉ email đã đăng ký.
+	\item \textbf{Nhà thầu đăng nhập và đổi mật khẩu:} Nhà thầu truy cập tab ``Doanh nghiệp'', đăng nhập và bắt buộc đổi mật khẩu ngay. Sau khi kích hoạt, \texttt{partner\_director} có thể tạo thêm tài khoản \texttt{partner\_employee} cho nhân viên trong công ty.
+	\item \textbf{Nhà thầu tham gia đấu thầu:} Doanh nghiệp có thể xem hồ sơ mời thầu, tải tài liệu kỹ thuật, soạn thảo và nộp hồ sơ dự thầu, theo dõi trạng thái xét thầu. Hệ thống tự động từ chối hồ sơ nộp sau hạn.
+\end{enumerate}
+
+
+\section{Yêu cầu chức năng (Functional Requirements)}
+Yêu cầu chức năng được đặc tả theo từng nhóm người dùng, phản ánh trực tiếp mô hình phân role theo phòng ban của hệ thống UNIASSET. Mỗi role được trình bày gồm hai nhóm: \textbf{tính năng cơ bản} (bắt buộc, ưu tiên cao) và \textbf{tính năng nâng cao}.
+% ─────────────────────────────────────────────────────────
+\subsection{Nhân viên}
+% ─────────────────────────────────────────────────────────
+
+Đây là role mặc định khi Quản trị viên tạo tài khoản mới. Nhân viên là người khởi tạo phần lớn các yêu cầu trong hệ thống và là đối tượng người dùng có số lượng đông nhất.
+
+\textbf{Tính năng cơ bản:}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Đăng nhập và đổi mật khẩu:} Xác thực bằng tài khoản do Quản trị viên cấp; hỗ trợ đổi mật khẩu và lấy lại mật khẩu qua email.
+	\item \textbf{Tạo yêu cầu mua sắm (PR):} Chọn hàng hóa từ danh mục, nhập số lượng và lý do đề xuất. Hệ thống kiểm tra sơ bộ ngân sách trước khi cho phép gửi duyệt.
+	\item \textbf{Theo dõi trạng thái yêu cầu:} Xem tiến trình phê duyệt từng bước theo chuỗi L1 $\to$ L2 $\to$ L3 (chờ duyệt -- đã duyệt -- từ chối).
 	\item \textbf{Lập phiếu đề nghị tạm ứng / thanh toán:} Khai báo mục đích, số tiền, đính kèm chứng từ.
-	\item \textbf{Báo cáo hỏng hóc:} Tạo phiếu báo hỏng thiết bị, đính kèm ảnh mô tả sự cố.
-	\item \textbf{Kiểm kê tài sản trên app di động:} Quét mã QR/barcode của tài sản, xác nhận trạng thái thực tế (sẽ thực hiện sau).
+	\item \textbf{Báo cáo hỏng hóc:} Tạo phiếu báo hỏng thiết bị, đính kèm ảnh mô tả sự cố để chuyển Phòng Quản trị / CSVC xử lý.
+	\item \textbf{Tạo yêu cầu xuất kho:} Khai báo mặt hàng, số lượng cần lấy từ kho vật tư của phòng ban.
 \end{itemize}
 
 \textbf{Tính năng nâng cao:}
-\begin{itemize}
-	\item \textbf{Nhận thông báo realtime:} Thông báo khi yêu cầu được phê duyệt/từ chối, khi tài sản được cấp phát.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Nhận thông báo realtime:} Nhận thông báo khi yêu cầu được phê duyệt hoặc từ chối, khi tài sản được cấp phát cho bản thân.
 	\item \textbf{Xem lịch sử giao dịch cá nhân:} Tra cứu toàn bộ yêu cầu mua sắm, tạm ứng đã tạo trong quá khứ.
+	\item \textbf{Kiểm kê tài sản:} Quét mã QR/barcode của tài sản để xác nhận trạng thái thực tế \textit{(tính năng dự kiến mở rộng trong giai đoạn tiếp theo)}.
 \end{itemize}
 
-\subsubsection{Người dùng là Trưởng đơn vị}
+% ─────────────────────────────────────────────────────────
+\subsection{Quản lý  — cấp L1}
+% ─────────────────────────────────────────────────────────
+
+Quản lý là cấp phê duyệt đầu tiên trong chuỗi, điều phối công việc nhóm và là người xét duyệt sơ cấp. Role này \textbf{không có quyền gán role} cho người khác.
+
 \textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Phê duyệt yêu cầu mua sắm:} Xem chi tiết PR, phê duyệt hoặc từ chối kèm ghi chú lý do.
-	\item \textbf{Phê duyệt đề nghị tạm ứng nội bộ:} Kiểm tra tính hợp lệ trước khi chuyển lên Phòng Tài chính.
-	\item \textbf{Xác nhận cấp phát và thu hồi tài sản:} Ký nhận trên hệ thống khi nhận hoặc trả tài sản.
-	\item \textbf{Phê duyệt kết quả kiểm kê:} Xem biên bản kiểm kê và xác nhận chênh lệch.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Phê duyệt sơ cấp (L1):} Xem và xét duyệt yêu cầu mua sắm (PR) từ nhân viên trong nhóm phụ trách; phê duyệt hoặc từ chối kèm ghi chú lý do.
+	\item \textbf{Phê duyệt yêu cầu xuất kho (L1):} Xem và duyệt yêu cầu lấy vật tư từ kho của nhân viên trong nhóm.
+	\item \textbf{Theo dõi yêu cầu của nhóm:} Xem danh sách toàn bộ PR và yêu cầu xuất kho theo trạng thái, theo dõi tiến độ xử lý.
 \end{itemize}
 
 \textbf{Tính năng nâng cao:}
-\begin{itemize}
-	\item \textbf{Xem dashboard ngân sách đơn vị:} Theo dõi số dư, tỷ lệ đã chi và dự báo chi tiêu cuối năm.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Xem ngân sách nhóm:} Theo dõi số dư, tỷ lệ đã chi và dự báo chi tiêu cuối năm của nhóm.
+\end{itemize}
+
+% ─────────────────────────────────────────────────────────
+\subsection{Trưởng bộ phận  — cấp L2}
+% ─────────────────────────────────────────────────────────
+
+Trưởng bộ phận là cấp phê duyệt thứ hai, phụ trách một bộ phận con trong phòng ban. Role này \textbf{có quyền gán role Nhân viên hoặc Quản lý} cho người dùng trong bộ phận của mình.
+
+\textbf{Tính năng cơ bản:}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Phê duyệt yêu cầu mua sắm (L2):} Xem chi tiết PR đã qua Quản lý (L1), phê duyệt hoặc từ chối kèm ghi chú lý do.
+	\item \textbf{Phê duyệt đề nghị tạm ứng nội bộ:} Kiểm tra tính hợp lệ của phiếu tạm ứng trước khi chuyển lên Phòng Tài chính.
+	\item \textbf{Phê duyệt yêu cầu xuất kho (L2):} Duyệt yêu cầu lấy vật tư sau khi đã qua Quản lý (L1).
+	\item \textbf{Gán role trong bộ phận:} Nâng role người dùng từ Nhân viên lên Quản lý trong phạm vi bộ phận của mình.
+	\item \textbf{Xác nhận cấp phát tài sản:} Xác nhận việc cấp phát tài sản cho nhân viên trong bộ phận.
+\end{itemize}
+
+\textbf{Tính năng nâng cao:}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Xem dashboard ngân sách bộ phận:} Theo dõi số dư, tỷ lệ đã chi và dự báo chi tiêu cuối năm.
 	\item \textbf{Đề xuất điều chuyển ngân sách:} Tạo phiếu đề xuất điều chuyển khi ngân sách danh mục này thừa, danh mục khác thiếu.
 \end{itemize}
 
-\subsubsection{Người dùng là Phòng Tài chính / Kế toán}
+% ─────────────────────────────────────────────────────────
+\subsection{Giám đốc phòng ban  — cấp L3}
+% ─────────────────────────────────────────────────────────
+
+Giám đốc phòng ban là cấp phê duyệt cao nhất trong phạm vi một phòng ban. Role này \textbf{có quyền gán role} cho bất kỳ người dùng nào trong phòng ban của mình, bao gồm cả việc bổ nhiệm Trưởng bộ phận.
+
 \textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Phân bổ và kiểm soát ngân sách:} Thiết lập hạn mức năm cho từng đơn vị và danh mục, hệ thống tự động trừ lùi khi phê duyệt.
-	\item \textbf{Xử lý tạm ứng và thanh quyết toán:} Kiểm tra định mức, xác nhận giải ngân, đối chiếu hoàn ứng.
-	\item \textbf{Ghi nhận hạch toán kế toán:} Xác nhận các nghiệp vụ nhập kho, xuất kho, khấu hao để đồng bộ sang phần mềm kế toán.
-	\item \textbf{Tính và cập nhật khấu hao:} Chạy batch tính khấu hao định kỳ (tháng/quý/năm) cho toàn bộ TSCĐ.
-	\item \textbf{Điều chuyển ngân sách:} Thực hiện điều chuyển sau khi được BGH phê duyệt.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Phê duyệt yêu cầu mua sắm cấp phòng (L3):} Xem và phê duyệt các yêu cầu đã qua Trưởng bộ phận; phê duyệt hoặc từ chối kèm ghi chú.
+	\item \textbf{Phê duyệt yêu cầu xuất kho (L3):} Duyệt yêu cầu xuất kho sau khi đã qua đủ hai cấp dưới.
+	\item \textbf{Gán role trong phòng ban:} Nâng role người dùng lên Quản lý, Trưởng bộ phận trong phạm vi phòng ban của mình.
+	\item \textbf{Xem dashboard ngân sách phòng:} Theo dõi toàn bộ chi tiêu, số dư và tình trạng phân bổ ngân sách của phòng.
+	\item \textbf{Đề xuất điều chuyển ngân sách:} Trình phiếu đề xuất điều chuyển ngân sách lên Ban Giám hiệu phê duyệt.
 \end{itemize}
 
 \textbf{Tính năng nâng cao:}
-\begin{itemize}
-	\item \textbf{Báo cáo tài chính tổng hợp:} Báo cáo thực chi theo tháng/quý, so sánh kế hoạch và thực tế.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Xem báo cáo tổng hợp phòng ban:} Báo cáo chi tiêu, tình hình tài sản và vật tư trong kỳ của toàn phòng.
 \end{itemize}
 
-\subsubsection{Người dùng là Ban Giám hiệu}
+% ─────────────────────────────────────────────────────────
+\subsection{Ban Giám hiệu }
+% ─────────────────────────────────────────────────────────
+
+Ban Giám hiệu là cấp phê duyệt cao nhất toàn trường, có thể can thiệp vào bất kỳ luồng nghiệp vụ nào. Role này \textbf{có quyền gán role cho toàn hệ thống}, không giới hạn phòng ban.
+
 \textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Phê duyệt kế hoạch mua sắm năm:} Duyệt tổng kế hoạch mua sắm của toàn trường sau khi Phòng TC trình.
-	\item \textbf{Phê duyệt gói đấu thầu giá trị lớn:} Ký duyệt hồ sơ mời thầu, kết quả xét thầu và hợp đồng.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Phê duyệt kế hoạch mua sắm năm:} Duyệt tổng kế hoạch mua sắm của toàn trường sau khi Phòng Tài chính trình.
+	\item \textbf{Phê duyệt gói đấu thầu giá trị lớn:} Ký duyệt hồ sơ mời thầu, kết quả xét thầu và hợp đồng có giá trị $\geq 50$ triệu VNĐ.
 	\item \textbf{Phê duyệt thanh lý tài sản giá trị lớn:} Xem xét và phê duyệt đề xuất thanh lý TSCĐ hết khấu hao hoặc hỏng nặng.
+	\item \textbf{Phê duyệt điều chuyển ngân sách:} Phê duyệt các phiếu điều chuyển ngân sách giữa các phòng ban.
+	\item \textbf{Gán role toàn hệ thống:} Có quyền nâng role cho người dùng bất kỳ, kể cả bổ nhiệm Giám đốc phòng ban.
 \end{itemize}
 
 \textbf{Tính năng nâng cao:}
-\begin{itemize}
-	\item \textbf{Dashboard tổng hợp toàn trường:} Xem tổng quan ngân sách đã chi/còn lại, giá trị tài sản theo từng đơn vị, số lượng PO đang xử lý.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Dashboard tổng hợp toàn trường:} Xem tổng quan ngân sách đã chi / còn lại, giá trị tài sản theo từng đơn vị, số lượng PO đang xử lý.
 	\item \textbf{Phân tích xu hướng chi tiêu:} Biểu đồ chi tiêu theo tháng, theo danh mục, so sánh với năm trước.
 \end{itemize}
 
-\subsubsection{Người dùng là Thủ kho / Phòng Vật tư}
+
+% ─────────────────────────────────────────────────────────
+\subsection{Quản trị viên hệ thống }
+% ─────────────────────────────────────────────────────────
+
+Quản trị viên là role thuộc Khối Hệ thống, không tham gia nghiệp vụ trực tiếp mà chịu trách nhiệm vận hành kỹ thuật và quản trị toàn bộ hệ thống.
+
 \textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Nhập kho vật tư:} Khai báo nhập kho sau khi nhận hàng từ PO, đối chiếu số lượng thực tế với đơn hàng.
-	\item \textbf{Xuất kho vật tư:} Xuất kho theo phiếu yêu cầu đã được duyệt, cập nhật tồn kho ngay lập tức.
-	\item \textbf{Hoàn nhập vật tư:} Nhập lại vật tư chưa sử dụng hết từ các đơn vị trả về.
-	\item \textbf{Kiểm kê định kỳ:} Lập biên bản kiểm kê, đối chiếu tồn kho thực tế với sổ sách.
-	\item \textbf{Cảnh báo tồn kho:} Nhận thông báo khi tồn kho dưới mức tối thiểu cài đặt.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Quản lý tài khoản:} Tạo, sửa, khóa hoặc mở khóa tài khoản người dùng. Khi tạo mới, tài khoản mặc định nhận role \texttt{employee} và được gán vào một phòng ban.
+	\item \textbf{Cấu hình luồng phê duyệt động:} Thiết lập chuỗi phê duyệt cho từng loại nghiệp vụ; có thể thay đổi cấu hình mà không cần lập trình lại.
+	\item \textbf{Quản lý danh mục hệ thống:} Danh mục hàng hóa, nhà cung cấp, loại tài sản, đơn vị tính, năm tài chính.
+	\item \textbf{Khởi tạo tài khoản nhà thầu:} Tạo tài khoản \texttt{partner\_director} cho nhà thầu và kích hoạt gửi email thông tin đăng nhập tự động.
+	\item \textbf{Import dữ liệu ban đầu:} Nhập hàng loạt danh sách tài sản, hàng hóa từ file Excel.
+	\item \textbf{Xem nhật ký hệ thống (Audit Log):} Tra cứu toàn bộ lịch sử thao tác theo người dùng, thời gian và địa chỉ IP.
+\end{itemize}
+
+% ─────────────────────────────────────────────────────────
+\subsection{Giám đốc công ty liên kết }
+% ─────────────────────────────────────────────────────────
+
+Đại diện pháp lý của doanh nghiệp liên kết. Đây là role cấp cao nhất trong Khối Doanh nghiệp, có quyền duyệt nội bộ công ty và quản lý nhân sự trong phạm vi công ty của mình.
+
+\textbf{Tính năng cơ bản:}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Xem hồ sơ mời thầu (HSMT):} Truy cập và tải tài liệu HSMT mà công ty được mời tham gia.
+	\item \textbf{Nộp hồ sơ dự thầu (HSDT):} Soạn thảo, đính kèm tài liệu kỹ thuật và tài chính, xác nhận nộp trước deadline. Hệ thống tự động từ chối hồ sơ nộp sau hạn.
+	\item \textbf{Theo dõi kết quả đấu thầu:} Xem trạng thái xét thầu, nhận thông báo kết quả.
+	\item \textbf{Theo dõi hợp đồng:} Xem chi tiết hợp đồng đã ký, tiến độ thanh toán và nghiệm thu từng đợt.
+	\item \textbf{Quản lý tài khoản nhân viên công ty:} Tạo, sửa, khóa tài khoản \texttt{partner\_employee} trong phạm vi công ty của mình.
 \end{itemize}
 
 \textbf{Tính năng nâng cao:}
-\begin{itemize}
-	\item \textbf{Báo cáo nhập xuất tồn:} Xuất báo cáo theo tháng, theo danh mục vật tư, theo đơn vị nhận hàng.
-	\item \textbf{Quản lý nhà cung cấp:} Đánh giá chất lượng giao hàng, tỷ lệ hàng lỗi, thời gian giao hàng.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Cập nhật hồ sơ năng lực công ty:} Chỉnh sửa thông tin đăng ký, tải lên chứng chỉ và tài liệu năng lực mới nhất.
 \end{itemize}
 
-\subsubsection{Người dùng là Phòng Quản trị / CSVC}
+% ─────────────────────────────────────────────────────────
+\subsection{Nhân viên công ty liên kết }
+% ─────────────────────────────────────────────────────────
+
+Nhân viên của doanh nghiệp liên kết, hỗ trợ Giám đốc công ty trong việc chuẩn bị hồ sơ dự thầu. Tài khoản do \texttt{partner\_director} tạo trong phạm vi công ty của mình.
+
 \textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Tiếp nhận phiếu báo hỏng:} Xem danh sách phiếu báo hỏng, phân loại và phân công xử lý.
-	\item \textbf{Lập lịch bảo trì sửa chữa:} Tạo lịch bảo trì định kỳ và lịch sửa chữa đột xuất.
-	\item \textbf{Theo dõi tiến độ xử lý:} Cập nhật trạng thái từng phiếu sửa chữa, ghi nhận chi phí phát sinh.
-	\item \textbf{Nghiệm thu sau sửa chữa:} Ghi nhận kết quả nghiệm thu và đóng phiếu sửa chữa.
-	\item \textbf{Quản lý hồ sơ bất động sản:} Lưu trữ thông tin pháp lý BĐS, theo dõi hợp đồng thuê.
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Xem hồ sơ mời thầu (HSMT):} Tải và xem tài liệu mời thầu để chuẩn bị hồ sơ.
+	\item \textbf{Soạn thảo hồ sơ dự thầu:} Chuẩn bị nội dung kỹ thuật và tài chính của HSDT, lưu nháp và trình Giám đốc công ty phê duyệt nội bộ trước khi nộp chính thức.
+	\item \textbf{Cập nhật thông tin công ty:} Bổ sung hoặc cập nhật tài liệu năng lực theo yêu cầu của ban tổ chức đấu thầu.
 \end{itemize}
-
-\subsubsection{Người dùng là Quản trị viên hệ thống}
-\textbf{Tính năng cơ bản:}
-\begin{itemize}
-	\item \textbf{Quản lý tài khoản và phân quyền RBAC:} Tạo/sửa/khóa tài khoản, gán vai trò, cấu hình quyền truy cập chi tiết.
-	\item \textbf{Cấu hình luồng phê duyệt động:} Thiết lập chuỗi phê duyệt cho từng loại nghiệp vụ, có thể thay đổi mà không cần lập trình lại.
-	\item \textbf{Quản lý danh mục hệ thống:} Danh mục hàng hóa, nhà cung cấp, loại tài sản, đơn vị tính.
-	\item \textbf{Import dữ liệu ban đầu:} Nhập hàng loạt danh sách tài sản, hàng hóa từ file Excel.
-	\item \textbf{Xem nhật ký hệ thống (Audit Log):} Tra cứu toàn bộ lịch sử thao tác theo người dùng, thời gian.
-\end{itemize}
-
-\subsection{Yêu cầu phi chức năng (Non-Functional Requirements)}
+\section{Yêu cầu phi chức năng (Non-Functional Requirements)}
 
 \textbf{Hiệu năng:}
 \begin{itemize}
@@ -457,15 +811,23 @@ Dựa trên kết quả khảo sát thực tế và phân tích các hệ thốn
 	\item Thời gian đào tạo người dùng cuối (Nhân viên/Cán bộ) không quá 2 giờ cho các tính năng cơ bản.
 \end{itemize}
 
-\subsection{Mô hình vận hành của hệ thống}
+
+\section{Mô hình vận hành của hệ thống}
 Hệ thống được thiết kế để triển khai nội bộ trong phạm vi một trường đại học công lập, phục vụ các bên liên quan theo mô hình sau:
 \begin{itemize}
-	\item \textbf{Giá trị cung cấp cho nhà trường:} Giảm thời gian xử lý hành chính; kiểm soát chi tiêu chặt chẽ, minh bạch; đáp ứng yêu cầu kiểm toán nhà nước; hỗ trợ ra quyết định dựa trên dữ liệu.
-	\item \textbf{Giá trị cung cấp cho cán bộ nhân viên:} Quy trình phê duyệt điện tử thay thế giấy tờ; theo dõi trạng thái yêu cầu realtime; kiểm kê tài sản bằng ứng dụng di động tiện lợi.
-	\item \textbf{Nguồn lực vận hành:} Hệ thống triển khai trên VPS nội bộ hoặc cloud server; đội ngũ quản trị viên 1--2 người; không yêu cầu đối tác phần mềm thường trực.
+	\item \textbf{Giá trị cung cấp cho nhà trường:}
+	Giảm thời gian xử lý các thủ tục hành chính; kiểm soát chi tiêu chặt chẽ và minh bạch; đáp ứng yêu cầu kiểm toán nhà nước; hỗ trợ Ban Giám hiệu ra quyết định dựa trên dữ liệu tổng hợp.
+	
+	\item \textbf{Giá trị cung cấp cho cán bộ nhân viên:}
+	Quy trình phê duyệt điện tử thay thế hồ sơ giấy; cho phép theo dõi trạng thái yêu cầu theo thời gian thực.
+	
+	\item \textbf{Giá trị cung cấp cho nhà thầu:}
+	Cung cấp cổng Doanh nghiệp chuyên biệt với giao diện rõ ràng; quy trình nộp hồ sơ dự thầu minh bạch; cho phép theo dõi kết quả đấu thầu trực tuyến.
+	
+	\item \textbf{Nguồn lực vận hành:}
+	Hệ thống được triển khai trên VPS nội bộ hoặc máy chủ Cloud; đội ngũ quản trị hệ thống gồm 1--2 nhân sự; không yêu cầu nhà cung cấp phần mềm túc trực thường xuyên.
 \end{itemize}
-
 \section*{Tiểu kết Chương 3}
 Chương này đã hoàn thành hai nhiệm vụ chính. Thứ nhất, thông qua việc khảo sát và phân tích SWOT bốn hệ thống tiêu biểu (gAMSPro, MISA QLTS, SINNOVA-EAM, SAP S/4HANA), nhóm đã chứng minh rõ khoảng trống thị trường: chưa có giải pháp nào đồng thời đáp ứng đủ bốn tiêu chí gồm tích hợp đa phân hệ, workflow linh hoạt, tuân thủ pháp lý Việt Nam và chi phí phù hợp trường đại học công lập.
 
-Thứ hai, phần phân tích và đề xuất hệ thống đã xác định bảy nhóm người dùng, đặc tả đầy đủ yêu cầu chức năng theo từng vai trò, và xây dựng bộ yêu cầu phi chức năng với các con số đo lường cụ thể -- đặc biệt là yêu cầu xử lý race condition ngân sách bằng Pessimistic Locking, bài toán kỹ thuật cốt lõi phân biệt hệ thống này với các phần mềm hiện có.
+Thứ hai, phần phân tích và đề xuất hệ thống đã xác định  nhóm người dùng thuộc hai khối (Nội bộ và Doanh nghiệp), bổ sung đầy đủ đặc tả yêu cầu chức năng theo từng vai trò — đặc biệt là hai vai trò các bên liên quan với các nghiệp vụ đặc thù chưa được đề cập trong các hệ thống khảo sát. Bên cạnh đó, quy trình 5 bước cấp tài khoản nhà thầu qua email được mô tả chi tiết như một nghiệp vụ phân biệt quan trọng của UNIASSET.
