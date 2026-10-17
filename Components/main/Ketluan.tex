@@ -9,9 +9,9 @@ Trong khuôn khổ Đồ án Chuyên ngành, đề tài \textit{``UNIASSET --- H
 
 \textbf{Thứ nhất, về cơ sở lý luận và công nghệ nền tảng:} Đề tài đã phân tích sâu các vấn đề nghiệp vụ đặc thù của môi trường đại học như thiếu minh bạch trong quá trình đấu thầu, khó truy vết trong chuỗi phê duyệt đa cấp và phân tán dữ liệu tài sản theo phòng ban. Từ đó, nhóm lựa chọn thành công bộ công nghệ hiện đại phù hợp: kiến trúc Modular Monolith với Node.js + Express.js, ReactJS + Ant Design, PostgreSQL Database-first với \texttt{sequelize-auto}, Redis session, và tích hợp đa kênh thông báo (Socket.IO, SMTP).
 
-\textbf{Thứ hai, về thiết kế kiến trúc và giải pháp kỹ thuật:} Nhóm đã xây dựng được bộ hồ sơ thiết kế tương đối đầy đủ bao gồm mô hình kiến trúc tổng thể theo mô hình Client-Server 4 tầng, sơ đồ Use Case với 70 use case được đặc tả chi tiết trên 5 module nghiệp vụ, ERD với 53+ bảng, Activity Diagram và Sequence Diagram cho 3 luồng trọng tâm. Đặc biệt, \texttt{ApprovalService} được thiết kế như một dịch vụ dùng chung xuyên suốt hệ thống, xử lý nhất quán workflow phê duyệt đa cấp (L1 $\rightarrow$ L2 $\rightarrow$ L3 $\rightarrow$ Final) cho mọi loại tài liệu.
+\textbf{Thứ hai, về thiết kế kiến trúc và giải pháp kỹ thuật:} Nhóm đã xây dựng được bộ hồ sơ thiết kế tương đối đầy đủ bao gồm mô hình kiến trúc tổng thể theo mô hình Client-Server , sơ đồ Use Case  được đặc tả chi tiết trên 5 module nghiệp vụ, ERD , Activity Diagram và Sequence Diagram cho 3 luồng trọng tâm. Đặc biệt, \texttt{ApprovalService} được thiết kế như một dịch vụ dùng chung xuyên suốt hệ thống, xử lý nhất quán workflow phê duyệt đa cấp .
 
-\textbf{Thứ ba, về hiện thực hệ thống:} Hệ thống UNIASSET đã được triển khai đầy đủ phần backend. Supplier Portal cho phép nhà cung cấp tự đăng ký, đăng nhập và tham gia đấu thầu qua giao diện riêng biệt. Hệ thống tờ trình điện tử (PAW) với quy trình cấu hình linh hoạt cũng đã được triển khai như một module mở rộng bổ sung.
+\textbf{Thứ ba, về hiện thực hệ thống:} Hệ thống UNIASSET đang được triển khai các chức năng cơ bản cho phần backend và giao diện cho người dùng một cách đơn giản.
 
 % =====================================================================
 \section{Đánh giá}
@@ -22,11 +22,11 @@ Trong khuôn khổ Đồ án Chuyên ngành, đề tài \textit{``UNIASSET --- H
 \begin{itemize}[leftmargin=*]
     \item \textbf{Tính khoa học và logic cao:} Giải pháp đề xuất xuất phát từ phân tích thực trạng và xác định đúng nguyên nhân gốc rễ của bài toán, đảm bảo tính liên kết chặt chẽ giữa yêu cầu nghiệp vụ thực tế và giải pháp kỹ thuật.
 
-    \item \textbf{Tính toàn vẹn của thiết kế:} Hệ thống được mô tả đầy đủ từ mức kiến trúc tổng thể đến thiết kế chi tiết từng tầng, với 70 use case được đặc tả đầy đủ tám trường và mô hình dữ liệu phản ánh đúng các mối quan hệ nghiệp vụ phức tạp.
+    \item \textbf{Tính toàn vẹn của thiết kế:} Hệ thống được mô tả đầy đủ từ mức kiến trúc tổng thể đến thiết kế chi tiết từng tầng, với các use case được đặc tả đầy đủ và mô hình dữ liệu phản ánh đúng các mối quan hệ nghiệp vụ phức tạp.
 
     \item \textbf{Tính thực tiễn cao:} Luồng đấu thầu được thiết kế tuân thủ Luật Đấu thầu 2023, cơ chế phê duyệt đa cấp phản ánh đúng cơ cấu tổ chức của trường đại học, và Supplier Portal giải quyết thực tế nhà cung cấp cần một kênh tương tác riêng biệt với nhà trường.
 
-    \item \textbf{Kiến trúc mở rộng được:} Modular Monolith cho phép thêm module mới mà không ảnh hưởng module hiện có. Database-first với \texttt{sequelize-auto} đảm bảo model TypeScript luôn đồng bộ với schema thực tế, giảm thiểu lỗi không nhất quán giữa code và database.
+    \item \textbf{Kiến trúc mở rộng được:} Modular Monolith cho phép thêm module mới mà không ảnh hưởng module hiện có. Database-first với \texttt{sequelize-auto} đảm bảo model TypeScript luôn đồng bộ với Database thực tế, giảm thiểu lỗi không nhất quán giữa code và database.
 \end{itemize}
 
 \subsection*{Hạn chế}
@@ -52,7 +52,6 @@ Kế thừa nền tảng đã xây dựng, giai đoạn Đồ án Tốt nghiệp
 
     \item \textbf{Bổ sung báo cáo và phân tích:} Xây dựng module báo cáo tổng hợp: biểu đồ ngân sách theo thời gian, lịch sử đấu thầu theo nhà cung cấp, tỷ lệ phê duyệt/từ chối, báo cáo tài sản theo phòng ban. Đây là yêu cầu thực tế quan trọng đối với ban lãnh đạo nhà trường.
 
-    \item \textbf{Tích hợp chữ ký số và xác thực điện tử:} Nghiên cứu tích hợp chữ ký số cho hợp đồng và tờ trình, đảm bảo giá trị pháp lý của tài liệu điện tử trong môi trường đại học công lập.
 \end{enumerate}
 
 % =====================================================================
@@ -62,4 +61,4 @@ Kế thừa nền tảng đã xây dựng, giai đoạn Đồ án Tốt nghiệp
 
 Hệ thống không chỉ đáp ứng các tiêu chuẩn học thuật của chương trình đào tạo mà còn thể hiện tính ứng dụng thực tế cao: luồng đấu thầu tuân thủ Luật Đấu thầu 2023, cơ chế phê duyệt đa cấp phản ánh đúng quy trình kiểm soát nội bộ, và kiến trúc Modular Monolith đảm bảo khả năng mở rộng lâu dài.
 
-Nhóm nhận thức rằng đồ án vẫn còn những điểm cần hoàn thiện, đặc biệt ở phần quản lý tài sản và kiểm thử hiệu năng. Tuy nhiên, đây cũng chính là nguồn động lực để tiếp tục nghiên cứu và phát triển trong các giai đoạn tiếp theo.
+Nhóm nhận thức rằng đồ án vẫn còn những điểm cần hoàn thiện, đặc biệt ở phần quản lý tài sản và kiểm thử hiệu năng. Tuy nhiên, đây cũng chính là nguồn động lực để nhóm tiếp tục nghiên cứu và phát triển trong giai đoạn tiếp theo.
