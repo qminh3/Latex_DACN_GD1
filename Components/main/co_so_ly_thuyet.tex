@@ -1,123 +1,148 @@
 \chapter{Cơ sở lý thuyết và công nghệ nền tảng}
+\label{chap:co-so-ly-thuyet}
+
 Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
-Chương này trình bày cơ sở lý thuyết và các công nghệ nền tảng được lựa chọn để xây dựng hệ thống UNIASSET – Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
-\section{Cơ sở lý thuyết}
-\subsubsection{Quản lý tài sản công và quy trình đấu thầu}
 
-Theo Luật Quản lý, sử dụng tài sản công năm 2017 \cite{luat-qlts-2017}, tài sản công tại các đơn vị sự nghiệp công lập bao gồm 
-\textbf{tài sản cố định} (nhà cửa, đất đai, máy móc thiết bị) và \textbf{tài sản lưu động} 
-(vật tư tiêu hao, hàng hóa dự trữ). Công tác quản lý tài sản công đòi hỏi kiểm soát chặt chẽ 
-toàn bộ vòng đời tài sản, từ hình thành thông qua mua sắm hoặc đầu tư, đến quá trình sử dụng, 
-bảo trì và cuối cùng là thanh lý hoặc điều chuyển.
+Chương này trình bày những cơ sở nghiệp vụ, nguyên lý kiến trúc phần mềm và công nghệ có liên quan đến định hướng xây dựng hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
 
-Vòng đời tài sản trong hệ thống quản lý được mô hình hóa qua các giai đoạn:
+\section{Cơ sở lý thuyết về quản lý tài sản và mua sắm}
+\label{sec:chuong2-nghiep-vu}
+
+\subsection{Quản lý tài sản trong môi trường đại học}
+\label{subsec:chuong2-tai-san}
+
+Tài sản được quản lý tại trường đại học có thể bao gồm thiết bị giảng dạy, nghiên cứu, thiết bị công nghệ thông tin, trang thiết bị làm việc, công cụ và vật tư phục vụ vận hành. Những đối tượng này khác nhau về giá trị, đơn vị tính, đặc điểm sử dụng và yêu cầu theo dõi. Vì vậy, hệ thống thông tin cần phân biệt dữ liệu mô tả loại hàng hóa với dữ liệu đại diện cho từng tài sản vật lý.
+
+Trong phạm vi nghiên cứu, \textbf{danh mục sản phẩm} mô tả loại hoặc mẫu hàng hóa, chẳng hạn một dòng máy tính hoặc thiết bị đo. Ngược lại, \textbf{tài sản được định danh} là một đơn vị vật lý cụ thể, có thể gắn với mã tài sản, mã vạch, số sê-ri, trạng thái và vị trí quản lý. Một loại sản phẩm có thể tương ứng với nhiều tài sản cụ thể. Sự phân biệt này cho phép hệ thống liên kết danh mục dùng chung với các sự kiện phát sinh trong vòng đời của từng tài sản.
+
+Theo hướng tiếp cận quản lý vòng đời, thông tin về một tài sản có thể phát sinh tại những thời điểm như tiếp nhận, bàn giao hoặc đưa vào sử dụng, điều chuyển, kiểm tra, bảo trì, đánh giá và kết thúc sử dụng. Tuy nhiên, đây là \emph{mô hình nghiệp vụ tổng quát}; phạm vi các bước được hiện thực hóa phụ thuộc vào yêu cầu và kết quả phát triển thực tế của từng hệ thống.
 
 \begin{center}
-	\textit{Mua sắm/Đầu tư $\rightarrow$ Nhập kho $\rightarrow$ Cấp phát sử dụng $\rightarrow$ 
-		Bảo trì/Bảo dưỡng $\rightarrow$ Điều chuyển hoặc Thanh lý}
+	\textit{Hình thành nhu cầu $\rightarrow$ Mua sắm $\rightarrow$ Nhập kho
+		$\rightarrow$ Cấp phát sử dụng $\rightarrow$ Bảo trì/Bảo dưỡng
+		$\rightarrow$ Điều chuyển hoặc Thanh lý}
 \end{center}
 
-Bên cạnh đó, Luật Đấu thầu năm 2023 \cite{luat-dau-thau-2023} quy định chặt chẽ các hình thức lựa chọn nhà thầu 
-dựa trên giá trị gói thầu và tính chất mua sắm, bao gồm chỉ định thầu, chào hàng cạnh tranh 
-và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên tắc 
-\textbf{công khai, minh bạch, cạnh tranh và hiệu quả kinh tế} trong việc sử dụng ngân sách nhà nước.
+Đối với trường đại học công lập, việc quản lý và sử dụng tài sản công còn chịu sự điều chỉnh của pháp luật chuyên ngành. Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 và các văn bản sửa đổi, bổ sung có liên quan là một phần của bối cảnh pháp lý cần tham chiếu khi xây dựng quy trình nghiệp vụ \cite{vn-public-assets-2017,vn-amendments-2025}. Đề tài sử dụng các văn bản này để nhận diện yêu cầu quản trị và khả năng truy vết; việc đáp ứng đầy đủ nghĩa vụ pháp lý cụ thể không được mặc nhiên suy ra từ việc đã xây dựng ứng dụng phần mềm.
 
-Do đó, việc xây dựng hệ thống quản lý tích hợp cần đảm bảo vừa kiểm soát đầy đủ vòng đời tài sản, 
-vừa tự động hóa quy trình mua sắm và đấu thầu theo đúng hành lang pháp lý hiện hành.
+\subsection{Phân biệt tài sản định danh và vật tư quản lý theo số lượng}
+\label{subsec:chuong2-phan-loai-ton-kho}
 
-
-\subsection{Mô hình kiến trúc MVC}
-
-Hệ thống UNIASSET được xây dựng dựa trên mô hình kiến trúc MVC (Model--View--Controller) kết hợp với Service Layer và nguyên tắc tổ chức theo module nghiệp vụ. Đây là mô hình phổ biến trong phát triển các hệ thống quản trị doanh nghiệp do khả năng phân tách trách nhiệm rõ ràng giữa giao diện, xử lý nghiệp vụ và dữ liệu, giúp nâng cao khả năng bảo trì, mở rộng và kiểm thử hệ thống.
-
-Trong kiến trúc này, các thành phần chính được tổ chức như sau:
-
+Trong hệ thống quản lý, hai phương thức theo dõi thường được sử dụng cho các đối tượng khác nhau:
 \begin{itemize}
-	
-	\item \textbf{Model}: Đại diện cho cấu trúc dữ liệu của hệ thống và là cầu nối giữa ứng dụng với cơ sở dữ liệu PostgreSQL. 
-	Khác với phương pháp ORM code-first truyền thống, hệ thống áp dụng mô hình \textbf{Database-First} kết hợp cơ chế sinh mã tự động (Code Generation -- GenDB) thông qua công cụ \texttt{sequelize-auto}. 
-	
-	Công cụ này tự động quét cấu trúc cơ sở dữ liệu hiện có (Schema Introspection), đọc metadata của các bảng, cột dữ liệu, khóa chính và khóa ngoại, sau đó chuyển đổi sang các Model TypeScript tương ứng của Sequelize. Ví dụ, kiểu dữ liệu PostgreSQL \texttt{VARCHAR} được ánh xạ sang \texttt{DataType.STRING} của Sequelize và kiểu \texttt{string} trong TypeScript.
-	
-	Quy trình sinh mã gồm ba bước chính:
-	
-	\begin{enumerate}
-		\item \textbf{Schema Introspection}: Quét cấu trúc cơ sở dữ liệu PostgreSQL và thu thập thông tin về bảng, cột và quan hệ dữ liệu.
-		
-		\item \textbf{Template Mapping}: Chuyển đổi các kiểu dữ liệu PostgreSQL sang kiểu dữ liệu Sequelize và TypeScript theo các mẫu được định nghĩa sẵn.
-		
-		\item \textbf{Code Generation}: Sinh ra các file Model TypeScript tương ứng và đưa vào dự án backend.
-	\end{enumerate}
-	
-	Cách tiếp cận này giúp PostgreSQL trở thành \textit{nguồn sự thật duy nhất} (Single Source of Truth), đảm bảo cấu trúc Model luôn đồng bộ với cơ sở dữ liệu thực tế, giảm sai lệch giữa thiết kế và hiện thực hệ thống.
-	
-	\item \textbf{View}: Là tầng giao diện người dùng, được xây dựng bằng ReactJS, TypeScript và thư viện Ant Design. 
-	View chịu trách nhiệm hiển thị dữ liệu, tiếp nhận thao tác của người dùng và gửi yêu cầu đến backend thông qua RESTful API. Các màn hình như quản lý tài sản, quản lý kho vật tư, kế hoạch mua sắm, đấu thầu và dashboard báo cáo đều thuộc tầng này.
-	
-	\item \textbf{Controller}: Là tầng tiếp nhận các HTTP Request từ phía người dùng. 
-	Trong hệ thống UNIASSET, Controller được hiện thực dưới dạng các Route Handler của Express.js. 
-	Nhiệm vụ chính của Controller là tiếp nhận request, kiểm tra dữ liệu đầu vào, kích hoạt các Middleware xác thực JWT, kiểm tra quyền truy cập RBAC và chuyển yêu cầu đến tầng Service để xử lý nghiệp vụ.
-	
-	\item \textbf{Service Layer}: Là tầng xử lý nghiệp vụ trung tâm của hệ thống. 
-	Các nghiệp vụ như phê duyệt nhiều cấp, kiểm tra ngân sách khả dụng, đánh giá hồ sơ dự thầu, quản lý tồn kho, điều chuyển tài sản, ghi nhận lịch sử thao tác và gửi thông báo đều được xử lý tại tầng này. 
-	Việc tách riêng Service Layer giúp Controller luôn gọn nhẹ, tránh hiện tượng \textit{Fat Controller}, đồng thời hỗ trợ kiểm thử và tái sử dụng mã nguồn hiệu quả hơn.
-	
+	\item \textbf{Theo dõi từng đơn vị (individual tracking):} phù hợp với tài sản cần định danh riêng, có lịch sử vị trí, tình trạng và bảo trì. Dữ liệu được tổ chức quanh một bản ghi tài sản cụ thể.
+	\item \textbf{Theo dõi theo số lượng (quantity tracking):} phù hợp với vật tư tiêu hao hoặc hàng hóa đồng nhất. Dữ liệu thường cần ghi nhận số lượng tăng, giảm, điều chỉnh và số dư theo kho, theo mặt hàng hoặc theo lô.
 \end{itemize}
 
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\textwidth]{Images/Blank diagram.png}
-	\caption{Mô hình MVC và luồng xử lý tổng quát}
-	\label{fig:mvc_architecture}
-\end{figure}
+Về mặt mô hình dữ liệu, phương thức thứ hai thường cần một cơ chế ghi nhận biến động tồn kho và tính toán số dư. Việc chỉ lưu số lượng trên chứng từ nhập hàng chưa đủ để khẳng định đã có sổ nhập--xuất--tồn hoàn chỉnh. Đây là khác biệt cần chú ý khi xác định phạm vi quản lý tài sản và kho của UNIASSET; cách hiện thực hiện hành sẽ được đối chiếu tại chương thiết kế và đánh giá.
+\subsection{Quy trình mua sắm và lựa chọn nhà cung cấp}
+\label{subsec:chuong2-mua-sam}
 
-\noindent \textbf{Quy trình xử lý yêu cầu trong kiến trúc MVC} được thực hiện theo các bước sau:
+Quy trình mua sắm phục vụ việc chuyển một nhu cầu hợp lệ thành hàng hóa hoặc dịch vụ được tiếp nhận. Ở mức khái quát, quy trình có thể bao gồm việc xác định nhu cầu, lập kế hoạch, kiểm tra nguồn lực tài chính, phê duyệt, lựa chọn nhà cung cấp, xác lập hợp đồng hoặc đơn đặt hàng, tiếp nhận và lưu trữ chứng từ liên quan.
 
+Các thực thể nghiệp vụ cần được phân biệt về ý nghĩa:
+\begin{itemize}
+	\item \textbf{Kế hoạch mua sắm:} thể hiện dự kiến nhu cầu, danh mục và nguồn lực trong một giai đoạn quản lý.
+	\item \textbf{Đề xuất mua sắm:} thể hiện nhu cầu cụ thể cần được xem xét, có thể chứa nhiều dòng hàng hóa.
+	\item \textbf{Hồ sơ lựa chọn nhà cung cấp/đấu thầu:} tập hợp thông tin, tài liệu và quyết định liên quan đến hoạt động lựa chọn.
+	\item \textbf{Hợp đồng:} ghi nhận các thỏa thuận và điều khoản giữa các bên theo nghiệp vụ áp dụng.
+	\item \textbf{Đơn đặt hàng (Purchase Order -- PO):} thể hiện thông tin đặt mua, đơn giá, số lượng và các điều kiện giao hàng tương ứng.
+	\item \textbf{Chứng từ tiếp nhận:} ghi nhận số lượng và tình trạng thực nhận, là đầu vào quan trọng của quá trình quản lý tài sản hoặc vật tư.
+\end{itemize}
+
+Các bước và hình thức lựa chọn nhà thầu trong khu vực công cần được xem xét theo quy định pháp luật hiện hành. Luật Đấu thầu số 22/2023/QH15 đã có các văn bản sửa đổi, bổ sung, trong đó có Luật số 90/2025/QH15 \cite{vn-procurement-2023,vn-amendments-2025}. Vì vậy, hệ thống không nên suy luận hình thức lựa chọn nhà thầu chỉ từ một ngưỡng giá trị cố định khi chưa kiểm tra đầy đủ loại gói thầu, nguồn vốn, điều kiện áp dụng và thời điểm hiệu lực của quy định. Trong UNIASSET, nội dung pháp lý là cơ sở tham khảo khi đặc tả nghiệp vụ, không đồng nghĩa với việc phần mềm là một hệ thống pháp lý tự động.
+
+\subsection{Quản lý ngân sách và mối liên hệ với mua sắm}
+\label{subsec:chuong2-ngan-sach}
+
+Quản lý ngân sách trong hệ thống thông tin cần biểu diễn được ít nhất ba nhóm thông tin: \emph{nguồn lực được phê duyệt}, \emph{các khoản đã phân bổ hoặc sử dụng} và \emph{các nhu cầu đang được xem xét}. Tùy theo mô hình tổ chức, ngân sách có thể được phân theo năm tài chính, phòng ban, quý hoặc hạng mục chi.
+
+Một hệ thống có thể lưu số dư tại thời điểm hiện tại hoặc ghi nhận các sự kiện tăng--giảm ngân sách trong một sổ cái riêng. Hai phương án có ý nghĩa khác nhau: số dư hiện tại hỗ trợ kiểm tra nhanh, còn lịch sử biến động hỗ trợ đối soát và truy nguyên. Nếu có nhiều yêu cầu được xử lý đồng thời, việc kiểm tra hạn mức và cập nhật khoản đã sử dụng cần được xem xét trong cùng một ranh giới giao dịch thích hợp để hạn chế tình trạng ghi nhận vượt hạn mức.
+
+Đối với UNIASSET, đây là \textbf{nguyên tắc thiết kế cần kiểm chứng}, không phải khẳng định rằng hệ thống đã triển khai đầy đủ cơ chế tự động đặt giữ, cam kết hoặc hạch toán ngân sách. Phạm vi dữ liệu và cơ chế xử lý ngân sách thực tế sẽ được mô tả riêng ở phần hiện thực và đánh giá.
+
+\subsection{Quy trình phê duyệt và khả năng truy vết}
+\label{subsec:chuong2-approval-theory}
+
+Phê duyệt là một quy trình có trạng thái, trong đó hồ sơ được chuyển qua các bước xử lý theo quy tắc xác định. Để mô hình hóa quy trình, cần phân biệt \textbf{trạng thái hồ sơ}, \textbf{cấp hoặc bước phê duyệt}, \textbf{người có thẩm quyền} và \textbf{quyết định được ghi nhận}. Những thông tin này liên quan với nhau nhưng không thay thế cho nhau.
+
+Một quy trình phê duyệt tuần tự có thể có các trạng thái như nháp, đã gửi, đang chờ duyệt, đã duyệt, bị từ chối hoặc đã hủy. Mỗi lần chuyển trạng thái cần thỏa mãn điều kiện nghiệp vụ (\textit{transition guard}); ví dụ, hồ sơ không được tự chuyển từ nháp sang đã duyệt khi chưa đi qua các bước bắt buộc.
+
+Định hướng phê duyệt tiêu chuẩn của UNIASSET gồm ba cấp:
 \begin{enumerate}
-	
-	\item Người dùng thao tác trên giao diện ReactJS (View) và gửi yêu cầu thông qua REST API.
-	
-	\item Controller tiếp nhận HTTP Request, thực hiện xác thực JWT, kiểm tra phân quyền RBAC và chuyển yêu cầu đến Service Layer.
-	
-	\item Service Layer xử lý nghiệp vụ, thực hiện các kiểm tra cần thiết như quyền truy cập, trạng thái workflow, ngân sách hoặc quy tắc nghiệp vụ liên quan.
-	
-	\item Model thực hiện truy xuất hoặc cập nhật dữ liệu trên PostgreSQL thông qua Sequelize.
-	
-	\item Kết quả xử lý được trả ngược lại từ Model về Service Layer, sau đó đến Controller.
-	
-	\item Controller chuẩn hóa dữ liệu phản hồi dưới định dạng JSON và gửi về giao diện người dùng để hiển thị.
-	
+	\item \textbf{L1 -- Quản lý:} kiểm tra và phê duyệt ban đầu.
+	\item \textbf{L2 -- Trưởng phòng:} xem xét và phê duyệt ở cấp phòng ban.
+	\item \textbf{L3 -- Giám đốc:} thực hiện phê duyệt cuối cùng trong quy trình tiêu chuẩn.
 \end{enumerate}
 
-\noindent \textbf{Ưu điểm của kiến trúc MVC trong hệ thống UNIASSET:}
+Mô hình này không được đồng nhất với mọi quy trình trong hệ thống. Một số nghiệp vụ như ngân sách đơn vị hoặc điều chuyển tài sản có thể sử dụng bước duyệt hoặc người duyệt được cấu hình riêng. Do đó, thiết kế cần tách khái niệm \emph{quyền thực hiện thao tác} khỏi \emph{quy tắc chuyển trạng thái}. Sự khác biệt giữa quy trình phê duyệt tiêu chuẩn và từng quy trình chuyên biệt sẽ được đối chiếu cụ thể trong các chương thiết kế và hiện thực.
+
+Khả năng truy vết yêu cầu lưu được các thông tin có ý nghĩa như người thực hiện, thời điểm, hành động, đối tượng chịu tác động và kết quả xử lý. Nhật ký thao tác (\textit{audit log}) có thể được tổ chức tập trung hoặc dưới dạng nhật ký của từng nghiệp vụ, nhưng phạm vi dữ liệu ghi nhận và mức độ đầy đủ của lịch sử phải được mô tả trung thực. Việc có bảng trạng thái hiện tại không đồng nghĩa với việc đã lưu được toàn bộ lịch sử phê duyệt.
+
+
+%Bên cạnh đó, Luật Đấu thầu năm 2023 \c	ite{luat-dau-thau-2023} quy định chặt chẽ các hình thức lựa chọn nhà thầu 
+%dựa trên giá trị gói thầu và tính chất mua sắm, bao gồm chỉ định thầu, chào hàng cạnh tranh 
+%và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên tắc 
+%\textbf{công khai, minh bạch, cạnh tranh và hiệu quả kinh tế} trong việc sử dụng ngân sách nhà nước.
+%
+%Do đó, việc xây dựng hệ thống quản lý tích hợp cần đảm bảo vừa kiểm soát đầy đủ vòng đời tài sản, 
+%vừa tự động hóa quy trình mua sắm và đấu thầu theo đúng hành lang pháp lý hiện hành.
+
+
+\section{Cơ sở lý thuyết về kiến trúc và cơ chế kỹ thuật}
+\subsection{Kiến trúc Modular Monolith và mô hình phân lớp}
+\label{subsec:modular-monolith}
+
+\subsubsection{Kiến trúc Modular Monolith}
+
+Modular Monolith là phương pháp tổ chức hệ thống phần mềm thành các mô-đun có trách nhiệm nghiệp vụ riêng biệt, nhưng được phát triển và triển khai trong một ứng dụng thống nhất. Khác với kiến trúc Microservices, các mô-đun không yêu cầu triển khai thành những dịch vụ độc lập mà có thể giao tiếp thông qua các thành phần và cơ chế nội bộ của ứng dụng.
+
+Kiến trúc này kết hợp ưu điểm của hệ thống nguyên khối về tính đơn giản trong triển khai, quản lý giao dịch và vận hành với khả năng phân tách trách nhiệm theo miền nghiệp vụ. Mỗi mô-đun đảm nhiệm một nhóm chức năng xác định, góp phần giảm sự phụ thuộc giữa các thành phần và hỗ trợ quá trình phát triển, bảo trì và mở rộng.
+
+Đối với hệ thống, kiến trúc Modular Monolith được lựa chọn nhằm đáp ứng yêu cầu tích hợp nhiều quy trình nghiệp vụ có quan hệ chặt chẽ, từ quản lý người dùng, nhà cung cấp, ngân sách và mua sắm đến quản lý tài sản, kho, bảo trì và điều chuyển. Các phân hệ được tổ chức trong cùng một hệ thống backend, sử dụng cơ sở dữ liệu PostgreSQL và các thành phần hạ tầng chung.
+
+Việc lựa chọn Modular Monolith phù hợp với phạm vi và nguồn lực của đồ án, đồng thời cho phép tổ chức mã nguồn theo từng miền nghiệp vụ mà không phát sinh thêm độ phức tạp vận hành của một hệ thống phân tán.
+
+
+\subsubsection{Mô hình kiến trúc phân lớp}
+
+Bên trong mỗi mô-đun nghiệp vụ, hệ thống áp dụng nguyên tắc tổ chức phân lớp (\textit{Layered Architecture}) nhằm phân tách các trách nhiệm xử lý.
+
+Các lớp chức năng chính bao gồm:
 
 \begin{itemize}
+	\item \textbf{API Layer:}
+	Tiếp nhận yêu cầu HTTP, thực hiện kiểm tra dữ liệu đầu vào, xác thực, phân quyền và trả kết quả thông qua RESTful API.
 	
-	\item Tách biệt rõ ràng giữa giao diện, nghiệp vụ và dữ liệu, giúp mã nguồn dễ bảo trì và mở rộng.
+	\item \textbf{Business Layer:}
+	Thực hiện các quy tắc nghiệp vụ, kiểm tra điều kiện xử lý, quản lý trạng thái và phối hợp các thao tác dữ liệu liên quan.
 	
-	\item Hỗ trợ phát triển song song giữa nhóm frontend và backend.
-	
-	\item Cho phép kiểm thử độc lập từng tầng của hệ thống.
-	
-	\item Thuận lợi trong việc bổ sung module mới mà không ảnh hưởng đến các chức năng hiện có.
-	
-	\item Mô hình Database-First kết hợp GenDB giúp đồng bộ hoàn toàn giữa cấu trúc cơ sở dữ liệu và Model của ứng dụng.
-	
-	\item Phù hợp với các hệ thống quản trị doanh nghiệp có quy trình nghiệp vụ phức tạp và yêu cầu phân quyền nhiều cấp.
-	
+	\item \textbf{Data Access Layer:}
+	Cung cấp các phương thức truy xuất và cập nhật dữ liệu thông qua Sequelize ORM, các truy vấn SQL và stored function của PostgreSQL.
 \end{itemize}
 
-\noindent \textbf{Hạn chế:}
+Mô hình phân lớp giúp xác định rõ trách nhiệm của từng thành phần và hỗ trợ việc tổ chức, tái sử dụng cũng như kiểm thử mã nguồn. Tuy nhiên, mức độ tách biệt giữa các lớp có thể khác nhau tùy theo đặc điểm và cách hiện thực của từng mô-đun.
 
-\begin{itemize}
-	
-	\item Số lượng thành phần và lớp xử lý nhiều hơn so với các ứng dụng đơn giản.
-	
-	\item Quá trình sinh mã Model cần được thực hiện lại khi có thay đổi cấu trúc cơ sở dữ liệu.
-	
-	\item Đòi hỏi nhóm phát triển tuân thủ nghiêm ngặt quy ước tổ chức mã nguồn để đảm bảo tính nhất quán của hệ thống.
-	
-\end{itemize}
+Trong hệ thống , tầng truy cập dữ liệu sử dụng các model Sequelize kết hợp với lớp nền dùng chung. Các phương thức truy xuất dữ liệu được đóng gói tại model, bao gồm cả các phương thức sinh tự động để gọi stored function. Cơ chế hiện thực cụ thể được trình bày tại Chương 5.
+
+
+\subsubsection{Các thành phần dùng chung}
+
+Bên cạnh các mô-đun nghiệp vụ, hệ thống tổ chức nhóm thành phần dùng chung (\textit{Shared Kernel}) nhằm hỗ trợ những chức năng được sử dụng ở nhiều phân hệ.
+
+Các thành phần này bao gồm cơ chế xác thực và phân quyền, dịch vụ hỗ trợ phê duyệt, kết nối cơ sở dữ liệu, Redis, lưu trữ tệp, xử lý lỗi và ghi nhật ký ứng dụng.
+
+Việc tái sử dụng các thành phần chung giúp hạn chế mã nguồn trùng lặp và tạo sự thống nhất trong cách xử lý. Đồng thời, các thành phần dùng chung cần được thiết kế với phạm vi trách nhiệm rõ ràng nhằm tránh phát sinh sự phụ thuộc quá mức giữa các mô-đun.
+
+
+\subsubsection{Quan hệ với mô hình MVC}
+
+Mô hình Model--View--Controller (MVC) cung cấp nguyên tắc phân tách giao diện, xử lý yêu cầu và truy cập dữ liệu. Tuy nhiên, MVC không phải là kiến trúc tổng thể được sử dụng để phân chia các miền nghiệp vụ của hệ thống.
+
+Trong hệ thống, ReactJS đảm nhiệm giao diện người dùng và hoạt động như một ứng dụng web độc lập, giao tiếp với backend thông qua RESTful API. Các controller của Express.js tiếp nhận và điều phối yêu cầu, trong khi Sequelize models cung cấp khả năng truy cập cơ sở dữ liệu.
+
+Do đó, MVC được vận dụng ở mức nguyên tắc phân tách trách nhiệm, còn Modular Monolith kết hợp với Layered Architecture đóng vai trò định hướng tổ chức kiến trúc chính của hệ thống.
+
 
 \subsection{RESTful API}
 REST (Representational State Transfer) là phong cách kiến trúc dùng để thiết kế API, trong đó tài nguyên (resource) được định danh qua URI và thao tác thông qua các phương thức HTTP chuẩn. RESTful API phù hợp với hệ thống vì cho phép frontend (ReactJS) và backend (NodeJs) giao tiếp rõ ràng, dễ mở rộng sang ứng dụng mobile hoặc đối tác tích hợp trong tương lai.

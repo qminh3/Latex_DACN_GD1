@@ -1,15 +1,16 @@
-\chapter*{\centering \Large \textbf{TÓM TẮT}}
+
+
+\chapter*{\centering \Large \textbf{TÓM TẮT ĐỀ TÀI}}
 \addcontentsline{toc}{section}{Tóm tắt đề tài}
 
 \setstretch{1.3}
 \noindent
-Đề tài \textit{“UNIASSET -- Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học”} hướng đến việc xây dựng một nền tảng quản lý tập trung nhằm hỗ trợ các trường đại học trong việc quản lý tài sản, kho vật tư, quy trình mua sắm và thanh toán một cách hiệu quả và minh bạch. Hệ thống được thiết kế để phục vụ nhiều đối tượng sử dụng khác nhau, bao gồm cán bộ quản lý, nhân viên phụ trách kho, bộ phận mua sắm và tài chính, giúp tối ưu hóa quy trình vận hành và nâng cao hiệu suất quản lý.
+Công tác quản lý tài sản công, kho vật tư và hoạt động mua sắm tại các trường đại học công lập đòi hỏi tính minh bạch, sự tuân thủ nghiêm ngặt về hành lang pháp lý và hiệu quả trong việc kiểm soát ngân sách. Tuy nhiên, các phương pháp quản lý truyền thống phân tán thường dẫn đến rủi ro sai lệch dữ liệu và chậm trễ trong quy trình phê duyệt. Để giải quyết vấn đề này, đề tài giới thiệu \textit{UNIASSET} -- một nền tảng quản lý tài sản và mua sắm tích hợp, được thiết kế chuyên biệt để tự động hóa và đồng bộ hóa các quy trình vận hành nội bộ trong môi trường giáo dục đại học.
 
 \vspace{0.5cm}
 \noindent
-Hệ thống cung cấp các chức năng chính như quản lý danh mục tài sản, theo dõi tình trạng và vòng đời tài sản, quản lý nhập - xuất kho vật tư, lập kế hoạch và xử lý quy trình mua sắm, cũng như hỗ trợ theo dõi và kiểm soát các giao dịch thanh toán. Ngoài ra, hệ thống còn tích hợp các công cụ báo cáo và thống kê, giúp nhà quản lý dễ dàng phân tích dữ liệu và đưa ra các quyết định phù hợp dựa trên tình hình thực tế.
+Về mặt kiến trúc và công nghệ, hệ thống được thiết kế theo hướng tiếp cận Modular Monolith, phân tách rõ ràng các miền nghiệp vụ để dễ dàng bảo trì và mở rộng. Tầng giao diện người dùng được xây dựng dưới dạng ứng dụng trang đơn (SPA) với React và TypeScript, kết nối với hệ thống RESTful API phát triển trên nền tảng Node.js (Express). Toàn bộ dữ liệu được quản lý tập trung trên cơ sở dữ liệu quan hệ PostgreSQL thông qua cơ chế Database-First, kết hợp cùng Redis để tối ưu hóa hiệu năng truy xuất và hệ thống xác thực bảo mật dựa trên tiêu chuẩn JWT. 
 
 \vspace{0.5cm}
-
 \noindent
-Kết quả của quá trình nghiên cứu và phát triển cho thấy hệ thống có tính khả thi cao, đáp ứng được nhu cầu quản lý tổng thể trong môi trường đại học, đặc biệt trong bối cảnh chuyển đổi số hiện nay. Trong giai đoạn tiếp theo, nhóm dự định mở rộng hệ thống với các tính năng nâng cao như tự động hóa quy trình phê duyệt, tích hợp với các hệ thống tài chính - kế toán hiện có, cũng như ứng dụng các kỹ thuật phân tích dữ liệu để hỗ trợ dự báo nhu cầu và tối ưu hóa việc sử dụng tài nguyên.
+Hệ thống UNIASSET cung cấp các phân hệ cốt lõi bao gồm: theo dõi toàn bộ vòng đời tài sản cố định, quản lý nhập - xuất - tồn kho vật tư, số hóa quy trình đấu thầu mua sắm, và thiết lập luồng phê duyệt đa cấp (Multi-level Approval Workflow) tuân thủ mô hình kiểm soát truy cập theo vai trò. Kết quả hiện thực và kiểm thử cho thấy hệ thống hoạt động ổn định, đảm bảo tính nhất quán dữ liệu xuyên suốt các phòng ban, qua đó cung cấp một giải pháp công nghệ toàn diện giúp Ban Giám hiệu và các cấp quản lý tối ưu hóa nguồn lực, minh bạch hóa chi tiêu và đưa ra các quyết định dựa trên dữ liệu thời gian thực.
