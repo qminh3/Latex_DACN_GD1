@@ -2542,7 +2542,7 @@ Thiết kế cơ sở dữ liệu của UNIASSET tuân theo các nguyên tắc c
 	\item \textbf{Phân tách dữ liệu theo trách nhiệm nghiệp vụ.} Mỗi bảng biểu diễn một đối tượng hoặc một sự kiện nghiệp vụ có ý nghĩa riêng. Thông tin danh mục, thông tin giao dịch và lịch sử phát sinh không được gộp tùy tiện vào cùng một bảng.
 	\item \textbf{Sử dụng khóa chính và khóa ngoại.} Mỗi thực thể có khóa chính để định danh duy nhất. Khóa ngoại thể hiện quan hệ giữa các bảng và hỗ trợ kiểm soát tính toàn vẹn tham chiếu.
 	\item \textbf{Biểu diễn quan hệ nhiều--nhiều bằng bảng liên kết.} Khi hai thực thể có quan hệ N:M, mô hình quan hệ cần có bảng trung gian phù hợp. Bảng trung gian có thể lưu thêm thuộc tính của mối quan hệ, chẳng hạn số lượng, đơn giá, thời điểm hoặc trạng thái.
-	\item \textbf{Tách danh mục sản phẩm khỏi tài sản cụ thể.} Bảng \db{products} mô tả loại sản phẩm hoặc model; bảng \db{items} mô tả từng tài sản vật lý cần định danh và theo dõi riêng, chẳng hạn bằng mã tài sản hoặc số serial.
+	\item \textbf{Tách danh mục sản phẩm khỏi tài sản cụ thể.} Bảng \texttt{products} mô tả loại sản phẩm hoặc model; bảng \texttt{items} mô tả từng tài sản vật lý cần định danh và theo dõi riêng, chẳng hạn bằng mã tài sản hoặc số serial.
 	\item \textbf{Bảo toàn lịch sử nghiệp vụ.} Các sự kiện như phê duyệt, điều chuyển, tiếp nhận, đánh giá và bảo trì cần được ghi nhận bằng các bản ghi lịch sử hoặc giao dịch tương ứng, thay vì chỉ ghi đè trạng thái hiện tại.
 	\item \textbf{Kiểm soát dữ liệu bằng ràng buộc và giao dịch.} Các quy tắc về số lượng, đơn giá, ngân sách, trạng thái và tính duy nhất cần được triển khai bằng constraint của cơ sở dữ liệu và logic giao dịch ở backend khi cần thiết.
 \end{enumerate}

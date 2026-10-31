@@ -1,0 +1,234 @@
+           Trường Đại học Bách khoa - ĐHQG-HCM
+           Khoa Khoa học và Kỹ thuật Máy tính
+
+
+
+
+                                             CHƯƠNG 1
+
+                                      GIỚI THIỆU ĐỀ TÀI
+
+
+1.1     Tổng quan về đề tài
+
+1.1.1 Bối cảnh nghiên cứu
+
+   Trong bối cảnh chuyển đổi số đang diễn ra mạnh mẽ trên toàn cầu, lĩnh vực giáo dục đại học cũng không
+nằm ngoài xu thế này. Tại Việt Nam, quá trình chuyển đổi số quốc gia đang được thúc đẩy theo Nghị quyết
+52-NQ/TW [1] của Bộ Chính trị và Chiến lược phát triển kinh tế – xã hội giai đoạn 2021–2030, tầm nhìn đến
+năm 2045. Trong đó, giáo dục đại học giữ vai trò chiến lược trong việc cung cấp nguồn nhân lực chất lượng
+cao, phục vụ cho công cuộc công nghiệp hóa và hiện đại hóa đất nước.
+
+   Các trường đại học công lập, với tư cách là đơn vị sự nghiệp công lập, đang quản lý một khối lượng lớn tài
+sản công (TSC). Theo báo cáo của Bộ Giáo dục và Đào tạo giai đoạn 2023–2024[2], tổng giá trị tài sản cố định
+tại các cơ sở giáo dục đại học công lập ước tính đạt hàng trăm nghìn tỷ đồng. Các tài sản này bao gồm cơ sở
+hạ tầng (giảng đường, ký túc xá, phòng thí nghiệm), thiết bị giảng dạy, máy móc kỹ thuật, vật tư tiêu hao và
+nhiều loại tài sản cố định khác.
+
+   Theo Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 [3] (được hợp nhất thành văn bản 97/VBHN-
+VPQH năm 2025), tài sản công tại các đơn vị sự nghiệp phải được quản lý chặt chẽ, minh bạch và hiệu quả, đồng
+thời tuân thủ đầy đủ các quy định về hình thành, sử dụng, bảo trì, thanh lý và báo cáo. Bên cạnh đó, Luật Đấu
+thầu số 22/2023/QH15 [4] (hợp nhất văn bản 126/VBHN-VPQH năm 2025, sửa đổi bởi Luật số 90/2025/QH15)
+quy định rõ ràng về quy trình mua sắm và lựa chọn nhà thầu nhằm đảm bảo tính cạnh tranh, công bằng và tiết
+kiệm ngân sách nhà nước.
+
+   Về cơ chế tài chính, Nghị định số 60/2021/NĐ-CP [5] (được sửa đổi, bổ sung bởi Nghị định 111/2025/NĐ-
+CP) đã phân loại các đơn vị sự nghiệp công lập theo 4 mức độ tự chủ tài chính. Trong đó, nhiều trường đại
+học đã đạt mức tự chủ cao. Ví dụ, Đại học Quốc gia Hà Nội đạt khoảng 36% [2] tự đảm bảo chi thường xuyên
+trong giai đoạn 2024–2025 và tiếp tục tăng trong các năm tiếp theo. Dự toán chi ngân sách nhà nước cho lĩnh
+vực giáo dục – đào tạo năm 2026 dự kiến đạt khoảng 630.000 tỷ đồng[6], tăng thêm 134.000 tỷ đồng so với
+năm 2025. Điều này đặt ra yêu cầu cấp thiết trong việc kiểm soát chi tiêu, tối ưu hóa sử dụng tài sản và vật tư
+nhằm tránh lãng phí.
+
+   Tuy nhiên, trong bối cảnh số hóa toàn diện, việc ứng dụng công nghệ thông tin vào quản lý tài sản công tại
+các trường đại học vẫn còn nhiều hạn chế. Phần lớn các đơn vị vẫn kết hợp giữa phương pháp quản lý thủ công
+(sổ sách, giấy tờ) và các công cụ rời rạc như Excel hoặc phần mềm kế toán riêng lẻ. Điều này dẫn đến tình trạng
+thiếu đồng bộ dữ liệu, khó truy vết lịch sử giao dịch và chưa đáp ứng được yêu cầu báo cáo theo thời gian thực
+từ các cơ quan quản lý nhà nước.
+
+
+1.1.2 Thực trạng và các vấn đề phổ biến trong quản lý hiện tại
+
+   Theo các nghiên cứu và báo cáo gần đây [7, 8, 6] ( Tạp chí Kinh tế Môi trường 2025, Báo Nhân Dân 2025,
+và các khảo sát của Bộ Tài chính năm 2026), thực trạng quản lý TSC tại các trường đại học công lập vẫn tồn
+
+
+                                                      1
+          Trường Đại học Bách khoa - ĐHQG-HCM
+          Khoa Khoa học và Kỹ thuật Máy tính
+
+
+tại nhiều bất cập nghiêm trọng:
+
+
+    • Quản lý thủ công và thiếu đồng bộ: Nhiều trường vẫn sử dụng Excel hoặc phần mềm kế toán cơ bản
+      để theo dõi tài sản, dẫn đến sai sót trong kiểm kê hàng năm, tồn kho ứ đọng vật tư tiêu hao (giấy A4, văn
+      phòng phẩm, hóa chất thí nghiệm) hoặc thiết bị hỏng hóc không được phát hiện kịp thời. Một số trường
+      có khối lượng TSC lên đến hàng nghìn tỷ đồng nhưng chưa có hệ thống số hóa vòng đời tài sản từ mua
+      sắm đến thanh lý.
+
+    • Khó khăn trong kiểm soát ngân sách: Phân bổ ngân sách theo khoa/phòng ban thường dựa trên kế
+      hoạch thủ công, không có cơ chế tự động trừ lùi và cảnh báo vượt hạn mức. Điều này dẫn đến tình trạng
+      chi tiêu vượt ngân sách năm hoặc lãng phí nguồn lực.
+
+    • Quy trình mua sắm và đấu thầu chậm trễ : Mua sắm vật tư nhỏ (dưới 50 triệu VNĐ) và gói thầu lớn
+      (>50 triệu VNĐ) vẫn phụ thuộc nhiều vào giấy tờ, không tích hợp kiểm tra ngân sách realtime, dễ vi
+      phạm Luật Đấu thầu 2023 (sửa đổi 2025). Theo báo cáo của Bộ Tài chính năm 2026 [6], một số trường
+      còn gặp khó khăn trong việc lưu trữ hồ sơ đấu thầu và đánh giá nhà thầu.
+
+    • Bảo trì và vận hành cơ sở vật chất thụ động : Báo hỏng hóc thường được xử lý thủ công, thiếu kế
+      hoạch bảo trì định kỳ, dẫn đến tài sản xuống cấp nhanh chóng. Kiểm kê tài sản hàng năm vẫn chủ yếu
+      dựa vào lực lượng thủ công, dễ bỏ sót hoặc sai lệch.
+
+    • Thiếu minh bạch và truy vết:Lịch sử phê duyệt, điều chuyển, thanh lý tài sản không được lưu trữ đầy
+      đủ, gây khó khăn cho công tác kiểm toán nhà nước và tự chủ tài chính.
+
+
+   Từ những hạn chế nêu trên có thể thấy rằng, công tác quản lý tài sản công, kho vật tư và hoạt động mua sắm
+trong các trường đại học hiện nay đang tồn tại khoảng cách lớn giữa yêu cầu quản trị hiện đại và năng lực thực
+tế của hệ thống quản lý. Do đó, việc nghiên cứu và xây dựng một hệ thống phần mềm tích hợp phục vụ quản lý
+tài sản, kho vật tư và quy trình mua sắm là một hướng tiếp cận cần thiết và có ý nghĩa thực tiễn ca.
+
+
+1.1.3 Căn cứ pháp lý và yêu cầu quản trị
+
+   Hệ thống quản lý tài sản và mua sắm tại các trường đại học công lập chịu sự điều chỉnh của nhiều văn bản
+quy phạm pháp luật quan trọng, tạo nên áp lực tuân thủ ngày càng cao:
+
+
+    • Luật Quản lý, sử dụng tài sản công số 15/2017/QH14[3]: Quy định nguyên tắc quản lý, sử dụng và xử
+      lý tài sản công tại các đơn vị sự nghiệp công lập.
+
+    • Luật Đấu thầu số 22/2023/QH15 [4] (hiệu lực từ 01/01/2024): Quy định chặt chẽ các ngưỡng giá trị
+      và trình tự lựa chọn nhà thầu, nhằm tăng cường tính cạnh tranh và minh bạch.
+
+    • Nghị định 151/2017/NĐ-CP[9]: Quy định chi tiết thi hành một số điều của Luật Quản lý, sử dụng tài sản
+      công.
+
+    • Nghị định 60/2021/NĐ-CP[5]: Quy định cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập, yêu cầu
+      minh bạch trong chi tiêu và kiểm soát ngân sách.
+
+
+   Sự phức tạp và thường xuyên thay đổi của hành lang pháp lý này đặt ra yêu cầu cấp thiết: các trường đại
+học cần một hệ thống phần mềm có khả năng cập nhật linh hoạt theo quy định pháp luật, giúp chuẩn hóa quy
+
+
+                                                       2
+          Trường Đại học Bách khoa - ĐHQG-HCM
+          Khoa Khoa học và Kỹ thuật Máy tính
+
+
+trình nghiệp vụ, giảm thiểu rủi ro vi phạm không chủ ý, đồng thời hỗ trợ lưu trữ đầy đủ hồ sơ phục vụ công tác
+thanh tra, kiểm toán.
+
+
+   Từ những thách thức nêu trên, đề tài đặt ra bài toán nghiên cứu trung tâm như sau:
+
+
+  “Làm thế nào để xây dựng một hệ thống phần mềm tích hợp, vừa chuẩn hóa và tự động hóa các quy trình
+quản lý tài sản, kho vật tư và mua sắm, vừa đảm bảo tuân thủ pháp luật và kiểm soát ngân sách theo thời gian
+                         thực trong môi trường trường đại học công lập Việt Nam?”
+
+
+
+1.2     Tính cấp thiết của đề tài
+
+   Trong xu thế chuyển đổi số quốc gia theo Quyết định 749/QĐ-TTg [10], việc số hóa quy trình quản lý nội
+bộ tại các trường đại học không chỉ là xu hướng mà còn là yêu cầu tất yếu.
+
+   Theo khảo sát tổng hợp từ báo cáo của Bộ Giáo dục và Đào tạo (2024) [2] và Bộ Tài chính (2026) [6] về
+thực trạng quản lý tài sản công tại các cơ sở giáo dục đại học, hơn 75% đơn vị cho rằng hệ thống quản lý hiện
+tại chưa đáp ứng nhu cầu quản trị tổng thể. Ngoài ra, thời gian xử lý một quy trình mua sắm trung bình kéo dài
+từ 7–15 ngày làm việc do phụ thuộc vào giấy tờ thủ công và quy trình phê duyệt tuần tự; trong khi với hệ thống
+số hóa, con số này có thể giảm xuống còn 2–5 ngày.
+
+   Mặc dù trên thị trường đã tồn tại các hệ thống ERP như MISA, SAP hay Oracle, chi phí triển khai trung
+bình dao động từ 500 triệu đến 2 tỷ đồng, vượt quá khả năng của nhiều trường đại học công lập.
+
+   Việc xây dựng hệ thống UNIASSET mang lại các lợi ích:
+
+
+    • Kiểm sát ngân sách hiệu quả : Với cơ chế tự chủ tài chính, Ban Giám hiệu phải chịu trách nhiệm trực
+      tiếp về hiệu quả sử dụng mọi nguồn ngân sách. Tuy nhiên, phương pháp quản lý hiện tại không cung cấp
+      khả năng theo dõi số dư ngân sách của từng khoa, phòng ban theo thời gian thực. Hệ thống đề xuất giải
+      quyết vấn đề này bằng cách tự động trừ ngân sách ngay khi yêu cầu mua sắm được phê duyệt, gửi cảnh
+      báo khi hạn mức sắp cạn và ngăn chặn hoàn toàn các yêu cầu vượt ngân sách trước khi phát sinh.
+
+    • Chuẩn hóa quy trình nghiệp vụ: Các quy trình quan trọng như lập kế hoạch mua sắm, phê duyệt yêu
+      cầu, tổ chức đấu thầu và thanh toán hiện đang được thực hiện không nhất quán giữa các đơn vị do thiếu
+      một quy trình chuẩn. Hệ thống sẽ mã hóa toàn bộ các quy trình này thành các luồng phê duyệt điện tử
+      có thể cấu hình (configurable workflow), đảm bảo mọi giao dịch đều đi qua đúng chuỗi phê duyệt theo
+      thẩm quyền, giảm thiểu sai sót và rủi ro pháp lý.
+
+    • Nâng cao tính minh bạch và khả năng kiểm toán: Luật Đấu thầu 2023 và các quy định về quản lý tài
+      sản công yêu cầu lưu trữ đầy đủ hồ sơ, biên bản và lịch sử phê duyệt của mọi giao dịch. Hệ thống ghi
+      nhận dấu vết kiểm toán (audit trail) đầy đủ cho mọi thao tác: ai tạo, ai duyệt, duyệt lúc nào, nội dung thay
+      đổi gì. Đây là nền tảng không thể thiếu để phục vụ công tác kiểm tra, thanh tra của các cơ quan nhà nước.
+
+    • Tối ưu hóa quản lý tài sản và vật tư: Tài sản cố định và vật tư tiêu hao là hai loại tài sản chiếm tỷ
+      trọng lớn trong ngân sách của trường đại học. Việc không kiểm soát chặt vòng đời tài sản dẫn đến bảo
+      trì không kịp thời, tài sản hỏng hóc kéo dài ảnh hưởng đến hoạt động giảng dạy; đồng thời tồn kho vật
+      tư không được quản lý chính xác gây lãng phí hoặc thiếu hụt đột xuất. Hệ thống giải quyết cả hai vấn đề
+      này thông qua module theo dõi vòng đời tài sản và module quản lý kho với cảnh báo tồn kho tối thiểu.
+
+
+
+                                                        3
+         Trường Đại học Bách khoa - ĐHQG-HCM
+         Khoa Khoa học và Kỹ thuật Máy tính
+
+
+    • Hỗ trợ ra quyết định dựa trên dữ liệu: Dashboard tổng hợp và hệ thống báo cáo đa chiều (theo thời
+      gian, đơn vị, loại tài sản, danh mục chi tiêu) cho phép Ban Giám hiệu và các cấp quản lý đưa ra quyết
+      định dựa trên dữ liệu chính xác, thay vì phụ thuộc vào báo cáo thủ công không đồng bộ từ các phòng ban.
+      Đây là bước tiến quan trọng hướng tới mô hình quản lý đại học thông minh (Smart University).
+
+
+
+1.3     Định hướng giải pháp của đề tài
+
+   Xuất phát từ những khó khăn trong công tác quản lý tài sản, kho vật tư và mua sắm hiện nay, đề tài định
+hướng xây dựng một hệ thống quản lý tập trung trên nền tảng web nhằm hỗ trợ số hóa và chuẩn hóa các quy
+trình quản lý nội bộ trong trường đại học.
+
+   Hệ thống được phát triển theo mô hình ứng dụng web hiện đại với kiến trúc client–server, trong đó frontend
+và backend được tách biệt nhằm đảm bảo khả năng mở rộng, dễ bảo trì và thuận tiện cho việc tích hợp trong
+tương lai. Toàn bộ dữ liệu được lưu trữ tập trung trên cơ sở dữ liệu thống nhất nhằm đảm bảo tính đồng bộ giữa
+các phòng ban và hạn chế tình trạng dữ liệu phân tán.
+
+   Giải pháp được đề xuất tập trung vào các định hướng chính sau:
+
+
+   1. Quản lý tài sản tập trung:
+      Hệ thống hỗ trợ quản lý toàn bộ thông tin tài sản bao gồm mã tài sản, tên tài sản, đơn vị sử dụng, vị trí,
+      tình trạng và lịch sử sử dụng. Người dùng có thể theo dõi trạng thái tài sản theo thời gian thực nhằm hỗ
+      trợ kiểm kê và quản lý vòng đời tài sản.
+
+   2. Quản lý kho vật tư:
+      Hệ thống hỗ trợ quản lý nhập – xuất – tồn kho đối với các loại vật tư và thiết bị. Mọi giao dịch kho được
+      ghi nhận tập trung nhằm hỗ trợ kiểm soát tồn kho và giảm thiểu sai lệch dữ liệu.
+
+   3. Quản lý mua sắm và phê duyệt:
+      Hệ thống hỗ trợ tạo và xử lý các yêu cầu mua sắm nội bộ thông qua quy trình phê duyệt nhiều cấp theo
+      vai trò. Người dùng có thể theo dõi trạng thái xử lý yêu cầu và lịch sử phê duyệt trực tiếp trên hệ thống.
+
+   4. Quản lý nhà cung cấp:
+      Hệ thống cho phép lưu trữ và quản lý thông tin nhà cung cấp nhằm hỗ trợ công tác mua sắm, tra cứu
+      thông tin và đánh giá quá trình hợp tác.
+
+   5. Quản lý ngân sách:
+      Hệ thống hỗ trợ theo dõi ngân sách của từng đơn vị và tự động cập nhật số liệu khi phát sinh giao dịch
+      mua sắm nhằm tăng khả năng kiểm soát chi tiêu.
+
+   6. Báo cáo và thống kê:
+      Hệ thống cung cấp các chức năng thống kê và báo cáo nhằm hỗ trợ nhà quản lý theo dõi tình hình tài sản,
+      tồn kho, ngân sách và hoạt động mua sắm.
+
+   7. Khả năng mở rộng và tích hợp:
+      Hệ thống được thiết kế theo hướng mở nhằm đảm bảo khả năng mở rộng trong tương lai như tích hợp
+      ứng dụng di động, QR Code hoặc các hệ thống quản lý khác của nhà trường.
+
+
+
+                                                        4
+
