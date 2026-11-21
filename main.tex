@@ -1,4 +1,4 @@
-% !TeX TXS-program:compile = txs:///xelatex | txs:///biber | txs:///xelatex | txs:///xelatex
+% !TeX program = xelatex
 % !TeX TXS-program:bibliography = txs:///biber
 \documentclass[10pt,a4paper]{report}
 \usepackage{indentfirst}
@@ -262,9 +262,11 @@
 	\input{Components/main/Phần mở đầu}
 	\newpage
 	\input{Components/main/co_so_ly_thuyet}
-	\input{Components/main/Phân tích tổng quan}
-	\input{Components/main/thiết kế hệ thống}
-	\input{Components/main/hiện thực hệ thống.tex}
+	%\input{Components/main/Phân tích tổng quan}
+	\input{Components/main/chuong_3}
+	\input{Components/main/chuong_4}
+%	\input{Components/main/thiết kế hệ thống}
+	%\input{Components/main/hiện thực hệ thống.tex}
 	%\input{Components/main/Kế hoạc dự án}
 	%\input{Components/main/Ketluan.tex}
 	
@@ -286,6 +288,7 @@
 	{0pt}
 	{\MakeUppercase}
 	\captionsetup{list=no}
-	\input{Components/main/Danh_muc_viet_tat}
+	\input{appendices/Danh_muc_viet_tat}
+	\input{appendices/SWOT}
 	
 \end{document}
