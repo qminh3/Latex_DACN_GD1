@@ -1,0 +1,13 @@
+\chapter*{\centering\Large\textbf{TÓM TẮT ĐỀ TÀI}}
+\addcontentsline{toc}{section}{Tóm tắt đề tài}
+\setstretch{1.3}
+
+UNIASSET là ứng dụng web hỗ trợ quản lý thiết bị và mua sắm trong trường đại học. Bài toán được lựa chọn là liên kết dữ liệu từ nhu cầu, kế hoạch, đấu thầu và hợp đồng đến đơn đặt hàng, giao nhận, nghiệm thu, nhập kho và tài sản cá biệt. Sau tiếp nhận, tài sản được theo dõi theo vị trí, cấp phát, bàn giao, thu hồi, điều chuyển, sửa chữa và đánh giá. Cổng doanh nghiệp cung cấp phạm vi làm việc riêng cho nhà cung cấp; các quyết định nội bộ được kiểm soát theo vai trò, đơn vị và trạng thái hồ sơ.
+
+Hệ thống sử dụng React và TypeScript ở frontend; Node.js, Express và TypeScript ở backend theo hướng Modular Monolith. PostgreSQL lưu dữ liệu quan hệ; Sequelize và các hàm SQL phối hợp xử lý truy cập dữ liệu và giao dịch. Redis hỗ trợ phiên và refresh token; dịch vụ lưu trữ đối tượng quản lý tệp, còn email nghiệp vụ được xử lý sau giao dịch qua outbox. Thiết kế nhấn mạnh bảo toàn nguồn, kiểm soát số lượng, chống gửi lặp và tách lưu kho tạm khỏi nhập kho chính thức.
+
+Phạm vi thanh toán chỉ theo dõi lịch đáo hạn và khoản tiền đã thực trả bên ngoài theo hợp đồng giấy, độc lập với tiến độ bàn giao. Đề tài không thực thi chuyển tiền, lập sổ kế toán hoặc tự xác nhận tuân thủ toàn bộ quy trình đấu thầu công. Bộ yêu cầu, các sơ đồ thiết kế và kịch bản kiểm chứng được tổ chức nhất quán để làm căn cứ phát triển và đánh giá.
+
+Đợt kiểm chứng ngày 01/12/2026 ghi nhận kiểm tra kiểu dữ liệu backend và frontend đạt. Bộ thử chọn lọc báo 25 mục đạt và 4 mục thất bại theo thống kê của runner, trong đó có ba lỗi nạp mô-đun và một nhóm cha thất bại liên quan. Báo cáo phân biệt kết quả này với kiểm thử tích hợp, trình duyệt và dịch vụ thật chưa được chạy lại, đồng thời nêu các hạn chế và hướng hoàn thiện phục vụ mục tiêu quản lý thiết bị.
+
+\noindent\textbf{Từ khóa:} quản lý tài sản, thiết bị, mua sắm, cổng doanh nghiệp, nghiệm thu, nhập kho, giao dịch, phân quyền.

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "pdf_pages": 79,
+  "body_chapters": 8,
+  "appendices": 3,
+  "active_tex_files": 23,
+  "unresolved_references": 0,
+  "missing_citations": 0,
+  "overfull_boxes": 0,
+  "missing_glyphs": 0,
+  "visual_review": "All report pages inspected via contact sheets; revised cover, contents, bibliography, ERD and appendices rerendered and inspected after final changes.",
+  "engine_notice": "Installed longtable 4.24 emits ignored infinite-glue notices (upstream latex3/latex2e#1907); no fatal compilation error.",
+  "database_changes": false,
+  "application_source_changes": false,
+  "code_checks": {
+    "date": "2026-12-01",
+    "purpose": "Thesis evidence; no database writes",
+    "backend_commit": "767438d14b41786605578d06ac1d143133afe759",
+    "frontend_commit": "3e71f97612f7bb622e4fe5285b5f0d53c895d553",
+    "backend_typecheck_exit": 0,
+    "frontend_typecheck_exit": 0,
+    "focused_test_exit": 1,
+    "test_summary": {
+      "tests": "29",
+      "pass": "25",
+      "fail": "4",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0",
+      "duration_ms": "33640.6838"
+    },
+    "test_files": [
+      "bidding-rules.test.cjs",
+      "supplier-refresh-client.test.cjs",
+      "contract-receipt-settlement-client.test.cjs",
+      "standalone-tender-orders-client.test.cjs",
+      "supplier-po-short-closure-client.test.cjs",
+      "supplier-receiving-usability-client.test.cjs"
+    ],
+    "log_sha256": {
+      "backend-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frontend-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "focused-tests.tap": "059760408a16ae9a50f7e951974feb8ee14766e9f635597fe98451d9426aa605"
+    }
+  },
+  "pdf_sha256": "dceb64b0a999e93d7ff0cb3da680150bac33e78a2ca375f6d4c7415d5d8c74a1",
+  "source_sha256": {
+    "appendices/Danh_muc_viet_tat.tex": "849791f0d53902852113eda01800e3abddee32907e925657ae6414aaec23bfd9",
+    "appendices/nguon_doi_chieu.tex": "39702e79e7a9dd66eb730b53d1a37fcdf610ba377ddd0647af9ec92fab1563bb",
+    "appendices/SWOT.tex": "626602022ab477e951d4c0305891b34f8745592b9c6f6bfc80f4eeaa40e24c16",
+    "Components/figures/architecture.tex": "b69f09d0a0269d58ef844481943de42a06577417e3d1b2ea7783d11e77987872",
+    "Components/figures/asset-transfer.tex": "26a61dfc167015a8f6db5ad01275b1fa1370b3d97873da430e1947f113ea9feb",
+    "Components/figures/erd-domain.tex": "8507ff36c7aafb1e250432d885d44c2db40d29628a7d59077970b9e1a8ee91a2",
+    "Components/figures/erd-receiving.tex": "faa6973bcb969fe6b3e42b10b13d25eb226cbd25d8a8c9e695a8694bed6f0284",
+    "Components/figures/plan-approval.tex": "3450f6f23092ab8db2b25083021824856a2861ddcd09bc14a76ca8e0030c80d3",
+    "Components/figures/procurement-flow.tex": "007ebcc779d17b9d81c33f1b059bb11b88c6d048aefab8b19e685e54b6dc1783",
+    "Components/figures/screen-contract.tex": "9fa7a909b1b978c2913f0556dbfe585df20bf99174df59dbbe57c774f948337f",
+    "Components/figures/sequence-stock.tex": "d5870480ba8a3faef8100361e5c675cfe3ad6bc2e4c103e907294b3cf4d8c83a",
+    "Components/loi_cam_doan.tex": "636496adff081a33c7c55949f934c8d2da1a8c38379c9aa7df1135d7bd739272",
+    "Components/L\u1eddi c\u1ea3m \u01a1n.tex": "32775447d5264da0a0672f9368b4b0d51b92929ddd22a477f8843f85c1d5a48a",
+    "Components/main/chuong_3.tex": "5529e552ea736ee92cb0f8b26121fec98940d46dfa4fd910fe1a59933cc957a9",
+    "Components/main/chuong_4.tex": "f60dcdef88cf761f2e06065159f788dbaa2c5d627651d773f5b179929aeb4b2a",
+    "Components/main/chuong_5.tex": "4506024de5b1da76d19724b433ecaf41b08ecfb99f185f5020d6fa8843019218",
+    "Components/main/chuong_6.tex": "f769b008d55e8c0c94eb76661bfa06ef85b0fc68101ae926bc4d53319f5f1452",
+    "Components/main/chuong_7.tex": "257dfa8101db317a0c75c322dde094fb6c6334767ba65c723f019585ae307b93",
+    "Components/main/chuong_8.tex": "74e6cf91c152200ef2deecdb096476a699ef3cca2e980e6e61f5c640fe4178f4",
+    "Components/main/co_so_ly_thuyet.tex": "26efdf96fbbdd9e00674b4fde1e65717ce23eb1da90216510a476c58fa7ea644",
+    "Components/main/Ph\u1ea7n m\u1edf \u0111\u1ea7u.tex": "c6d4ffc10d03560d255d5994bd432a86ad204418556b4e1b8e2a8c36c70b1f35",
+    "Components/T\u00f3m t\u1eaft.tex": "79aa424ab01c5797d6ddb3757ed242007e7e843b85cc665f27676fc2194c56de",
+    "main.tex": "efa20111f95dacc6d4aa1f9dc15eadc51a9d84490bf61ca2f6f5f23c2fb5b993"
+  }
+}

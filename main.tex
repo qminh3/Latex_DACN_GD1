@@ -84,11 +84,13 @@
 \renewcommand{\cfttoctitlefont}{\Huge\bfseries}
 \setlength{\cftaftertoctitleskip}{12pt}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesecskip}{1pt}
 \renewcommand{\cftsecpagefont}{\bfseries}
 
 % ===== TÀI LIỆU THAM KHẢO =====
 \AtBeginDocument{\renewcommand*\bibname{Tài liệu tham khảo}}
+% Giữ tiêu đề tài liệu có thể xuống dòng khi ulem đang được nạp.
+\AtBeginBibliography{\normalem\raggedright\setlength{\emergencystretch}{2em}}
 
 % ===== HEADER & FOOTER =====
 \setlength{\headheight}{40pt}
@@ -201,9 +203,6 @@
 		\begin{center}
 			\hspace{2.5cm}
 			\begin{tabular}{@{} l @{\hspace{6pt}} c @{\hspace{10pt}} p{9.5cm} @{}}
-				\fontsize{13pt}{16pt}\selectfont \textbf{HỘI ĐỒNG} & : &
-				\fontsize{13pt}{16pt}\selectfont  \\[8pt]
-				
 				\fontsize{13pt}{16pt}\selectfont \textbf{GVHD} & : &
 				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
 					\fontsize{13pt}{16pt}\selectfont \textbf{GVPB} & : &
@@ -223,7 +222,7 @@
 		
 		\vfill
 		\begin{center}
-			{\fontsize{15pt}{18pt}\selectfont TP. HỒ CHÍ MINH, THÁNG 05/2026}
+			{\fontsize{15pt}{18pt}\selectfont TP. HỒ CHÍ MINH, THÁNG 12/2026}
 		\end{center}
 		\vspace{1cm}
 	\end{titlepage}
@@ -265,6 +264,10 @@
 	%\input{Components/main/Phân tích tổng quan}
 	\input{Components/main/chuong_3}
 	\input{Components/main/chuong_4}
+	\input{Components/main/chuong_5}
+	\input{Components/main/chuong_6}
+	\input{Components/main/chuong_7}
+	\input{Components/main/chuong_8}
 %	\input{Components/main/thiết kế hệ thống}
 	%\input{Components/main/hiện thực hệ thống.tex}
 	%\input{Components/main/Kế hoạc dự án}
@@ -272,7 +275,7 @@
 	
 	% ===== TÀI LIỆU THAM KHẢO =====
 	\cleardoublepage
-	\nocite{*}
+	% Chỉ in tài liệu thực sự được trích dẫn trong báo cáo.
 	\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
 
 	% ===== PHỤ LỤC =====
@@ -290,5 +293,6 @@
 	\captionsetup{list=no}
 	\input{appendices/Danh_muc_viet_tat}
 	\input{appendices/SWOT}
+	\input{appendices/nguon_doi_chieu}
 	
 \end{document}

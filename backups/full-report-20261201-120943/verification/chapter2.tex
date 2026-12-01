@@ -1,0 +1,122 @@
+\chapter{Cơ sở lý thuyết và công nghệ nền tảng}
+\label{chap:co-so-ly-thuyet}
+
+Chương này trình bày các khái niệm nghiệp vụ và cơ chế kỹ thuật làm cơ sở cho UNIASSET. Các nguyên lý được phân biệt với lựa chọn hiện thực: một cơ sở dữ liệu hỗ trợ giao dịch không tự bảo đảm mọi nghiệp vụ đúng, cũng như một thư viện giao diện không tự xác định tuyến phê duyệt của nhà trường.
+
+\section{Cơ sở nghiệp vụ quản lý thiết bị}
+\label{sec:chuong2-nghiep-vu}
+\subsection{Sản phẩm và tài sản cá biệt}
+\label{subsec:chuong2-tai-san}
+Sản phẩm mô tả một loại hoặc mẫu hàng hóa, gồm tên, đơn vị tính, nhóm hàng và thông số. Tài sản cá biệt đại diện một thiết bị vật lý được quản lý riêng, có mã định danh, tình trạng và vị trí. Một sản phẩm có thể tương ứng nhiều tài sản; số lượng trên dòng đặt hàng không thay thế danh sách tài sản sau tiếp nhận.
+
+Ví dụ, dòng hàng ``máy tính phòng thực hành, số lượng 10'' mô tả nhu cầu hoặc nội dung mua. Khi nhập kho chính thức 6 máy, hệ thống quản lý được 6 tài sản với lịch sử riêng; 4 máy chưa nhập không được tạo như hàng đã sẵn sàng sử dụng. Cấp phát và điều chuyển làm thay đổi trách nhiệm giữ hoặc vị trí của những tài sản đã có, không tạo thêm tài sản mới.
+
+\subsection{Thiết bị định danh và vật tư theo số lượng}
+\label{subsec:chuong2-phan-loai-ton-kho}
+Thiết bị cần theo dõi từng chiếc phù hợp với mô hình định danh. Vật tư tiêu hao đồng nhất thường cần sổ biến động số lượng, tồn đầu, tăng, giảm và tồn cuối theo kho hoặc lô. Hai mô hình có thể dùng chung danh mục sản phẩm nhưng khác đối tượng kiểm soát. Vì vậy, một danh sách thiết bị trong kho hoặc tập phiếu nhập chưa đủ để kết luận đã có sổ vật tư nhập--xuất--tồn hoàn chỉnh. UNIASSET tập trung vào mô hình thiết bị định danh trong phạm vi Chương~\ref{chap:gioi-thieu}.
+
+\subsection{Hồ sơ mua sắm và các mốc tiếp nhận}
+\label{subsec:chuong2-mua-sam}
+Nhu cầu ghi nhận việc đơn vị cần thiết bị; kế hoạch tổng hợp các nhu cầu và dự toán được xem xét; hồ sơ đấu thầu lưu thông tin lựa chọn nhà cung cấp. Hợp đồng ghi thỏa thuận, còn PO cụ thể hóa yêu cầu giao hàng theo bảng hàng có hiệu lực. Phiếu nhập kho ghi nhận một lần nhập thực tế và là nguồn hình thành tài sản.
+
+Ba mốc cần phân biệt là tiếp nhận bảo quản, nghiệm thu và nhập kho chính thức. Hàng đã đến có thể còn chờ kiểm tra kỹ thuật; phần đạt mới đủ điều kiện tiếp tục nhập. Tách các mốc giúp mô hình hóa giao nhiều đợt, hàng lỗi và xử lý từng phần mà không làm tăng sai số tài sản sẵn sàng sử dụng. Các chứng từ này có liên hệ với nhau nhưng không phải cùng một đối tượng dữ liệu.
+
+Luật về tài sản công và đấu thầu được sử dụng làm bối cảnh tham khảo \cite{vn-public-assets-2017,vn-procurement-2023,vn-amendments-2025}. Phần mềm hỗ trợ hồ sơ và kiểm soát nội bộ trong phạm vi lựa chọn, không tự xác nhận việc hoàn thành toàn bộ nghĩa vụ pháp lý.
+
+\subsection{Ngân sách và thanh toán trong phạm vi quản lý}
+\label{subsec:chuong2-ngan-sach}
+Ngân sách nội bộ phản ánh nguồn lực và giới hạn phục vụ nhu cầu mua sắm. Số tiền dự toán, số tiền trong lịch phải trả và số tiền đã thực trả là các đại lượng khác nhau. Ghi một mốc dự kiến không làm phát sinh khoản chi thực tế; ghi nhận chuyển tiền ngoài hệ thống không phải thực thi lệnh ngân hàng.
+
+Với mô hình hai trục, bàn giao hàng được kiểm soát bằng số lượng và chất lượng, còn tiến độ thanh toán theo thỏa thuận giấy và ngày thực trả. Có thể trả trước khi giao hoặc nhận trước khi trả. Các chỉ số đối chiếu hỗ trợ quản lý trách nhiệm, trong khi sổ cái, định khoản, kê khai và chuyển tiền được giữ ngoài phạm vi.
+
+\subsection{Phê duyệt và máy trạng thái}
+\label{subsec:chuong2-approval-theory}
+Một quy trình phê duyệt cần biểu diễn trạng thái hồ sơ, bước hiện tại, bên có thẩm quyền và quyết định. Các điều kiện chuyển bước được gọi là điều kiện bảo vệ: hồ sơ nháp chỉ được trình khi đủ thông tin; hồ sơ chờ duyệt chỉ được xử lý bởi đúng bên và đúng phiên bản.
+
+Tuyến của UNIASSET được xác định theo loại hồ sơ. Kế hoạch và phương án kết quả do QLTS chuẩn bị, Tài chính thẩm định cấp 1, Ban Giám hiệu phê duyệt cấp 2. Nhu cầu đầu vào hoặc phiếu điều chuyển có quy tắc riêng. Không suy diễn số bước từ tên vai trò hoặc từ sự tồn tại của cột cấp duyệt.
+
+\begin{table}[H]
+\centering\small\caption{Các thành phần của một quyết định chuyển trạng thái}
+\label{tab:chuong2-trang-thai}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Ý nghĩa} \\ \hline
+Trạng thái và bước & Hồ sơ đang nháp, đã trình, chờ bên nào hoặc đã kết thúc. \\ \hline
+Thẩm quyền & Loại tài khoản, vai trò, đơn vị/phạm vi và phân công còn hiệu lực. \\ \hline
+Dữ liệu căn cứ & Nội dung, phiên bản và chứng từ được sử dụng khi ra quyết định. \\ \hline
+Kết quả và lịch sử & Quyết định, người thực hiện, thời điểm và lý do, kể cả nhánh trả lại. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Cơ sở kiến trúc phần mềm}
+\subsection{Client--Server và ứng dụng web}
+\label{subsec:chuong2-client-server}
+Frontend đảm nhiệm trình bày dữ liệu và thu nhận thao tác; backend quyết định nghiệp vụ và truy cập các dịch vụ lưu trữ. Trình duyệt không kết nối trực tiếp PostgreSQL hoặc sử dụng thông tin bí mật của dịch vụ lưu trữ. Với ứng dụng trang đơn, điều hướng và cập nhật dữ liệu có thể diễn ra mà không tải lại toàn bộ trang; trạng thái phía người dùng vẫn phải được đồng bộ với kết quả do máy chủ trả về.
+
+\subsection{Modular Monolith và phân lớp}
+\label{subsec:chuong2-layered}
+Modular Monolith tổ chức một ứng dụng triển khai thành các mô-đun có trách nhiệm nghiệp vụ rõ ràng. Cách tiếp cận này phù hợp với luồng mua sắm--tiếp nhận--tài sản cần giao dịch liên quan nhiều đối tượng, trong khi chi phí vận hành nhiều dịch vụ riêng vượt nhu cầu của đồ án. Ranh giới mô-đun cần thể hiện ở tổ chức mã, giao diện gọi và kiểm thử, không chỉ ở tên thư mục.
+
+Controller tiếp nhận yêu cầu, kiểm tra cấu trúc đầu vào và gọi xử lý nghiệp vụ. Thành phần nghiệp vụ thực hiện kiểm tra trạng thái, quyền theo ngữ cảnh và ranh giới giao dịch. Tầng dữ liệu cung cấp ORM, truy vấn tham số hóa hoặc hàm SQL. Những trách nhiệm này có thể hiện diện trong các hình thức mã khác nhau; không khẳng định dự án đã có lớp Repository độc lập nếu mã thực tế chưa sử dụng mẫu đó.
+
+Các thành phần dùng chung gồm xử lý lỗi, xác thực, kiểm tra quyền, quản lý giao dịch, tuần tự hóa dữ liệu và lưu tệp. Dùng chung giúp giữ quy ước nhất quán nhưng cũng cần tránh để mọi mô-đun phụ thuộc trực tiếp vào chi tiết nội bộ của nhau.
+
+\subsection{Giao tiếp HTTP và hợp đồng API}
+\label{subsec:chuong2-rest}
+API cần quy định phương thức, đường dẫn, dữ liệu đầu vào, kết quả và ý nghĩa lỗi. Tài liệu HTTP phân biệt ngữ nghĩa các phương thức và tính lặp an toàn \cite{rfc9110}. Trong nghiệp vụ, ngoài tài nguyên như hợp đồng hoặc PO còn có các hành động như trình duyệt, xác nhận và đóng thiếu. Các endpoint hành động phải có điều kiện trạng thái, quyền và dữ liệu bắt buộc rõ ràng.
+
+Một phản hồi HTTP thành công không luôn chứng minh nghiệp vụ thành công nếu ứng dụng còn đóng gói mã lỗi trong nội dung JSON. Client cần hiểu quy ước thực tế, phân biệt lỗi xác thực, thiếu quyền, dữ liệu không hợp lệ và xung đột. Việc chuyển đổi dần quy ước cũ phải được kiểm thử để tránh làm mất thông báo hoặc lặp vô hạn yêu cầu.
+
+\section{Xác thực và kiểm soát truy cập}
+\subsection{Token truy cập và làm mới phiên}
+\label{subsec:chuong2-jwt}
+JWT biểu diễn các thông tin khai báo giữa các bên; tiêu chuẩn cho phép bảo vệ bằng chữ ký/MAC và các cấu trúc mã hóa tương ứng \cite{rfc7519}. Trong luồng JWT có chữ ký của hệ thống, Base64URL là cách biểu diễn dữ liệu, không phải cơ chế che giấu nội dung. Không đưa mật khẩu hoặc khóa bí mật vào payload.
+
+Access token có thời hạn dùng cho yêu cầu API. Refresh token dùng để xin mã truy cập mới trong thời gian phiên còn hợp lệ. Luân phiên refresh token thay mã hiện tại sau khi sử dụng và hỗ trợ phát hiện dùng lại. Cookie HttpOnly hạn chế việc JavaScript đọc trực tiếp token; các yêu cầu vẫn cần được bảo vệ bằng thuộc tính cookie và kiểm tra nguồn gửi phù hợp.
+
+Client cần gom các lỗi hết hạn đồng thời thành một lần làm mới, thử lại có giới hạn và ngăn phản hồi cũ khôi phục người dùng sau khi đăng xuất. Phiên đã thu hồi, mật khẩu đã đổi hoặc tài khoản không còn đủ điều kiện phải bị từ chối. Vì vậy, làm mới token giảm thao tác đăng nhập lại nhưng không tạo quyền truy cập vô thời hạn.
+
+\subsection{RBAC kết hợp phạm vi dữ liệu}
+\label{subsec:chuong2-rbac}
+RBAC gắn quyền với vai trò để quản lý việc cấp quyền có tổ chức \cite{nist-rbac}. Với UNIASSET, vai trò được kết hợp đơn vị, loại tài khoản, công ty, phân công và trạng thái. Có quyền xem trang chưa đồng nghĩa có quyền phê duyệt hồ sơ trên trang đó. Cô lập doanh nghiệp phải thực hiện tại máy chủ: mã công ty được lấy từ phiên đã xác thực, không tin trực tiếp mã do client gửi để quyết định quyền sở hữu.
+
+\section{Dữ liệu, giao dịch và xử lý đồng thời}
+\subsection{Dữ liệu quan hệ và ràng buộc}
+Khóa chính định danh bản ghi; khóa ngoại duy trì liên kết; ràng buộc duy nhất ngăn các trường hợp trùng cần cấm. Các kiểm tra số lượng, trạng thái và giá trị còn phải được thực hiện ở ranh giới nghiệp vụ. Kiểu tiền và việc làm tròn cần thống nhất; dữ liệu VND nguyên không nên bị tính bằng số thực thiếu kiểm soát ở client.
+
+\subsection{Giao dịch và khóa}
+\label{subsec:chuong2-transaction}
+Giao dịch cho phép nhóm cập nhật liên quan cùng thành công hoặc hoàn tác. Mức cô lập và khóa có ý nghĩa khác nhau; ở mức Read Committed, các câu lệnh có thể quan sát dữ liệu đã được giao dịch khác xác nhận sau đó \cite{postgresql-isolation}. Khi nhiều thao tác cùng sử dụng phần số lượng còn lại, cần khóa và kiểm tra lại dữ liệu trước khi ghi.
+
+Khóa nhiều đối tượng theo thứ tự nhất quán giúp giảm nguy cơ deadlock; các ID trong cùng nhóm được sắp xếp trước khi khóa. PostgreSQL vẫn có thể phát hiện và hủy một giao dịch khi có deadlock \cite{postgresql-locking}. Thử lại phải có giới hạn và chỉ bao gồm phần dữ liệu có thể thực hiện lại an toàn, không bao gồm gửi email hoặc chuyển tác dụng ra ngoài giao dịch.
+
+\subsection{Chống gửi lặp và hàng đợi thông báo}
+Một khóa yêu cầu kết hợp nội dung đã chuẩn hóa giúp nhận biết gửi lại cùng thao tác. Cùng khóa và cùng nội dung có thể trả kết quả đã lưu; dùng lại khóa cho nội dung khác phải bị chặn. Cơ chế này cần đi cùng ràng buộc và khóa giao dịch, không chỉ dựa vào vô hiệu hóa nút trên giao diện.
+
+Mẫu outbox ghi sự kiện thông báo cùng giao dịch nghiệp vụ, sau đó tiến trình gửi xử lý khi giao dịch đã commit. Như vậy, lỗi SMTP không buộc đảo lại quyết định duyệt đã lưu. Tuy nhiên, email và trạng thái gửi không nằm trong cùng giao dịch của máy chủ thư; không được mặc định bảo đảm gửi đúng một lần trong mọi sự cố mạng.
+
+\subsection{Database-first và ORM}
+\label{subsec:chuong2-gendb}
+Database-first sử dụng lược đồ dữ liệu làm đầu vào tạo model. Công cụ sequelize-auto hỗ trợ sinh ánh xạ từ cơ sở dữ liệu \cite{sequelize-auto}. GenDB trong dự án kết hợp công cụ sinh với xử lý bổ sung và vùng mã tùy chỉnh. Model sinh tự động không thay thế migration hoặc kiểm tra dữ liệu cũ.
+
+Sequelize hỗ trợ truy vấn và giao dịch qua ORM; hàm PostgreSQL phù hợp với thao tác cần xử lý gần dữ liệu hoặc theo quy ước có sẵn. Refcursor cho phép trả tập kết quả trong ngữ cảnh phiên/giao dịch phù hợp \cite{postgresql-cursors}. Hai cách truy cập được dùng kết hợp; việc mọi API đều phải viết hàm SQL không phải yêu cầu kiến trúc của đề tài.
+
+\section{Công nghệ lựa chọn và vai trò}
+\label{sec:chuong2-cong-nghe}
+React tổ chức giao diện từ các thành phần có thể ghép và dùng lại \cite{react-docs}; TypeScript mô tả kiểu dữ liệu cho frontend và backend. Node.js và Express cung cấp môi trường chạy cùng cơ chế route/middleware; tổ chức trách nhiệm nghiệp vụ vẫn do ứng dụng quyết định. PostgreSQL lưu dữ liệu quan hệ và Sequelize hỗ trợ truy cập; Redis lưu các thông tin phiên và trạng thái làm mới theo cấu hình.
+
+\begin{table}[H]
+\centering\small\caption{Vai trò các công nghệ trong UNIASSET}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Vai trò và giới hạn} \\ \hline
+React, TypeScript, Ant Design & Tổ chức trang, biểu mẫu và bảng; client không là nơi quyết định quyền nghiệp vụ. \\ \hline
+TanStack Router/Query, Axios & Điều hướng, dữ liệu bất đồng bộ, gọi API và xử lý phiên theo cơ chế client. \\ \hline
+Node.js, Express, TypeScript & Route, middleware và các thành phần nghiệp vụ trong một backend. \\ \hline
+PostgreSQL, Sequelize, GenDB & Lưu trữ, giao dịch, ánh xạ và sinh model; cần quản lý migration riêng. \\ \hline
+Redis & Session và vòng đời refresh token; lỗi dịch vụ cần được phân biệt với hết hạn hợp lệ. \\ \hline
+S3/MinIO và SMTP & Tệp riêng cùng email; cơ sở dữ liệu lưu liên kết/chỉ trạng thái, không thay dịch vụ bên ngoài. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section*{Tiểu kết chương 2}
+\addcontentsline{toc}{section}{Tiểu kết chương 2}
+Những cơ sở trên cho phép xác định ba ranh giới quan trọng: sản phẩm khác tài sản cá biệt; tiếp nhận khác nhập kho chính thức; theo dõi tiền khác thực thi nghiệp vụ kế toán. Kiến trúc mô-đun, quyền theo phạm vi và giao dịch được dùng để giữ các ranh giới này trong xử lý thực tế. Chương 3 chuyển các nguyên lý thành yêu cầu, còn Chương 4 trình bày lựa chọn thiết kế cụ thể.

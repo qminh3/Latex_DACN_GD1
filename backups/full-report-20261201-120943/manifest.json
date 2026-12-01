@@ -1,0 +1,118 @@
+[
+  {
+    "path": "main.tex",
+    "sha256": "9c1c0f4973773cb3179ece785a88c6798c79a2234818ae20e3bbd7a05b54bd60"
+  },
+  {
+    "path": "main.pdf",
+    "sha256": "902977333e29d6c0e887e660f2882bb81fa81dbd786c524d4b954b2db6014671"
+  },
+  {
+    "path": "references.bib",
+    "sha256": "f6649c3341b2160393f9013e6d912ba9ee8e01045e1c61c2770b31e3414cb5a3"
+  },
+  {
+    "path": "Components/chu_ki_giao_vien.tex",
+    "sha256": "98cdd91c8ba54dbb3e6224977050bfcd3fefed0faac6bca5ba17983ad1205ee1"
+  },
+  {
+    "path": "Components/Danh_muc_thanh_vien.tex",
+    "sha256": "9fd13d1f42ecd96780685d1add88f3b3f7996c90b6dad96ece9adb5646aa9f5c"
+  },
+  {
+    "path": "Components/loi_cam_doan.tex",
+    "sha256": "38d27d3db7423503ff6e564cb3a5ede7c966768d295bfb32e7f59c0263538436"
+  },
+  {
+    "path": "Components/L\u1eddi c\u1ea3m \u01a1n.tex",
+    "sha256": "316b33707d138ea86276ffb2cff537a24d924a80c9c5f584dcc29c860bece1a0"
+  },
+  {
+    "path": "Components/tomtatchuong.tex",
+    "sha256": "918d854637cf68be7828799de6327f00c92d32f02997d0ba7b0a65c8aa49deff"
+  },
+  {
+    "path": "Components/T\u00f3m t\u1eaft.tex",
+    "sha256": "c6d45d3f43f75ddf91f97cd7d7a93e53e7a670a17994c64f66850f70be4bf08d"
+  },
+  {
+    "path": "Components/main/chuong_3.tex",
+    "sha256": "5529e552ea736ee92cb0f8b26121fec98940d46dfa4fd910fe1a59933cc957a9"
+  },
+  {
+    "path": "Components/main/chuong_4.tex",
+    "sha256": "92f52ebfeec071a217e1212f9e6da758f05291e586f6082c2309da1a281c5bee"
+  },
+  {
+    "path": "Components/main/co_so_ly_thuyet.tex",
+    "sha256": "d726f5c69888172f888e47e2c67491c13364fbfa6c0fbdc9efd00e3df52bc901"
+  },
+  {
+    "path": "Components/main/hi\u1ec7n th\u1ef1c h\u1ec7 th\u1ed1ng.tex",
+    "sha256": "3bea2b2f1fce6cfb82fd7761b814fcce4014aaa3cc1ed3eb8fc6ccb3f5f06628"
+  },
+  {
+    "path": "Components/main/Ketluan.tex",
+    "sha256": "1eb4a64af042aceb1bedd53a67fbe6ec978ed014a338991d0e7e746ea273fc45"
+  },
+  {
+    "path": "Components/main/K\u1ebf ho\u1ea1c d\u1ef1 \u00e1n.tex",
+    "sha256": "56e74640c07a755951a7586cce1ef04f7d9c755f4389e98e2e6a344f0fb8f563"
+  },
+  {
+    "path": "Components/main/Ph\u00e2n t\u00edch t\u1ed5ng quan.tex",
+    "sha256": "e4ca169095f927d4eea587c0e43ffc81b78f0831c4760caf185d6c5969d144b9"
+  },
+  {
+    "path": "Components/main/Ph\u00e2n t\u00edch y\u00eau c\u1ea7u h\u1ec7 th\u1ed1ng .tex",
+    "sha256": "ad9b1feaf1bcf74a210f126c7d66d9a7cd2be4f95be70781e394b688376691c2"
+  },
+  {
+    "path": "Components/main/Ph\u1ea7n m\u1edf \u0111\u1ea7u.tex",
+    "sha256": "25ff061c58809b5b2ddbb04fbe4ef8f6ffccd9e9c94d3881709c00b09549756a"
+  },
+  {
+    "path": "Components/main/references.tex",
+    "sha256": "2c22ff7e853a25741df04ebda381cfe99fcdc701c81d317494cdb183000cb3fa"
+  },
+  {
+    "path": "Components/main/thi\u1ebft k\u1ebf h\u1ec7 th\u1ed1ng.tex",
+    "sha256": "f8d1acafdb0ee082827fc53c546306365268bd97402112b0c45128360a931b53"
+  },
+  {
+    "path": "appendices/Danh_muc_viet_tat.tex",
+    "sha256": "5fadbe4d14727bfc4025529b8fecdcd7bd80c8a2d249a4bdfb402610bbe24278"
+  },
+  {
+    "path": "appendices/SWOT.tex",
+    "sha256": "1757f0bc9d640f1c8f80c9f44a4ea4eba1475d93a5deae741a3d3436b3bf8e9b"
+  },
+  {
+    "path": "Images/Blank diagram.png",
+    "sha256": "b001758de44b952759a0e9d1fbe40079208ec607951ebaa3925c996fb5aeee5d"
+  },
+  {
+    "path": "Images/express.jpeg",
+    "sha256": "fb5fb409d10b380a16cda8160b1b2e8063d5e9f877500841e139d713b776a2da"
+  },
+  {
+    "path": "Images/Gantt.jpg",
+    "sha256": "18a1d27d625be28d41f44652fe3b972ac28d0c3533f9b6db91b2bf6e006db648"
+  },
+  {
+    "path": "Images/hcmut.png",
+    "sha256": "ec0f270ed380f50710f429d773f8bff059f779b11961648d59d81cf4f3f00fb3"
+  },
+  {
+    "path": "Images/kientruc.png",
+    "sha256": "85fb14d60ca41aabb11097c75d2b0f23f2f145bacdac9067f15fc528875a1179"
+  },
+  {
+    "path": "Images/node js.webp",
+    "sha256": "54c225d362745bb9829570e916d341da849e3fce8a3677c74c5a26b6c503780a"
+  },
+  {
+    "path": "Images/nodejs.jpg",
+    "sha256": "7a80e74bca0997e3d95515fc2bf2aa09f23d21614d2ab59ca9fe51da8c76ebae"
+  }
+]

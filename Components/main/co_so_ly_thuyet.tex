@@ -4,7 +4,6 @@
 Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
 
 Chương này trình bày những cơ sở nghiệp vụ, nguyên lý kiến trúc phần mềm và công nghệ có liên quan đến định hướng xây dựng hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
-
 \section{Cơ sở lý thuyết về quản lý tài sản và mua sắm}
 \label{sec:chuong2-nghiep-vu}
 
@@ -24,7 +23,6 @@ Theo hướng tiếp cận quản lý vòng đời, thông tin về một tài s
 \end{center}
 
 Đối với trường đại học công lập, việc quản lý và sử dụng tài sản công còn chịu sự điều chỉnh của pháp luật chuyên ngành. Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 và các văn bản sửa đổi, bổ sung có liên quan là một phần của bối cảnh pháp lý cần tham chiếu khi xây dựng quy trình nghiệp vụ \cite{vn-public-assets-2017,vn-amendments-2025}. Đề tài sử dụng các văn bản này để nhận diện yêu cầu quản trị và khả năng truy vết; việc đáp ứng đầy đủ nghĩa vụ pháp lý cụ thể không được mặc nhiên suy ra từ việc đã xây dựng ứng dụng phần mềm.
-
 \subsection{Phân biệt tài sản định danh và vật tư quản lý theo số lượng}
 \label{subsec:chuong2-phan-loai-ton-kho}
 
@@ -61,9 +59,9 @@ Một hệ thống có thể lưu số dư tại thời điểm hiện tại ho�
 
 Đối với hệ thống, đây là \textbf{nguyên tắc thiết kế cần kiểm chứng}, không phải khẳng định rằng hệ thống đã triển khai đầy đủ cơ chế tự động đặt giữ, cam kết hoặc hạch toán ngân sách. Phạm vi dữ liệu và cơ chế xử lý ngân sách thực tế sẽ được mô tả riêng ở phần hiện thực và đánh giá.
 
+
 \subsection{Quy trình phê duyệt và khả năng truy vết}
 \label{subsec:chuong2-approval-theory}
-
 Phê duyệt là một quy trình có trạng thái, trong đó hồ sơ được chuyển qua các bước xử lý theo quy tắc xác định. Để mô hình hóa quy trình, cần phân biệt \textbf{trạng thái hồ sơ}, \textbf{cấp hoặc bước phê duyệt}, \textbf{người có thẩm quyền} và \textbf{quyết định được ghi nhận}. Những thông tin này liên quan với nhau nhưng không thay thế cho nhau.
 
 Một quy trình phê duyệt tuần tự có thể có các trạng thái như nháp, đã gửi, đang chờ duyệt, đã duyệt, bị từ chối hoặc đã hủy. Mỗi lần chuyển trạng thái cần thỏa mãn điều kiện nghiệp vụ (\textit{transition guard}); ví dụ, hồ sơ không được tự chuyển từ nháp sang đã duyệt khi chưa đi qua các bước bắt buộc. Bảng~\ref{tab:chuong2-trang-thai} minh họa một tập trạng thái tổng quát; tên trạng thái và quy tắc chuyển cụ thể của từng loại hồ sơ được đặc tả ở các chương sau.
@@ -92,14 +90,14 @@ Một quy trình phê duyệt tuần tự có thể có các trạng thái như 
 	\item \textbf{L3 -- Giám đốc:} thực hiện phê duyệt cuối cùng trong quy trình tiêu chuẩn.
 \end{enumerate}
 
-Mô hình này không được đồng nhất với mọi quy trình trong hệ thống. Một số nghiệp vụ như ngân sách đơn vị hoặc điều chuyển tài sản có thể sử dụng bước duyệt hoặc người duyệt được cấu hình riêng. Do đó, thiết kế cần tách khái niệm \emph{quyền thực hiện thao tác} khỏi \emph{quy tắc chuyển trạng thái}. Sự khác biệt giữa quy trình phê duyệt tiêu chuẩn và từng quy trình chuyên biệt sẽ được đối chiếu cụ thể trong các chương thiết kế và hiện thực.
+Mô hình này không được đồng nhất với mọi quy trình trong hệ thống. Một số nghiệp vụ như ngân sách đơn vị hoặc điều chuyển tài sản có thể sử dụng bước duyệt hoặc người duyệt được cấu hình riêng. Do đó, thiết kế cần tách khái niệm quyền thực hiện thao tác khỏi quy tắc chuyển trạng thái. Sự khác biệt giữa quy trình phê duyệt tiêu chuẩn và từng quy trình chuyên biệt sẽ được đối chiếu cụ thể trong các chương thiết kế và hiện thực.
 
 Khả năng truy vết yêu cầu lưu được các thông tin có ý nghĩa như người thực hiện, thời điểm, hành động, đối tượng chịu tác động và kết quả xử lý. Nhật ký thao tác (\textit{audit log}) có thể được tổ chức tập trung hoặc dưới dạng nhật ký của từng nghiệp vụ, nhưng phạm vi dữ liệu ghi nhận và mức độ đầy đủ của lịch sử phải được mô tả trung thực. Việc có bảng trạng thái hiện tại không đồng nghĩa với việc đã lưu được toàn bộ lịch sử phê duyệt.
 
 
+
 \section{Cơ sở lý thuyết về kiến trúc và cơ chế kỹ thuật}
 \label{sec:chuong2-kien-truc}
-
 \subsection{Mô hình Client--Server và ứng dụng web một trang}
 \label{subsec:chuong2-client-server}
 
@@ -157,7 +155,6 @@ Việc phân rã theo miền nghiệp vụ tạo thuận lợi cho tổ chức m
 
 Khái niệm \textit{Shared Kernel} trong phạm vi đề tài được sử dụng để chỉ tập thành phần dùng chung của backend. Việc tái sử dụng giúp hạn chế mã nguồn trùng lặp và tạo sự thống nhất trong cách xử lý, nhưng khi thiết kế cần phân biệt rõ dịch vụ hạ tầng dùng chung và quy tắc nghiệp vụ thuộc về từng mô-đun. Ví dụ, thành phần hỗ trợ phê duyệt có thể cung cấp những thao tác chung, nhưng điều kiện phê duyệt ngân sách và điều chuyển tài sản vẫn phải do miền nghiệp vụ tương ứng xác định. Phạm vi trách nhiệm của phần dùng chung cũng cần được giới hạn để tránh sự phụ thuộc quá mức giữa các mô-đun.
 
-.
 
 \subsection{RESTful API và giao tiếp giữa giao diện với backend}
 \label{subsec:chuong2-rest}
@@ -250,6 +247,7 @@ Chẳng hạn, việc xác nhận tiếp nhận hàng có thể liên quan đế
 \end{itemize}
 Việc lựa chọn kỹ thuật phải dựa trên thiết kế cụ thể và được kiểm chứng bằng kiểm thử đồng thời; không thể thay thế bằng khẳng định chung rằng dùng PostgreSQL thì mọi lỗi đồng thời đều được giải quyết.
 
+
 \subsection{Phương pháp Database-first và cơ chế sinh mã GenDB}
 \label{subsec:chuong2-gendb}
 
@@ -286,6 +284,7 @@ Một hệ thống quản trị nghiệp vụ thường cần lưu các tài li�
 Các kênh thông báo có thể gồm email qua SMTP (\textit{Simple Mail Transfer Protocol}), thông báo theo thời gian thực qua Socket.IO hoặc dịch vụ push. Socket.IO hỗ trợ giao tiếp hai chiều giữa máy chủ và máy khách, sử dụng WebSocket khi khả dụng và có cơ chế dự phòng bằng HTTP long-polling; nhờ đó có thể phát sự kiện khi trạng thái phê duyệt thay đổi mà người dùng không cần tải lại trang. Cần phân biệt ghi nhận sự kiện nghiệp vụ với gửi thông báo đến người dùng: việc gửi thông báo thất bại không nên làm sai trạng thái nghiệp vụ đã được xác nhận. Các yêu cầu cao hơn về bảo đảm gửi, thử lại và chống trùng cần được thiết kế riêng nếu thuộc phạm vi triển khai. Đối với email chứa thông tin đăng nhập, nên cân nhắc các phương án an toàn hơn việc gửi mật khẩu dạng văn bản, chẳng hạn liên kết kích hoạt có thời hạn.
 
 Redis có thể được sử dụng để lưu session hoặc dữ liệu cache nhằm giảm chi phí truy xuất lặp lại. Tuy nhiên, cache không nên mặc nhiên là nguồn dữ liệu gốc đối với các nghiệp vụ yêu cầu lịch sử và đối soát lâu dài.
+
 
 \section{Công nghệ nền tảng được lựa chọn}
 \label{sec:chuong2-cong-nghe}

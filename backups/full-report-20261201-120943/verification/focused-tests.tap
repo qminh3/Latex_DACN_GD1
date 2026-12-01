@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: notice opens at start, stays open at deadline and closes one millisecond later
+ok 1 - notice opens at start, stays open at deadline and closes one millisecond later
+  ---
+  duration_ms: 1.3321
+  type: 'test'
+  ...
+# Subtest: equivalent UTC/+07 instants have the same result; package execution date is ignored
+ok 2 - equivalent UTC/+07 instants have the same result; package execution date is ignored
+  ---
+  duration_ms: 0.4541
+  type: 'test'
+  ...
+# Subtest: unpublished, cancelled, missing deadline, inverted and invalid windows fail closed
+ok 3 - unpublished, cancelled, missing deadline, inverted and invalid windows fail closed
+  ---
+  duration_ms: 0.4249
+  type: 'test'
+  ...
+# Subtest: timestamp validation rejects impossible dates, missing zones and coercion
+ok 4 - timestamp validation rejects impossible dates, missing zones and coercion
+  ---
+  duration_ms: 9.2303
+  type: 'test'
+  ...
+# Subtest: award amount validates type and finite safe cents without falling back to estimates
+ok 5 - award amount validates type and finite safe cents without falling back to estimates
+  ---
+  duration_ms: 1.1865
+  type: 'test'
+  ...
+# Subtest: supplier bid uses the same exact cents validation with its own field label
+ok 6 - supplier bid uses the same exact cents validation with its own field label
+  ---
+  duration_ms: 0.5099
+  type: 'test'
+  ...
+# Subtest: settlement displays current receipt debt separately from the unpaid contract balance and final settlement
+ok 7 - settlement displays current receipt debt separately from the unpaid contract balance and final settlement
+  ---
+  duration_ms: 31827.7464
+  type: 'test'
+  ...
+# Subtest: QLTS can record an explicit advance; normal payments suggest receipt debt instead of the whole contract; suppliers stay read-only
+not ok 8 - QLTS can record an explicit advance; normal payments suggest receipt debt instead of the whole contract; suppliers stay read-only
+  ---
+  duration_ms: 196.1103
+  type: 'test'
+  location: 'D:\\DATN\\qttb-be\\test\\contract-receipt-settlement-client.test.cjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module './payment-planning-rules'
+    Require stack:
+    - D:\DATN\hcmussh-qttb-fe\package.json
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    Module._load (node:internal/modules/cjs/loader:1227:37)
+    TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    Module.require (node:internal/modules/cjs/loader:1504:12)
+    require (node:internal/modules/helpers:152:16)
+    D:\DATN\qttb-be\test\contract-receipt-settlement-client.test.cjs:3:421
+    eval (eval at compile (D:\DATN\qttb-be\test\contract-receipt-settlement-client.test.cjs:3:82), <anonymous>:22:34)
+  ...
+# Subtest: contract aliases lead to the separate PO tab and supplier deep links accept only a valid order UUID
+ok 9 - contract aliases lead to the separate PO tab and supplier deep links accept only a valid order UUID
+  ---
+  duration_ms: 115.0036
+  type: 'test'
+  ...
+# Subtest: contract PO panel performs no writes on read; QLTS prepares/publishes once and both portals open the separate order
+ok 10 - contract PO panel performs no writes on read; QLTS prepares/publishes once and both portals open the separate order
+  ---
+  duration_ms: 100.5911
+  type: 'test'
+  ...
+# Subtest: standalone PO page keeps its own route, publishes by QLTS permission and hosts delivery operations
+ok 11 - standalone PO page keeps its own route, publishes by QLTS permission and hosts delivery operations
+  ---
+  duration_ms: 31897.1726
+  type: 'test'
+  ...
+# Subtest: supplier tender response is optional, works after partial stock, submits without a date and stays separate from order state
+ok 12 - supplier tender response is optional, works after partial stock, submits without a date and stays separate from order state
+  ---
+  duration_ms: 287.1755
+  type: 'test'
+  ...
+# Subtest: short closure UI requires agreement evidence, previews server quantities and shows history to read-only users
+ok 13 - short closure UI requires agreement evidence, previews server quantities and shows history to read-only users
+  ---
+  duration_ms: 31929.3829
+  type: 'test'
+  ...
+# Subtest: receiving UI exposes the next action and explains required evidence without changing business data
+    # Subtest: date defaults use Vietnam midnight and required field errors have understandable labels
+    ok 1 - date defaults use Vietnam midnight and required field errors have understandable labels
+      ---
+      duration_ms: 86.9649
+      type: 'test'
+      ...
+    # Subtest: accepted plus rejected cannot exceed the pending remainder, and rejected goods require a reason
+    ok 2 - accepted plus rejected cannot exceed the pending remainder, and rejected goods require a reason
+      ---
+      duration_ms: 1.0586
+      type: 'test'
+      ...
+    # Subtest: batch selection shows all three stages together for the selected batch without automatic mutations
+    not ok 3 - batch selection shows all three stages together for the selected batch without automatic mutations
+      ---
+      duration_ms: 271.706
+      type: 'test'
+      location: 'D:\\DATN\\qttb-be\\test\\supplier-receiving-usability-client.test.cjs:35:10'
+      failureType: 'testCodeFailure'
+      error: |-
+        Cannot find module './payment-planning-rules'
+        Require stack:
+        - D:\DATN\hcmussh-qttb-fe\package.json
+      code: 'MODULE_NOT_FOUND'
+      stack: |-
+        Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+        defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+        resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+        Module._load (node:internal/modules/cjs/loader:1227:37)
+        TracingChannel.traceSync (node:diagnostics_channel:328:14)
+        wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+        Module.require (node:internal/modules/cjs/loader:1504:12)
+        require (node:internal/modules/helpers:152:16)
+        D:\DATN\qttb-be\test\supplier-receiving-usability-client.test.cjs:3:677
+        eval (eval at compile (D:\DATN\qttb-be\test\supplier-receiving-usability-client.test.cjs:3:258), <anonymous>:16:34)
+      ...
+    # Subtest: delivery forms keep optional transport details collapsed, allow direct handover and preserve old shipping metadata on edit
+    not ok 4 - delivery forms keep optional transport details collapsed, allow direct handover and preserve old shipping metadata on edit
+      ---
+      duration_ms: 134.8188
+      type: 'test'
+      location: 'D:\\DATN\\qttb-be\\test\\supplier-receiving-usability-client.test.cjs:46:10'
+      failureType: 'testCodeFailure'
+      error: |-
+        Cannot find module './payment-planning-rules'
+        Require stack:
+        - D:\DATN\hcmussh-qttb-fe\package.json
+      code: 'MODULE_NOT_FOUND'
+      stack: |-
+        Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+        defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+        resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+        Module._load (node:internal/modules/cjs/loader:1227:37)
+        TracingChannel.traceSync (node:diagnostics_channel:328:14)
+        wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+        Module.require (node:internal/modules/cjs/loader:1504:12)
+        require (node:internal/modules/helpers:152:16)
+        D:\DATN\qttb-be\test\supplier-receiving-usability-client.test.cjs:3:677
+        eval (eval at compile (D:\DATN\qttb-be\test\supplier-receiving-usability-client.test.cjs:3:258), <anonymous>:16:34)
+      ...
+    # Subtest: inspection prefills editable draft values but only saves or confirms on explicit actions
+    ok 5 - inspection prefills editable draft values but only saves or confirms on explicit actions
+      ---
+      duration_ms: 324.419
+      type: 'test'
+      ...
+    # Subtest: stock form prefills only confirmed available quantities and waits for user confirmation
+    ok 6 - stock form prefills only confirmed available quantities and waits for user confirmation
+      ---
+      duration_ms: 142.1552
+      type: 'test'
+      ...
+    1..6
+not ok 14 - receiving UI exposes the next action and explains required evidence without changing business data
+  ---
+  duration_ms: 963.8483
+  type: 'test'
+  location: 'D:\\DATN\\qttb-be\\test\\supplier-receiving-usability-client.test.cjs:23:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: real Axios refresh flow is single-flight, bounded and login/logout safe
+    # Subtest: simultaneous logical 401s refresh once and retry every original request with the new access token
+    ok 1 - simultaneous logical 401s refresh once and retry every original request with the new access token
+      ---
+      duration_ms: 148.3993
+      type: 'test'
+      ...
+    # Subtest: two browser tabs serialize through Web Locks and share the refreshed localStorage token
+    ok 2 - two browser tabs serialize through Web Locks and share the refreshed localStorage token
+      ---
+      duration_ms: 63.5341
+      type: 'test'
+      ...
+    # Subtest: expired JWT is refreshed before dispatch; absence of an access token can recover using the HttpOnly cookie
+    ok 3 - expired JWT is refreshed before dispatch; absence of an access token can recover using the HttpOnly cookie
+      ---
+      duration_ms: 50.608
+      type: 'test'
+      ...
+    # Subtest: terminal refresh 401 clears identity and redirects once, without recursively refreshing
+    ok 4 - terminal refresh 401 clears identity and redirects once, without recursively refreshing
+      ---
+      duration_ms: 21.9236
+      type: 'test'
+      ...
+    # Subtest: an unauthorized retried request never causes another refresh
+    ok 5 - an unauthorized retried request never causes another refresh
+      ---
+      duration_ms: 27.9851
+      type: 'test'
+      ...
+    # Subtest: network/server failure preserves the session; wrong login credentials never trigger refresh
+    ok 6 - network/server failure preserves the session; wrong login credentials never trigger refresh
+      ---
+      duration_ms: 51.9317
+      type: 'test'
+      ...
+    # Subtest: new login waits for earlier Set-Cookie responses and stale refresh never overwrites a different user
+    ok 7 - new login waits for earlier Set-Cookie responses and stale refresh never overwrites a different user
+      ---
+      duration_ms: 20.8807
+      type: 'test'
+      ...
+    # Subtest: a refresh response for another identity is rejected without restoring that identity
+    ok 8 - a refresh response for another identity is rejected without restoring that identity
+      ---
+      duration_ms: 20.0135
+      type: 'test'
+      ...
+    1..8
+ok 15 - real Axios refresh flow is single-flight, bounded and login/logout safe
+  ---
+  duration_ms: 407.6563
+  type: 'test'
+  ...
+1..15
+# tests 29
+# suites 0
+# pass 25
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33640.6838

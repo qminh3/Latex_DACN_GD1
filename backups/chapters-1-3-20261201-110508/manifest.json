@@ -1,0 +1,58 @@
+[
+  {
+    "path": "Components/main/chuong_3.tex",
+    "sha256": "da6c01c8277dc06fdb0b410a7c0aeb0ba098fd24cf0567def3e2add883e1186c"
+  },
+  {
+    "path": "Components/main/chuong_4.tex",
+    "sha256": "92f52ebfeec071a217e1212f9e6da758f05291e586f6082c2309da1a281c5bee"
+  },
+  {
+    "path": "Components/main/co_so_ly_thuyet.tex",
+    "sha256": "d726f5c69888172f888e47e2c67491c13364fbfa6c0fbdc9efd00e3df52bc901"
+  },
+  {
+    "path": "Components/main/hi\u1ec7n th\u1ef1c h\u1ec7 th\u1ed1ng.tex",
+    "sha256": "3bea2b2f1fce6cfb82fd7761b814fcce4014aaa3cc1ed3eb8fc6ccb3f5f06628"
+  },
+  {
+    "path": "Components/main/Ketluan.tex",
+    "sha256": "1eb4a64af042aceb1bedd53a67fbe6ec978ed014a338991d0e7e746ea273fc45"
+  },
+  {
+    "path": "Components/main/K\u1ebf ho\u1ea1c d\u1ef1 \u00e1n.tex",
+    "sha256": "56e74640c07a755951a7586cce1ef04f7d9c755f4389e98e2e6a344f0fb8f563"
+  },
+  {
+    "path": "Components/main/Ph\u00e2n t\u00edch t\u1ed5ng quan.tex",
+    "sha256": "e4ca169095f927d4eea587c0e43ffc81b78f0831c4760caf185d6c5969d144b9"
+  },
+  {
+    "path": "Components/main/Ph\u00e2n t\u00edch y\u00eau c\u1ea7u h\u1ec7 th\u1ed1ng .tex",
+    "sha256": "ad9b1feaf1bcf74a210f126c7d66d9a7cd2be4f95be70781e394b688376691c2"
+  },
+  {
+    "path": "Components/main/Ph\u1ea7n m\u1edf \u0111\u1ea7u.tex",
+    "sha256": "adc36d3a9d0974e0820c416b28b351746b613d1ad8bcdaa3ac2cdae09eb777a2"
+  },
+  {
+    "path": "Components/main/references.tex",
+    "sha256": "2c22ff7e853a25741df04ebda381cfe99fcdc701c81d317494cdb183000cb3fa"
+  },
+  {
+    "path": "Components/main/thi\u1ebft k\u1ebf h\u1ec7 th\u1ed1ng.tex",
+    "sha256": "f8d1acafdb0ee082827fc53c546306365268bd97402112b0c45128360a931b53"
+  },
+  {
+    "path": "main.tex",
+    "sha256": "f5bdf20b5b191d751927b2e0c66413c6dbaee77ec22280d5b731c61761ec5c1f"
+  },
+  {
+    "path": "references.bib",
+    "sha256": "905d5a4fe5a219a60fbbf484e87d7556721c4ca93a5a31b455346ab6160e39ae"
+  },
+  {
+    "path": "main.pdf",
+    "sha256": "36c88841f81c024de16148ec9734bc5eab58fd7d841de587e40148884d5b7b67"
+  }
+]

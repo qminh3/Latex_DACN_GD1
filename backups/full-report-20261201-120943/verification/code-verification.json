@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Thesis evidence; no database writes",
+  "backend_commit": "767438d14b41786605578d06ac1d143133afe759",
+  "frontend_commit": "3e71f97612f7bb622e4fe5285b5f0d53c895d553",
+  "backend_typecheck_exit": 0,
+  "frontend_typecheck_exit": 0,
+  "focused_test_exit": 1,
+  "test_summary": {
+    "tests": "29",
+    "pass": "25",
+    "fail": "4",
+    "cancelled": "0",
+    "skipped": "0",
+    "todo": "0",
+    "duration_ms": "33640.6838"
+  },
+  "test_files": [
+    "bidding-rules.test.cjs",
+    "supplier-refresh-client.test.cjs",
+    "contract-receipt-settlement-client.test.cjs",
+    "standalone-tender-orders-client.test.cjs",
+    "supplier-po-short-closure-client.test.cjs",
+    "supplier-receiving-usability-client.test.cjs"
+  ],
+  "log_sha256": {
+    "backend-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused-tests.tap": "059760408a16ae9a50f7e951974feb8ee14766e9f635597fe98451d9426aa605"
+  }
+}
