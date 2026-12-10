@@ -4,6 +4,7 @@
 Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
 
 Chương này trình bày những cơ sở nghiệp vụ, nguyên lý kiến trúc phần mềm và công nghệ có liên quan đến định hướng xây dựng hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
+g.
 \section{Cơ sở lý thuyết về quản lý tài sản và mua sắm}
 \label{sec:chuong2-nghiep-vu}
 
@@ -83,16 +84,13 @@ Một quy trình phê duyệt tuần tự có thể có các trạng thái như 
 	\end{tabular}
 \end{table}
 
-Định hướng phê duyệt tiêu chuẩn của hệ thống bao gồm ba cấp:
-\begin{enumerate}
-	\item \textbf{L1 -- Quản lý:} kiểm tra và phê duyệt ban đầu.
-	\item \textbf{L2 -- Trưởng phòng:} xem xét và phê duyệt ở cấp phòng ban.
-	\item \textbf{L3 -- Giám đốc:} thực hiện phê duyệt cuối cùng trong quy trình tiêu chuẩn.
-\end{enumerate}
+Số bước phê duyệt phụ thuộc loại hồ sơ và phân công trách nhiệm. Trong luồng kế hoạch mua sắm và kết quả lựa chọn nhà cung cấp của UNIASSET, bộ phận QLTS chuẩn bị hồ sơ, Tài chính thẩm định ở cấp 1 và Ban Giám hiệu phê duyệt ở cấp 2. Chuẩn bị hồ sơ là trách nhiệm nghiệp vụ, không được tính thành một cấp phê duyệt bổ sung. Các nghiệp vụ ngân sách, ngành hàng và điều chuyển có chính sách riêng, được đối chiếu tại Mục~\ref{subsec:c3-phe-duyet}.
 
-Mô hình này không được đồng nhất với mọi quy trình trong hệ thống. Một số nghiệp vụ như ngân sách đơn vị hoặc điều chuyển tài sản có thể sử dụng bước duyệt hoặc người duyệt được cấu hình riêng. Do đó, thiết kế cần tách khái niệm quyền thực hiện thao tác khỏi quy tắc chuyển trạng thái. Sự khác biệt giữa quy trình phê duyệt tiêu chuẩn và từng quy trình chuyên biệt sẽ được đối chiếu cụ thể trong các chương thiết kế và hiện thực.
+Vì vậy, thiết kế cần tách quyền thực hiện thao tác khỏi điều kiện chuyển trạng thái. Việc một tài khoản có vai trò quản lý không có nghĩa tài khoản đó được duyệt mọi loại hồ sơ hoặc được thay thế người xử lý tại mọi bước.
 
 Khả năng truy vết yêu cầu lưu được các thông tin có ý nghĩa như người thực hiện, thời điểm, hành động, đối tượng chịu tác động và kết quả xử lý. Nhật ký thao tác (\textit{audit log}) có thể được tổ chức tập trung hoặc dưới dạng nhật ký của từng nghiệp vụ, nhưng phạm vi dữ liệu ghi nhận và mức độ đầy đủ của lịch sử phải được mô tả trung thực. Việc có bảng trạng thái hiện tại không đồng nghĩa với việc đã lưu được toàn bộ lịch sử phê duyệt.
+
+
 
 
 
@@ -379,7 +377,7 @@ Node.js là môi trường chạy JavaScript phía máy chủ, được xây d�
 
 \subsubsection{Express.js}
 
-Express.js là framework web tối giản chạy trên Node.js, hỗ trợ xây dựng HTTP API bằng route và middleware \cite{expressjs-2024}. Middleware cho phép chèn các bước xử lý xuyên suốt như xác thực, phân quyền, kiểm tra đầu vào và xử lý lỗi trước hoặc sau khi yêu cầu đến handler nghiệp vụ, cho phép tổ chức ứng dụng theo mô-đun. Express không áp đặt cấu trúc dự án, nên chất lượng tổ chức mã nguồn phụ thuộc vào quy ước mà nhóm phát triển tự đặt ra.
+Express.js là framework cho ứng dụng web trên Node.js, cung cấp cơ chế route và middleware để xây dựng HTTP API \cite{expressjs-2024}. Middleware cho phép chèn các bước xử lý như xác thực, phân quyền, kiểm tra đầu vào và xử lý lỗi trước hoặc sau handler nghiệp vụ. Express không áp đặt cấu trúc dự án; cách phân chia mô-đun và quản lý phụ thuộc cần tuân theo quy ước của nhóm phát triển.
 
 \begin{figure}[htbp]
 	\centering
@@ -453,8 +451,6 @@ Việc tích hợp những thành phần này làm phát sinh các yêu cầu v�
 
 \section*{Tiểu kết chương 2}
 
-Chương 2 đã trình bày các cơ sở lý thuyết và công nghệ được lựa chọn để xây dựng hệ thống . Các nội dung chính bao gồm mô hình kiến trúc MVC, RESTful API, cơ chế phân quyền RBAC và mô hình ứng dụng SPA, làm nền tảng cho việc thiết kế và phát triển hệ thống.
+Các khái niệm nghiệp vụ và khảo sát sản phẩm cho thấy nhu cầu kết nối nguồn mua sắm, chứng từ tiếp nhận và lịch sử tài sản. Đề tài lựa chọn phạm vi quản lý thiết bị tích hợp mua sắm, với hai trục bàn giao và ghi nhận thanh toán độc lập. Modular Monolith, PostgreSQL và tầng truy cập dữ liệu kết hợp ORM--SQL tạo cơ sở hiện thực các giao dịch liên thông trong phạm vi nguồn lực của đồ án.
 
-Bên cạnh đó, chương cũng giới thiệu các công nghệ được sử dụng trong dự án như ReactJS, TypeScript, Ant Design ở phía frontend; Node.js, Express.js ở phía backend; PostgreSQL làm cơ sở dữ liệu chính cùng các công nghệ hỗ trợ như Redis, JWT. Việc lựa chọn các công nghệ này nhằm đáp ứng yêu cầu về hiệu năng, bảo mật, khả năng mở rộng và phù hợp với đặc thù của hệ thống quản lý tài sản và mua sắm trong môi trường đại học.
-
-Những cơ sở lý thuyết và công nghệ được trình bày trong chương này sẽ là nền tảng cho quá trình phân tích, thiết kế và hiện thực hệ thống ở các chương tiếp theo.
+Các lựa chọn này được chuyển thành tác nhân, yêu cầu và điều kiện kiểm chứng ở Chương~\ref{chap:phan-tich-yeu-cau}. Chương thiết kế tiếp tục chỉ ra cách phân chia thành phần và lưu dữ liệu để đáp ứng những yêu cầu đó; chất lượng thực tế được đánh giá riêng bằng minh chứng kiểm thử.

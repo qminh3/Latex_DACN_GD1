@@ -1,0 +1,460 @@
+\chapter{Cơ sở lý thuyết và công nghệ nền tảng}
+\label{chap:co-so-ly-thuyet}
+
+Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
+
+Chương này trình bày những cơ sở nghiệp vụ, nguyên lý kiến trúc phần mềm và công nghệ có liên quan đến định hướng xây dựng hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
+\section{Cơ sở lý thuyết về quản lý tài sản và mua sắm}
+\label{sec:chuong2-nghiep-vu}
+
+\subsection{Quản lý tài sản trong môi trường đại học}
+\label{subsec:chuong2-tai-san}
+
+Tài sản được quản lý tại trường đại học có thể bao gồm thiết bị giảng dạy, nghiên cứu, thiết bị công nghệ thông tin, trang thiết bị làm việc, công cụ và vật tư phục vụ vận hành. Những đối tượng này khác nhau về giá trị, đơn vị tính, đặc điểm sử dụng và yêu cầu theo dõi. Vì vậy, hệ thống thông tin cần phân biệt dữ liệu mô tả loại hàng hóa với dữ liệu đại diện cho từng tài sản vật lý.
+
+Trong phạm vi nghiên cứu, \textbf{danh mục sản phẩm} mô tả loại hoặc mẫu hàng hóa, chẳng hạn một dòng máy tính hoặc thiết bị đo. Ngược lại, \textbf{tài sản được định danh} là một đơn vị vật lý cụ thể, có thể gắn với mã tài sản, mã vạch, số sê-ri, trạng thái và vị trí quản lý. Một loại sản phẩm có thể tương ứng với nhiều tài sản cụ thể. Sự phân biệt này cho phép hệ thống liên kết danh mục dùng chung với các sự kiện phát sinh trong vòng đời của từng tài sản.
+
+Theo hướng tiếp cận quản lý vòng đời, thông tin về một tài sản có thể phát sinh tại những thời điểm như tiếp nhận, bàn giao hoặc đưa vào sử dụng, điều chuyển, kiểm tra, bảo trì, đánh giá và kết thúc sử dụng. Tuy nhiên, đây là mô hình nghiệp vụ tổng quát; phạm vi các bước được hiện thực hóa phụ thuộc vào yêu cầu và kết quả phát triển thực tế của từng hệ thống.
+
+\begin{center}
+	\textit{Hình thành nhu cầu $\rightarrow$ Mua sắm $\rightarrow$ Nhập kho
+		$\rightarrow$ Cấp phát sử dụng $\rightarrow$ Bảo trì/Bảo dưỡng
+		$\rightarrow$ Điều chuyển hoặc Thanh lý}
+\end{center}
+
+Đối với trường đại học công lập, việc quản lý và sử dụng tài sản công còn chịu sự điều chỉnh của pháp luật chuyên ngành. Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 và các văn bản sửa đổi, bổ sung có liên quan là một phần của bối cảnh pháp lý cần tham chiếu khi xây dựng quy trình nghiệp vụ \cite{vn-public-assets-2017,vn-amendments-2025}. Đề tài sử dụng các văn bản này để nhận diện yêu cầu quản trị và khả năng truy vết; việc đáp ứng đầy đủ nghĩa vụ pháp lý cụ thể không được mặc nhiên suy ra từ việc đã xây dựng ứng dụng phần mềm.
+\subsection{Phân biệt tài sản định danh và vật tư quản lý theo số lượng}
+\label{subsec:chuong2-phan-loai-ton-kho}
+
+Trong hệ thống quản lý, hai phương thức theo dõi thường được sử dụng cho các đối tượng khác nhau:
+\begin{itemize}
+	\item \textbf{Theo dõi từng đơn vị (individual tracking):} phù hợp với tài sản cần định danh riêng, có lịch sử vị trí, tình trạng và bảo trì. Dữ liệu được tổ chức quanh một bản ghi tài sản cụ thể.
+	\item \textbf{Theo dõi theo số lượng (quantity tracking):} phù hợp với vật tư tiêu hao hoặc hàng hóa đồng nhất. Dữ liệu thường cần ghi nhận số lượng tăng, giảm, điều chỉnh và số dư theo kho, theo mặt hàng hoặc theo lô.
+\end{itemize}
+
+Về mặt mô hình dữ liệu, phương thức thứ hai thường cần một cơ chế ghi nhận biến động tồn kho và tính toán số dư. Việc chỉ lưu số lượng trên chứng từ nhập hàng chưa đủ để khẳng định đã có sổ nhập--xuất--tồn hoàn chỉnh. Đây là khác biệt cần chú ý khi xác định phạm vi quản lý tài sản và kho của hệ thống.
+\subsection{Quy trình mua sắm và lựa chọn nhà cung cấp}
+\label{subsec:chuong2-mua-sam}
+
+Quy trình mua sắm phục vụ việc chuyển một nhu cầu hợp lệ thành hàng hóa hoặc dịch vụ được tiếp nhận. Ở mức khái quát, quy trình có thể bao gồm việc xác định nhu cầu, lập kế hoạch, kiểm tra nguồn lực tài chính, phê duyệt, lựa chọn nhà cung cấp, xác lập hợp đồng hoặc đơn đặt hàng, tiếp nhận và lưu trữ chứng từ liên quan.
+
+Các thực thể nghiệp vụ cần được phân biệt về ý nghĩa:
+\begin{itemize}
+	\item \textbf{Kế hoạch mua sắm:} thể hiện dự kiến nhu cầu, danh mục và nguồn lực trong một giai đoạn quản lý.
+	\item \textbf{Đề xuất mua sắm:} thể hiện nhu cầu cụ thể cần được xem xét, có thể chứa nhiều dòng hàng hóa.
+	\item \textbf{Hồ sơ lựa chọn nhà cung cấp/đấu thầu:} tập hợp thông tin, tài liệu và quyết định liên quan đến hoạt động lựa chọn.
+	\item \textbf{Hợp đồng:} ghi nhận các thỏa thuận và điều khoản giữa các bên theo nghiệp vụ áp dụng.
+	\item \textbf{Đơn đặt hàng (Purchase Order -- PO):} thể hiện thông tin đặt mua, đơn giá, số lượng và các điều kiện giao hàng tương ứng.
+	\item \textbf{Chứng từ tiếp nhận:} ghi nhận số lượng và tình trạng thực nhận, là đầu vào quan trọng của quá trình quản lý tài sản hoặc vật tư.
+\end{itemize}
+
+Các bước và hình thức lựa chọn nhà thầu trong khu vực công cần được xem xét theo quy định pháp luật hiện hành. Luật Đấu thầu số 22/2023/QH15 đã có các văn bản sửa đổi, bổ sung, trong đó có Luật số 90/2025/QH15 \cite{vn-procurement-2023,vn-amendments-2025}. Vì vậy, hệ thống không nên suy luận hình thức lựa chọn nhà thầu chỉ từ một ngưỡng giá trị cố định khi chưa kiểm tra đầy đủ loại gói thầu, nguồn vốn, điều kiện áp dụng và thời điểm hiệu lực của quy định. Trong hệ thống, nội dung pháp lý là cơ sở tham khảo khi đặc tả nghiệp vụ, không đồng nghĩa với việc phần mềm là một hệ thống pháp lý tự động.
+
+\subsection{Quản lý ngân sách và mối liên hệ với mua sắm}
+\label{subsec:chuong2-ngan-sach}
+
+Quản lý ngân sách trong hệ thống thông tin cần biểu diễn được ít nhất ba nhóm thông tin: nguồn lực được phê duyệt, các khoản đã phân bổ hoặc sử dụng và các nhu cầu đang được xem xét. Tùy theo mô hình tổ chức, ngân sách có thể được phân theo năm tài chính, phòng ban, quý hoặc hạng mục chi.
+
+Một hệ thống có thể lưu số dư tại thời điểm hiện tại hoặc ghi nhận các sự kiện tăng--giảm ngân sách trong một sổ cái riêng. Hai phương án có ý nghĩa khác nhau: số dư hiện tại hỗ trợ kiểm tra nhanh, còn lịch sử biến động hỗ trợ đối soát và truy nguyên. Nếu có nhiều yêu cầu được xử lý đồng thời, việc kiểm tra hạn mức và cập nhật khoản đã sử dụng cần được xem xét trong cùng một ranh giới giao dịch thích hợp để hạn chế tình trạng ghi nhận vượt hạn mức.
+
+Đối với hệ thống, đây là \textbf{nguyên tắc thiết kế cần kiểm chứng}, không phải khẳng định rằng hệ thống đã triển khai đầy đủ cơ chế tự động đặt giữ, cam kết hoặc hạch toán ngân sách. Phạm vi dữ liệu và cơ chế xử lý ngân sách thực tế sẽ được mô tả riêng ở phần hiện thực và đánh giá.
+
+
+\subsection{Quy trình phê duyệt và khả năng truy vết}
+\label{subsec:chuong2-approval-theory}
+Phê duyệt là một quy trình có trạng thái, trong đó hồ sơ được chuyển qua các bước xử lý theo quy tắc xác định. Để mô hình hóa quy trình, cần phân biệt \textbf{trạng thái hồ sơ}, \textbf{cấp hoặc bước phê duyệt}, \textbf{người có thẩm quyền} và \textbf{quyết định được ghi nhận}. Những thông tin này liên quan với nhau nhưng không thay thế cho nhau.
+
+Một quy trình phê duyệt tuần tự có thể có các trạng thái như nháp, đã gửi, đang chờ duyệt, đã duyệt, bị từ chối hoặc đã hủy. Mỗi lần chuyển trạng thái cần thỏa mãn điều kiện nghiệp vụ (\textit{transition guard}); ví dụ, hồ sơ không được tự chuyển từ nháp sang đã duyệt khi chưa đi qua các bước bắt buộc. Bảng~\ref{tab:chuong2-trang-thai} minh họa một tập trạng thái tổng quát; tên trạng thái và quy tắc chuyển cụ thể của từng loại hồ sơ được đặc tả ở các chương sau.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Minh họa tập trạng thái tổng quát của hồ sơ phê duyệt}
+	\label{tab:chuong2-trang-thai}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.6cm}|p{4.4cm}|p{5.0cm}|}
+		\hline
+		\textbf{Trạng thái} & \textbf{Ý nghĩa} & \textbf{Chuyển tiếp thường gặp} \\ \hline
+		Nháp (\textit{draft}) & Đang soạn, chưa đưa vào quy trình & Gửi duyệt khi đủ thông tin bắt buộc; hoặc hủy \\ \hline
+		Chờ duyệt (\textit{pending}) & Đang chờ xử lý tại một cấp xác định & Duyệt và chuyển cấp kế tiếp; duyệt cuối; hoặc từ chối \\ \hline
+		Đã duyệt (\textit{approved}) & Đã qua toàn bộ bước bắt buộc & Kết thúc bước phê duyệt; hành động tiếp theo thuộc nghiệp vụ liên quan \\ \hline
+		Bị từ chối (\textit{rejected}) & Bị trả lại kèm lý do & Chỉnh sửa và gửi lại, nếu quy tắc nghiệp vụ cho phép \\ \hline
+		Đã hủy (\textit{cancelled}) & Chấm dứt bởi người có thẩm quyền & Trạng thái kết thúc \\ \hline
+	\end{tabular}
+\end{table}
+
+Định hướng phê duyệt tiêu chuẩn của hệ thống bao gồm ba cấp:
+\begin{enumerate}
+	\item \textbf{L1 -- Quản lý:} kiểm tra và phê duyệt ban đầu.
+	\item \textbf{L2 -- Trưởng phòng:} xem xét và phê duyệt ở cấp phòng ban.
+	\item \textbf{L3 -- Giám đốc:} thực hiện phê duyệt cuối cùng trong quy trình tiêu chuẩn.
+\end{enumerate}
+
+Mô hình này không được đồng nhất với mọi quy trình trong hệ thống. Một số nghiệp vụ như ngân sách đơn vị hoặc điều chuyển tài sản có thể sử dụng bước duyệt hoặc người duyệt được cấu hình riêng. Do đó, thiết kế cần tách khái niệm quyền thực hiện thao tác khỏi quy tắc chuyển trạng thái. Sự khác biệt giữa quy trình phê duyệt tiêu chuẩn và từng quy trình chuyên biệt sẽ được đối chiếu cụ thể trong các chương thiết kế và hiện thực.
+
+Khả năng truy vết yêu cầu lưu được các thông tin có ý nghĩa như người thực hiện, thời điểm, hành động, đối tượng chịu tác động và kết quả xử lý. Nhật ký thao tác (\textit{audit log}) có thể được tổ chức tập trung hoặc dưới dạng nhật ký của từng nghiệp vụ, nhưng phạm vi dữ liệu ghi nhận và mức độ đầy đủ của lịch sử phải được mô tả trung thực. Việc có bảng trạng thái hiện tại không đồng nghĩa với việc đã lưu được toàn bộ lịch sử phê duyệt.
+
+
+
+\section{Cơ sở lý thuyết về kiến trúc và cơ chế kỹ thuật}
+\label{sec:chuong2-kien-truc}
+\subsection{Mô hình Client--Server và ứng dụng web một trang}
+\label{subsec:chuong2-client-server}
+
+Ở mô hình Client--Server, ứng dụng khách gửi yêu cầu qua giao thức mạng và máy chủ thực hiện xử lý, kiểm tra quyền truy cập, truy xuất dữ liệu rồi trả về kết quả. UNIASSET sử dụng hướng tiếp cận này với hai môi trường giao diện phục vụ người dùng nội bộ và nhà cung cấp, cùng giao tiếp với một backend thông qua HTTP API; giao diện và backend được tách biệt nhằm thuận tiện cho việc phát triển song song, kiểm thử và tích hợp trong tương lai.
+
+\textit{Single Page Application} (SPA) là cách tổ chức giao diện trong đó toàn bộ ứng dụng được tải về trình duyệt dưới dạng HTML/CSS/JavaScript, sau đó điều hướng và phần lớn tương tác được xử lý phía trình duyệt mà không cần tải lại toàn bộ tài liệu HTML sau mỗi thao tác; máy chủ chủ yếu cung cấp dữ liệu qua các lời gọi API. So với mô hình nhiều trang (\textit{Multi-Page Application}) truyền thống, SPA thường mang lại trải nghiệm liền mạch hơn, đặc biệt với những ứng dụng có bảng dữ liệu, biểu mẫu và màn hình nghiệp vụ phức tạp. React hỗ trợ cách xây dựng này dựa trên các thành phần có thể tái sử dụng \cite{react-docs}.
+
+Ở phía giao diện, thư viện định tuyến (chẳng hạn React Router) cho phép tổ chức điều hướng phía client, tái sử dụng bố cục thông qua các tuyến lồng nhau (\textit{nested routes}), tải chậm (\textit{lazy loading}) các mô-đun lớn để giảm kích thước tải ban đầu, và bảo vệ tuyến (\textit{route guard}) theo vai trò. Tuy nhiên, việc ẩn nút hoặc chặn route tại giao diện chỉ có ý nghĩa cải thiện trải nghiệm người dùng; \textbf{đó không phải ranh giới bảo mật đáng tin cậy}, vì mã chạy trên trình duyệt có thể bị người dùng quan sát và can thiệp. Mọi kiểm soát an toàn vẫn phải được thực hiện tại máy chủ.
+
+\subsection{Kiến trúc Modular Monolith}
+\label{subsec:chuong2-modular-monolith}
+
+\textit{Monolithic Architecture} mô tả hệ thống được xây dựng và triển khai như một đơn vị ứng dụng thống nhất. Cách tổ chức này có ưu điểm về sự đơn giản khi triển khai, quản lý cấu hình và phối hợp các thao tác bên trong cùng ứng dụng, nhưng có thể trở nên khó bảo trì nếu mã nguồn phụ thuộc chéo không kiểm soát.
+
+\textit{Modular Monolith} phát triển ý tưởng trên bằng cách tổ chức ứng dụng theo các mô-đun có trách nhiệm nghiệp vụ riêng biệt. Mỗi mô-đun tập hợp các thành phần xử lý liên quan đến một miền nghiệp vụ; việc giao tiếp giữa các mô-đun được thực hiện trong cùng tiến trình hoặc thông qua các giao diện nội bộ. Khác với kiến trúc Microservices, các mô-đun không nhất thiết có chu kỳ triển khai độc lập hoặc giao tiếp với nhau qua mạng.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính giữa các hướng tổ chức hệ thống}
+	\label{tab:chuong2-so-sanh-kien-truc}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{|p{2.65cm}|p{4.45cm}|p{4.45cm}|}
+		\hline
+		\textbf{Tiêu chí} & \textbf{Modular Monolith} & \textbf{Microservices} \\ \hline
+		Đơn vị triển khai & Một ứng dụng chính, chứa nhiều mô-đun & Nhiều dịch vụ có thể triển khai độc lập \\ \hline
+		Phân chia trách nhiệm & Theo mô-đun nghiệp vụ & Theo ranh giới dịch vụ và miền nghiệp vụ \\ \hline
+		Giao tiếp nội bộ & Lời gọi trong cùng ứng dụng, qua giao diện xác định & Thường có giao tiếp mạng và thông điệp \\ \hline
+		Giao dịch xuyên miền & Có thể tận dụng giao dịch cùng cơ sở dữ liệu & Cần xử lý thêm các bài toán phân tán \\ \hline
+		Chi phí vận hành & Thường thấp hơn ở quy mô dự án nhỏ và vừa & Có thêm nhu cầu điều phối, giám sát và triển khai nhiều dịch vụ \\ \hline
+		Rủi ro chính & Phụ thuộc chéo, mô-đun không được cô lập tốt & Độ phức tạp phân tán, dữ liệu và lỗi mạng \\ \hline
+	\end{tabular}
+\end{table}
+
+Với UNIASSET, nhiều nghiệp vụ chia sẻ thông tin về người dùng, nhà cung cấp, ngân sách, mua sắm và tài sản, đồng thời có những thao tác làm thay đổi dữ liệu của nhiều miền trong cùng một giao dịch. Vì vậy, Modular Monolith là lựa chọn hợp lý trong phạm vi và nguồn lực của đồ án: duy trì một nền tảng ứng dụng thống nhất, tận dụng giao dịch trên cùng cơ sở dữ liệu PostgreSQL nhưng vẫn có cấu trúc rõ ràng theo miền nghiệp vụ, mà không phát sinh độ phức tạp vận hành của hệ thống phân tán. Lựa chọn này không mặc nhiên bảo đảm tính độc lập giữa các mô-đun; chất lượng kiến trúc còn phụ thuộc vào thiết kế giao diện, việc quản lý phụ thuộc và kiểm thử tích hợp.
+
+\subsection{Kiến trúc phân lớp và quan hệ với mô hình MVC}
+\label{subsec:chuong2-layered}
+
+Kiến trúc phân lớp (\textit{Layered Architecture}) chia mã nguồn theo trách nhiệm xử lý để giảm sự phụ thuộc trực tiếp giữa giao diện, quy tắc nghiệp vụ và thao tác dữ liệu. Trong các mô-đun của UNIASSET, ba nhóm trách nhiệm chính được xác định như sau:
+\begin{itemize}
+	\item \textbf{API Layer:} khai báo route, tiếp nhận yêu cầu HTTP, kiểm tra dữ liệu đầu vào, phối hợp với middleware xác thực và phân quyền, rồi tạo phản hồi cho client.
+	\item \textbf{Business Layer:} thực thi quy tắc nghiệp vụ, đánh giá điều kiện chuyển trạng thái, quản lý ranh giới giao dịch và phối hợp những thao tác liên quan đến nhiều thực thể.
+	\item \textbf{Data Access Layer:} thực hiện đọc/ghi dữ liệu thông qua ORM Sequelize, truy vấn SQL hoặc stored function của cơ sở dữ liệu.
+\end{itemize}
+
+Mô hình phân lớp giúp xác định rõ trách nhiệm của từng thành phần và hỗ trợ việc tổ chức, tái sử dụng cũng như kiểm thử mã nguồn. Tuy nhiên, cần phân biệt kiến trúc phân lớp được mô tả trong thiết kế với mức độ tách lớp trong mã nguồn hiện hành. Một số controller có thể trực tiếp gọi phương thức truy cập dữ liệu trên model mà chưa có class Service hoặc Repository độc lập. Trong trường hợp đó, không nên khẳng định đã áp dụng đầy đủ Repository Pattern theo nghĩa một lớp tách biệt. Chính xác hơn, tầng truy cập dữ liệu hiện có thể được tổ chức theo hướng \textit{model-based data access}, trong đó các phương thức tĩnh trên model (kế thừa một lớp nền dùng chung) đảm nhiệm vai trò truy xuất dữ liệu.
+
+Mô hình MVC (\textit{Model--View--Controller}) vẫn có giá trị để giải thích nguyên tắc phân tách thành phần giao diện, bộ điều khiển và dữ liệu. Tuy nhiên, MVC không được sử dụng như tên gọi kiến trúc tổng thể của UNIASSET: giao diện React hoạt động như một ứng dụng độc lập, giao tiếp với backend qua RESTful API; các controller của Express.js tiếp nhận và điều phối yêu cầu; model Sequelize cung cấp khả năng truy cập dữ liệu; còn backend được phân chia theo các mô-đun nghiệp vụ và các lớp xử lý. Vì vậy, kiến trúc tổng thể phù hợp để mô tả là \textbf{Modular Monolith kết hợp nguyên tắc phân lớp}, trong đó MVC được vận dụng ở mức nguyên tắc phân tách trách nhiệm.
+
+\subsection{Ranh giới mô-đun và các thành phần dùng chung}
+\label{subsec:chuong2-module-boundary}
+
+Việc phân rã theo miền nghiệp vụ tạo thuận lợi cho tổ chức mã nguồn, nhưng cũng dẫn đến nhu cầu dùng chung một số chức năng. Các thành phần có tính chất xuyên suốt (\textit{cross-cutting concerns}) thường bao gồm xác thực, phân quyền, xử lý ngoại lệ, ghi nhật ký, kết nối cơ sở dữ liệu, Redis và truy cập dịch vụ lưu trữ tệp. Ngoài ra, những cơ chế nghiệp vụ có thể tái sử dụng, chẳng hạn hỗ trợ phê duyệt, cũng có thể được cung cấp cho nhiều mô-đun.
+
+Khái niệm \textit{Shared Kernel} trong phạm vi đề tài được sử dụng để chỉ tập thành phần dùng chung của backend. Việc tái sử dụng giúp hạn chế mã nguồn trùng lặp và tạo sự thống nhất trong cách xử lý, nhưng khi thiết kế cần phân biệt rõ dịch vụ hạ tầng dùng chung và quy tắc nghiệp vụ thuộc về từng mô-đun. Ví dụ, thành phần hỗ trợ phê duyệt có thể cung cấp những thao tác chung, nhưng điều kiện phê duyệt ngân sách và điều chuyển tài sản vẫn phải do miền nghiệp vụ tương ứng xác định. Phạm vi trách nhiệm của phần dùng chung cũng cần được giới hạn để tránh sự phụ thuộc quá mức giữa các mô-đun.
+
+
+\subsection{RESTful API và giao tiếp giữa giao diện với backend}
+\label{subsec:chuong2-rest}
+
+REST (\textit{Representational State Transfer}) là một phong cách kiến trúc cho các hệ thống phân tán. Khi vận dụng vào HTTP API, tài nguyên (\textit{resource}) được định danh bằng URI và các phương thức HTTP thể hiện ý định thao tác. Ngữ nghĩa phương thức và mã trạng thái được quy định trong RFC~9110 \cite{rfc9110}. Một số đặc trưng thường được nhắc đến gồm:
+\begin{itemize}
+	\item \textbf{Hướng tài nguyên (\textit{resource-oriented}):} URI biểu diễn đối tượng nghiệp vụ, chẳng hạn \texttt{/api/assets} hoặc \texttt{/api/purchase-orders} (ví dụ minh họa); tên tài nguyên và quy ước đặt đường dẫn cần được thống nhất trong toàn hệ thống.
+	\item \textbf{Không lưu trạng thái giữa các yêu cầu (\textit{stateless}):} mỗi yêu cầu chứa thông tin cần thiết để được xử lý.
+	\item \textbf{Chuẩn hóa ngữ nghĩa HTTP:} sử dụng phương thức và mã trạng thái để biểu đạt thao tác và kết quả.
+\end{itemize}
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Một số phương thức HTTP và mã trạng thái thường gặp}
+	\label{tab:chuong2-http}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.0cm}|p{9.7cm}|}
+		\hline
+		\textbf{Thành phần} & \textbf{Ý nghĩa cơ bản} \\ \hline
+		GET & Lấy biểu diễn của tài nguyên; không dùng để yêu cầu thay đổi dữ liệu nghiệp vụ. \\ \hline
+		POST & Yêu cầu máy chủ xử lý dữ liệu; thường dùng để tạo bản ghi hoặc thực hiện hành động. \\ \hline
+		PUT/PATCH & Cập nhật tài nguyên; PUT thường mang ngữ nghĩa thay thế biểu diễn, PATCH là cập nhật một phần. \\ \hline
+		DELETE & Yêu cầu loại bỏ liên kết/biểu diễn của tài nguyên theo hợp đồng API. \\ \hline
+		200/201/204 & Thành công; lần lượt thường tương ứng trả dữ liệu, tạo mới hoặc không có nội dung phản hồi. \\ \hline
+		400/401/403 & Yêu cầu không hợp lệ / thiếu xác thực hợp lệ / bị từ chối thực hiện. \\ \hline
+		404/405/409 & Không tìm thấy / phương thức không được hỗ trợ cho tài nguyên / xung đột trạng thái. \\ \hline
+	\end{tabular}
+\end{table}
+
+Tính chất \textit{stateless} trong REST là nguyên tắc mỗi yêu cầu chứa thông tin cần thiết để được xử lý. Tuy nhiên, một ứng dụng thực tế có thể kết hợp HTTP API với cơ chế phiên phía máy chủ, ví dụ lưu session trong Redis, hoặc sử dụng token JWT. Cần tránh suy luận rằng một hệ thống tự động đạt đầy đủ mọi ràng buộc của REST chỉ vì trả về JSON hoặc dùng phương thức HTTP. Đối với các hành động nghiệp vụ không thuần là tạo hay cập nhật tài nguyên (chẳng hạn gửi duyệt, phê duyệt, từ chối), thiết kế có thể mô hình hóa dưới dạng tài nguyên con hoặc endpoint hành động; điều quan trọng là áp dụng một quy ước thống nhất và ghi lại trong tài liệu API.
+
+RESTful API được lựa chọn cho UNIASSET vì các lý do sau:
+\begin{itemize}
+	\item \textbf{Dễ tài liệu hóa và kiểm thử:} có thể dùng đặc tả OpenAPI/Swagger để mô tả endpoint và kiểm thử độc lập với giao diện.
+	\item \textbf{Phù hợp với phân quyền:} có thể áp dụng kiểm tra quyền theo endpoint và phương thức.
+	\item \textbf{Dễ mở rộng tích hợp:} ứng dụng di động hoặc hệ thống khác có thể sử dụng cùng giao diện chuẩn trong tương lai.
+\end{itemize}
+Cách thiết kế endpoint, payload, kiểm tra quyền và xử lý lỗi cụ thể được mô tả tại các chương thiết kế và hiện thực.
+
+\subsection{Xác thực, phân quyền RBAC và phạm vi dữ liệu}
+\label{subsec:chuong2-rbac}
+
+\textit{Authentication} là quá trình xác định danh tính người truy cập; \textit{Authorization} là quá trình quyết định danh tính đó được phép thực hiện những hành động nào. Đây là hai trách nhiệm khác nhau: người dùng đã đăng nhập thành công vẫn có thể bị từ chối khi truy cập một tài nguyên ngoài phạm vi cho phép.
+
+\subsubsection{Xác thực bằng token}
+
+JSON Web Token (JWT) là định dạng token gọn nhẹ, mang các thông tin khai báo (\textit{claims}) và được ký số để máy chủ kiểm tra tính toàn vẹn . Một luồng xác thực và phân quyền điển hình gồm các bước:
+\begin{enumerate}
+	\item Người dùng đăng nhập thành công và nhận access token.
+	\item Client gửi token trong tiêu đề của mỗi yêu cầu HTTP.
+	\item Middleware xác thực kiểm tra chữ ký, thời hạn hiệu lực và thông tin người dùng trong token.
+	\item Middleware phân quyền kiểm tra vai trò hoặc quyền của người dùng có được phép gọi endpoint hay không.
+	\item Nếu hợp lệ, yêu cầu được chuyển đến lớp nghiệp vụ.
+	\item Lớp nghiệp vụ thực hiện các kiểm tra bổ sung về phạm vi dữ liệu, quyền sở hữu và trạng thái hồ sơ.
+\end{enumerate}
+Cần lưu ý nội dung JWT chỉ được mã hóa dạng văn bản (Base64URL) chứ không bị che giấu, nên không đặt dữ liệu nhạy cảm vào token. Vì token đã phát hành khó bị thu hồi trước hạn nếu chỉ dựa vào chữ ký, việc kết hợp với kho phiên phía máy chủ (ví dụ trong Redis) hoặc cơ chế refresh token có thể được cân nhắc để hỗ trợ thu hồi phiên và đăng xuất theo thời gian không hoạt động; phương án cụ thể của UNIASSET được mô tả ở chương thiết kế.
+
+\subsubsection{Mô hình RBAC}
+
+Mô hình RBAC (\textit{Role-Based Access Control}) gắn tập quyền (\textit{permission}) với các vai trò (\textit{role}), rồi liên kết người dùng (\textit{user}) với vai trò tương ứng; người dùng kế thừa quyền của vai trò được cấp thay vì được gán quyền trực tiếp. RBAC là một trong những mô hình kiểm soát truy cập được chuẩn hóa và nghiên cứu rộng rãi \cite{nist-rbac}, với các thành phần: người dùng, vai trò, quyền và phiên làm việc (\textit{session}). Lợi ích điển hình gồm quản lý quyền tập trung, dễ bổ sung vai trò mới, hỗ trợ nguyên tắc đặc quyền tối thiểu (\textit{least privilege}) và thuận lợi cho kiểm toán quyền truy cập.
+
+Trong cách triển khai thông dụng cho REST API, mỗi endpoint được gắn với phương thức HTTP và tập vai trò hoặc quyền được phép; quyền có thể được đặt tên theo dạng tài nguyên--hành động (ví dụ \texttt{resource:read}, \texttt{resource:write}). Cách tiếp cận này cho phép thay đổi chính sách truy cập một cách tập trung mà không phải sửa logic nghiệp vụ của từng mô-đun. Danh sách vai trò, cấp phê duyệt và tập quyền cụ thể của UNIASSET được đặc tả ở Chương~3 và Chương~4.
+
+\subsubsection{Phạm vi dữ liệu và cô lập theo khối người dùng}
+
+Ngoài vai trò, các kiểm tra theo phòng ban, người tạo hồ sơ, người được chỉ định và trạng thái nghiệp vụ là cần thiết để quyết định quyền truy cập đúng ngữ cảnh (kiểm tra phạm vi dữ liệu, \textit{ownership/department check}). Ví dụ: người phê duyệt chỉ xem xét hồ sơ phát sinh từ đơn vị mình phụ trách; nhân viên kho chỉ cập nhật dữ liệu của kho được phân công; người tạo hồ sơ mới được sửa hồ sơ ở trạng thái cho phép. Việc kết hợp RBAC với kiểm tra phạm vi dữ liệu hạn chế truy cập trái phép ngay cả khi hai người dùng có cùng vai trò nhưng thuộc các đơn vị khác nhau.
+
+Đối với UNIASSET, tài khoản nhà cung cấp được phân biệt với tài khoản nội bộ. Việc phân quyền không chỉ xác định hành động được phép mà còn phải giới hạn hồ sơ trong phạm vi doanh nghiệp tương ứng: nhà cung cấp chỉ truy cập dữ liệu thuộc hồ sơ năng lực và hồ sơ dự thầu của chính mình. Cơ chế này là cô lập phạm vi dữ liệu giữa hai khối người dùng trong cùng một hệ thống, không đồng nghĩa với mô hình đa khách thuê (\textit{multi-tenancy}) cho nhiều tổ chức độc lập.
+
+\subsubsection{RBAC không thay thế quy trình phê duyệt}
+
+RBAC trả lời câu hỏi người dùng có quyền gọi chức năng này hay không; trong khi kiểm tra workflow phải trả lời thêm câu hỏi hồ sơ đang ở bước nào, người đó có đúng thẩm quyền của bước hiện tại không và trạng thái có cho phép hành động không. Vì vậy, một endpoint phê duyệt cần kết hợp kiểm tra quyền chức năng, phạm vi dữ liệu và điều kiện chuyển trạng thái. Không nên xem việc có quyền ghi trên endpoint là đủ để phê duyệt mọi cấp.
+
+Bên cạnh đó, các quy tắc kiểm soát nội bộ như tách biệt nhiệm vụ (người tạo hồ sơ không tự phê duyệt hồ sơ của mình) và việc giới hạn, ghi nhật ký đối với các quyền ``vượt cấp'' hoặc can thiệp của quản trị viên cần được thiết kế rõ ràng, vì chúng ảnh hưởng trực tiếp đến độ tin cậy của lịch sử phê duyệt.
+
+\subsection{Giao dịch cơ sở dữ liệu và tính nhất quán}
+\label{subsec:chuong2-acid}
+
+Cơ sở dữ liệu quan hệ hỗ trợ tổ chức dữ liệu dưới dạng bảng, ràng buộc khóa và các thao tác giao dịch. Tính chất ACID bao gồm \textit{Atomicity}, \textit{Consistency}, \textit{Isolation} và \textit{Durability}; đây là nền tảng quan trọng đối với các nghiệp vụ mà một hành động có thể làm thay đổi nhiều bảng liên quan.
+
+Chẳng hạn, việc xác nhận tiếp nhận hàng có thể liên quan đến cập nhật chứng từ, số lượng được tiếp nhận, trạng thái đơn hàng và dữ liệu tài sản. Nếu một bước thất bại, hệ thống cần xác định rõ dữ liệu nào phải được hoàn tác và dữ liệu nào có thể xử lý độc lập. Tương tự, đối với phê duyệt có phát sinh cập nhật ngân sách, cần xem xét sự cạnh tranh giữa các giao dịch đồng thời: hai yêu cầu cùng đọc một số dư còn đủ rồi cùng ghi có thể làm tổng số tiền được duyệt vượt hạn mức.
+
+Để hạn chế việc cập nhật sai trạng thái hoặc ghi nhận lặp, các kỹ thuật có thể áp dụng gồm:
+\begin{itemize}
+	\item \textbf{Khóa bi quan (\textit{pessimistic locking}):} khóa bản ghi trong suốt giao dịch, chẳng hạn bằng \texttt{SELECT ... FOR UPDATE}; đảm bảo thứ tự xử lý nhưng có thể gây tranh chấp trên các bản ghi được truy cập thường xuyên.
+	\item \textbf{Cập nhật có điều kiện:} thực hiện kiểm tra và ghi trong một câu lệnh duy nhất (ví dụ chỉ cộng khoản sử dụng khi tổng sau cập nhật không vượt hạn mức), giảm khoảng thời gian giữ khóa.
+	\item \textbf{Khóa lạc quan (\textit{optimistic locking}):} dùng số phiên bản của bản ghi để phát hiện xung đột và yêu cầu thử lại.
+	\item \textbf{Ràng buộc duy nhất và tính lặp an toàn (\textit{idempotency}):} ngăn tạo trùng bản ghi hoặc xử lý lặp một thao tác quan trọng khi người dùng gửi lại yêu cầu.
+\end{itemize}
+Việc lựa chọn kỹ thuật phải dựa trên thiết kế cụ thể và được kiểm chứng bằng kiểm thử đồng thời; không thể thay thế bằng khẳng định chung rằng dùng PostgreSQL thì mọi lỗi đồng thời đều được giải quyết.
+
+
+\subsection{Phương pháp Database-first và cơ chế sinh mã GenDB}
+\label{subsec:chuong2-gendb}
+
+Trong phương pháp \textit{Database-first}, cấu trúc bảng, thuộc tính, khóa, quan hệ và các đối tượng cơ sở dữ liệu được định nghĩa và quản lý trước khi các lớp ánh xạ đối tượng được tạo ra. Lược đồ PostgreSQL đóng vai trò nguồn tham chiếu (\textit{single source of truth}) về cấu trúc dữ liệu; tầng ứng dụng sử dụng metadata của schema làm đầu vào để sinh hoặc cập nhật model tương ứng. Công cụ \texttt{sequelize-auto} hỗ trợ tự động tạo model Sequelize từ lược đồ cơ sở dữ liệu hiện có \cite{sequelize-auto}; quá trình này gồm đọc metadata (bảng, cột, khóa chính, khóa ngoại) và ánh xạ kiểu dữ liệu, chẳng hạn kiểu \texttt{VARCHAR} của PostgreSQL được ánh xạ sang kiểu chuỗi của Sequelize và kiểu \texttt{string} của TypeScript.
+
+UNIASSET áp dụng công cụ nội bộ \textit{GenDB}, được phát triển dựa trên \texttt{sequelize-auto}, để sinh các model Sequelize bằng TypeScript và hỗ trợ ánh xạ một số stored function của PostgreSQL thành phương thức truy cập dữ liệu. Cơ chế \textit{Zone Marker} đánh dấu những vùng mã nguồn tùy chỉnh cần được giữ lại khi tái sinh model. Nhờ vậy, phần khai báo do máy sinh có thể thay đổi theo schema mà không nhất thiết ghi đè mã viết tay tại các vùng được bảo vệ.
+
+Ở mức nguyên lý, quy trình bao gồm các bước:
+\begin{enumerate}
+	\item Cập nhật lược đồ dữ liệu bằng DDL hoặc migration tương ứng.
+	\item Đọc metadata từ PostgreSQL để xác định cấu trúc cần ánh xạ.
+	\item Tái sinh model và các phương thức được hỗ trợ, đồng thời giữ các vùng mã tùy chỉnh bằng marker.
+	\item Thực hiện hậu xử lý, kiểm tra kiểu dữ liệu, kiểm thử truy vấn và so sánh thay đổi mã nguồn.
+\end{enumerate}
+
+Phương pháp này giúp giảm việc khai báo thủ công các thuộc tính và thao tác dữ liệu lặp lại, hạn chế lỗi do khai báo sai tên cột hoặc kiểu dữ liệu. Tuy nhiên, \textbf{sinh model không đồng nghĩa với quản lý phiên bản schema}: nếu thiếu lịch sử migration, hệ thống khó tái tạo cùng một cấu trúc dữ liệu ở các môi trường. Ngoài ra, model chỉ phản ánh schema tại thời điểm đã sinh; thay đổi database mà không tái sinh sẽ làm phát sinh nguy cơ sai lệch. Do đó, cần kiểm soát đồng thời hai chiều: thay đổi schema (có lịch sử và khả năng tái tạo) và kiểm tra tính tương thích của mã ứng dụng.
+
+Trong mã nguồn hiện hành được mô tả trong tài liệu kỹ thuật của đề tài, model sinh tự động nằm tại các thư mục \texttt{modules/.../model/}, còn registry được tổ chức tại \texttt{config/databases/models.ts}; không có thư mục \texttt{gen-models/} độc lập. Các thao tác truy cập dữ liệu chủ yếu được đóng gói bằng phương thức tĩnh trên model kế thừa lớp nền chung, chứ chưa phải các class Repository độc lập. Chi tiết pipeline sinh mã, năm vùng Zone Marker và ví dụ phương thức truy cập dữ liệu được trình bày ở Chương~5.
+
+\subsection{Stored function, refcursor và truy vấn phân trang}
+\label{subsec:chuong2-refcursor}
+
+PostgreSQL cho phép xây dựng các hàm ở tầng cơ sở dữ liệu nhằm đóng gói những truy vấn có điều kiện, tính toán hoặc kết hợp nhiều bảng. Trong hệ thống đang nghiên cứu, một số truy vấn tìm kiếm và phân trang sử dụng \textit{stored function} kết hợp kiểu \texttt{refcursor}. Cơ chế này khác về ngữ nghĩa với \textit{stored procedure} được gọi bằng lệnh \texttt{CALL}.
+
+Về nguyên tắc, một stored function có thể mở cursor trỏ tới tập kết quả, sau đó ứng dụng dùng câu lệnh \texttt{FETCH} để lấy dữ liệu. Với cursor thông thường của PostgreSQL, thao tác đọc dữ liệu cần diễn ra trong phạm vi giao dịch mà cursor còn hiệu lực. Vì vậy, tầng truy cập dữ liệu phải quản lý đúng thứ tự mở giao dịch, gọi function, lấy kết quả và kết thúc giao dịch \cite{postgresql-cursors}.
+
+Ưu điểm của phương án này là cho phép đưa phần truy vấn dữ liệu phức tạp xuống PostgreSQL và cung cấp giao diện gọi tương đối thống nhất cho mã TypeScript. Đổi lại, cần quản lý phiên bản stored function, kiểm thử dữ liệu trả về và tránh để các quy tắc nghiệp vụ quan trọng bị phân tán, khó truy vết giữa mã ứng dụng và database.
+
+\subsection{Thông báo, lưu trữ tệp và các cơ chế hạ tầng}
+\label{subsec:chuong2-infra}
+
+Một hệ thống quản trị nghiệp vụ thường cần lưu các tài liệu như hồ sơ mời thầu, hồ sơ dự thầu, hóa đơn, biên bản tiếp nhận và hình ảnh minh chứng. Việc lưu metadata trong PostgreSQL và nội dung tệp trên dịch vụ lưu trữ đối tượng là một hướng tổ chức phổ biến; khi áp dụng cần kiểm soát quyền truy cập, liên kết giữa tệp với hồ sơ nghiệp vụ và trường hợp thao tác cơ sở dữ liệu hoặc tải tệp thất bại một phần.
+
+Các kênh thông báo có thể gồm email qua SMTP (\textit{Simple Mail Transfer Protocol}), thông báo theo thời gian thực qua Socket.IO hoặc dịch vụ push. Socket.IO hỗ trợ giao tiếp hai chiều giữa máy chủ và máy khách, sử dụng WebSocket khi khả dụng và có cơ chế dự phòng bằng HTTP long-polling; nhờ đó có thể phát sự kiện khi trạng thái phê duyệt thay đổi mà người dùng không cần tải lại trang. Cần phân biệt ghi nhận sự kiện nghiệp vụ với gửi thông báo đến người dùng: việc gửi thông báo thất bại không nên làm sai trạng thái nghiệp vụ đã được xác nhận. Các yêu cầu cao hơn về bảo đảm gửi, thử lại và chống trùng cần được thiết kế riêng nếu thuộc phạm vi triển khai. Đối với email chứa thông tin đăng nhập, nên cân nhắc các phương án an toàn hơn việc gửi mật khẩu dạng văn bản, chẳng hạn liên kết kích hoạt có thời hạn.
+
+Redis có thể được sử dụng để lưu session hoặc dữ liệu cache nhằm giảm chi phí truy xuất lặp lại. Tuy nhiên, cache không nên mặc nhiên là nguồn dữ liệu gốc đối với các nghiệp vụ yêu cầu lịch sử và đối soát lâu dài.
+
+
+\section{Công nghệ nền tảng được lựa chọn}
+\label{sec:chuong2-cong-nghe}
+
+Việc lựa chọn công nghệ của UNIASSET căn cứ vào khả năng đáp ứng yêu cầu nghiệp vụ, tính tương thích giữa các thành phần, kinh nghiệm nhóm phát triển và chi phí triển khai trong phạm vi đồ án. Phần này tập trung vào vai trò của công nghệ trong kiến trúc, không đi sâu vào hướng dẫn cài đặt hoặc mô tả các tính năng mang tính quảng bá. Các bảng so sánh trong phần này là so sánh định tính dựa trên đặc điểm do chính các công cụ công bố, không phải kết quả đo hiệu năng; mức độ phù hợp thực tế cần được kiểm chứng bằng hiện thực và kiểm thử.
+
+\subsection{Tầng giao diện: ReactJS, TypeScript và Ant Design}
+\label{subsec:chuong2-frontend}
+
+\subsubsection{ReactJS và TypeScript}
+
+ReactJS là thư viện JavaScript mã nguồn mở do Meta (trước đây là Facebook) phát triển, được giới thiệu công khai vào năm 2013 \cite{react-facebook-2013}. React tập trung vào việc xây dựng giao diện người dùng theo mô hình \textit{component-based}, cho phép phân tách giao diện thành các thành phần độc lập, có khả năng tái sử dụng cao và dễ bảo trì \cite{react-docs}. Một số đặc điểm đáng chú ý gồm:
+\begin{itemize}
+	\item \textbf{Virtual DOM và cơ chế đối chiếu (\textit{reconciliation}):} React duy trì biểu diễn giao diện trong bộ nhớ và chỉ cập nhật phần DOM thật cần thay đổi.
+	\item \textbf{JSX:} cú pháp cho phép mô tả giao diện ngay trong mã JavaScript/TypeScript.
+	\item \textbf{Hệ sinh thái:} các thư viện hỗ trợ định tuyến, quản lý dữ liệu bất đồng bộ như TanStack Query \cite{tanstack-2026}.
+\end{itemize}
+Theo khảo sát Stack Overflow Developer Survey 2024, khoảng 39,5\% người trả lời cho biết đã sử dụng React \cite{stackoverflow-survey-2024}; tuy nhiên, mức độ phổ biến chỉ là một yếu tố tham khảo và không thay thế việc đánh giá sự phù hợp với đề tài.
+
+TypeScript là ngôn ngữ do Microsoft phát triển, bổ sung hệ thống kiểu tĩnh vào JavaScript. Khi kết hợp với React, TypeScript giúp phát hiện sớm lỗi kiểu dữ liệu khi biên dịch, hỗ trợ gợi ý mã chính xác trong trình soạn thảo, thuận lợi cho việc tái cấu trúc mã và làm rõ cấu trúc dữ liệu truyền giữa các component cũng như phản hồi từ API.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính React, Angular và Vue.js}
+	\label{tab:chuong2-so-sanh-frontend}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.3cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+		\hline
+		\textbf{Tiêu chí} & \textbf{React} & \textbf{Angular} & \textbf{Vue.js 3} \\ \hline
+		Dạng sản phẩm & Thư viện xây dựng giao diện; các phần như định tuyến, quản lý trạng thái chọn thêm & Framework đầy đủ, có sẵn nhiều thành phần đi kèm & Framework tiến triển, lõi gọn và mở rộng dần \\ \hline
+		Mức áp đặt cấu trúc & Thấp, nhóm tự quy ước & Cao, theo quy ước riêng của framework & Trung bình \\ \hline
+		TypeScript & Hỗ trợ (TSX) & Là ngôn ngữ mặc định & Hỗ trợ \\ \hline
+		Cơ chế cập nhật giao diện & Virtual DOM và reconciliation & Cơ chế change detection & Hệ thống reactive kết hợp Virtual DOM \\ \hline
+		Cân nhắc cho đề tài & Linh hoạt, hệ sinh thái rộng, kết hợp được với thư viện component dành cho ứng dụng quản trị & Đầy đủ nhưng chi phí học tập cao hơn so với nguồn lực nhóm & Dễ tiếp cận, nhưng cần so sánh thêm về thư viện component phù hợp \\ \hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Ant Design}
+
+Ant Design là bộ thư viện thành phần giao diện mã nguồn mở do Ant Group phát triển, hướng đến các ứng dụng quản trị doanh nghiệp. Bộ thư viện cung cấp nhiều thành phần chuyên dụng cho ứng dụng nghiệp vụ như bảng dữ liệu (phân trang, lọc, sắp xếp), biểu mẫu có kiểm tra hợp lệ, chọn ngày, tải tệp lên, thống kê, tiến trình, bước thực hiện (\textit{Steps}) và thông báo, với phong cách thiết kế nhất quán. Các thành phần này phù hợp với những màn hình đặc trưng của UNIASSET như danh sách hồ sơ, biểu mẫu nhập liệu nhiều trường và hiển thị tiến trình phê duyệt.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính Ant Design, MUI và Tailwind CSS}
+	\label{tab:chuong2-so-sanh-ui}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.3cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+		\hline
+		\textbf{Tiêu chí} & \textbf{Ant Design} & \textbf{MUI} & \textbf{Tailwind CSS} \\ \hline
+		Hình thức & Bộ component React theo Ant Design Language & Bộ component React theo Material Design & Framework CSS dạng utility-first, không có component dựng sẵn \\ \hline
+		Bảng và biểu mẫu & Có sẵn thành phần bảng và biểu mẫu với các chức năng thường dùng & Có thành phần cơ bản; một số thành phần nâng cao thuộc gói MUI X, có phần theo giấy phép thương mại & Không có, cần tự xây dựng \\ \hline
+		Tải tệp, chọn ngày, bước & Có sẵn & Có một phần, phụ thuộc gói sử dụng & Cần tự xây dựng hoặc dùng thư viện khác \\ \hline
+		Cân nhắc cho đề tài & Phù hợp màn hình quản trị nhiều bảng và biểu mẫu & Phong cách Material, cần đánh giá thêm phạm vi gói sử dụng & Linh hoạt về thiết kế nhưng tốn công cho giao diện nghiệp vụ \\ \hline
+	\end{tabular}
+\end{table}
+
+Với UNIASSET, hướng tổ chức này phù hợp cho hai môi trường Internal Portal và Supplier Portal: giao diện có thể tái sử dụng thành phần chung nhưng vẫn cần kiểm tra quyền ở phía máy chủ khi thực hiện thao tác. Tính hợp lý của lựa chọn được xem xét dựa trên việc hiện thực và khả năng duy trì các luồng nghiệp vụ thực tế, không chỉ dựa vào mức độ phổ biến của công nghệ.
+
+\subsection{Tầng máy chủ: Node.js, Express.js và TypeScript}
+\label{subsec:chuong2-backend}
+
+\subsubsection{Node.js}
+
+Node.js là môi trường chạy JavaScript phía máy chủ, được xây dựng trên động cơ V8 của Chrome và ra mắt năm 2009 do Ryan Dahl phát triển \cite{nodejs-2024}. Node.js mở rộng khả năng sử dụng JavaScript từ trình duyệt sang máy chủ.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.5\textwidth]{Images/nodejs.jpg}
+	\caption{Các thành phần và tính năng nổi bật của Node.js}
+	\label{fig:chuong2-nodejs}
+\end{figure}
+
+Đặc điểm kỹ thuật cốt lõi của Node.js là mô hình I/O không chặn (\textit{non-blocking I/O}) kết hợp vòng lặp sự kiện (\textit{event loop}) \cite{nodejs-event-loop}. Thay vì tạo một luồng riêng cho mỗi kết nối, các tác vụ I/O chờ đợi như truy vấn cơ sở dữ liệu, đọc tệp hoặc gọi API được đưa vào hàng đợi sự kiện; khi tác vụ hoàn thành, hàm callback tương ứng được thực thi. Mô hình này phù hợp với ứng dụng nghiệp vụ mà phần lớn thời gian xử lý một yêu cầu là chờ kết quả từ PostgreSQL hoặc Redis. Ngược lại, các tác vụ tính toán nặng chạy trực tiếp trên luồng chính có thể làm chậm toàn bộ ứng dụng, nên cần tách xử lý hoặc tránh đặt các tác vụ như vậy trong đường xử lý yêu cầu thông thường. Một lợi ích thực tiễn khác là việc dùng chung ngôn ngữ TypeScript/JavaScript giữa frontend và backend, thuận lợi cho việc chia sẻ kiểu dữ liệu và giảm chi phí chuyển đổi ngữ cảnh của nhóm phát triển.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính Node.js, Spring Boot và FastAPI}
+	\label{tab:chuong2-so-sanh-backend}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.3cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+		\hline
+		\textbf{Tiêu chí} & \textbf{Node.js} & \textbf{Spring Boot} & \textbf{FastAPI} \\ \hline
+		Ngôn ngữ & JavaScript/TypeScript & Java (hoặc Kotlin) & Python \\ \hline
+		Mô hình xử lý đồng thời & Event loop, I/O không chặn & Mặc định mỗi yêu cầu một luồng, có hỗ trợ mô hình reactive & Bất đồng bộ (async/await) trên ASGI \\ \hline
+		Dùng chung ngôn ngữ với frontend & Có & Không & Không \\ \hline
+		Lưu ý & Tác vụ CPU nặng cần tách xử lý & Cần môi trường JVM và hệ sinh thái Spring & Hiệu quả phụ thuộc cách viết mã bất đồng bộ và thư viện truy cập dữ liệu \\ \hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Express.js}
+
+Express.js là framework web tối giản chạy trên Node.js, hỗ trợ xây dựng HTTP API bằng route và middleware \cite{expressjs-2024}. Middleware cho phép chèn các bước xử lý xuyên suốt như xác thực, phân quyền, kiểm tra đầu vào và xử lý lỗi trước hoặc sau khi yêu cầu đến handler nghiệp vụ, cho phép tổ chức ứng dụng theo mô-đun. Express không áp đặt cấu trúc dự án, nên chất lượng tổ chức mã nguồn phụ thuộc vào quy ước mà nhóm phát triển tự đặt ra.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.5\textwidth]{Images/express.jpeg}
+	\caption{Express.js hỗ trợ xây dựng ứng dụng web và API trên Node.js}
+	\label{fig:chuong2-express}
+\end{figure}
+
+TypeScript được sử dụng tại backend nhằm khai báo rõ dữ liệu nghiệp vụ, tham số và kết quả trả về của các phương thức. Các quyết định về nơi đặt business logic, cách quản lý giao dịch và quy trình giao tiếp giữa các mô-đun không do Express.js tự quyết định mà phụ thuộc vào kiến trúc và tổ chức mã nguồn của nhóm (xem Mục~\ref{subsec:chuong2-layered}).
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính Express, NestJS và Fastify}
+	\label{tab:chuong2-so-sanh-framework}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.3cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+		\hline
+		\textbf{Tiêu chí} & \textbf{Express} & \textbf{NestJS} & \textbf{Fastify} \\ \hline
+		Triết lý & Tối giản, dựa trên middleware & Framework có kiến trúc quy ước (mô-đun, dependency injection, decorator) & Tập trung hiệu năng, kiến trúc plugin, kiểm tra dữ liệu theo schema \\ \hline
+		Mức áp đặt cấu trúc & Thấp & Cao & Thấp đến trung bình \\ \hline
+		TypeScript & Dùng được qua định nghĩa kiểu & Viết bằng TypeScript, hỗ trợ sẵn & Có định nghĩa kiểu đi kèm \\ \hline
+		Cân nhắc cho đề tài & Tự do tổ chức mô-đun, đòi hỏi nhóm tự giữ kỷ luật kiến trúc & Cấu trúc đồng nhất nhưng chi phí học tập cao hơn & Phù hợp khi ưu tiên hiệu năng và validation theo schema \\ \hline
+	\end{tabular}
+\end{table}
+
+\subsection{Tầng dữ liệu: PostgreSQL, Sequelize và GenDB}
+\label{subsec:chuong2-data}
+
+\subsubsection{PostgreSQL}
+
+PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở \cite{postgresql-2024}, tuân thủ chuẩn SQL, được sử dụng rộng rãi nhờ độ ổn định và tính toàn vẹn dữ liệu. PostgreSQL được lựa chọn để lưu dữ liệu nghiệp vụ có quan hệ chặt chẽ và yêu cầu ràng buộc toàn vẹn. Các khả năng liên quan trực tiếp đến đề tài gồm:
+\begin{itemize}
+	\item \textbf{Giao dịch ACID và khóa dòng:} hỗ trợ các nghiệp vụ đa bước như phê duyệt kết hợp cập nhật ngân sách và ghi nhật ký; có các mức cô lập giao dịch và cơ chế khóa dòng (xem Mục~\ref{subsec:chuong2-acid}).
+	\item \textbf{Ràng buộc toàn vẹn:} khóa chính, khóa ngoại, ràng buộc duy nhất và ràng buộc kiểm tra giúp bảo vệ dữ liệu ở tầng cơ sở dữ liệu.
+	\item \textbf{Kiểu dữ liệu mở rộng:} UUID, mảng, JSONB. JSONB phù hợp với metadata hoặc cấu hình linh hoạt, nhưng không thay thế mô hình quan hệ đối với dữ liệu cần ràng buộc chặt chẽ.
+	\item \textbf{Function, procedure và trigger:} cho phép đóng gói truy vấn, tính toán và tự động hóa một số tác vụ tại tầng cơ sở dữ liệu. Các cơ chế này cần được dùng có chọn lọc, vì logic nghiệp vụ nằm ở cả mã ứng dụng và cơ sở dữ liệu sẽ khó kiểm thử và truy vết hơn (xem Mục~\ref{subsec:chuong2-refcursor}).
+	\item \textbf{Xóa mềm (\textit{soft delete}):} đây là mẫu thiết kế ở tầng ứng dụng/lược đồ, không phải tính năng riêng của PostgreSQL: bản ghi được đánh dấu trạng thái hoặc thời điểm xóa thay vì xóa vật lý, hỗ trợ truy vết và phục hồi. Khi áp dụng cần lưu ý các truy vấn phải lọc bản ghi đã xóa và các ràng buộc duy nhất cần xét đến trạng thái này (ví dụ dùng chỉ mục duy nhất có điều kiện).
+\end{itemize}
+
+\subsubsection{Sequelize và các lựa chọn ORM}
+
+Sequelize là thư viện ánh xạ đối tượng--quan hệ (ORM) phổ biến trong hệ sinh thái Node.js \cite{sequelize-2024}, hỗ trợ nhiều hệ quản trị cơ sở dữ liệu như PostgreSQL, MySQL, MSSQL và SQLite, đồng thời cho phép thực thi truy vấn SQL thô và quản lý giao dịch. Trong UNIASSET, Sequelize được sử dụng theo hướng Database-first: model TypeScript được sinh từ cấu trúc cơ sở dữ liệu thông qua GenDB (Mục~\ref{subsec:chuong2-gendb}), thay vì viết model thủ công theo hướng code-first. Hệ thống cũng sử dụng một lớp nền dùng chung để chuẩn hóa các thao tác CRUD và xử lý lỗi tập trung, giúp giảm lặp mã và tăng tính nhất quán; các phương thức model có thể thực hiện thao tác ORM hoặc gọi stored function khi cần truy vấn phức tạp.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{So sánh định tính một số công cụ truy cập dữ liệu trong hệ sinh thái Node.js}
+	\label{tab:chuong2-so-sanh-orm}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|p{2.0cm}|p{3.8cm}|p{3.4cm}|p{3.5cm}|}
+		\hline
+		\textbf{Công cụ} & \textbf{Cách tiếp cận} & \textbf{SQL thô / stored function} & \textbf{Cân nhắc cho đề tài} \\ \hline
+		Sequelize & ORM với model; model viết tay hoặc sinh từ database bằng \texttt{sequelize-auto} & Hỗ trợ truy vấn thô, gọi được function & Phù hợp hướng Database-first khi có công cụ sinh model \\ \hline
+		Prisma & Định nghĩa dữ liệu trong file schema riêng, sinh client có kiểu; có khả năng đọc cấu trúc từ database & Hỗ trợ truy vấn thô; mức hỗ trợ đối tượng database nâng cao cần kiểm tra theo phiên bản & Trải nghiệm kiểu dữ liệu tốt, cần đánh giá mức phù hợp với stored function \\ \hline
+		TypeORM & Entity khai báo bằng decorator; thiên về code-first; sinh entity từ database thường cần công cụ bên thứ ba & Hỗ trợ truy vấn thô và query builder & Phù hợp code-first hơn là Database-first \\ \hline
+		Knex & Query builder và migration, không phải ORM đầy đủ & Thuận tiện cho SQL thô & Không có ánh xạ model; nhóm tự tổ chức tầng dữ liệu \\ \hline
+	\end{tabular}
+\end{table}
+
+Những ưu điểm mong đợi của công nghệ dữ liệu gồm hỗ trợ giao dịch, ràng buộc khóa, truy vấn quan hệ và tổ chức tầng truy cập dữ liệu. Tuy nhiên, hiệu năng truy vấn còn phụ thuộc vào chỉ mục, cấu trúc câu lệnh, kích thước dữ liệu và kế hoạch thực thi; chất lượng triển khai cần được kiểm chứng bằng kiểm thử thay vì suy ra từ tên công nghệ.
+
+\subsection{Thành phần hỗ trợ: Redis, MinIO và dịch vụ thông báo}
+\label{subsec:chuong2-support}
+
+Redis được dùng cho các nhu cầu lưu session và cache. MinIO cung cấp khả năng lưu trữ đối tượng phục vụ tệp đính kèm, tài liệu và hình ảnh. Các cơ chế SMTP, Socket.IO hoặc Firebase Cloud Messaging có thể được sử dụng tùy theo kênh thông báo mà hệ thống triển khai (xem Mục~\ref{subsec:chuong2-infra}).
+
+Việc tích hợp những thành phần này làm phát sinh các yêu cầu về cấu hình, thông tin bí mật, phân quyền tệp, xử lý lỗi và phối hợp dữ liệu. Chúng cần được trình bày dưới góc nhìn trách nhiệm kỹ thuật thay vì xem sự hiện diện của một dịch vụ là bằng chứng rằng toàn bộ tính năng liên quan đã hoàn thiện.
+
+
+
+\section*{Tiểu kết chương 2}
+
+Chương 2 đã trình bày các cơ sở lý thuyết và công nghệ được lựa chọn để xây dựng hệ thống . Các nội dung chính bao gồm mô hình kiến trúc MVC, RESTful API, cơ chế phân quyền RBAC và mô hình ứng dụng SPA, làm nền tảng cho việc thiết kế và phát triển hệ thống.
+
+Bên cạnh đó, chương cũng giới thiệu các công nghệ được sử dụng trong dự án như ReactJS, TypeScript, Ant Design ở phía frontend; Node.js, Express.js ở phía backend; PostgreSQL làm cơ sở dữ liệu chính cùng các công nghệ hỗ trợ như Redis, JWT. Việc lựa chọn các công nghệ này nhằm đáp ứng yêu cầu về hiệu năng, bảo mật, khả năng mở rộng và phù hợp với đặc thù của hệ thống quản lý tài sản và mua sắm trong môi trường đại học.
+
+Những cơ sở lý thuyết và công nghệ được trình bày trong chương này sẽ là nền tảng cho quá trình phân tích, thiết kế và hiện thực hệ thống ở các chương tiếp theo.

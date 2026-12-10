@@ -1,0 +1,285 @@
+{
+  "full_pdf_pages": 160,
+  "chapter3_pdf_range": [
+    40,
+    59
+  ],
+  "chapter4_pdf_range": [
+    60,
+    93
+  ],
+  "chapter3_pages": 20,
+  "chapter4_pages": 34,
+  "combined_pages": 54,
+  "usecase_specifications": 75,
+  "all_specifications_in_appendix_E": true,
+  "chapter4_user_opening_preserved": true,
+  "all_diagrams_and_inputs_preserved": true,
+  "main_structure_unchanged": true,
+  "backup": "E:\\BCDATN\\backups\\plain-language-ch3-ch4-20261202-182502",
+  "missing_references": 0,
+  "undefined_citations": 0,
+  "duplicate_label_warnings": 0,
+  "overfull_boxes": 0,
+  "missing_glyphs": 0,
+  "remaining_typesetting_messages": [
+    "Package csquotes Warning: No style for language 'vietnamese'.",
+    "Components/main/chuong_3.tex:426: ignored error: Infinite glue shrinkage found ",
+    "Components/main/chuong_3.tex:499: ignored error: Infinite glue shrinkage found ",
+    "Components/main/chuong_3.tex:622: ignored error: Infinite glue shrinkage found ",
+    "Components/main/chuong_3.tex:653: ignored error: Infinite glue shrinkage found ",
+    "Components/main/chuong_7.tex:137: ignored error: Infinite glue shrinkage found "
+  ],
+  "source_hashes": {
+    "Components/main/chuong_3.tex": "1fac44da08b077b69b2a8b2b15c502e69cde302a85e290ae70dad6dd92632006",
+    "Components/main/chuong_4.tex": "01e9a1319c150229d120201e914e900b5586c99646c1e4dc0597f38525a3b228",
+    "Components/main/chuong_4_usecases.tex": "949482cf624a8ffff138252804f72d4cfa49c5ca128c24af993c008b0df5cbd8",
+    "Components/main/chuong_4_data_dictionary.tex": "35deb7c77b160ddd615d3f789312bc44a6684ecc25a631e8dfbb0b021ab891e1",
+    "appendices/dac_ta_usecase.tex": "c8d9af701fea1aceb733fa244339e54b0501c07de831dfaf7ee1dc783efdcd3e"
+  },
+  "specification_pages": {
+    "UC-M1-01": [
+      125
+    ],
+    "UC-M1-02": [
+      126
+    ],
+    "UC-M1-03": [
+      126
+    ],
+    "UC-M1-04": [
+      127
+    ],
+    "UC-M1-05": [
+      127
+    ],
+    "UC-M1-06": [
+      128
+    ],
+    "UC-M1-07": [
+      128
+    ],
+    "UC-C-01": [
+      123
+    ],
+    "UC-C-02": [
+      124
+    ],
+    "UC-C-03": [
+      124
+    ],
+    "UC-C-04": [
+      125
+    ],
+    "UC-M5-01": [
+      145
+    ],
+    "UC-M5-02": [
+      146
+    ],
+    "UC-M5-03": [
+      146
+    ],
+    "UC-M5-04": [
+      147
+    ],
+    "UC-M5-05": [
+      147
+    ],
+    "UC-M5-06": [
+      148
+    ],
+    "UC-M5-07": [
+      148
+    ],
+    "UC-M5-08": [
+      149
+    ],
+    "UC-M5-09": [
+      149
+    ],
+    "UC-M5-10": [
+      150
+    ],
+    "UC-M5-11": [
+      150
+    ],
+    "UC-M5-12": [
+      151
+    ],
+    "UC-M6-09": [
+      155
+    ],
+    "UC-M6-10": [
+      156
+    ],
+    "UC-M6-11": [
+      156
+    ],
+    "UC-M6-12": [
+      157
+    ],
+    "UC-M6-13": [
+      157
+    ],
+    "UC-M6-14": [
+      158
+    ],
+    "UC-M6-15": [
+      158
+    ],
+    "UC-M6-16": [
+      159
+    ],
+    "UC-M6-17": [
+      159
+    ],
+    "UC-M6-18": [
+      160
+    ],
+    "UC-M3-01": [
+      134
+    ],
+    "UC-M3-02": [
+      135
+    ],
+    "UC-M3-03": [
+      135
+    ],
+    "UC-M3-04": [
+      135
+    ],
+    "UC-M3-05": [
+      136
+    ],
+    "UC-M3-06": [
+      136
+    ],
+    "UC-M3-07": [
+      137
+    ],
+    "UC-M3-08": [
+      137
+    ],
+    "UC-M3-09": [
+      138
+    ],
+    "UC-M3-10": [
+      138
+    ],
+    "UC-M3-11": [
+      139
+    ],
+    "UC-M6-01": [
+      151
+    ],
+    "UC-M6-02": [
+      152
+    ],
+    "UC-M6-03": [
+      152
+    ],
+    "UC-M6-04": [
+      153
+    ],
+    "UC-M6-05": [
+      153
+    ],
+    "UC-M6-06": [
+      154
+    ],
+    "UC-M6-07": [
+      154
+    ],
+    "UC-M6-08": [
+      155
+    ],
+    "UC-M2-01": [
+      129
+    ],
+    "UC-M2-02": [
+      129
+    ],
+    "UC-M2-03": [
+      130
+    ],
+    "UC-M2-04": [
+      130
+    ],
+    "UC-M2-05": [
+      131
+    ],
+    "UC-M2-06": [
+      131
+    ],
+    "UC-M2-07": [
+      132
+    ],
+    "UC-M2-08": [
+      132
+    ],
+    "UC-M2-09": [
+      133
+    ],
+    "UC-M2-10": [
+      133
+    ],
+    "UC-M2-11": [
+      134
+    ],
+    "UC-M4-01": [
+      139
+    ],
+    "UC-M4-02": [
+      140
+    ],
+    "UC-M4-03": [
+      140
+    ],
+    "UC-M4-04": [
+      141
+    ],
+    "UC-M4-05": [
+      141
+    ],
+    "UC-M4-06": [
+      142
+    ],
+    "UC-M4-07": [
+      142
+    ],
+    "UC-M4-08": [
+      143
+    ],
+    "UC-M4-09": [
+      143
+    ],
+    "UC-M4-10": [
+      144
+    ],
+    "UC-M4-11": [
+      144
+    ],
+    "UC-M4-12": [
+      145
+    ]
+  },
+  "visual_review": {
+    "overview_pages_reviewed": 55,
+    "final_pages_reviewed": [
+      58,
+      59,
+      60,
+      90,
+      91,
+      93
+    ],
+    "chapter3_orphan_end_line_resolved": true,
+    "tables_and_diagrams_no_visible_clipping": true
+  },
+  "pdf_sha256": {
+    "main.pdf": "338ca11eb8fe41bd550b76196e4f4c5c0652ed4ace56f898a1fc0610beb7f21a",
+    "output\\pdf\\ch3-ch4-revised-20261202\\main.pdf": "338ca11eb8fe41bd550b76196e4f4c5c0652ed4ace56f898a1fc0610beb7f21a",
+    "output\\pdf\\ch3-ch4-revised-20261202\\Chuong_3_va_4_da_chinh.pdf": "700b7354cd6a8b7b665c9e2a8e66e734d92de3cc5337a6250fd084b814e34eed"
+  }
+}

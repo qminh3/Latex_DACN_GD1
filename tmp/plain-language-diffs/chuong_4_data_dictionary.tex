@@ -1,0 +1,37 @@
+--- before/Components/main/chuong_4_data_dictionary.tex
++++ after/Components/main/chuong_4_data_dictionary.tex
+@@ -1,6 +1,6 @@
+ \subsection{Từ điển dữ liệu các đối tượng trọng tâm}
+ \label{subsec:ch4-data-dictionary}
+-Phần này chọn các đối tượng đi xuyên suốt quy trình của đồ án thay vì liệt kê lại toàn bộ lược đồ. Tên thuộc tính được trình bày theo tên cột trong PostgreSQL; các thuộc tính tương ứng trong TypeScript thường sử dụng dạng camelCase. Các bảng dưới đây mô tả ý nghĩa và nhóm kiểu của thuộc tính chính, không thay thế tập lệnh migration chứa đầy đủ kích thước, mặc định, chỉ mục và ràng buộc. Thuộc tính thời gian tạo/cập nhật và người thao tác được dùng để truy vết trên nhiều loại hồ sơ.
++Phần này trình bày các đối tượng dữ liệu chính trong quy trình mua sắm và quản lý tài sản. Tên thuộc tính được ghi theo tên cột PostgreSQL; mã TypeScript có thể sử dụng tên tương ứng theo cách viết camelCase. Mỗi bảng nêu thuộc tính, kiểu dữ liệu và ý nghĩa. Các thông tin tạo, cập nhật và người thực hiện giúp tra cứu lịch sử hồ sơ; ràng buộc chi tiết được quản lý trong tập lệnh thay đổi cơ sở dữ liệu.
+ 
+ \subsubsection{Doanh nghiệp và tài khoản nhà cung cấp}
+ \texttt{companies} biểu diễn pháp nhân, còn \texttt{suppliers} biểu diễn người đăng nhập thuộc pháp nhân đó. Tách hai bảng cho phép một công ty có giám đốc và nhiều nhân viên mà không lặp thông tin thuế, địa chỉ hoặc ngân hàng. Hồ sơ đấu thầu và hợp đồng gắn với công ty; người thao tác được lưu riêng để xác định trách nhiệm.
+@@ -23,7 +23,7 @@
+ Trạng thái tài khoản và trạng thái công ty là hai điều kiện khác nhau. Một tài khoản đã được duyệt vẫn có thể bị từ chối thực hiện nghiệp vụ khi công ty không còn đủ điều kiện. Các trường định danh công ty phải lấy từ phiên và quan hệ tài khoản, không tin trực tiếp mã công ty được gửi từ giao diện.
+ 
+ \subsubsection{Gói thầu, thông báo và hồ sơ tham gia}
+-Gói thầu lưu đối tượng mua sắm và nguồn kế hoạch; thông báo lưu nội dung công bố cùng cửa sổ tiếp nhận hồ sơ. Việc tách \texttt{biddings} với \path{bidding_notices} giúp hạn nộp hồ sơ không bị nhầm với ngày thực hiện gói thầu. \path{bidding_package_items} lưu yêu cầu theo mặt hàng; \path{bidding_participants} gắn hồ sơ tham gia với công ty và trạng thái xử lý.
++Gói thầu lưu đối tượng mua sắm và nguồn kế hoạch; thông báo lưu nội dung công bố cùng khoảng thời gian nhận hồ sơ. Việc tách \texttt{biddings} với \path{bidding_notices} giúp hạn nộp hồ sơ không bị nhầm với ngày thực hiện gói thầu. \path{bidding_package_items} lưu yêu cầu theo mặt hàng; \path{bidding_participants} gắn hồ sơ tham gia với công ty và trạng thái xử lý.
+ 
+ \begin{table}[H]\centering\small
+ \caption{Thuộc tính trọng tâm của gói thầu và thông báo}
+@@ -35,7 +35,7 @@
+ \path{winning_supplier_id}, \path{winning_amount} & UUID, số tiền & Công ty và giá trị kết quả sau quyết định hợp lệ. \\ \hline
+ \path{bidding_package_items.product_id}, \path{quantity} & UUID, số & Mặt hàng và số lượng yêu cầu của gói. \\ \hline
+ \path{bidding_notices.bidding_id} & UUID & Liên kết thông báo với gói thầu. \\ \hline
+-\path{start_at}, \path{end_at} & Thời gian & Cửa sổ nhận hồ sơ, được đối chiếu ở máy chủ. \\ \hline
++\path{start_at}, \path{end_at} & Thời gian & Thời gian nhận hồ sơ, được đối chiếu ở máy chủ. \\ \hline
+ \path{required_document_types} & JSON & Các loại tài liệu theo yêu cầu của thông báo. \\ \hline
+ \path{bidding_notices.status} & Chuỗi & Trạng thái nháp, công bố hoặc kết thúc theo nghiệp vụ. \\ \hline
+ \end{tabularx}
+@@ -147,7 +147,7 @@
+ Nguồn nhập và lịch sử biến động được giữ song song với vị trí hiện hành. Nếu chỉ cập nhật vị trí mà không lưu hồ sơ, người dùng không thể giải thích vì sao máy được chuyển từ khoa này sang khoa khác. Ngược lại, chỉ lưu chứng từ mà không cập nhật trạng thái hiện hành sẽ làm danh sách khả dụng không chính xác. Hai phần cần thay đổi nhất quán tại bước xác nhận phù hợp.
+ 
+ \subsubsection{Lịch thanh toán, chứng từ và lịch sử}
+-Phạm vi đồ án theo dõi các mốc theo hợp đồng giấy và ghi nhận những khoản đã thực trả bên ngoài. \path{contract_payment_schedules} lưu các mốc và kết quả ghi nhận; \path{contract_evidence_documents} lưu metadata tệp chứng từ cùng liên kết nghiệp vụ. Tệp thực nằm trên dịch vụ lưu trữ đối tượng, không đưa nội dung nhị phân vào các bảng đầu hồ sơ.
++Phần thanh toán theo dõi các mốc theo hợp đồng giấy và ghi nhận khoản đã thực trả bên ngoài. \path{contract_payment_schedules} lưu các mốc và kết quả ghi nhận; \path{contract_evidence_documents} lưu thông tin mô tả tệp chứng từ và hồ sơ liên quan. Nội dung tệp được lưu riêng trên S3/MinIO để các bảng nghiệp vụ chỉ cần giữ thông tin dùng cho tra cứu.
+ 
+ \begin{table}[H]\centering\small
+ \caption{Thuộc tính phục vụ theo dõi thanh toán theo hợp đồng giấy}

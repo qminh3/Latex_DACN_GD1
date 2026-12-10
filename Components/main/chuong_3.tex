@@ -10,7 +10,6 @@ Trước hết, chương mô tả các tình huống thường gặp trong quả
 
 Phần khảo sát sản phẩm được thực hiện dựa trên tài liệu và thông tin công khai của nhà cung cấp. Các tình huống quản lý bên dưới là ví dụ dùng để phân tích yêu cầu, không được xem là kết quả khảo sát định lượng tại một trường cụ thể. Nội dung chương mô tả \textbf{hệ thống cần làm gì}; chi tiết kiến trúc và cách lập trình sẽ được trình bày trong các chương tiếp theo.
 
-
 \section{Hiện trạng và những vấn đề cần giải quyết}
 \label{sec:c3-hien-trang}
 
@@ -159,7 +158,7 @@ Bảng~\ref{tab:c3-so-sanh} tóm tắt trọng tâm của bốn hệ thống the
 		Mua sắm và tiếp nhận & Có mô tả & Có mô tả mua sắm, trang cấp & Có mô tả mua sắm, nhập kho & Có mô tả \\ \hline
 		Quản lý và điều chuyển tài sản & Có mô tả & Có mô tả & Có mô tả & Có mô tả \\ \hline
 		Bảo trì, bảo dưỡng & Có mô tả & Có mô tả & Có mô tả & Có mô tả \\ \hline
-		Tuyến thẩm định và phê duyệt riêng & Chưa xác minh & Chưa xác minh & Chưa xác minh & Chưa xác minh \\ \hline
+		Phê duyệt theo loại hồ sơ và thẩm quyền & Chưa xác minh & Chưa xác minh & Chưa xác minh & Chưa xác minh \\ \hline
 		Cổng nhà cung cấp theo mô hình UNIASSET & Chưa xác minh & Chưa xác minh & Chưa xác minh & Chưa xác minh \\ \hline
 	\end{tabularx}
 \end{table}
@@ -172,7 +171,6 @@ Từ quá trình khảo sát, nhóm rút ra ba bài học chính:
 \end{enumerate}
 
 Phân tích SWOT chi tiết của từng sản phẩm được đặt tại phụ lục để phần giới thiệu ở Chương 3 không quá dài. Những nhận xét tại đây là góc nhìn phục vụ thiết kế UNIASSET, không phải bảng xếp hạng chất lượng tuyệt đối của các sản phẩm thương mại.
-
 \section{Định hướng xây dựng hệ thống từ kết quả khảo sát}
 \label{sec:c3-dinh-huong}
 
@@ -199,7 +197,7 @@ Những phần mềm đã khảo sát có nhiều chức năng hữu ích. Tuy n
 \label{sec:c3-doi-tuong}
 
 \subsection{Các nhóm người dùng và trách nhiệm}
-Hệ thống có hai cổng sử dụng: cổng nội bộ và cổng doanh nghiệp. Việc phân nhóm tác nhân dựa trên nhiệm vụ và phạm vi dữ liệu, không chỉ trên tên vai trò. Một nhân viên được cấp chức danh quản lý nhưng thuộc sai đơn vị vẫn không được thay thế bộ phận QLTS hoặc người thẩm định của Phòng Tài chính.
+Hệ thống có hai cổng sử dụng: cổng nội bộ dành cho cán bộ nhà trường và cổng doanh nghiệp dành cho nhà cung cấp. Các nhóm người dùng được xác định theo công việc và đơn vị phụ trách. Quyền xử lý một hồ sơ còn phụ thuộc vào nhiệm vụ được giao; chẳng hạn, một trưởng đơn vị không mặc nhiên được thẩm định hồ sơ thay cho Phòng Tài chính.
 
 \begin{table}[htbp]
     \centering\small
@@ -221,19 +219,19 @@ Hệ thống có hai cổng sử dụng: cổng nội bộ và cổng doanh nghi
 
 Trong cấu hình hiện tại, bộ phận QLTS tương ứng Phòng Quản trị cơ sở vật chất. Người được giao nhiệm vụ tiếp nhận, nghiệm thu hoặc nhập kho còn phải đáp ứng các điều kiện phân công và hiệu lực tương ứng. Không suy ra quyền nghiệm thu chỉ từ việc có quyền quản trị hệ thống hoặc quyền xem kho.
 
-\subsection{Phạm vi và ranh giới dữ liệu}
+\subsection{Phạm vi chức năng và dữ liệu}
 Phạm vi phân tích gồm tài khoản và tổ chức; danh mục thiết bị; nhà cung cấp; ngân sách, nhu cầu và kế hoạch; đấu thầu; hợp đồng và đơn đặt hàng; giao nhận, nghiệm thu, nhập kho; cấp phát, thu hồi, điều chuyển, sửa chữa và đánh giá tài sản. Phần theo dõi tiền chỉ bao gồm lịch đáo hạn, tạm ứng/thanh toán thực tế ngoài hệ thống và chứng từ đối chiếu.
 
-Một doanh nghiệp có thể có nhiều tài khoản, còn một sản phẩm có thể có nhiều tài sản cá biệt. Vì vậy, phạm vi doanh nghiệp được xác định từ phiên đăng nhập; phạm vi tài sản được xét theo quyền, đơn vị và vị trí. Các mã gửi từ giao diện không được dùng như bằng chứng đủ để cấp quyền.
+Một doanh nghiệp có thể có nhiều tài khoản, còn một loại sản phẩm có thể tương ứng với nhiều thiết bị thực tế. Ví dụ, danh mục có một sản phẩm máy tính nhưng khi nhập 10 máy, hệ thống cần quản lý 10 hồ sơ tài sản với mã riêng. Người dùng doanh nghiệp chỉ được xem hồ sơ của công ty mình; người dùng nội bộ xem và xử lý tài sản theo đơn vị, vị trí và quyền được giao.
 
-Các nghiệp vụ định khoản, sổ cái, thực thi chuyển tiền, phát hành hóa đơn điện tử, bất động sản và dự án xây dựng nằm ngoài phạm vi. Danh sách thiết bị trong kho không được đồng nhất với một hệ thống sổ kho vật tư tiêu hao hoàn chỉnh. Luồng tạo mới hiện tập trung vào đấu thầu; RFQ đã ngừng tạo mới và chỉ giữ xử lý tương thích đối với dữ liệu lịch sử.
+Hệ thống không thực hiện định khoản kế toán, lập sổ cái, chuyển tiền qua ngân hàng hoặc phát hành hóa đơn điện tử. Phần thanh toán chỉ ghi nhận lịch đến hạn, khoản đã trả ngoài hệ thống và chứng từ liên quan. Bất động sản, dự án xây dựng và quản lý vật tư tiêu hao chuyên sâu cũng nằm ngoài phạm vi. Quy trình mua sắm được trình bày trong báo cáo tập trung vào đấu thầu; các hồ sơ RFQ cũ chỉ được giữ để tra cứu và xử lý tương thích.
 
 \section{Phân tích các quy trình nghiệp vụ chính}
 \label{sec:c3-quy-trinh}
 
 \subsection{Phê duyệt theo loại hồ sơ và thẩm quyền}
 \label{subsec:c3-phe-duyet}
-Quy trình được xác định từ loại hồ sơ, đơn vị phụ trách và bước đang xử lý. Đối với kế hoạch mua sắm, nhu cầu phải được trưởng đơn vị xem xét trước khi QLTS tổng hợp. Kế hoạch sau tổng hợp qua hai cấp như Bảng~\ref{tab:c3-cap-duyet}. Hai bước này cũng là tuyến kiểm soát của phương án kết quả lựa chọn nhà cung cấp; không phải quy trình ba cấp Quản lý--Trưởng phòng--Giám đốc dùng chung cho mọi hồ sơ.
+Quy trình phê duyệt phụ thuộc vào loại hồ sơ và đơn vị phụ trách. Với kế hoạch mua sắm, nhu cầu của đơn vị phải được trưởng đơn vị xem xét trước khi bộ phận QLTS tổng hợp. Kế hoạch sau đó được Phòng Tài chính thẩm định và Ban Giám hiệu phê duyệt, như Bảng~\ref{tab:c3-cap-duyet}. Phương án kết quả lựa chọn nhà cung cấp cũng đi qua hai cấp này. Những loại hồ sơ khác có quy trình xét duyệt riêng.
 
 \begin{table}[htbp]
     \centering\small
@@ -248,14 +246,14 @@ Quy trình được xác định từ loại hồ sơ, đơn vị phụ trách v
     \end{tabularx}
 \end{table}
 
-Máy chủ phải kiểm tra lại trạng thái và thẩm quyền tại lúc xử lý. Nếu hồ sơ đã được người khác cập nhật, thao tác dùng phiên bản cũ phải bị từ chối hoặc được xử lý lặp an toàn theo nghiệp vụ. Từ chối, trả lại và rút hồ sơ phải có lý do. Đối với phương án kết quả, Ban Giám hiệu có thể trả về bước Tài chính; nếu cần sửa nhà cung cấp hoặc nội dung căn cứ thì phương án phải được trả về QLTS và trình lại. Các hồ sơ ngân sách đơn vị, đăng ký ngành hàng hoặc điều chuyển có điều kiện riêng, không tự động kế thừa tuyến này.
+Hệ thống chỉ cho phép người có thẩm quyền xử lý hồ sơ ở đúng bước đang chờ. Khi hồ sơ đã được người khác cập nhật, người xử lý cần xem lại nội dung mới trước khi quyết định. Các thao tác trả lại, từ chối hoặc rút hồ sơ phải lưu lý do. Đối với phương án kết quả đấu thầu, Ban Giám hiệu có thể trả về bước Tài chính; nếu cần sửa nhà cung cấp được đề xuất hoặc căn cứ lựa chọn, hồ sơ phải được trả về QLTS để hoàn thiện và trình lại.
 
 \subsection{Từ nhu cầu đến kế hoạch mua sắm}
 Nhân viên ghi nhận nhu cầu, mặt hàng, số lượng, mục đích và đơn vị sử dụng. Trưởng đơn vị xem xét trước khi nhu cầu được đưa vào tổng hợp. QLTS sử dụng các nhu cầu hợp lệ để lập kế hoạch, xác định hạng mục, dự toán và thông tin nguồn ngân sách. Phòng Tài chính thẩm định, đề xuất phương thức mua sắm; Ban Giám hiệu phê duyệt cuối theo quy tắc của kế hoạch.
 
-Kế hoạch được duyệt theo phương thức đấu thầu là căn cứ tạo gói thầu. Hệ thống cần phân biệt số lượng đề nghị, số lượng được duyệt, số lượng đã đưa vào kế hoạch và phần còn có thể phân bổ. Trong các luồng sử dụng đề xuất làm nguồn PO, PO nháp cũng có thể giữ chỗ số lượng; hủy nháp đúng điều kiện mới giải phóng phần giữ chỗ. Không cho phép phát sinh nhiều đơn vượt số lượng được duyệt do hai người cùng thao tác.
+Kế hoạch được duyệt theo phương thức đấu thầu là căn cứ tạo gói thầu. Hệ thống cần phân biệt số lượng đề nghị, số lượng được duyệt, số lượng đã đưa vào kế hoạch và phần còn có thể mua. Với đơn đặt hàng lập từ đề xuất, số lượng trong đơn nháp cũng được tính vào phần đã phân bổ; khi hủy nháp đúng điều kiện, số lượng này mới được sử dụng cho đơn khác. Tổng số lượng đặt không được vượt số lượng được duyệt, kể cả khi nhiều người cùng lập đơn.
 
-Ngân sách trong hệ thống phục vụ quản lý nhu cầu và kế hoạch. Các thao tác sử dụng hoặc điều chỉnh hạn mức phải theo quy tắc của phân hệ và được kiểm tra khi cập nhật đồng thời. Không diễn giải một số dư dự toán thành số tiền đã chi qua ngân hàng.
+Thông tin ngân sách phục vụ lập và theo dõi kế hoạch mua sắm. Khi sử dụng hoặc điều chỉnh hạn mức, hệ thống cần kiểm tra phần còn lại theo quy định của đơn vị. Số tiền dự toán và số tiền đã thanh toán là hai thông tin khác nhau, cần được trình bày riêng.
 
 \subsection{Đăng ký tài khoản và quản lý hồ sơ doanh nghiệp}
 Doanh nghiệp có thể tự gửi thông tin đăng ký tài khoản. Hồ sơ ban đầu được kiểm tra trước khi cho phép sử dụng các chức năng yêu cầu tài khoản đã duyệt. Cán bộ có thẩm quyền cũng có thể tạo tài khoản doanh nghiệp theo cơ chế quản trị. Tài khoản bị từ chối hoặc doanh nghiệp bị vô hiệu hóa, xóa hay đưa vào danh sách hạn chế không được thực hiện những thao tác yêu cầu đủ điều kiện hoạt động.
@@ -276,16 +274,16 @@ Sau khi kết thúc thời gian nhận hồ sơ, QLTS kiểm tra và ghi nhận 
 
 Phương án kết quả gồm hồ sơ được đề xuất, tổng hợp đánh giá và lý do lựa chọn. Giá trị đề xuất phải lấy từ báo giá hợp lệ của hồ sơ đã đạt, đáp ứng giới hạn dự toán; người duyệt không nhập một giá trúng thầu tùy ý vào bước chốt. Khi trình, hệ thống lưu bản chụp dữ liệu căn cứ và khóa các thay đổi không được phép. Tài chính thẩm định trước, Ban Giám hiệu quyết định sau; các vai trò chuẩn bị, thẩm định và phê duyệt phải do những tài khoản khác nhau thực hiện.
 
-Phê duyệt cuối đồng thời cập nhật kết quả, trạng thái bên thắng và các bên liên quan, tạo hợp đồng nháp, lịch sử và sự kiện thông báo trong một giao dịch. Nếu một bước lưu thất bại thì toàn bộ thay đổi phải được hoàn tác. Yêu cầu phê duyệt được gửi lại không được tạo hợp đồng thứ hai. Email được xử lý sau khi giao dịch thành công; lỗi SMTP không làm mất quyết định đã được ghi nhận.
+Khi Ban Giám hiệu phê duyệt cuối, hệ thống ghi nhận kết quả lựa chọn, cập nhật các hồ sơ tham gia, tạo hợp đồng nháp và lưu lịch sử. Các thông tin này phải được ghi nhận đầy đủ cùng nhau; nếu có lỗi, hệ thống không được báo chốt thầu thành công. Gửi lại cùng một quyết định không được tạo thêm hợp đồng. Thông báo kết quả được gửi sau khi lưu thành công; lỗi gửi email không làm mất kết quả đã duyệt.
 
 Nếu bên trúng thầu từ chối ký khi hợp đồng còn nháp, hệ thống ghi nhận lý do và phản hồi. Việc thu hồi kết quả hoặc đề xuất bên thay thế phải theo đúng thẩm quyền và được duyệt lại, bảo toàn lịch sử; không tự chuyển trạng thái thắng thầu sang doanh nghiệp kế tiếp chỉ vì đã có bảng xếp hạng.
 
 \subsection{Hoàn thiện hợp đồng và phát hành đơn đặt hàng}
 Hợp đồng nháp kế thừa doanh nghiệp thắng thầu, nguồn gói thầu và giá trị được duyệt. Với hồ sơ có báo giá theo mặt hàng, số lượng và giá được lưu làm căn cứ bảng hàng của hợp đồng; cán bộ hoàn thiện hạn giao, ngày ký, thời hạn và các thông tin theo hợp đồng giấy. Phạm vi hiện tại sử dụng VND; giá chưa thuế, thuế và giá gồm thuế phải được phân biệt theo dữ liệu từng dòng, làm tròn đến đơn vị đồng và bảo toàn tổng khi giao nhiều đợt. Ghi nhận ``Đã ký'' trong hệ thống là ghi nhận một sự kiện đã thực hiện ngoài hệ thống, không phải thao tác ký số pháp lý của nhà cung cấp.
 
-Với luồng đấu thầu có kế hoạch nguồn và bảng hàng hợp lệ, khi ghi nhận ký, hệ thống tạo một \textbf{đơn đặt hàng kế hoạch ở trạng thái nháp} trong cùng giao dịch. Nếu tạo đơn thất bại thì không ghi nhận ký thành công một phần. QLTS kiểm tra và phát hành đơn; đơn nháp chưa hiển thị cho doanh nghiệp. Một đơn có thể có nhiều dòng sản phẩm và nhiều đợt giao, không cần tạo một PO cho từng máy. Các hợp đồng cũ thiếu dữ liệu nguồn được xử lý theo luồng tương thích, không tự suy đoán bảng giá.
+Với hợp đồng đấu thầu có kế hoạch nguồn và bảng hàng hợp lệ, khi cán bộ ghi nhận đã ký, hệ thống tạo một \textbf{đơn đặt hàng (PO) ở trạng thái nháp}. Cán bộ QLTS kiểm tra và phát hành đơn để nhà cung cấp thực hiện; đơn nháp chưa hiển thị trên cổng doanh nghiệp. Một đơn có thể chứa nhiều sản phẩm, mỗi sản phẩm có nhiều thiết bị và được giao thành nhiều đợt. Ví dụ, hợp đồng mua 10 máy tính và 2 máy in có thể dùng chung một PO. Với hợp đồng cũ thiếu dữ liệu nguồn, cán bộ cần kiểm tra hồ sơ trước khi tiếp tục, thay vì để hệ thống tự bổ sung giá hoặc số lượng.
 
-Đơn đã phát hành giữ nguyên căn cứ số lượng và giá đã duyệt. Với đơn kế hoạch đấu thầu thuộc luồng này, phản hồi tiếp nhận của doanh nghiệp là tùy chọn và không chặn tạo đợt giao. Nếu chưa phản hồi, hệ thống vẫn hiển thị chưa xác nhận; không tự điền người hoặc ngày xác nhận. Quy tắc này không tự động áp dụng cho mọi PO cũ hoặc PO phân bổ thuộc luồng khác.
+Đơn đã phát hành sử dụng số lượng và giá đã được duyệt. Với PO kế hoạch được tạo từ hợp đồng đấu thầu, nhà trường có thể lập đợt giao sau khi phát hành mà không phải chờ nhà cung cấp bấm xác nhận. Nếu nhà cung cấp chưa phản hồi, hệ thống vẫn thể hiện đúng tình trạng đó. Các PO cũ hoặc đơn lập theo cách phân bổ khác được xử lý theo điều kiện tương ứng.
 
 \subsection{Tiếp nhận, lưu kho tạm, nghiệm thu và nhập kho}
 \label{subsec:c3-tiep-nhan}
@@ -310,7 +308,7 @@ Người được phân công nghiệm thu kiểm tra hàng và ghi rõ phần �
 
 Ví dụ, PO đặt 10 máy tính; đợt đầu thực nhận 6 máy, trong đó 5 đạt và 1 lỗi. Sau nhập chính thức 5 máy, hệ thống có 5 hồ sơ tài sản từ phiếu nhập tương ứng; 1 máy lỗi và 4 máy chưa giao vẫn phải theo dõi riêng. Không được tạo 6 hoặc 10 tài sản chỉ vì đã có PO hay phiếu lưu kho tạm. Phiếu nhập chính thức đã ghi nhận không được sửa theo cách làm mất liên kết nghiệm thu và tài sản nguồn.
 
-Màn hình tiếp nhận cần trình bày chuỗi đợt giao--lưu kho tạm--nghiệm thu--nhập kho và số lượng còn có thể xử lý trên cùng ngữ cảnh PO. Người dùng cần nhìn thấy bước kế tiếp và lý do bị chặn mà không phải tự suy ra từ nhiều tab rời rạc.
+Màn hình tiếp nhận cần hiển thị các bước giao hàng, lưu kho tạm, nghiệm thu và nhập kho trong cùng một đơn đặt hàng. Ở mỗi bước, người dùng nhìn thấy số lượng đã xử lý, phần còn lại và thao tác tiếp theo. Nếu chưa đủ điều kiện thực hiện, màn hình phải nêu rõ thông tin hoặc chứng từ cần bổ sung.
 
 \subsection{Hoàn tất PO và đóng thiếu hàng theo thỏa thuận}
 PO được hoàn tất theo luồng chuẩn khi đã nhập đủ hàng và các vấn đề giao nhận đã được xử lý. Tiền chưa trả không làm thay đổi số lượng nhập hoặc tự ngăn hoàn tất PO. Ngược lại, đã trả đủ tiền cũng không chứng minh PO đã giao đủ hàng.
@@ -469,11 +467,11 @@ Quy tắc nghiệp vụ xác định khi nào một thao tác được chấp nh
 \setlength{\LTpost}{6pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|p{1.2cm}|p{7.1cm}|p{4.9cm}|}
-    \caption{Quy tắc nghiệp vụ và tình huống kiểm chứng}\label{tab:c3-br}\\\hline
-    \textbf{Mã} & \textbf{Quy tắc} & \textbf{Tình huống kiểm chứng} \\ \hline
+    \caption{Quy tắc nghiệp vụ và tình huống minh họa}\label{tab:c3-br}\\\hline
+    \textbf{Mã} & \textbf{Quy tắc} & \textbf{Tình huống minh họa} \\ \hline
     \endfirsthead
     \multicolumn{3}{l}{\small Bảng~\thetable\ (tiếp theo)}\\\hline
-    \textbf{Mã} & \textbf{Quy tắc} & \textbf{Tình huống kiểm chứng} \\ \hline
+    \textbf{Mã} & \textbf{Quy tắc} & \textbf{Tình huống minh họa} \\ \hline
     \endhead
     \hline\multicolumn{3}{r}{\small Còn tiếp ở trang sau}\\\endfoot
     \endlastfoot
@@ -481,29 +479,29 @@ Quy tắc nghiệp vụ xác định khi nào một thao tác được chấp nh
     BR-02 & Chỉ đúng bên, đúng cấp được duyệt; người lập, thẩm định và phê duyệt kết quả là các tài khoản khác nhau. & Ban Giám hiệu không duyệt trước bước Tài chính. \\ \hline
     BR-03 & Chuyển trạng thái phải đáp ứng điều kiện của loại hồ sơ và phiên bản đang có hiệu lực. & Dùng phiên bản cũ để sửa hoặc duyệt hồ sơ. \\ \hline
     BR-04 & Từ chối, trả lại, rút hoặc hủy theo quy trình phải lưu lý do, người và thời điểm. & Gửi quyết định thiếu lý do bị từ chối. \\ \hline
-    BR-05 & Gửi lại cùng thao tác có khóa chống lặp không được ghi nhận giao dịch thứ hai. & Nhấn nhập kho hoặc ghi đã trả hai lần. \\ \hline
+    BR-05 & Thực hiện lại cùng một thao tác không được tạo trùng phiếu hoặc khoản tiền đã ghi nhận. & Nhấn nhập kho hoặc ghi đã trả hai lần vẫn chỉ lưu một kết quả. \\ \hline
     BR-06 & Số lượng phải hợp lệ và không vượt phần còn lại của nguồn, PO, thực nhận hoặc nghiệm thu tương ứng. & Hai lần nhập cùng dùng phần đạt cuối cùng. \\ \hline
-    BR-07 & Sử dụng/điều chỉnh hạn mức phải được kiểm tra trong cùng giao dịch cập nhật. & Hai hồ sơ đồng thời sử dụng một hạn mức. \\ \hline
+    BR-07 & Tổng số tiền sử dụng hoặc điều chỉnh không được vượt hạn mức theo quy định. & Hai hồ sơ cùng sử dụng ngân sách vẫn phải tính đúng phần còn lại. \\ \hline
     BR-08 & Mỗi tài sản có mã riêng và chứng từ nguồn; thay đổi vị trí không sinh lại tài sản. & Nhập 2 máy tạo 2 tài sản; cấp phát vẫn giữ ID. \\ \hline
     BR-09 & Doanh nghiệp chỉ xem/sửa hồ sơ thuộc công ty và quyền được cấp. & Đổi ID hợp đồng hoặc tệp của công ty khác. \\ \hline
     BR-10 & Quyết định quan trọng phải có thông tin đủ để đối chiếu nguồn và lịch sử. & Tra người nghiệm thu, phiếu nhập và tài sản tạo ra. \\ \hline
     BR-11 & Hồ sơ dự thầu phải đúng thời hạn, trạng thái và điều kiện doanh nghiệp; phương án đang trình khóa dữ liệu căn cứ. & Sửa báo giá sau hạn hoặc sau khi trình kết quả. \\ \hline
-    BR-12 & Bên được chọn phải có hồ sơ đạt; giá theo báo giá hợp lệ và giới hạn dự toán. Duyệt cuối tạo kết quả và hợp đồng nguyên tử. & Thay giá tùy ý hoặc lỗi tạo hợp đồng phải không chốt thầu một phần. \\ \hline
+    BR-12 & Bên được chọn phải có hồ sơ đạt; giá theo báo giá hợp lệ và giới hạn dự toán. Phê duyệt cuối phải ghi đầy đủ kết quả và hợp đồng nháp cùng nhau. & Chưa tạo được hợp đồng thì chưa báo chốt thầu thành công. \\ \hline
     BR-13 & Đơn kế hoạch đấu thầu chỉ có một bản theo hợp đồng; PO nháp chưa công bố cho doanh nghiệp. & Ghi nhận ký đồng thời không tạo hai PO. \\ \hline
     BR-14 & Với PO kế hoạch không bắt phản hồi, QLTS được lập đợt giao sau phát hành; không giả lập xác nhận NCC. & Giao nhận khi thời điểm NCC phản hồi còn trống. \\ \hline
     BR-15 & Chỉ phần nghiệm thu đạt, còn chưa nhập mới được nhập chính thức và sinh tài sản. Hàng lưu tạm chưa được cấp phát. & Một máy lỗi không được đưa vào phiếu nhập phần đạt. \\ \hline
     BR-16 & Đóng thiếu cần căn cứ thỏa thuận, hết vấn đề giao nhận mở; giữ lượng đặt gốc và ghi riêng phần hủy. & Đặt 10, nhập 8, hủy 2; số tài sản vẫn là 8. \\ \hline
     BR-17 & Nhập hàng và ghi tiền độc lập; tổng đã trả chỉ gồm khoản thực trả có hiệu lực, tạm ứng tính một lần. & Trả trước khi nhận; nhận trước khi trả; lập lịch chưa làm tăng tiền đã trả. \\ \hline
     BR-18 & Giá trị đối chiếu lấy từ hàng nhập chính thức; tính thuế và làm tròn phải bảo toàn tổng khi giao nhiều đợt. & Tổng giá trị 2 lần nhập bằng giá trị đã duyệt của phần hàng đó. \\ \hline
-    BR-19 & Tệp riêng phải gắn đúng hồ sơ và quyền; lỗi lưu chứng từ không được để lại nghiệp vụ thành công thiếu căn cứ bắt buộc. & Tải tệp của công ty khác hoặc lỗi dịch vụ lưu trữ. \\ \hline
-    BR-20 & Email gửi sau giao dịch; lỗi gửi không đảo quyết định nghiệp vụ, gửi lại quyết định không enqueue trùng sự kiện. & Mô phỏng SMTP lỗi sau khi duyệt cuối thành công. \\ \hline
+    BR-19 & Tài liệu phải gắn đúng hồ sơ và chỉ được mở trong phạm vi được phép. Thiếu chứng từ bắt buộc thì chưa được xác nhận nghiệp vụ. & Doanh nghiệp không mở được tài liệu dự thầu của công ty khác. \\ \hline
+    BR-20 & Email được gửi sau khi lưu quyết định; lỗi gửi không làm mất quyết định, gửi lại cùng quyết định không tạo trùng yêu cầu thông báo. & Kết quả đã duyệt vẫn giữ nguyên khi dịch vụ email tạm thời bị lỗi. \\ \hline
     BR-21 & Từ chối ký không tự chọn bên kế tiếp; thu hồi kết quả chưa thực hiện phải có thẩm quyền và giữ bản chụp lịch sử. & Bên thắng từ chối, phương án mới phải qua quy trình duyệt. \\ \hline
 \end{longtable}
 }
 
-\section{Đặc tả các trường hợp sử dụng trọng tâm}
+\section{Các kịch bản nghiệp vụ tiêu biểu}
 \label{sec:c3-use-cases}
-Các trường hợp sử dụng dưới đây mô tả hành vi quan sát được của hệ thống. Các chức năng tạo, sửa và tra cứu danh mục có thể dùng mẫu thao tác chung; phần này tập trung vào các điểm quyết định làm thay đổi trạng thái, số lượng và trách nhiệm. Các mã UC được dùng trong bảng truy vết ở cuối chương.
+Tám kịch bản dưới đây minh họa cách người dùng phối hợp để giải quyết những công việc chính, từ lập kế hoạch đến sử dụng tài sản. Mỗi kịch bản nêu tác nhân, điều kiện thực hiện, các bước chính, kết quả và tình huống cần lưu ý. Các mã UC-01--UC-08 được giữ để đối chiếu trong báo cáo. Sơ đồ use case theo nhóm chức năng được trình bày tại Mục~\ref{sec:ch4-usecases}; đặc tả chi tiết từng use case nằm ở Phụ lục~\ref{app:usecase-specifications}. Một kịch bản có thể đi qua nhiều use case, chẳng hạn quy trình lựa chọn nhà cung cấp bao gồm lập phương án, thẩm định và phê duyệt kết quả.
 
 \subsection{UC-01: Tổng hợp và duyệt kế hoạch mua sắm}
 \textbf{Tác nhân:} QLTS, người thẩm định Tài chính, Ban Giám hiệu. \textbf{Điều kiện trước:} nhu cầu nguồn đã được xét duyệt theo quy trình; tài khoản và đơn vị xử lý còn hiệu lực.
@@ -524,32 +522,47 @@ Các trường hợp sử dụng dưới đây mô tả hành vi quan sát đư�
 \textbf{Kết quả sau:} lưu đúng hồ sơ của công ty và lịch sử thao tác. \textbf{Ngoại lệ:} hết hạn, thiếu tài liệu, tài khoản bị khóa hoặc hồ sơ bị khóa xét kết quả thì không thay đổi nội dung; người dùng được biết lý do và phần cần bổ sung.
 
 \subsection{UC-03: Phê duyệt kết quả và sinh hợp đồng}
-\textbf{Tác nhân:} QLTS, Tài chính, Ban Giám hiệu. \textbf{Điều kiện trước:} hết hạn nhận hồ sơ, gói thầu hợp lệ, hồ sơ được đề xuất đạt sơ tuyển và có báo giá đủ điều kiện.
-\begin{enumerate}
-    \item QLTS so sánh hồ sơ, chọn phương án, nhập tổng hợp và căn cứ lựa chọn rồi trình thẩm định.
-    \item Hệ thống lưu bản chụp và khóa dữ liệu căn cứ; Tài chính xem xét và chuyển bước nếu chấp thuận.
-    \item Ban Giám hiệu phê duyệt cuối; hệ thống đồng thời chốt kết quả, tạo hợp đồng nháp, ghi lịch sử và sự kiện thông báo.
-\end{enumerate}
-\textbf{Kết quả sau:} có một hợp đồng hiệu lực tương ứng kết quả được duyệt. \textbf{Ngoại lệ:} dữ liệu căn cứ thay đổi thì yêu cầu trả lại/trình lại; lỗi ghi dữ liệu phải rollback toàn bộ; gửi lại cùng lần duyệt không tạo thêm hợp đồng hoặc sự kiện email.
+\begin{table}[H]
+\centering\small\caption{Kịch bản UC-03: Phê duyệt kết quả và sinh hợp đồng}
+\label{tab:c3-uc03}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Đặc tả} \\ \hline
+Mục tiêu, tác nhân & QLTS chuẩn bị; Tài chính thẩm định; BGH quyết định lựa chọn nhà cung cấp và hình thành hợp đồng nháp. \\ \hline
+Kích hoạt & QLTS trình phương án kết quả của gói thầu đã hết hạn nhận hồ sơ. \\ \hline
+Điều kiện trước & Gói thầu hợp lệ; hồ sơ được chọn đạt sơ tuyển, có báo giá đủ điều kiện; người xử lý có đúng thẩm quyền ở bước tương ứng. \\ \hline
+Luồng chính & (1) QLTS so sánh, chọn phương án và ghi căn cứ. (2) Hệ thống lưu bản chụp khi trình. (3) Tài chính thẩm định và chuyển bước. (4) BGH phê duyệt cuối. (5) Hệ thống ghi kết quả, cập nhật các bên tham gia, tạo hợp đồng nháp và lưu lịch sử. (6) Thông báo kết quả được gửi đến các bên liên quan. \\ \hline
+Luồng thay thế & Người xử lý trả lại có lý do; QLTS hoàn thiện và trình lại theo trạng thái cho phép. Phương án chưa được duyệt cuối chưa tạo kết quả trúng thầu chính thức. \\ \hline
+Ngoại lệ & Sai thẩm quyền, sai bước, dữ liệu nguồn thay đổi hoặc phiên bản lỗi thời: từ chối chuyển trạng thái. Nếu không lưu đầy đủ kết quả và hợp đồng, hệ thống thông báo chưa hoàn tất để người dùng xử lý lại. \\ \hline
+Điều kiện sau & Có một hợp đồng nháp cho kết quả đã duyệt; chưa được coi là hợp đồng đã ký. Gửi lặp không tạo thêm hợp đồng hoặc nhân đôi sự kiện của cùng quyết định. \\ \hline
+Tiêu chí kiểm chứng & Sau phê duyệt có đúng một hợp đồng nháp, kết quả và lịch sử khớp nhau. Các trường hợp kiểm thử được trình bày ở Chương 7, kịch bản IT-03. \\ \hline
+\end{tabularx}
+\end{table}
 
 \subsection{UC-04: Ghi nhận ký và phát hành đơn đặt hàng}
 \textbf{Tác nhân:} cán bộ QLTS có quyền hợp đồng. \textbf{Điều kiện trước:} hợp đồng nháp có bảng hàng, giá và nguồn hợp lệ; thỏa thuận giấy đã hoàn thiện.
 \begin{enumerate}
     \item Cán bộ kiểm tra thông tin hợp đồng, hạn giao và bảng hàng theo kết quả được duyệt, ghi ngày ký theo thực tế.
-    \item Với luồng đơn kế hoạch đấu thầu, hệ thống ghi nhận ký và tạo một PO nháp trong cùng giao dịch.
+    \item Với luồng đơn kế hoạch đấu thầu, hệ thống ghi nhận đã ký và tạo một PO nháp; hai kết quả phải được lưu đầy đủ cùng nhau.
     \item Cán bộ mở PO, kiểm tra và phát hành; doanh nghiệp mới thấy đơn theo phạm vi của mình.
 \end{enumerate}
 \textbf{Kết quả sau:} đơn có căn cứ số lượng/giá và được phép tiếp tục đợt giao. \textbf{Ngoại lệ:} thiếu nguồn, lỗi tạo PO hoặc phiên bản thay đổi thì thao tác không được ghi thành công một phần; hợp đồng lịch sử thiếu dữ liệu không được tự tạo bảng hàng suy đoán.
 
 \subsection{UC-05: Tiếp nhận và nhập kho một phần đợt giao}
-\textbf{Tác nhân:} cán bộ tiếp nhận, người được phân công nghiệm thu và cán bộ nhập kho thuộc phạm vi QLTS. \textbf{Điều kiện trước:} PO và đợt giao hợp lệ, kho nhận và phân công có hiệu lực.
-\begin{enumerate}
-    \item Người tiếp nhận chọn đợt giao, ghi ngày, lượng thực nhận và căn cứ bàn giao; hàng được ghi nhận lưu kho tạm nếu chưa hoàn tất nghiệm thu.
-    \item Người có thẩm quyền nghiệm thu ghi phần đạt, không đạt và biên bản theo thực tế.
-    \item Cán bộ chọn phần đạt còn chưa nhập, bổ sung thông tin kho/chứng từ và xác nhận nhập chính thức.
-    \item Hệ thống tạo phiếu nhập, tài sản tương ứng, liên kết nguồn và cập nhật tiến độ trong cùng giao dịch.
-\end{enumerate}
-\textbf{Kết quả sau:} số tài sản tăng đúng phần đã nhập; hàng chưa giao, lỗi hoặc chờ xử lý vẫn được thể hiện riêng. \textbf{Ngoại lệ:} nhập vượt phần đạt, không được phân công, thiếu căn cứ hoặc gửi trùng không được làm tăng thêm số lượng; lỗi giữa giao dịch phải hoàn tác các thay đổi liên quan.
+\begin{table}[H]
+\centering\small\caption{Kịch bản UC-05: Tiếp nhận và nhập kho một phần đợt giao}
+\label{tab:c3-uc05}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Đặc tả} \\ \hline
+Mục tiêu, tác nhân & Cán bộ tiếp nhận, người được phân công nghiệm thu và cán bộ nhập kho thuộc phạm vi QLTS ghi nhận đúng hàng thực tế và hình thành tài sản từ phần đạt. \\ \hline
+Kích hoạt & Đợt giao hợp lệ được đưa đến điểm tiếp nhận của nhà trường. \\ \hline
+Điều kiện trước & PO đã phát hành và cho phép tiếp nhận; đợt giao, kho nhận và phân công còn hiệu lực; có căn cứ cho thao tác xác nhận tương ứng. \\ \hline
+Luồng chính & (1) Ghi ngày, lượng thực nhận và căn cứ bàn giao. (2) Lưu kho tạm. (3) Người được phân công ghi, xác nhận phần đạt/không đạt và biên bản. (4) Chọn phần đạt còn chưa nhập. (5) Xác nhận kho/chứng từ. (6) Hệ thống tạo phiếu nhập và hồ sơ tài sản, đồng thời cập nhật tiến độ của đơn hàng. \\ \hline
+Luồng thay thế & Chỉ nhập một phần lượng đạt; phần còn lại vẫn chờ. Hàng không đạt có lý do và được xử lý theo hồ sơ riêng, không tự chuyển thành tài sản sử dụng. \\ \hline
+Ngoại lệ & Vượt phần đạt còn lại, sai phân công, thiếu căn cứ hoặc trạng thái thay đổi: không xác nhận. Gửi lại cùng yêu cầu không được làm tăng số lượng đã nhập; nếu có lỗi, hệ thống không được tạo phiếu nhập hoặc tài sản thiếu thông tin nguồn. \\ \hline
+Điều kiện sau & Tăng đúng số tài sản của phần nhập chính thức; lượng chưa giao, chưa đạt hoặc chưa nhập vẫn được theo dõi riêng. Chứng từ nhập và liên kết nguồn nhất quán. \\ \hline
+Tiêu chí kiểm chứng & PO đặt 10 máy, nhận 6, trong đó 5 máy đạt: nhập chính thức 5 máy và có đúng 5 hồ sơ tài sản. Phần chưa giao và máy lỗi được theo dõi riêng. Xem IT-05 và IT-06 ở Chương 7. \\ \hline
+\end{tabularx}
+\end{table}
 
 \subsection{UC-06: Hoàn tất hoặc đóng thiếu PO}
 \textbf{Tác nhân:} cán bộ có thẩm quyền quản lý PO. \textbf{Điều kiện trước:} trạng thái đơn cho phép kết thúc, không còn hàng lưu tạm hoặc vấn đề giao nhận chưa xử lý.
@@ -580,7 +593,7 @@ Các trường hợp sử dụng dưới đây mô tả hành vi quan sát đư�
 
 \section{Yêu cầu phi chức năng và tiêu chí đánh giá}
 \label{sec:c3-nfr}
-Các yêu cầu dưới đây xác định cách đánh giá chất lượng. Điều kiện đo phải được công bố cùng phiên bản, cấu hình máy chủ, dung lượng dữ liệu và số người dùng mô phỏng. Các chỉ tiêu dự kiến không phải kết quả đã đạt; kiểm thử cục bộ hoặc với dịch vụ giả lập cũng không chứng minh toàn bộ môi trường vận hành đã được xác nhận.
+Các yêu cầu phi chức năng mô tả chất lượng mà hệ thống cần đáp ứng bên cạnh các thao tác nghiệp vụ. Bảng dưới đây nêu yêu cầu và tiêu chí đánh giá tương ứng. Với chỉ tiêu cần đo như thời gian phản hồi, cần xác định trước mức chấp nhận, cấu hình và bộ dữ liệu dùng để đo; kết quả thực tế được trình bày riêng trong chương kiểm thử.
 
 {\small
 \setlength{\parskip}{0pt}
@@ -589,29 +602,29 @@ Các yêu cầu dưới đây xác định cách đánh giá chất lượng. Đ
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|p{1.2cm}|p{2.35cm}|p{6.2cm}|p{3.1cm}|}
     \caption{Yêu cầu phi chức năng và cách kiểm chứng}\label{tab:c3-nfr}\\\hline
-    \textbf{Mã} & \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Minh chứng cần có} \\ \hline
+    \textbf{Mã} & \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Tiêu chí đánh giá} \\ \hline
     \endfirsthead
     \multicolumn{4}{l}{\small Bảng~\thetable\ (tiếp theo)}\\\hline
-    \textbf{Mã} & \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Minh chứng cần có} \\ \hline
+    \textbf{Mã} & \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Tiêu chí đánh giá} \\ \hline
     \endhead
     \hline\multicolumn{4}{r}{\small Còn tiếp ở trang sau}\\\endfoot
     \endlastfoot
-    NFR-01 & Phản hồi & Danh sách có phân trang, lọc và thứ tự ổn định; đo trung vị và phân vị 95\% cho các API thường dùng trên bộ dữ liệu xác định. Mục tiêu thời gian phải chốt trước phép đo và không suy ra từ cảm nhận. & Kịch bản, dung lượng, tải, thời gian phản hồi và tỷ lệ lỗi; tách thời gian dịch vụ ngoài. \\ \hline
-    NFR-02 & Đồng thời & Hai yêu cầu tranh chấp không được làm vượt số lượng hoặc ghi trùng; khi xung đột phải hoàn tác hoặc trả kết quả có thể thử lại an toàn. & Kiểm thử tranh chấp cùng nguồn hàng, nhập kho và phê duyệt cuối. \\ \hline
-    NFR-03 & Xác thực và dữ liệu riêng & Bảo vệ thông tin xác thực; mã hết hạn/thu hồi không được dùng; tệp riêng không mở được khi thiếu quyền. Làm mới phiên không vượt trạng thái khóa tài khoản. & Kiểm thử đăng nhập, làm mới, đăng xuất, dùng lại mã cũ và truy cập tệp. \\ \hline
-    NFR-04 & Phân quyền & Mọi API nghiệp vụ nhạy cảm kiểm tra quyền ở máy chủ; đổi ID hoặc gọi ngoài giao diện không mở rộng phạm vi. & Ma trận tài khoản, đơn vị, công ty và các ca bị từ chối. \\ \hline
-    NFR-05 & Toàn vẹn & Cập nhật liên quan trong một nghiệp vụ cùng thành công hoặc hoàn tác; các phép đếm và tổng tiền khớp nguồn có hiệu lực. & Chèn lỗi khi chốt thầu, ký/tạo PO, nhập kho và ghi khoản trả. \\ \hline
-    NFR-06 & Truy vết & Tra được người, thời điểm, căn cứ và quyết định của các thao tác quan trọng; không thay lịch sử bằng dữ liệu hiện tại. & Đối chiếu lịch sử với hồ sơ, phiếu nhập và tài sản. \\ \hline
-    NFR-07 & Dễ sử dụng & Giao diện tiếng Việt, trạng thái và phần còn lại rõ ràng; thông báo nêu lý do và bước tiếp theo; không cần đi qua màn kế toán ngoài phạm vi để nhập hàng. & Kịch bản từ PO đến nhập kho, đóng thiếu và ghi tiền; ghi nhận điểm gây nhầm lẫn. \\ \hline
-    NFR-08 & Bảo trì & Tổ chức theo mô-đun, tái sử dụng kiểm tra quyền/giao dịch; thay đổi cấu trúc có migration và điều kiện triển khai. & Rà mã nguồn, lịch sử thay đổi và kiểm thử liên quan. \\ \hline
-    NFR-09 & Sao lưu và phục hồi & Có bản sao lưu cơ sở dữ liệu và tài liệu liên quan; phục hồi trên môi trường riêng, đối chiếu số lượng và liên kết. & Biên bản phục hồi, phiên bản, tệp sao lưu và kết quả đối chiếu. \\ \hline
-    NFR-10 & Tích hợp và hồi quy & Lỗi SMTP/lưu trữ được ghi nhận, không báo thành công sai; triển khai đồng bộ mã nguồn và migration, chạy lại các ca cốt lõi. & Báo cáo hồi quy và kiểm tra riêng dịch vụ thật; không dùng mock làm bằng chứng gửi mail thật. \\ \hline
+    NFR-01 & Phản hồi & Danh sách hỗ trợ tìm kiếm, lọc và phân trang; thao tác thông thường phản hồi trong thời gian phù hợp với mục tiêu đã đặt cho môi trường thử nghiệm. & Đo thời gian phản hồi và tỷ lệ lỗi trên bộ dữ liệu, mức tải xác định. \\ \hline
+    NFR-02 & Xử lý đồng thời & Nhiều người cùng thao tác không làm vượt số lượng được duyệt, nhập trùng hàng hoặc tạo trùng kết quả. & Số lượng và hồ sơ vẫn chính xác khi các yêu cầu trùng thời điểm. \\ \hline
+    NFR-03 & Xác thực & Chỉ tài khoản hợp lệ được sử dụng hệ thống; phiên hết hạn được làm mới theo điều kiện cho phép; đăng xuất hoặc khóa tài khoản phải chấm dứt quyền truy cập tương ứng. & Kiểm tra đăng nhập, làm mới phiên, đăng xuất và khóa tài khoản. \\ \hline
+    NFR-04 & Phân quyền & Người dùng chỉ xem và xử lý dữ liệu thuộc đơn vị, doanh nghiệp và nhiệm vụ được giao, kể cả khi truy cập trực tiếp API. & Tài khoản ngoài phạm vi không xem hoặc sửa được hồ sơ. \\ \hline
+    NFR-05 & Dữ liệu chính xác & Các cập nhật liên quan trong một nghiệp vụ phải cùng được lưu hoặc cùng được hủy khi có lỗi; tổng số lượng và số tiền khớp với hồ sơ nguồn. & Đối chiếu kết quả, hợp đồng, phiếu nhập và tài sản sau thao tác. \\ \hline
+    NFR-06 & Lịch sử xử lý & Những thao tác quan trọng lưu người thực hiện, thời điểm, quyết định và chứng từ để tra cứu về sau. & Tra được quá trình xử lý và nguồn hình thành tài sản. \\ \hline
+    NFR-07 & Dễ sử dụng & Giao diện tiếng Việt, trạng thái rõ ràng; thông báo lỗi chỉ ra thông tin cần sửa và bước tiếp theo. & Người dùng theo dõi được từ đơn hàng đến nhập kho, không nhầm hàng tạm với tài sản. \\ \hline
+    NFR-08 & Dễ bảo trì & Chức năng được tổ chức theo nhóm, dùng chung cơ chế xác thực và xử lý lỗi; thay đổi dữ liệu được quản lý theo phiên bản. & Xác định được phần cần sửa và các chức năng bị ảnh hưởng. \\ \hline
+    NFR-09 & Sao lưu và phục hồi & Cơ sở dữ liệu và tài liệu nghiệp vụ được sao lưu; có thể phục hồi để tiếp tục tra cứu và xử lý. & Phục hồi trên môi trường riêng, đối chiếu hồ sơ và tệp liên quan. \\ \hline
+    NFR-10 & Dịch vụ hỗ trợ & Lỗi lưu tệp hoặc gửi email được thông báo, lưu lại và xử lý phù hợp; không làm sai kết quả nghiệp vụ đã ghi nhận. & Phân biệt kết quả nghiệp vụ với tình trạng tệp và email. \\ \hline
 \end{longtable}
 }
 
-\section{Truy vết yêu cầu và kịch bản kiểm chứng}
+\section{Đối chiếu yêu cầu với kịch bản nghiệp vụ}
 \label{sec:c3-truy-vet}
-Bảng~\ref{tab:c3-traceability} liên kết nhóm yêu cầu với trường hợp sử dụng và cách kiểm chứng dự kiến. Mỗi kết quả ở chương kiểm thử cần ghi ngày chạy, phiên bản, môi trường, dữ liệu và trạng thái đạt/không đạt. Bảng này không gán sẵn trạng thái hoàn thành chỉ từ việc có tên bảng, hàm hoặc màn hình trong mã nguồn.
+Bảng~\ref{tab:c3-traceability} liên kết các nhóm yêu cầu với tám kịch bản tiêu biểu. Bảng giúp xác định mỗi yêu cầu được thể hiện ở công việc nào và cần kiểm tra kết quả gì. Cách tổ chức kiểm thử, môi trường và kết quả đạt hoặc chưa đạt được trình bày ở Chương 7.
 
 {\small
 \setlength{\parskip}{0pt}
@@ -619,11 +632,11 @@ Bảng~\ref{tab:c3-traceability} liên kết nhóm yêu cầu với trường h�
 \setlength{\LTpost}{6pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|p{2.4cm}|p{2.1cm}|p{7.7cm}|}
-    \caption{Đối chiếu yêu cầu với luồng sử dụng và kiểm chứng}\label{tab:c3-traceability}\\\hline
-    \textbf{Yêu cầu} & \textbf{Luồng} & \textbf{Kịch bản trọng tâm} \\ \hline
+    \caption{Đối chiếu yêu cầu với các kịch bản nghiệp vụ}\label{tab:c3-traceability}\\\hline
+    \textbf{Yêu cầu} & \textbf{Luồng} & \textbf{Nội dung cần đánh giá} \\ \hline
     \endfirsthead
     \multicolumn{3}{l}{\small Bảng~\thetable\ (tiếp theo)}\\\hline
-    \textbf{Yêu cầu} & \textbf{Luồng} & \textbf{Kịch bản trọng tâm} \\ \hline
+    \textbf{Yêu cầu} & \textbf{Luồng} & \textbf{Nội dung cần đánh giá} \\ \hline
     \endhead
     \hline\multicolumn{3}{r}{\small Còn tiếp ở trang sau}\\\endfoot
     \endlastfoot
@@ -631,7 +644,7 @@ Bảng~\ref{tab:c3-traceability} liên kết nhóm yêu cầu với trường h�
     FR-07--13, 32; BR-02, 07 & UC-01 & Nhu cầu hợp lệ đến kế hoạch; đúng hai cấp; trả lại có lý do; hai yêu cầu dùng chung nguồn ngân sách. \\ \hline
     FR-14--16, 19, 34--36; BR-11 & UC-02 & Hồ sơ có báo giá và tệp; nộp/rút trước hạn, chặn sau hạn; không lộ tài liệu công ty khác; ghi sơ tuyển không đạt có lý do. \\ \hline
     FR-37, 44; BR-02, 12, 21 & UC-03 & Hai cấp duyệt đúng thứ tự; dữ liệu căn cứ thay đổi; lỗi tạo hợp đồng; duyệt lặp; bên thắng từ chối và quy trình lựa chọn lại. \\ \hline
-    FR-17, 38; BR-13, 14 & UC-04 & Ký và tạo một PO nháp; rollback nếu tạo PO lỗi; phát hành mới thấy bên NCC; không bắt phản hồi đối với đúng luồng đơn kế hoạch. \\ \hline
+    FR-17, 38; BR-13, 14 & UC-04 & Ký và tạo một PO nháp; không ghi nhận ký thành công nếu chưa tạo được PO; phát hành mới thấy bên NCC; không bắt phản hồi đối với đúng luồng đơn kế hoạch. \\ \hline
     FR-18, 20--23, 39, 43; BR-05, 06, 08, 15 & UC-05 & Đặt 10, nhận 6, đạt 5, nhập 5; đúng 5 tài sản; nhập nhiều lần, gửi lặp và hai người cùng lấy phần đạt còn lại. \\ \hline
     FR-40; BR-16 & UC-06 & Hoàn tất đủ hàng; đặt 10 nhập 8 hủy 2 có căn cứ; chặn khi còn hàng lưu tạm/vấn đề mở; không đổi giá trị hợp đồng tự động. \\ \hline
     FR-33, 42; BR-17, 18 & UC-07 & Trả trước/nhận trước; khoản tạm ứng không tính hai lần; trả một phần; hủy có lý do; nhiều đợt nhập bảo toàn giá trị và thuế. \\ \hline
@@ -640,12 +653,12 @@ Bảng~\ref{tab:c3-traceability} liên kết nhóm yêu cầu với trường h�
 \end{longtable}
 }
 
-Một kịch bản xuyên suốt nên dùng kế hoạch có ít nhất hai mặt hàng và hai doanh nghiệp nộp hồ sơ, phê duyệt một kết quả, ký hợp đồng và phát hành đơn, sau đó giao hai đợt. Đợt đầu có cả phần đạt và lỗi để kiểm tra nhập từng phần; phần lỗi được xử lý trước khi hoàn tất. Song song, ghi một khoản tạm ứng và một khoản thanh toán sau nhập để kiểm tra hai trục độc lập. Cuối cùng cấp phát một tài sản và tra lại nguồn nhập. Kịch bản đóng thiếu dùng bộ dữ liệu riêng để không làm thay đổi căn cứ của luồng đủ hàng.
+Có thể minh họa toàn bộ quy trình bằng một kế hoạch mua hai mặt hàng với hai doanh nghiệp tham gia dự thầu. Sau khi duyệt kết quả, ký hợp đồng và phát hành PO, nhà cung cấp giao hàng thành hai đợt. Đợt đầu có một thiết bị không đạt để thể hiện cách theo dõi hàng lỗi và nhập phần đạt. Song song, nhà trường ghi nhận khoản tạm ứng và khoản thanh toán theo chứng từ giấy. Cuối cùng, một tài sản được cấp phát cho đơn vị sử dụng và tra cứu lại nguồn nhập. Tình huống đóng thiếu được trình bày trên hồ sơ riêng để phân biệt với trường hợp giao đủ.
 
-Các ca bảo mật và tranh chấp cần được chạy ở máy chủ/API, không chỉ bấm trên giao diện. Các thao tác với cơ sở dữ liệu thử nghiệm phải tách khỏi dữ liệu vận hành. Chỉ báo cáo số liệu hiệu năng, tỷ lệ thành công hoặc mức giảm thao tác khi có phép đo và minh chứng tương ứng.
+Việc đánh giá cần bao gồm cả trường hợp hợp lệ và trường hợp bị từ chối, chẳng hạn tài khoản sai đơn vị, hồ sơ quá hạn hoặc số lượng vượt phần được phép. Chỉ kết luận hệ thống đáp ứng yêu cầu khi có kết quả kiểm tra tương ứng; các số liệu hiệu năng và mức giảm thao tác phải dựa trên phép đo thực tế.
 
 \section*{Tiểu kết Chương 3}
 \addcontentsline{toc}{section}{Tiểu kết Chương 3}
-Chương này sử dụng các tình huống quản lý thiết bị và tài liệu sản phẩm liên quan để xác định bài toán phù hợp cho UNIASSET. Phần khảo sát cung cấp bài học về liên kết dữ liệu và quản lý trạng thái; không đủ cơ sở để khẳng định mọi sản phẩm khác đều thiếu chức năng hoặc có chi phí không phù hợp.
+Chương này đã xác định các vấn đề cần giải quyết, nhóm người dùng, phạm vi chức năng và những quy trình chính của UNIASSET. Từ đó, các yêu cầu chức năng, quy tắc nghiệp vụ và yêu cầu chất lượng được mô tả để làm căn cứ thiết kế và kiểm thử. Tám kịch bản tiêu biểu minh họa cách các bộ phận phối hợp từ lập kế hoạch, lựa chọn nhà cung cấp, tiếp nhận hàng đến sử dụng tài sản.
 
-Phần phân tích đã xác định tác nhân, phạm vi, tuyến thẩm định/phê duyệt và các luồng từ nhu cầu đến tài sản trong sử dụng. Hai trục bàn giao và thanh toán được tách rõ; lưu kho tạm, nghiệm thu và nhập kho chính thức có ý nghĩa khác nhau. Các yêu cầu chức năng, quy tắc nghiệp vụ, trường hợp sử dụng và tiêu chí kiểm chứng tạo căn cứ cho thiết kế ở Chương 4 và đánh giá trong phần kiểm thử tiếp theo.
+Lưu kho tạm, nghiệm thu và nhập kho chính thức được phân biệt để theo dõi đúng số lượng. Bàn giao và thanh toán được theo dõi độc lập. Đây là cơ sở thiết kế ở Chương 4 và đánh giá trong chương kiểm thử.

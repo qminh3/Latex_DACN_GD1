@@ -1,0 +1,27 @@
+\section{Tổng quan về đề tài}
+\subsection{Bối cảnh nghiên cứu}
+Thiết bị giảng dạy, nghiên cứu và làm việc là nguồn lực phục vụ hoạt động thường xuyên của trường đại học. Một thiết bị có thể được hình thành từ hoạt động mua sắm, nhập kho, sau đó cấp phát cho khoa hoặc phòng ban và tiếp tục được điều chuyển, sửa chữa, đánh giá trong quá trình sử dụng. Quản lý thiết bị vì vậy cần theo dõi cả hồ sơ hình thành lẫn hiện trạng của từng tài sản cụ thể.
+
+Thông tin của quá trình này thuộc trách nhiệm của nhiều bên: đơn vị đề xuất nhu cầu, bộ phận quản lý tài sản, bộ phận tài chính, người phê duyệt và doanh nghiệp cung cấp. Khi các bên sử dụng các danh sách hoặc chứng từ rời rạc, việc xác định nguồn gốc, số lượng đã nhận, vị trí và người đang giữ tài sản đòi hỏi đối chiếu nhiều lần. Đây là tình huống phân tích được lựa chọn cho đề tài, không phải kết quả điều tra thống kê về tất cả trường đại học.
+
+UNIASSET được xây dựng nhằm kết nối các hồ sơ liên quan trên một ứng dụng web. Điểm tập trung là khả năng đi từ nhu cầu mua sắm đến một thiết bị đã nhập chính thức và tiếp tục theo dõi thiết bị trong sử dụng. Cổng doanh nghiệp hỗ trợ trao đổi hồ sơ dự thầu, hợp đồng và giao hàng theo phạm vi công ty; cổng nội bộ phục vụ việc xử lý và quản lý tài sản của nhà trường.
+
+\subsection{Vấn đề nghiên cứu}
+Ví dụ, một đơn vị cần mua 10 máy tính. Sau khi lựa chọn nhà cung cấp, hợp đồng và PO thể hiện số lượng đặt, nhưng lần giao đầu chỉ có 6 máy; 5 máy đạt nghiệm thu và 1 máy cần xử lý. Nếu chỉ có một trạng thái ``đã nhận'', hệ thống không thể phân biệt lượng đặt, thực nhận, đạt và đã nhập. Nếu sinh tài sản ngay khi lập PO, danh sách thiết bị còn có thể chứa những máy chưa được giao.
+
+Tương tự, khoản tạm ứng theo hợp đồng giấy có thể phát sinh trước khi nhận hàng; việc giao đủ thiết bị cũng không có nghĩa nhà trường đã chuyển đủ tiền. Hai nhóm sự kiện cần được ghi nhận độc lập, đồng thời có liên kết để theo dõi trách nhiệm. Đề tài sử dụng các tình huống này để xác định ranh giới dữ liệu và các điều kiện nhất quán thay vì mở rộng thành phần mềm kế toán.
+
+Ba vấn đề cốt lõi được đặt ra là: liên kết nguồn mua sắm với tài sản cá biệt; kiểm soát quyền và trạng thái khi nhiều bên tham gia; và bảo toàn số lượng, lịch sử khi giao nhiều đợt hoặc phát sinh ngoại lệ. Các vấn đề được chuyển thành mục tiêu và câu hỏi nghiên cứu ở những mục tiếp theo.
+
+\subsection{Bối cảnh pháp lý và phạm vi diễn giải}
+Đề tài tham khảo Luật Quản lý, sử dụng tài sản công số 15/2017/QH14, Luật Đấu thầu số 22/2023/QH15 và các văn bản sửa đổi, bổ sung liên quan để nhận diện bối cảnh quản lý hồ sơ và trách nhiệm trong mua sắm công \cite{vn-public-assets-2017,vn-procurement-2023,vn-amendments-2025}. Nội dung tham khảo hỗ trợ phân tích yêu cầu; quy trình phần mềm được lựa chọn không thay thế toàn bộ thủ tục pháp lý, quyết định thẩm quyền hoặc chứng từ gốc của đơn vị.
+
+Báo cáo không dùng một ngưỡng giá trị duy nhất để tự suy ra hình thức lựa chọn nhà thầu. Việc áp dụng tại đơn vị cụ thể cần đối chiếu quy định có hiệu lực và phân công thực tế. Trong phạm vi đồ án, hệ thống hỗ trợ lưu dữ liệu, thực hiện các bước đã đặc tả và truy vết quyết định.
+
+\section{Ý nghĩa và tính cần thiết của đề tài}
+Giá trị thực tiễn được kỳ vọng của UNIASSET nằm ở việc giảm sự tách rời giữa hồ sơ mua sắm và dữ liệu quản lý thiết bị. Cán bộ có thể đối chiếu lượng hàng theo từng mốc, tra nguồn nhập của một tài sản và xem lịch sử bàn giao mà vẫn giữ được trách nhiệm của từng bên. Với doanh nghiệp, dữ liệu được giới hạn theo công ty để việc nộp hồ sơ và theo dõi đơn hàng không làm lộ thông tin của đối tác khác.
+
+Về kỹ thuật, bài toán tạo điều kiện nghiên cứu cách tổ chức mô-đun, phân quyền theo phạm vi và giao dịch nhiều bảng trong một ứng dụng có dữ liệu liên thông. Những tình huống nhập từng phần, gửi lặp hoặc đóng thiếu có thỏa thuận giúp đánh giá tính đúng đắn cụ thể hơn so với việc chỉ kiểm tra tạo, sửa, xóa dữ liệu.
+
+Đề tài không công bố tỷ lệ giảm thời gian, chi phí triển khai hay mức cải thiện hiệu suất khi chưa có dữ liệu đối chứng. Các lợi ích trên là mục tiêu thiết kế; mức độ đạt được được xem xét qua cấu trúc hiện thực, kết quả kiểm tra và giới hạn minh chứng trong Chương~\ref{chap:kiem-thu}.
+

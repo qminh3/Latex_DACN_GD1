@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "renders": [
+    {
+      "page": 1,
+      "name": "00 - Tổng quan theo module",
+      "width": 1176,
+      "height": 1157,
+      "vertices": 17
+    },
+    {
+      "page": 2,
+      "name": "01 - Module 1 - Quản lý hàng hóa",
+      "width": 1181,
+      "height": 965,
+      "vertices": 14
+    },
+    {
+      "page": 3,
+      "name": "02 - Module 2 - Quản lý nhà cung cấp",
+      "width": 1176,
+      "height": 1541,
+      "vertices": 22
+    },
+    {
+      "page": 4,
+      "name": "03 - Module 3 - Quản lý kế hoạch mua sắm",
+      "width": 1179,
+      "height": 1541,
+      "vertices": 24
+    },
+    {
+      "page": 5,
+      "name": "04 - Module 4 - Quản lý quy trình mua sắm",
+      "width": 1176,
+      "height": 1733,
+      "vertices": 24
+    },
+    {
+      "page": 6,
+      "name": "05 - Module 5 - Quản lý kho và tài sản",
+      "width": 1195,
+      "height": 1637,
+      "vertices": 24
+    }
+  ]
+}

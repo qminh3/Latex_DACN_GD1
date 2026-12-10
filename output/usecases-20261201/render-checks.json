@@ -1,0 +1,117 @@
+{
+  "errors": [],
+  "renders": [
+    {
+      "page": 1,
+      "name": "00 - Tổng quan UNIASSET",
+      "width": 1176,
+      "height": 1253,
+      "vertices": 18
+    },
+    {
+      "page": 2,
+      "name": "01 - Xác thực và quản trị",
+      "width": 1176,
+      "height": 1157,
+      "vertices": 17
+    },
+    {
+      "page": 3,
+      "name": "02 - Danh mục và vị trí tài sản",
+      "width": 1176,
+      "height": 1157,
+      "vertices": 16
+    },
+    {
+      "page": 4,
+      "name": "03 - Ngân sách và đề xuất mua sắm",
+      "width": 1181,
+      "height": 1157,
+      "vertices": 18
+    },
+    {
+      "page": 5,
+      "name": "04 - Tổng hợp và duyệt kế hoạch",
+      "width": 1176,
+      "height": 1157,
+      "vertices": 18
+    },
+    {
+      "page": 6,
+      "name": "05 - Doanh nghiệp và nhà cung cấp",
+      "width": 1176,
+      "height": 1349,
+      "vertices": 19
+    },
+    {
+      "page": 7,
+      "name": "06 - Gói thầu và hồ sơ dự thầu",
+      "width": 1176,
+      "height": 1349,
+      "vertices": 18
+    },
+    {
+      "page": 8,
+      "name": "07 - Đánh giá và duyệt kết quả thầu",
+      "width": 1176,
+      "height": 1253,
+      "vertices": 19
+    },
+    {
+      "page": 9,
+      "name": "08 - Hợp đồng và theo dõi thanh toán",
+      "width": 1176,
+      "height": 1445,
+      "vertices": 19
+    },
+    {
+      "page": 10,
+      "name": "09 - PO và đợt giao hàng",
+      "width": 1176,
+      "height": 1253,
+      "vertices": 17
+    },
+    {
+      "page": 11,
+      "name": "10 - Tiếp nhận, nghiệm thu và nhập kho",
+      "width": 1193,
+      "height": 1253,
+      "vertices": 19
+    },
+    {
+      "page": 12,
+      "name": "11 - Cấp phát và bàn giao tài sản",
+      "width": 1188,
+      "height": 1157,
+      "vertices": 19
+    },
+    {
+      "page": 13,
+      "name": "12 - Thu hồi tài sản về kho",
+      "width": 1188,
+      "height": 1061,
+      "vertices": 17
+    },
+    {
+      "page": 14,
+      "name": "13 - Điều chuyển tài sản",
+      "width": 1176,
+      "height": 1253,
+      "vertices": 20
+    },
+    {
+      "page": 15,
+      "name": "14 - Sửa chữa và đánh giá tài sản",
+      "width": 1179,
+      "height": 1253,
+      "vertices": 18
+    },
+    {
+      "page": 16,
+      "name": "15 - Tra cứu, chứng từ và thông báo",
+      "width": 1176,
+      "height": 1157,
+      "vertices": 17
+    }
+  ]
+}

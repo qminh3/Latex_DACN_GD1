@@ -1,0 +1,49 @@
+UNIASSET - BỘ SƠ ĐỒ USE CASE UML THEO MODULE
+Ngày tạo: 01/12/2026
+
+1. MỞ VÀ CHỈNH SỬA
+Mở Draw.io / diagrams.net, chọn File > Open From > Device rồi chọn
+UNIASSET_UseCases_UML.drawio. Tệp có 8 trang; chọn trang ở thanh phía dưới.
+Từng tác nhân, hình elip, khung module, chữ và đường nối đều chỉnh sửa được.
+Thư mục pages chứa từng trang riêng để nhập vào tài liệu Draw.io đang có.
+
+2. CẤU TRÚC
+00: Sơ đồ tổng quan, có khung chức năng chung và 5 khung module.
+01: Module 1 - Quản lý hàng hóa.
+02: Module 2 - Quản lý nhà cung cấp.
+03: Module 3 - Quản lý kế hoạch mua sắm.
+04A: Module 4 - Đấu thầu và lựa chọn nhà cung cấp.
+04B: Module 4 - Hợp đồng, PO và theo dõi khoản trả.
+05A: Module 5 - Tiếp nhận và nhập kho.
+05B: Module 5 - Vòng đời tài sản.
+Các trang A/B là các góc nhìn của cùng module, không phải module mới.
+
+3. KÝ HIỆU
+Tác nhân nằm ngoài biên hệ thống; use case là hình elip bên trong.
+Đường liền không mũi tên biểu diễn tác nhân tham gia use case.
+«include»: mũi tên đứt từ use case chính tới hành vi bắt buộc được dùng lại.
+«extend»: mũi tên đứt từ hành vi tùy chọn tới use case được mở rộng;
+điều kiện đặt trong ngoặc vuông, điểm mở rộng ghi trong use case gốc.
+Tam giác rỗng: mũi tên từ tác nhân chuyên biệt tới tác nhân tổng quát.
+Các bước thực hiện theo thời gian cần mô tả bằng đặc tả hoặc sơ đồ hoạt động;
+không dùng include/extend để thay thế mọi bước trong quy trình.
+
+4. PHẠM VI NGHIỆP VỤ
+NCC có giám đốc và nhân viên; hai vai trò kế thừa các hành vi chung.
+Quyền sửa hồ sơ công ty và quản lý nhân viên thuộc giám đốc NCC.
+QLTS tương ứng P-QT-CSVC. Kế hoạch và kết quả thầu đi qua Tài chính rồi BGH.
+Quyền nghiệm thu cần được phân công còn hiệu lực; không mặc nhiên do admin.
+Lưu kho tạm chưa tạo tài sản; nhập chính thức phần đạt mới tạo tài sản.
+Theo dõi khoản tiền đã trả độc lập với giao nhận; không mô hình hóa chuyển tiền,
+nghiệp vụ ngân hàng hay sổ kế toán trong bộ sơ đồ này.
+SMTP và S3/MinIO là các dịch vụ phụ trợ của dự án; không lấy các dịch vụ
+Keycloak, AI, blockchain hay cổng thanh toán của báo cáo mẫu đưa vào hệ thống.
+
+5. DÙNG CHO BÁO CÁO
+PDF là bản xem trước; PNG dùng chèn nhanh, SVG dùng khi cần ảnh vector.
+Các mã UC trong bộ mới độc lập với bản cũ: đối chiếu mã khi viết đặc tả.
+Nên đưa sơ đồ tổng quan trước, sau đó trình bày từng module và đặc tả các
+use case quan trọng. Mỗi đặc tả nên có tác nhân, mục tiêu, tiền điều kiện,
+hậu điều kiện, luồng chính, luồng thay thế và ngoại lệ.
+Đây là bộ tệp mới trong thư mục output. Không thay main.tex, nội dung báo cáo,
+sơ đồ gốc hay dữ liệu ứng dụng.

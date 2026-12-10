@@ -1,0 +1,27 @@
+{
+  "original_index": [
+    "E:\\Báo cáo mẫu đồ án\\HK252-DATN-252_2211035.pdf",
+    "E:\\Báo cáo mẫu đồ án\\HK252-DATN-353_2252658.pdf",
+    "E:\\Báo cáo mẫu đồ án\\HK252_391_DATN_Finish_2212561_2212571_2212629.pdf",
+    "E:\\Báo cáo mẫu đồ án\\HK252_TT.MDT_LVTN_DATN_Finish_2212564_2212741.pdf"
+  ],
+  "files": [
+    {
+      "reference_copy": "reference-1.pdf",
+      "sha256": "db4d4de163c9457420c1461e5fb1a83cef6d2cf70799462f8ff6f2e19d8dba12"
+    },
+    {
+      "reference_copy": "reference-2.pdf",
+      "sha256": "247350377838c3a12ba7ec2e41f5206d2978dfc1f10c16399af052fd28c7f6de"
+    },
+    {
+      "reference_copy": "reference-3.pdf",
+      "sha256": "97a207062c44de484cea03ca5108ad43ab24f20c0f81360c713326bcaabf78fd"
+    },
+    {
+      "reference_copy": "reference-4.pdf",
+      "sha256": "373b1746270e449764b9682adb3d5f097f122602c7d534f97dcaaedac01d56d8"
+    }
+  ],
+  "use": "Writing and organization reference only; no copied results."
+}

@@ -1,0 +1,124 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-01: Tra cứu danh mục hàng hóa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-01: Tra cứu danh mục hàng hóa}\label{tab:spec-uc-m1-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu danh mục hàng hóa. \\ \hline
+Tác nhân & Người dùng nội bộ có quyền xem danh mục. \\ \hline
+Kích hoạt & Người dùng mở danh mục hàng hóa. \\ \hline
+Tiền điều kiện & Có phiên nội bộ hợp lệ và quyền đọc dữ liệu hàng hóa. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải danh sách mặt hàng theo phạm vi và thứ tự ổn định. \newline \textbf{2.} Người dùng xem tên, mã, nhóm và thông tin hiển thị. \newline \textbf{3.} Chọn một mặt hàng để xem chi tiết hoặc chuyển trang danh sách. \\ \hline
+Luồng thay thế & Thực hiện lọc/tìm kiếm khi cần thu hẹp kết quả. \\ \hline
+Ngoại lệ & Không có dữ liệu thì hiển thị danh sách rỗng; thiếu quyền hoặc truy vấn lỗi thì thông báo đúng nguyên nhân. \\ \hline
+Hậu điều kiện & Danh sách được hiển thị; không làm thay đổi danh mục hay số lượng tài sản. \\ \hline
+Liên hệ & UC-M1-02 mở rộng thao tác tra cứu khi có tiêu chí lọc. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-02: Lọc / tìm kiếm hàng hóa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-02: Lọc / tìm kiếm hàng hóa}\label{tab:spec-uc-m1-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lọc / tìm kiếm hàng hóa. \\ \hline
+Tác nhân & Người dùng nội bộ đang tra cứu hàng hóa. \\ \hline
+Kích hoạt & Nhập từ khóa hoặc chọn tiêu chí lọc. \\ \hline
+Tiền điều kiện & Được phép đọc danh mục và đang ở màn hình tra cứu. \\ \hline
+Luồng chính & \textbf{1.} Người dùng nhập từ khóa hoặc chọn nhóm/loại theo bộ lọc có sẵn. \newline \textbf{2.} Hệ thống kiểm tra tham số và truy vấn các mặt hàng phù hợp. \newline \textbf{3.} Hiển thị kết quả và cho phép đổi tiêu chí hoặc chuyển trang. \\ \hline
+Luồng thay thế & Xóa bộ lọc để trở lại danh sách theo điều kiện mặc định. \\ \hline
+Ngoại lệ & Tiêu chí sai định dạng bị từ chối; không có kết quả là trạng thái rỗng, không phải lỗi hệ thống. \\ \hline
+Hậu điều kiện & Danh sách phản ánh tiêu chí đang dùng, không thay đổi dữ liệu gốc. \\ \hline
+Liên hệ & Mở rộng UC-M1-01 khi có tiêu chí lọc. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-03: Xem thông tin hàng hóa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-03: Xem thông tin hàng hóa}\label{tab:spec-uc-m1-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xem thông tin hàng hóa. \\ \hline
+Tác nhân & Người dùng nội bộ có quyền xem mặt hàng. \\ \hline
+Kích hoạt & Chọn một mặt hàng từ danh sách hoặc hồ sơ liên quan. \\ \hline
+Tiền điều kiện & Mặt hàng tồn tại và nằm trong phạm vi được đọc. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác định mặt hàng theo mã định danh. \newline \textbf{2.} Tải thông tin mô tả và liên kết danh mục của mặt hàng. \newline \textbf{3.} Hiển thị chi tiết để người dùng đối chiếu hoặc dùng cho nhu cầu mua sắm. \\ \hline
+Luồng thay thế & Quay lại danh sách mà không thay đổi thông tin. \\ \hline
+Ngoại lệ & Mặt hàng không tồn tại hoặc không được phép xem: không trả thông tin ngoài phạm vi. \\ \hline
+Hậu điều kiện & Người dùng xem được mô tả sản phẩm; thông tin này không được hiểu là một thiết bị cá biệt đã nhập kho. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-04: Quản lý mặt hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-04: Quản lý mặt hàng}\label{tab:spec-uc-m1-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý mặt hàng. \\ \hline
+Tác nhân & Cán bộ có quyền quản lý danh mục hàng hóa. \\ \hline
+Kích hoạt & Chọn thêm mặt hàng hoặc chỉnh sửa mặt hàng hiện có. \\ \hline
+Tiền điều kiện & Đã đăng nhập, có quyền ghi; nhóm/loại được chọn còn hợp lệ. \\ \hline
+Luồng chính & \textbf{1.} Nhập tên, mã và các thông tin được phép sửa. \newline \textbf{2.} Hệ thống kiểm tra dữ liệu và liên kết nhóm/loại. \newline \textbf{3.} Người dùng xác nhận; hệ thống lưu và trả lại bản ghi để đối chiếu. \\ \hline
+Luồng thay thế & Hủy biểu mẫu trước khi lưu thì không thay đổi dữ liệu. \\ \hline
+Ngoại lệ & Thiếu thông tin, giá trị trùng hoặc danh mục nguồn không hợp lệ: không ghi và chỉ ra phần cần sửa. \\ \hline
+Hậu điều kiện & Mặt hàng được tạo/cập nhật hợp lệ; các chứng từ đã chốt giữ căn cứ lịch sử của mình. \\ \hline
+Liên hệ & Bao gồm UC-M1-05: Kiểm tra dữ liệu hàng hóa. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-05: Kiểm tra dữ liệu hàng hóa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-05: Kiểm tra dữ liệu hàng hóa}\label{tab:spec-uc-m1-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Kiểm tra dữ liệu hàng hóa. \\ \hline
+Tác nhân & Cán bộ quản lý danh mục; hệ thống thực hiện kiểm tra. \\ \hline
+Kích hoạt & Yêu cầu lưu mặt hàng được gửi tới hệ thống. \\ \hline
+Tiền điều kiện & Có yêu cầu tạo hoặc cập nhật mặt hàng. \\ \hline
+Luồng chính & \textbf{1.} Đọc các trường đầu vào được cho phép. \newline \textbf{2.} Kiểm tra trường bắt buộc, kiểu dữ liệu và các giá trị liên kết. \newline \textbf{3.} Nếu hợp lệ, cho phép tiếp tục lưu; nếu không, trả lỗi cho trường hoặc ràng buộc tương ứng. \\ \hline
+Luồng thay thế & Trường tùy chọn không được cung cấp được xử lý theo quy tắc tạo hoặc cập nhật. \\ \hline
+Ngoại lệ & Trường được bảo vệ, dữ liệu không hợp lệ hoặc nguồn không tồn tại: dừng lưu, không tự suy đoán giá trị. \\ \hline
+Hậu điều kiện & Có kết quả kiểm tra rõ ràng trước khi ghi mặt hàng. \\ \hline
+Liên hệ & Được bao gồm trong UC-M1-04, không phải một bước nhập liệu độc lập. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-06: Quản lý loại và nhóm hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-06: Quản lý loại và nhóm hàng}\label{tab:spec-uc-m1-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý loại và nhóm hàng. \\ \hline
+Tác nhân & Cán bộ có quyền quản lý loại/nhóm hàng. \\ \hline
+Kích hoạt & Mở chức năng thêm hoặc chỉnh sửa loại/nhóm hàng. \\ \hline
+Tiền điều kiện & Có quyền trên danh mục cần xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem danh mục và quan hệ phân loại hiện có. \newline \textbf{2.} Nhập tên, mã, mô tả hoặc quan hệ phân loại được phép cập nhật. \newline \textbf{3.} Hệ thống kiểm tra và lưu thay đổi, hiển thị danh mục sau cập nhật. \\ \hline
+Luồng thay thế & Chọn ngừng dùng một loại/nhóm khi không còn áp dụng. \\ \hline
+Ngoại lệ & Trùng mã, quan hệ nguồn sai hoặc thao tác ảnh hưởng dữ liệu đã tham chiếu: từ chối theo quy tắc tương ứng. \\ \hline
+Hậu điều kiện & Cấu trúc phân loại nhất quán và hồ sơ lịch sử vẫn tra cứu được. \\ \hline
+Liên hệ & UC-M1-07 mở rộng khi có yêu cầu ngừng dùng hợp lệ. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M1-07: Ngừng dùng nhóm / loại hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M1-07: Ngừng dùng nhóm / loại hàng}\label{tab:spec-uc-m1-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Ngừng dùng nhóm / loại hàng. \\ \hline
+Tác nhân & Cán bộ quản lý loại/nhóm hàng. \\ \hline
+Kích hoạt & Chọn ngừng sử dụng một loại hoặc nhóm. \\ \hline
+Tiền điều kiện & Loại/nhóm tồn tại; người dùng có quyền và thao tác ngừng dùng được phép. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải trạng thái và các liên kết cần kiểm tra. \newline \textbf{2.} Người dùng xác nhận yêu cầu ngừng dùng. \newline \textbf{3.} Hệ thống thực hiện khi đủ điều kiện và cập nhật khả năng chọn trong thao tác mới. \\ \hline
+Luồng thay thế & Hủy xác nhận thì danh mục giữ trạng thái hiện tại. \\ \hline
+Ngoại lệ & Ràng buộc tham chiếu hoặc trạng thái không cho phép: không xóa dữ liệu để ép hoàn thành. \\ \hline
+Hậu điều kiện & Danh mục được xử lý theo chính sách ngừng dùng; thông tin đã dùng trong chứng từ được bảo toàn. \\ \hline
+Liên hệ & Mở rộng UC-M1-06 tại điểm xử lý ngừng dùng. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

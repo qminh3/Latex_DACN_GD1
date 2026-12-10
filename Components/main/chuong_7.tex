@@ -77,7 +77,24 @@ Biểu mẫu tiếp nhận & Giới hạn đạt cộng không đạt theo phầ
 
 Các ca xác thực client sử dụng luồng Axios trong môi trường mô phỏng. Kết quả không chứng minh cookie cross-site, Redis thật hoặc proxy của server đã được cấu hình đúng. Tương tự, render bảng đóng thiếu không chứng minh khóa database ngăn được hai thao tác đồng thời.
 
+\subsection{Dữ liệu đầu vào của một số ca đã chạy}
+Để kết quả có thể tái hiện, Bảng~\ref{tab:ch7-concrete} nêu dữ liệu và phép khẳng định lấy từ chính bộ test đã chạy. Những giá trị này là dữ liệu thử có kiểm soát, không phải số liệu hợp đồng hoặc phiên đăng nhập vận hành.
+
+\begin{table}[H]
+\centering\small\caption{Ví dụ đầu vào, kết quả mong đợi và quan sát từ bộ thử chọn lọc}
+\label{tab:ch7-concrete}
+\begin{tabularx}{\textwidth}{|p{2.2cm}|X|X|p{1.1cm}|}\hline
+\textbf{Ca} & \textbf{Đầu vào/thao tác} & \textbf{Kết quả được khẳng định} & \textbf{Log} \\ \hline
+Biên hạn nộp & Thông báo PUBLISHED, hạn 09:01:00 +07 ngày 07/11/2030; kiểm tra tại hạn và sau 1 ms. & Tại hạn còn mở; sau 1 ms đóng. & Đạt \\ \hline
+Múi giờ & Hai cửa sổ biểu diễn cùng thời điểm bằng UTC và +07. & Trạng thái nhận hồ sơ giống nhau. & Đạt \\ \hline
+Ngày không hợp lệ & Hạn 29/02/2030 hoặc thời điểm không có múi giờ. & Hàm kiểm tra phát sinh lỗi validation. & Đạt \\ \hline
+Refresh đồng thời & Ba request được giả lập trả lỗi phiên hết hạn cùng lúc. & Một lần refresh; tổng bảy lượt gọi gồm ba lần đầu, refresh và ba lần thử lại. & Đạt \\ \hline
+Refresh bị từ chối & Hai request cùng chờ; refresh trả lỗi 401 trong môi trường giả lập. & Xóa danh tính cũ, chuyển đăng nhập một lần; không lặp refresh. & Đạt \\ \hline
+\end{tabularx}
+\end{table}
+
 \section{Phân tích các mục thất bại}
+\subsection*{Nguyên nhân và giới hạn kết luận}
 Ba ca con báo \texttt{MODULE\_NOT\_FOUND} với đường dẫn tương đối \path{./payment-planning-rules}. Các ca liên quan đến biểu mẫu ghi tạm ứng/thanh toán, lựa chọn đợt tiếp nhận và biểu mẫu thông tin giao hàng. Tệp mã nguồn tương ứng có trong frontend và kiểm tra kiểu dữ liệu toàn FE đạt.
 
 Đối chiếu bộ nạp test cho thấy đường dẫn tương đối được chuyển đến hàm require gắn với gốc package trong những bộ thử này, thay vì luôn theo thư mục tệp TSX đang được biên dịch. Đây là căn cứ nghi ngờ lỗi nằm ở môi trường nạp của test sau khi thành phần có phụ thuộc mới. Tuy nhiên, lần kiểm tra chưa sửa harness hoặc thao tác trình duyệt để kết luận dứt điểm mọi nhánh nghiệp vụ đều đúng.

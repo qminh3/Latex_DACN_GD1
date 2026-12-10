@@ -1,0 +1,160 @@
+\chapter{Kiểm thử và đánh giá hệ thống}
+\label{chap:kiem-thu}
+
+\section{Mục tiêu và nguyên tắc công bố kết quả}
+Kiểm thử đánh giá khả năng đáp ứng yêu cầu, đặc biệt là quyền truy cập, trạng thái, số lượng, giá trị và tính lặp an toàn. Kết quả phải được gắn với loại phép thử và môi trường. Chương này phân biệt ba mức minh chứng: đối chiếu mã nguồn, kết quả kiểm tra vừa chạy và tài liệu kiểm thử lịch sử. Không dùng sự tồn tại của một hàm hoặc một báo cáo cũ để kết luận mọi nhánh hiện tại đã đạt.
+
+Đợt kiểm tra phục vụ hoàn thiện báo cáo ngày 01/12/2026 chỉ chạy kiểm tra kiểu dữ liệu và một bộ kiểm thử chọn lọc không kết nối database. Không có thao tác migration, seed, gửi email thật hoặc ghi database local/server trong đợt này. Các tình huống end-to-end và tích hợp cần môi trường riêng được ghi rõ là chưa chạy lại.
+
+\section{Môi trường và đối tượng kiểm tra}
+\begin{table}[H]
+\centering\small\caption{Môi trường và phạm vi kiểm chứng ngày 01/12/2026}
+\label{tab:ch7-environment}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|X|}\hline
+\textbf{Thuộc tính} & \textbf{Giá trị/phạm vi} \\ \hline
+Hệ điều hành và runtime & Windows; Node.js 24.11.1. \\ \hline
+Phiên bản nguồn tham chiếu & BE: \texttt{767438d}; FE: \texttt{3e71f97}; mã tại thư mục làm việc khi kiểm tra. \\ \hline
+Kiểm tra TypeScript & Toàn bộ dự án BE và FE với tùy chọn không sinh mã. \\ \hline
+Kiểm thử chọn lọc & Sáu tệp dùng Node test runner; kiểm tra quy tắc thời gian/tiền, Axios refresh và thành phần giao diện. \\ \hline
+Phương pháp kiểm thử giao diện & Render và mô phỏng phụ thuộc; không là trình duyệt tương tác end-to-end. \\ \hline
+Phụ thuộc không kiểm chứng thật & PostgreSQL, Redis, SMTP, S3/MinIO và tiến trình trên server. \\ \hline
+Minh chứng lưu lại & Log hai lần typecheck, TAP của bộ thử và thông tin phiên bản trong thư mục minh chứng báo cáo. \\ \hline
+\end{tabularx}
+\end{table}
+
+Mã phiên bản giúp nhận diện nguồn nhưng không thay cho snapshot và trạng thái thư mục làm việc. Các log được lưu cùng thời điểm và checksum trong hồ sơ minh chứng của lần biên soạn. Khi tái hiện trên máy khác, cần cài dependency theo lockfile của hai repo và giữ quan hệ đường dẫn mà các test client đang sử dụng.
+
+\section{Chiến lược kiểm thử}
+\subsection{Phân lớp kiểm chứng}
+\begin{enumerate}
+    \item \textbf{Kiểm tra tĩnh:} xác định lỗi kiểu dữ liệu và tham chiếu trong mã. Đạt ở mức này không chứng minh truy vấn hoặc quyền lúc chạy đúng.
+    \item \textbf{Quy tắc độc lập:} thử các biên thời hạn, giá trị nhập và xử lý refresh bằng phụ thuộc kiểm soát được.
+    \item \textbf{Thành phần giao diện:} kiểm tra nội dung, nút, biểu mẫu, trạng thái và sự kiện được gửi; nêu rõ thành phần nào bị giả lập.
+    \item \textbf{Tích hợp API/database:} cần PostgreSQL/Redis thử nghiệm, kiểm tra transaction, khóa, rollback và dữ liệu thực. Không chạy vào database vận hành để lấy số liệu cho báo cáo.
+    \item \textbf{End-to-end và dịch vụ ngoài:} thao tác các tài khoản trên trình duyệt, upload/download thật và email nhận thật. Đây là lớp kiểm chứng riêng, không suy ra từ unit test.
+\end{enumerate}
+
+Các ca được lựa chọn theo bảng truy vết ở Mục~\ref{sec:c3-truy-vet}. Ngoài luồng thành công, cần có sai quyền, quá hạn, thiếu chứng từ, gửi lặp, xung đột và lỗi giữa giao dịch. Mỗi loại lỗi kiểm chứng một ràng buộc khác nhau; chỉ chạy luồng chuẩn không đủ bảo đảm dữ liệu khi nhiều người cùng sử dụng.
+
+\subsection{Bộ kiểm thử đã chạy}
+Sáu tệp được chọn là \path{bidding-rules.test.cjs}, \path{supplier-refresh-client.test.cjs}, \path{contract-receipt-settlement-client.test.cjs}, \path{standalone-tender-orders-client.test.cjs}, \path{supplier-po-short-closure-client.test.cjs} và \path{supplier-receiving-usability-client.test.cjs}. Chúng dùng mã nguồn của các thành phần liên quan, kết hợp phụ thuộc giả lập và các phép khẳng định hành vi.
+
+Phạm vi này phù hợp để kiểm tra quy tắc biên và client mà không ghi dữ liệu nghiệp vụ. Tuy nhiên, những phép thử chỉ tìm chuỗi hoặc render tĩnh có giới hạn yếu hơn phép thử tương tác thật; kết quả phải được diễn giải theo từng ca, không được gộp thành tỷ lệ hoàn thành toàn hệ thống.
+
+\section{Kết quả thực tế}
+\subsection{Kiểm tra kiểu dữ liệu}
+Cả hai lệnh kiểm tra TypeScript ở backend và frontend đều kết thúc với mã thoát 0 và không ghi lỗi trong log tương ứng. Kết quả cho thấy mã được kiểm tra đáp ứng cấu hình kiểu dữ liệu tại thời điểm chạy; không bao gồm build gói sản phẩm, lint toàn bộ repo hoặc kiểm thử database.
+
+\subsection{Kết quả test runner}
+\begin{table}[H]
+\centering\small\caption{Kết quả kiểm tra mới trong đợt hoàn thiện báo cáo}
+\label{tab:ch7-results}
+\begin{tabularx}{\textwidth}{|p{4.7cm}|p{2.5cm}|X|}\hline
+\textbf{Kiểm tra} & \textbf{Kết quả} & \textbf{Giải thích} \\ \hline
+TypeScript backend & Đạt, exit 0 & Không sinh mã, không kết nối database. \\ \hline
+TypeScript frontend & Đạt, exit 0 & Không sinh mã, không build Vite trong lần này. \\ \hline
+Bộ test chọn lọc & Exit 1 & Test runner tổng hợp 29 mục: 25 đạt, 4 thất bại. \\ \hline
+Thời gian bộ test & Khoảng 33,64 giây & Thời gian toàn lần chạy, không phải thời gian phản hồi API hoặc chỉ số hiệu năng sản phẩm. \\ \hline
+Kiểm thử tích hợp/end-to-end mới & Chưa thực hiện & Không sử dụng kết quả chọn lọc để thay thế. \\ \hline
+\end{tabularx}
+\end{table}
+
+Số mục của Node test runner bao gồm cả nhóm cha và subtest. Trong bốn mục thất bại có ba ca báo lỗi nạp mô-đun và một nhóm cha thất bại theo các ca con. Do đó, không diễn giải đây là bốn lỗi nghiệp vụ độc lập hoặc sử dụng trực tiếp 25/29 làm phần trăm hoàn thành chức năng.
+
+\subsection{Các hành vi đã có ca đạt}
+\begin{table}[H]
+\centering\small\caption{Một số hành vi được kiểm tra đạt trong phạm vi chọn lọc}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+\textbf{Nhóm} & \textbf{Hành vi quan sát trong test} \\ \hline
+Thời hạn & So sánh các biên mở/đóng, thời điểm tương đương UTC và +07; từ chối cửa sổ thiếu hoặc sai. \\ \hline
+Refresh client & Gom lỗi đồng thời thành một lần refresh, thử lại có giới hạn; không refresh sai thông tin đăng nhập; không khôi phục danh tính cũ sau đăng xuất/đổi người dùng. \\ \hline
+Điều hướng PO & Mở đúng trang đơn độc lập; đọc không tự ghi; phản hồi NCC tùy chọn và tách khỏi trạng thái đơn. \\ \hline
+Đóng thiếu & Yêu cầu lý do/căn cứ, hiển thị lượng từ server và lịch sử cho bên chỉ xem. \\ \hline
+Đối chiếu & Phân biệt nợ theo hàng nhập với giá trị hợp đồng chưa trả trong nội dung render. \\ \hline
+Biểu mẫu tiếp nhận & Giới hạn đạt cộng không đạt theo phần còn lại; phần lỗi cần lý do; gợi ý không tự xác nhận nhập. \\ \hline
+\end{tabularx}
+\end{table}
+
+Các ca xác thực client sử dụng luồng Axios trong môi trường mô phỏng. Kết quả không chứng minh cookie cross-site, Redis thật hoặc proxy của server đã được cấu hình đúng. Tương tự, render bảng đóng thiếu không chứng minh khóa database ngăn được hai thao tác đồng thời.
+
+\subsection{Dữ liệu đầu vào của một số ca đã chạy}
+Để kết quả có thể tái hiện, Bảng~\ref{tab:ch7-concrete} nêu dữ liệu và phép khẳng định lấy từ chính bộ test đã chạy. Những giá trị này là dữ liệu thử có kiểm soát, không phải số liệu hợp đồng hoặc phiên đăng nhập vận hành.
+
+\begin{table}[H]
+\centering\small\caption{Ví dụ đầu vào, kết quả mong đợi và quan sát từ bộ thử chọn lọc}
+\label{tab:ch7-concrete}
+\begin{tabularx}{\textwidth}{|p{2.2cm}|X|X|p{1.1cm}|}\hline
+\textbf{Ca} & \textbf{Đầu vào/thao tác} & \textbf{Kết quả được khẳng định} & \textbf{Log} \\ \hline
+Biên hạn nộp & Thông báo PUBLISHED, hạn 09:01:00 +07 ngày 07/11/2030; kiểm tra tại hạn và sau 1 ms. & Tại hạn còn mở; sau 1 ms đóng. & Đạt \\ \hline
+Múi giờ & Hai cửa sổ biểu diễn cùng thời điểm bằng UTC và +07. & Trạng thái nhận hồ sơ giống nhau. & Đạt \\ \hline
+Ngày không hợp lệ & Hạn 29/02/2030 hoặc thời điểm không có múi giờ. & Hàm kiểm tra phát sinh lỗi validation. & Đạt \\ \hline
+Refresh đồng thời & Ba request được giả lập trả lỗi phiên hết hạn cùng lúc. & Một lần refresh; tổng bảy lượt gọi gồm ba lần đầu, refresh và ba lần thử lại. & Đạt \\ \hline
+Refresh bị từ chối & Hai request cùng chờ; refresh trả lỗi 401 trong môi trường giả lập. & Xóa danh tính cũ, chuyển đăng nhập một lần; không lặp refresh. & Đạt \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Phân tích các mục thất bại}
+\subsection*{Nguyên nhân và giới hạn kết luận}
+Ba ca con báo \texttt{MODULE\_NOT\_FOUND} với đường dẫn tương đối \path{./payment-planning-rules}. Các ca liên quan đến biểu mẫu ghi tạm ứng/thanh toán, lựa chọn đợt tiếp nhận và biểu mẫu thông tin giao hàng. Tệp mã nguồn tương ứng có trong frontend và kiểm tra kiểu dữ liệu toàn FE đạt.
+
+Đối chiếu bộ nạp test cho thấy đường dẫn tương đối được chuyển đến hàm require gắn với gốc package trong những bộ thử này, thay vì luôn theo thư mục tệp TSX đang được biên dịch. Đây là căn cứ nghi ngờ lỗi nằm ở môi trường nạp của test sau khi thành phần có phụ thuộc mới. Tuy nhiên, lần kiểm tra chưa sửa harness hoặc thao tác trình duyệt để kết luận dứt điểm mọi nhánh nghiệp vụ đều đúng.
+
+\begin{table}[H]
+\centering\small\caption{Phân loại và hướng xử lý các mục test thất bại}
+\begin{tabularx}{\textwidth}{|p{3.1cm}|X|}\hline
+\textbf{Nội dung} & \textbf{Kết luận và việc tiếp theo} \\ \hline
+Ba lỗi nạp mô-đun & Chưa chạy đến đầy đủ khẳng định hành vi; cần cập nhật phân giải import hoặc mock có kiểm soát. \\ \hline
+Một nhóm cha thất bại & Hệ quả tổng hợp từ hai subtest trong nhóm, không tính thêm một lỗi nghiệp vụ. \\ \hline
+TypeScript vẫn đạt & Chưa có dấu hiệu lỗi phân giải trong kiểm tra kiểu dự án; không đủ thay phép thử lúc chạy. \\ \hline
+Điều kiện xác nhận lại & Chạy lại các ca sau sửa harness, giữ nguyên phép khẳng định; kiểm thử tương tác trình duyệt cho biểu mẫu liên quan. \\ \hline
+\end{tabularx}
+\end{table}
+
+Báo cáo giữ trạng thái thất bại của lần chạy, không đổi tên ca hoặc bỏ phép khẳng định để tạo kết quả đạt. Việc xử lý lỗi test là hạng mục cần hoàn thành trước khi sử dụng bộ thử này làm cổng phát hành cho phiên bản tiếp theo.
+
+\section{Kịch bản tích hợp và end-to-end cần xác nhận}
+Các tình huống dưới đây đã được đặc tả để kiểm tra yêu cầu xuyên suốt, nhưng \textbf{chưa chạy lại trong đợt ngày 01/12/2026}. Trạng thái được ghi như vậy để tránh người đọc hiểu các ví dụ dữ liệu là kết quả thực nghiệm.
+
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.3cm}|p{7.8cm}|p{3.2cm}|}
+\caption{Kịch bản xác nhận tích hợp theo luồng và ngoại lệ}\label{tab:ch7-integration}\\\hline
+\textbf{Mã} & \textbf{Tình huống và kết quả cần kiểm tra} & \textbf{Môi trường} \\ \hline\endfirsthead
+\multicolumn{3}{l}{Bảng~\thetable\ (tiếp theo)}\\\hline
+\textbf{Mã} & \textbf{Tình huống và kết quả cần kiểm tra} & \textbf{Môi trường} \\ \hline\endhead
+\hline\multicolumn{3}{r}{Còn tiếp ở trang sau}\\\endfoot\endlastfoot
+IT-01 & Nhu cầu hợp lệ đến kế hoạch qua đúng Tài chính rồi BGH; sai đơn vị/cấp bị từ chối. & API và database thử. \\ \hline
+IT-02 & Hai doanh nghiệp nộp hồ sơ, hết hạn không sửa; sơ tuyển và phương án không lộ tài liệu ngoài quyền. & Hai phiên NCC và nội bộ. \\ \hline
+IT-03 & Duyệt cuối tạo đúng một hợp đồng; chèn lỗi hoặc gửi lặp không chốt thầu một phần. & Database tạm, lỗi có chủ đích. \\ \hline
+IT-04 & Ký tạo một PO nháp; phát hành mới thấy ở cổng NCC; đợt giao không bắt phản hồi đối với đúng luồng. & API và hai cổng UI. \\ \hline
+IT-05 & Đặt 10, nhận 6, đạt 5; nhập 5 sinh đúng 5 tài sản và nguồn; nhập lặp/vượt bị chặn. & Giao dịch và giao diện. \\ \hline
+IT-06 & Hai người đồng thời nhập phần đạt còn lại; không vượt lượng hoặc tạo trùng tài sản. & Kết nối độc lập có điều phối khóa. \\ \hline
+IT-07 & Đặt 10, nhập 8, hủy thiếu 2 có căn cứ; còn vướng mắc phải chặn; không tự sửa hợp đồng/tiền. & Database và chứng từ thử. \\ \hline
+IT-08 & Tạm ứng trước nhập, trả từng phần, hủy ghi nhận; đối chiếu đúng và thuế nhiều đợt giữ tổng. & Database thử, API thật. \\ \hline
+IT-09 & Cấp phát, bàn giao, thu hồi/điều chuyển một tài sản giữ ID và cập nhật đúng vị trí, lịch sử. & Các vai trò tài sản. \\ \hline
+IT-10 & Đăng nhập, hết hạn, refresh, đổi quyền/khóa tài khoản; phiên cũ không vượt quyền hiện hành. & Redis và cookie thật. \\ \hline
+IT-11 & Upload/download đúng hồ sơ, sai quyền bị chặn; lỗi storage không tạo nghiệp vụ thiếu chứng từ. & S3/MinIO thử. \\ \hline
+IT-12 & Quyết định commit có outbox; SMTP lỗi không đảo quyết định; worker ghi kết quả thật. & SMTP nhận thử và worker. \\ \hline
+\end{longtable}}
+
+Mỗi ca cần lưu bước thực hiện, dữ liệu đầu, ID chứng từ tạo ra, phản hồi và đối chiếu sau thao tác. Kiểm thử đồng thời cần xác định thời điểm chờ khóa để tránh hai request tình cờ chạy tuần tự rồi được kết luận an toàn đồng thời. Sau khi chạy, trạng thái đạt hoặc không đạt phải thay cho trạng thái chưa thực hiện kèm minh chứng của chính phiên bản đó.
+
+\section{Đối chiếu báo cáo kiểm thử lịch sử}
+Repo còn các báo cáo checkpoint theo thời điểm. Báo cáo hai trục ngày 15/11/2026 ghi các giai đoạn được chọn đạt; báo cáo tổng hợp ngày 17/11/2026 ghi thất bại tại lint và dừng trước các bước sau. Các thông tin này cho thấy dự án có cơ chế ghi kết quả theo checkpoint, đồng thời nhấn mạnh rằng một lần đạt trước đó không chứng nhận mã hiện tại.
+
+Lần hoàn thiện này không chạy lại toàn bộ pipeline, không diễn tập phục hồi và không kiểm thử áp lực. Vì vậy, không công bố hệ thống đạt 100\% kiểm thử, số người dùng đồng thời, p95 đáp ứng một ngưỡng cụ thể hoặc phần trăm tiết kiệm thời gian. Đây là các chỉ số cần phép đo có môi trường, tải và đường cơ sở rõ ràng.
+
+\section{Đánh giá theo mục tiêu nghiên cứu}
+\begin{table}[H]
+\centering\small\caption{Đánh giá mục tiêu và giới hạn minh chứng}
+\begin{tabularx}{\textwidth}{|p{1.3cm}|X|X|}\hline
+\textbf{Mục tiêu} & \textbf{Minh chứng hiện có} & \textbf{Giới hạn} \\ \hline
+RQ1 & Mô-đun, controller, dịch vụ và dữ liệu nguồn đã được đối chiếu; typecheck hai repo đạt. & Chưa có đo định lượng chi phí thay đổi hoặc độ liên kết mô-đun. \\ \hline
+RQ2 & Chính sách quyền theo đơn vị/công ty trong mã; các ca refresh client đạt. & Chưa chạy lại toàn ma trận quyền bằng API và database. \\ \hline
+RQ3 & Cấu trúc tiếp nhận, nghiệm thu, nhập và ánh xạ tài sản; một số ca UI đạt. & Chưa chạy lại tranh chấp, rollback và toàn bộ luồng chính thức. \\ \hline
+RQ4 & Có log mới, phân loại ca đạt/thất bại và bảng truy vết. & Bộ chọn lọc còn lỗi harness; hiệu năng và dịch vụ thật chưa đo. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section*{Tiểu kết chương 7}
+\addcontentsline{toc}{section}{Tiểu kết chương 7}
+Kết quả mới xác nhận hai dự án đạt kiểm tra kiểu dữ liệu và một phần hành vi trong bộ chọn lọc. Bộ test chưa đạt toàn bộ do lỗi nạp phụ thuộc cần xử lý và xác nhận lại. Các ràng buộc quan trọng về database, dịch vụ ngoài và vận hành được chuyển thành kịch bản cụ thể, giữ rõ phần đã chứng minh và phần còn phải kiểm tra trước khi phát hành.

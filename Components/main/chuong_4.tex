@@ -1,35 +1,85 @@
-\chapter{Phân tích và thiết kế hệ thống}
+\chapter{Phân tích và Thiết kế hệ thống}
 \label{chap:thiet-ke-he-thong}
 
-\section{Mục tiêu và nguyên tắc thiết kế}
-Chương 3 xác định hành vi cần đáp ứng; chương này trình bày cách tổ chức thành phần, dữ liệu và giao dịch để đáp ứng các yêu cầu đó. Thiết kế được đối chiếu với mã nguồn và migration hiện có, tập trung vào luồng thiết bị từ mua sắm đến sử dụng. Sơ đồ tổng quan là các góc nhìn rút gọn, không phải bản xuất toàn bộ catalog của một database vận hành.
 
-Ba nguyên tắc chính là giữ nguồn gốc dữ liệu xuyên suốt, tách trách nhiệm theo nghiệp vụ và đặt kiểm soát ở máy chủ. Số lượng đặt, thực nhận, đạt và đã nhập phải được giữ riêng. Tiền thực trả được ghi nhận độc lập với hàng nhập. Mọi thao tác quan trọng cần điều kiện trạng thái, kiểm tra quyền và cách xử lý gửi lặp hoặc xung đột.
+Chương 3 đã trình bày các quy trình nghiệp vụ và những chức năng mà UNIASSET cần hỗ trợ. Từ các yêu cầu đó, chương này mô tả cách nhóm tổ chức hệ thống, chia các chức năng thành từng phân hệ, thiết kế cơ sở dữ liệu và xây dựng cơ chế xử lý các nghiệp vụ quan trọng. Nội dung được trình bày theo thứ tự từ kiến trúc tổng thể đến thiết kế chi tiết, giúp người đọc hình dung cách các thành phần phối hợp với nhau trước khi tìm hiểu mã nguồn.
 
-\begin{table}[H]
-\centering\small\caption{Yêu cầu ảnh hưởng trực tiếp đến quyết định thiết kế}
-\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
-\textbf{Nhóm yêu cầu} & \textbf{Quyết định} \\ \hline
-FR-03, 19; BR-01, 09 & Hai loại tài khoản, kiểm tra đơn vị và công ty từ phiên; dữ liệu và tệp đều có phạm vi. \\ \hline
-FR-37, 38; BR-12, 13 & Giao dịch bao quyết định cuối và hợp đồng; ghi nhận ký và tạo PO kế hoạch nguyên tử. \\ \hline
-FR-18, 20, 39; BR-06, 15 & Tách đợt giao, lưu kho tạm, nghiệm thu và nhập chính thức; tài sản có ánh xạ nguồn. \\ \hline
-FR-40; BR-16 & Lưu phần đóng thiếu cùng lý do, chứng từ và người quyết định; không sửa lượng gốc. \\ \hline
-FR-33, 42; BR-17, 18 & Tách lịch và khoản đã trả; tính đối chiếu từ hàng nhập chính thức và tiền có hiệu lực. \\ \hline
-FR-27, 28; NFR-05, 06 & Lịch sử nghiệp vụ cùng giao dịch; email qua outbox sau commit. \\ \hline
-\end{tabularx}
+\section{Định hướng thiết kế hệ thống}
+\label{sec:ch4-dinh-huong}
+
+\subsection{Các yêu cầu ảnh hưởng đến thiết kế}
+
+UNIASSET không chỉ là chương trình quản lý danh sách tài sản. Một đề xuất mua sắm có thể liên quan đến ngân sách của phòng ban, người phê duyệt, nhà cung cấp, hợp đồng, phiếu nhập kho và tài sản được hình thành sau khi tiếp nhận. Vì vậy, nếu các chức năng được xây dựng tách rời mà không thống nhất dữ liệu, người sử dụng sẽ phải nhập lại thông tin và khó theo dõi tiến độ của một hồ sơ.
+
+Từ đặc điểm đó, nhóm xác định các định hướng thiết kế sau:
+
+\begin{itemize}
+	\item \textbf{Liên kết dữ liệu giữa các nghiệp vụ:} thông tin phát sinh ở bước trước được sử dụng lại ở bước sau; ví dụ, danh mục sản phẩm đã có trong đề xuất mua sắm có thể được tham chiếu khi nhập kho.
+	\item \textbf{Phân chia trách nhiệm rõ ràng:} mỗi nhóm chức năng có một mô-đun phụ trách, hạn chế việc một thành phần xử lý quá nhiều nghiệp vụ không liên quan.
+	\item \textbf{Kiểm soát quyền và trạng thái:} người dùng chỉ được thao tác trong phạm vi được cấp quyền; các hồ sơ có quy trình phê duyệt phải được xử lý theo trạng thái và cấp duyệt tương ứng.
+	\item \textbf{Dễ bảo trì và phát triển:} mã nguồn có thể được cập nhật theo từng mô-đun; những chức năng chung như xác thực và kết nối cơ sở dữ liệu được tái sử dụng.
+	\item \textbf{Đồng bộ thiết kế với cơ sở dữ liệu:} tầng truy cập dữ liệu sử dụng phương pháp Database-first, cho phép sinh lại model từ lược đồ PostgreSQL khi schema thay đổi.
+\end{itemize}
+
+\subsection{Lý do lựa chọn kiến trúc}
+
+Có nhiều cách tổ chức backend, chẳng hạn ứng dụng nguyên khối truyền thống, hệ thống nhiều dịch vụ độc lập (Microservices) hoặc ứng dụng nguyên khối được chia thành các mô-đun (Modular Monolith). Đối với UNIASSET, các phân hệ cần trao đổi dữ liệu thường xuyên nhưng quy mô dự án chưa đòi hỏi phải triển khai mỗi phân hệ thành một dịch vụ riêng. Vì vậy, nhóm chọn \textit{Modular Monolith kết hợp kiến trúc phân lớp}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Lý do lựa chọn kiến trúc Modular Monolith}
+	\label{tab:ch4-lua-chon-kien-truc}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}p{3.1cm}X X@{}}
+		\toprule
+		\textbf{Tiêu chí} & \textbf{Đặc điểm UNIASSET} & \textbf{Lợi ích của cách lựa chọn} \\
+		\midrule
+		Dữ liệu nghiệp vụ & Ngân sách, mua sắm và tài sản có nhiều quan hệ với nhau. & Có thể quản lý chung trong PostgreSQL và phối hợp xử lý trong một ứng dụng. \\
+		Triển khai & Nguồn lực phát triển và vận hành có giới hạn. & Không phải duy trì hạ tầng giao tiếp giữa nhiều dịch vụ độc lập. \\
+		Bảo trì & Hệ thống có nhiều nhóm chức năng. & Chia mã nguồn theo mô-đun giúp xác định phạm vi chỉnh sửa. \\
+		Mở rộng & Các chức năng có thể tăng theo nhu cầu sử dụng. & Có thể mở rộng từng miền nghiệp vụ ở mức tổ chức mã nguồn. \\
+		\bottomrule
+	\end{tabularx}
 \end{table}
+
+Lựa chọn này không có nghĩa mọi thành phần đều độc lập hoàn toàn. Các mô-đun vẫn chạy trong cùng một backend và sử dụng chung cơ sở dữ liệu. Do đó, việc đặt ranh giới truy cập dữ liệu và tránh phụ thuộc chồng chéo giữa các mô-đun là yêu cầu cần chú ý trong quá trình hiện thực.
+\FloatBarrier
 
 \section{Kiến trúc tổng thể}
 \label{sec:ch4-kien-truc}
 UNIASSET sử dụng một backend theo hướng Modular Monolith. Hai cổng giao diện sử dụng các API được giới hạn theo loại tài khoản. PostgreSQL lưu dữ liệu quan hệ; Redis lưu trạng thái phiên và refresh; S3/MinIO giữ tệp. Sơ đồ~\ref{fig:ch4-architecture} thể hiện các thành phần cần thiết cho phạm vi chính. Dịch vụ thông báo khác chỉ được xem là kênh bổ sung khi có cấu hình và kiểm chứng tương ứng.
 
 \begin{figure}[H]\centering
-\resizebox{.94\textwidth}{!}{\input{Components/figures/architecture}}
+\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{Images/kientruc.png}
 \caption{Kiến trúc tổng thể và các dịch vụ hỗ trợ}
 \label{fig:ch4-architecture}
 \end{figure}
 
+Hệ thống có hai cổng sử dụng chung lớp nghiệp vụ: cổng nội bộ dành cho cán bộ nhà trường và cổng doanh nghiệp dành cho nhà cung cấp. Việc tách cổng giúp tổ chức giao diện theo công việc, trong khi kiểm soát truy cập vẫn được thực hiện tại backend. Dữ liệu tài sản, ngân sách, gói thầu và hợp đồng được liên kết trên PostgreSQL; Redis hỗ trợ quản lý phiên. Socket.IO là kênh thông báo bổ trợ, không thay thế kết quả được lưu trong giao dịch dữ liệu.
+
+Hình~\ref{fig:ch4-component-architecture} trình bày chi tiết hơn cách phân chia trách nhiệm trong backend. Các hộp lớp API, nghiệp vụ và truy cập dữ liệu biểu diễn trách nhiệm logic; chúng không đồng nghĩa với các dịch vụ được triển khai độc lập. Trong mã nguồn, một số trách nhiệm được hiện thực bằng controller và lớp xử lý TypeScript, một số khác bằng model hoặc hàm SQL. Dịch vụ lưu tệp S3/MinIO và SMTP được truy cập thông qua các thành phần dùng chung.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{Images/archi.png}
+\caption{Các mô-đun backend, lớp xử lý và thành phần dùng chung}
+\label{fig:ch4-component-architecture}
+\end{figure}
+
+Trong sơ đồ thành phần, các kết nối thông báo và push thể hiện điểm tích hợp. Phạm vi chính của chương sử dụng thông báo trong ứng dụng và email nghiệp vụ; việc đưa một dịch vụ phụ trợ vào sơ đồ không có nghĩa mọi môi trường triển khai đều đã cấu hình dịch vụ đó. Các thành phần chia sẻ như xác thực, kiểm tra quyền, kết nối dữ liệu, lưu tệp và xử lý lỗi giúp các mô-đun tuân theo cùng một quy ước.
+
 \subsection{Ranh giới mô-đun}
+\begin{table}[H]
+\centering\small\caption{Lý do lựa chọn và đánh đổi của các quyết định kiến trúc}
+\label{tab:ch4-decisions}
+\begin{tabularx}{\textwidth}{|p{2.8cm}|X|X|}\hline
+\textbf{Quyết định} & \textbf{Lý do phù hợp bài toán} & \textbf{Đánh đổi cần kiểm soát} \\ \hline
+Một backend chia mô-đun & Duy trì giao dịch liên thông giữa hồ sơ mua, nhập kho và tài sản trên cùng database. & Các mô-đun dùng chung dữ liệu; cần quản lý phụ thuộc và phát hành đồng bộ. \\ \hline
+ORM kết hợp hàm SQL & Giữ mã hiện hữu và chọn cách xử lý phù hợp cho CRUD, truy vấn tổng hợp và giao dịch nghiệp vụ. & Quyền, validation và lỗi có thể nằm ở nhiều lớp; cần chỉ rõ trách nhiệm và test tích hợp. \\ \hline
+Tách các mốc tiếp nhận & Phân biệt lượng thực nhận, đạt và nhập; cho phép xử lý lỗi hoặc nhập nhiều lần. & Tăng số liên kết nguồn và điều kiện trạng thái; giao diện cần gom về ngữ cảnh đợt giao. \\ \hline
+Outbox cho email & Sự kiện được lưu cùng quyết định; SMTP lỗi không buộc đảo hồ sơ đã chốt. & Cần worker, theo dõi trạng thái và xử lý trường hợp gửi chưa rõ kết quả. \\ \hline
+\end{tabularx}
+\end{table}
+
 Backend được chia theo miền công việc: xác thực và tổ chức; ngân sách và nhu cầu; kế hoạch; doanh nghiệp; đấu thầu; hợp đồng và PO; giao nhận; tài sản và vị trí; thông báo/báo cáo. Đây là cách phân nhóm trách nhiệm để giải thích thiết kế, không phải khẳng định mỗi nhóm được triển khai thành một tiến trình độc lập hoặc tương ứng đúng một thư mục.
 
 Một nghiệp vụ có thể sử dụng dữ liệu của nhiều nhóm trong cùng giao dịch. Ví dụ nhập kho đọc nguồn hợp đồng và kết quả nghiệm thu, ghi phiếu nhập, tài sản và liên kết nguồn. Việc dùng chung database giúp duy trì giao dịch này, nhưng đòi hỏi kiểm soát phụ thuộc và cập nhật migration đồng bộ.
@@ -49,6 +99,8 @@ Thành phần dùng chung & Chính sách quyền, kiểm tra đầu vào, lỗi,
 \end{table}
 
 Mã hiện tại kết hợp model sinh bằng GenDB, model khai báo chuyên biệt và các lớp xử lý trong \path{config/lib}. Vì vậy, thiết kế không áp đặt mô tả mọi controller đều đi qua một lớp Repository chưa tồn tại, hoặc mọi API đều phải gọi stored function. Các vị trí triển khai cụ thể được nêu ở Chương~\ref{chap:hien-thuc}.
+
+\input{Components/main/chuong_4_usecases}
 
 \section{Thiết kế phân quyền và phê duyệt}
 \label{sec:ch4-rbac}
@@ -132,15 +184,39 @@ Tài sản nhập kho được quản lý theo ID ổn định. Hồ sơ cấp p
 \section{Thiết kế dữ liệu và liên kết nguồn}
 \label{sec:ch4-csdl}
 \subsection{Mô hình khái niệm}
-Hình~\ref{fig:ch4-erd-chen} là sơ đồ miền dữ liệu ở mức khái niệm, sử dụng nhóm đối tượng để giữ khả năng đọc. Đây không phải ký pháp Chen đầy đủ và không biểu diễn mọi thuộc tính. Hai nhóm tài khoản, sản phẩm--tài sản và bàn giao--thanh toán được tách để phản ánh ranh giới nghiệp vụ.
+Mô hình dữ liệu được trình bày theo hai mức. Mức khái niệm nhận diện các đối tượng và mối liên hệ trong bài toán; mức quan hệ giải thích cách tổ chức thành bảng và khóa. Các ảnh ERD do nhóm xây dựng được giữ nguyên, còn phần diễn giải và từ điển dữ liệu sử dụng tên bảng trong mã nguồn hiện tại. Cách trình bày này giúp phân biệt tên đối tượng nghiệp vụ với tên vật lý của bảng.
+
+Hình~\ref{fig:ch4-erd-chen} thể hiện mô hình thực thể--liên kết tổng thể của nhóm. Các đối tượng trung tâm gồm người dùng, đơn vị, hàng hóa, nhà cung cấp, nhu cầu mua sắm, gói thầu, hợp đồng, đơn hàng và tài sản. Khi đọc sơ đồ, cần lần theo chuỗi nguồn từ hồ sơ mua sắm đến hàng nhập và thiết bị cụ thể, thay vì xem mỗi thực thể như một danh sách độc lập.
 
 \begin{figure}[H]\centering
-\resizebox{\textwidth}{!}{\input{Components/figures/erd-domain}}
-\caption{Mô hình miền dữ liệu khái niệm của UNIASSET}
+\includegraphics[width=\textwidth,height=.80\textheight,keepaspectratio]{Images/doantotnghiep-ERD.drawio.png}
+\caption{Sơ đồ thực thể--liên kết tổng thể của UNIASSET}
 \label{fig:ch4-erd-chen}
 \end{figure}
 
 \subsection{Quan hệ vật lý trọng tâm}
+Hình~\ref{fig:ch4-erd-module-source} trình bày bản thiết kế bảng theo các vùng nghiệp vụ: người dùng, nhà cung cấp, kế hoạch, mua sắm, danh mục tài sản, bàn giao và vị trí/kho. Sơ đồ tổng thể phục vụ nhận diện các nhóm liên kết; các bảng ở Mục~\ref{subsec:ch4-data-dictionary} giải thích rõ hơn các thuộc tính trọng tâm. Một số tên trong bản thiết kế khác tên bảng được sử dụng trong model, do đó Bảng~\ref{tab:ch4-erd-naming} cung cấp đối chiếu trước khi đi sâu vào dữ liệu.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{Images/erd_physical_modules-.png}
+\caption{Bản thiết kế dữ liệu theo các nhóm chức năng}
+\label{fig:ch4-erd-module-source}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Đối chiếu tên nghiệp vụ và tên bảng được sử dụng trong hiện thực}
+\label{tab:ch4-erd-naming}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|X|}\hline
+\textbf{Đối tượng nghiệp vụ} & \textbf{Cách lưu trữ và diễn giải} \\ \hline
+Doanh nghiệp, tài khoản NCC & \texttt{companies} lưu pháp nhân; \texttt{suppliers} lưu tài khoản gắn với công ty. Một công ty có thể có nhiều tài khoản. \\ \hline
+Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}; \path{procurement_plans} và các dòng kế hoạch. \\ \hline
+Gói thầu và hồ sơ tham gia & \texttt{biddings}, \path{bidding_notices}, \path{bidding_participants}; thông tin báo giá và tài liệu được liên kết theo nguồn. \\ \hline
+Phiếu gọi hàng & \texttt{orders} lưu đầu phiếu; \path{contract_execution_order_items} lưu dòng theo bảng hàng hợp đồng. \\ \hline
+Thiết bị cá biệt & \texttt{items} lưu từng thiết bị có mã định danh; không đồng nhất với \texttt{products} là danh mục mặt hàng. \\ \hline
+Nhận hàng và nhập kho & Đợt giao, lưu kho tạm, nghiệm thu, lần nhập chính thức và phiếu nhập là các đối tượng có trách nhiệm riêng. \\ \hline
+\end{tabularx}
+\end{table}
+
 Hình~\ref{fig:ch4-erd-overview} rút gọn nhóm hợp đồng và tiếp nhận theo các bảng hiện có. Đường liền thể hiện quan hệ khóa ngoại ở mức được nêu; đường đứt thể hiện liên kết qua bảng dòng hoặc bảng ánh xạ được lược bớt. Cardinality chỉ mô tả cấu trúc dữ liệu, còn điều kiện trạng thái và phạm vi được kiểm tra thêm ở nghiệp vụ.
 
 \begin{figure}[H]\centering
@@ -168,6 +244,8 @@ Theo dõi và chứng từ & \path{contract_payment_schedules}, \path{contract_e
 \end{table}
 
 Danh sách trên phục vụ giải thích thiết kế, không phải thống kê tổng số bảng server. Các migration lịch sử có thể chứa cấu trúc của chức năng đã ngừng sử dụng; không lấy số file model hoặc số câu lệnh tạo bảng làm số bảng đang hoạt động. Muốn công bố tổng số cần xác định database, phiên bản và thời điểm kiểm tra catalog. Phụ lục~\ref{app:data-source} chỉ dẫn các nguồn đối chiếu được dùng trong báo cáo.
+
+\input{Components/main/chuong_4_data_dictionary}
 
 \subsection{Theo dõi thanh toán và định giá nhập}
 Lịch thanh toán lưu mốc, số tiền, hạn và tình trạng. Khoản thực trả có loại tạm ứng/thanh toán; khoản chưa trả không làm tăng tổng đã trả. Việc trả một phần giữ phần còn lại và khóa chống lặp. Giá trị hàng nhập lấy từ số lượng chính thức cùng căn cứ giá/thuế, bảo toàn tổng khi phân bổ nhiều đợt.

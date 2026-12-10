@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "name": "00 - Tổng quan hệ thống theo module",
+      "expectedUseCases": 16,
+      "useCases": 16,
+      "retainedUseCases": 16,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "01 - Module 1 — Quản lý hàng hóa",
+      "expectedUseCases": 7,
+      "useCases": 7,
+      "retainedUseCases": 7,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "02 - Module 2 — Quản lý nhà cung cấp",
+      "expectedUseCases": 11,
+      "useCases": 11,
+      "retainedUseCases": 11,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "03 - Module 3 — Quản lý kế hoạch mua sắm",
+      "expectedUseCases": 11,
+      "useCases": 11,
+      "retainedUseCases": 11,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "04 - Module 4 — Quản lý đấu thầu",
+      "expectedUseCases": 12,
+      "useCases": 12,
+      "retainedUseCases": 12,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "05 - Module 5 — Hợp đồng và phiếu gọi hàng",
+      "expectedUseCases": 12,
+      "useCases": 12,
+      "retainedUseCases": 12,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "06A - Module 6 — Tiếp nhận và nhập kho",
+      "expectedUseCases": 8,
+      "useCases": 8,
+      "retainedUseCases": 8,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "06B - Module 6 — Vòng đời tài sản",
+      "expectedUseCases": 10,
+      "useCases": 10,
+      "retainedUseCases": 10,
+      "referenceErrors": [],
+      "textOverflow": []
+    }
+  ]
+}

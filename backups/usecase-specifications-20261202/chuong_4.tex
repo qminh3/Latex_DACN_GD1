@@ -1,0 +1,273 @@
+\chapter{Phân tích và Thiết kế hệ thống}
+\label{chap:thiet-ke-he-thong}
+
+\section{Mục tiêu và nguyên tắc thiết kế}
+Chương 3 xác định hành vi cần đáp ứng; chương này trình bày cách tổ chức thành phần, dữ liệu và giao dịch để đáp ứng các yêu cầu đó. Thiết kế được đối chiếu với mã nguồn và migration hiện có, tập trung vào luồng thiết bị từ mua sắm đến sử dụng. Sơ đồ tổng quan là các góc nhìn rút gọn, không phải bản xuất toàn bộ catalog của một database vận hành.
+
+Ba nguyên tắc chính là giữ nguồn gốc dữ liệu xuyên suốt, tách trách nhiệm theo nghiệp vụ và đặt kiểm soát ở máy chủ. Số lượng đặt, thực nhận, đạt và đã nhập phải được giữ riêng. Tiền thực trả được ghi nhận độc lập với hàng nhập. Mọi thao tác quan trọng cần điều kiện trạng thái, kiểm tra quyền và cách xử lý gửi lặp hoặc xung đột.
+
+\begin{table}[H]
+\centering\small\caption{Yêu cầu ảnh hưởng trực tiếp đến quyết định thiết kế}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+\textbf{Nhóm yêu cầu} & \textbf{Quyết định} \\ \hline
+FR-03, 19; BR-01, 09 & Hai loại tài khoản, kiểm tra đơn vị và công ty từ phiên; dữ liệu và tệp đều có phạm vi. \\ \hline
+FR-37, 38; BR-12, 13 & Giao dịch bao quyết định cuối và hợp đồng; ghi nhận ký và tạo PO kế hoạch nguyên tử. \\ \hline
+FR-18, 20, 39; BR-06, 15 & Tách đợt giao, lưu kho tạm, nghiệm thu và nhập chính thức; tài sản có ánh xạ nguồn. \\ \hline
+FR-40; BR-16 & Lưu phần đóng thiếu cùng lý do, chứng từ và người quyết định; không sửa lượng gốc. \\ \hline
+FR-33, 42; BR-17, 18 & Tách lịch và khoản đã trả; tính đối chiếu từ hàng nhập chính thức và tiền có hiệu lực. \\ \hline
+FR-27, 28; NFR-05, 06 & Lịch sử nghiệp vụ cùng giao dịch; email qua outbox sau commit. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Kiến trúc tổng thể}
+\label{sec:ch4-kien-truc}
+UNIASSET sử dụng một backend theo hướng Modular Monolith. Hai cổng giao diện sử dụng các API được giới hạn theo loại tài khoản. PostgreSQL lưu dữ liệu quan hệ; Redis lưu trạng thái phiên và refresh; S3/MinIO giữ tệp. Sơ đồ~\ref{fig:ch4-architecture} thể hiện các thành phần cần thiết cho phạm vi chính. Dịch vụ thông báo khác chỉ được xem là kênh bổ sung khi có cấu hình và kiểm chứng tương ứng.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{Images/kientruc.png}
+\caption{Kiến trúc tổng thể và các dịch vụ hỗ trợ}
+\label{fig:ch4-architecture}
+\end{figure}
+
+Hệ thống có hai cổng sử dụng chung lớp nghiệp vụ: cổng nội bộ dành cho cán bộ nhà trường và cổng doanh nghiệp dành cho nhà cung cấp. Việc tách cổng giúp tổ chức giao diện theo công việc, trong khi kiểm soát truy cập vẫn được thực hiện tại backend. Dữ liệu tài sản, ngân sách, gói thầu và hợp đồng được liên kết trên PostgreSQL; Redis hỗ trợ quản lý phiên. Socket.IO là kênh thông báo bổ trợ, không thay thế kết quả được lưu trong giao dịch dữ liệu.
+
+Hình~\ref{fig:ch4-component-architecture} trình bày chi tiết hơn cách phân chia trách nhiệm trong backend. Các hộp lớp API, nghiệp vụ và truy cập dữ liệu biểu diễn trách nhiệm logic; chúng không đồng nghĩa với các dịch vụ được triển khai độc lập. Trong mã nguồn, một số trách nhiệm được hiện thực bằng controller và lớp xử lý TypeScript, một số khác bằng model hoặc hàm SQL. Dịch vụ lưu tệp S3/MinIO và SMTP được truy cập thông qua các thành phần dùng chung.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{Images/archi.png}
+\caption{Các mô-đun backend, lớp xử lý và thành phần dùng chung}
+\label{fig:ch4-component-architecture}
+\end{figure}
+
+Trong sơ đồ thành phần, các kết nối thông báo và push thể hiện điểm tích hợp. Phạm vi chính của chương sử dụng thông báo trong ứng dụng và email nghiệp vụ; việc đưa một dịch vụ phụ trợ vào sơ đồ không có nghĩa mọi môi trường triển khai đều đã cấu hình dịch vụ đó. Các thành phần chia sẻ như xác thực, kiểm tra quyền, kết nối dữ liệu, lưu tệp và xử lý lỗi giúp các mô-đun tuân theo cùng một quy ước.
+
+\subsection{Ranh giới mô-đun}
+\begin{table}[H]
+\centering\small\caption{Lý do lựa chọn và đánh đổi của các quyết định kiến trúc}
+\label{tab:ch4-decisions}
+\begin{tabularx}{\textwidth}{|p{2.8cm}|X|X|}\hline
+\textbf{Quyết định} & \textbf{Lý do phù hợp bài toán} & \textbf{Đánh đổi cần kiểm soát} \\ \hline
+Một backend chia mô-đun & Duy trì giao dịch liên thông giữa hồ sơ mua, nhập kho và tài sản trên cùng database. & Các mô-đun dùng chung dữ liệu; cần quản lý phụ thuộc và phát hành đồng bộ. \\ \hline
+ORM kết hợp hàm SQL & Giữ mã hiện hữu và chọn cách xử lý phù hợp cho CRUD, truy vấn tổng hợp và giao dịch nghiệp vụ. & Quyền, validation và lỗi có thể nằm ở nhiều lớp; cần chỉ rõ trách nhiệm và test tích hợp. \\ \hline
+Tách các mốc tiếp nhận & Phân biệt lượng thực nhận, đạt và nhập; cho phép xử lý lỗi hoặc nhập nhiều lần. & Tăng số liên kết nguồn và điều kiện trạng thái; giao diện cần gom về ngữ cảnh đợt giao. \\ \hline
+Outbox cho email & Sự kiện được lưu cùng quyết định; SMTP lỗi không buộc đảo hồ sơ đã chốt. & Cần worker, theo dõi trạng thái và xử lý trường hợp gửi chưa rõ kết quả. \\ \hline
+\end{tabularx}
+\end{table}
+
+Backend được chia theo miền công việc: xác thực và tổ chức; ngân sách và nhu cầu; kế hoạch; doanh nghiệp; đấu thầu; hợp đồng và PO; giao nhận; tài sản và vị trí; thông báo/báo cáo. Đây là cách phân nhóm trách nhiệm để giải thích thiết kế, không phải khẳng định mỗi nhóm được triển khai thành một tiến trình độc lập hoặc tương ứng đúng một thư mục.
+
+Một nghiệp vụ có thể sử dụng dữ liệu của nhiều nhóm trong cùng giao dịch. Ví dụ nhập kho đọc nguồn hợp đồng và kết quả nghiệm thu, ghi phiếu nhập, tài sản và liên kết nguồn. Việc dùng chung database giúp duy trì giao dịch này, nhưng đòi hỏi kiểm soát phụ thuộc và cập nhật migration đồng bộ.
+
+\subsection{Các lớp xử lý và thành phần chung}
+\begin{table}[H]
+\centering\small\caption{Phân công trách nhiệm trong backend}
+\label{tab:ch4-cac-lop-backend}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Trách nhiệm} \\ \hline
+Route và middleware & Xác thực phiên, kiểm tra quyền truy cập chức năng và chuyển lỗi theo quy ước ứng dụng. \\ \hline
+Controller & Nhận tham số, kiểm tra cấu trúc yêu cầu và gọi thành phần nghiệp vụ. \\ \hline
+Dịch vụ nghiệp vụ/hàm SQL & Kiểm tra điều kiện hiện hành, khóa dữ liệu, cập nhật trạng thái và tổ chức giao dịch. \\ \hline
+ORM và truy vấn & Ánh xạ dữ liệu, truy vấn tham số hóa, thực hiện câu lệnh trong cùng transaction. \\ \hline
+Thành phần dùng chung & Chính sách quyền, kiểm tra đầu vào, lỗi, tuần tự hóa, tệp, outbox và quản lý phiên. \\ \hline
+\end{tabularx}
+\end{table}
+
+Mã hiện tại kết hợp model sinh bằng GenDB, model khai báo chuyên biệt và các lớp xử lý trong \path{config/lib}. Vì vậy, thiết kế không áp đặt mô tả mọi controller đều đi qua một lớp Repository chưa tồn tại, hoặc mọi API đều phải gọi stored function. Các vị trí triển khai cụ thể được nêu ở Chương~\ref{chap:hien-thuc}.
+
+\input{Components/main/chuong_4_usecases}
+
+\section{Thiết kế phân quyền và phê duyệt}
+\label{sec:ch4-rbac}
+\subsection{Quyền chức năng và quyền theo ngữ cảnh}
+Người dùng nội bộ và doanh nghiệp được nhận diện riêng. Quyền truy cập route là lớp đầu; thành phần nghiệp vụ còn xét trạng thái tài khoản, phòng ban, công ty, hồ sơ và phân công. Với đấu thầu, QLTS chuẩn bị trong phạm vi đơn vị \texttt{P-QT-CSVC}; người thẩm định thuộc \texttt{P-TC} có chức danh phù hợp; Ban Giám hiệu quyết định cuối. Không có cơ chế suy ra quyền duyệt đấu thầu chỉ vì tài khoản mang vai trò admin/dev.
+
+Đối với nghiệm thu, người thao tác phải đáp ứng phân công còn hiệu lực và chính sách của bộ phận quản lý thiết bị. Nhà cung cấp xem dữ liệu hợp đồng của chính công ty mình; không lấy mã công ty do client gửi làm căn cứ thay phiên đăng nhập. Việc kiểm tra tài liệu áp dụng cùng nguyên tắc cô lập.
+
+\subsection{Tuyến duyệt kế hoạch và kết quả}
+Hình~\ref{fig:ch4-flow-approval} thể hiện tuyến kế hoạch. Nhu cầu đã được xem xét là đầu vào để QLTS tổng hợp; hai cấp quyết định trên kế hoạch là Tài chính và Ban Giám hiệu. Phương án kết quả đấu thầu dùng cùng trách nhiệm chuẩn bị--thẩm định--phê duyệt, nhưng có quy tắc riêng về bản chụp căn cứ và nhánh trả lại.
+
+\begin{figure}[H]\centering
+\resizebox{.85\textwidth}{!}{\input{Components/figures/plan-approval}}
+\caption{Luồng tổng hợp và duyệt kế hoạch qua hai cấp}
+\label{fig:ch4-flow-approval}
+\end{figure}
+
+Người chuẩn bị, thẩm định và phê duyệt kết quả phải là những tài khoản khác nhau. Khi phương án đang trình, các dữ liệu ảnh hưởng quyết định phải được khóa theo nghiệp vụ. Nếu dữ liệu nguồn thay đổi làm bản trình không còn phù hợp, hệ thống yêu cầu xử lý lại thay vì duyệt trên dữ liệu đã lỗi thời. Các nghiệp vụ đăng ký ngành hàng, ngân sách đơn vị và điều chuyển không được gán mặc định tuyến trên.
+
+\section{Thiết kế luồng mua sắm và tiếp nhận}
+\label{sec:ch4-luong-xu-ly}
+Hình~\ref{fig:ch4-flow-purchase} trình bày các bước chính, từ kế hoạch đến tài sản. Mũi tên thể hiện trình tự nghiệp vụ, không có nghĩa mọi hộp tương ứng một bảng hoặc mọi cặp đối tượng có khóa ngoại trực tiếp.
+
+\begin{figure}[H]\centering
+\resizebox{.82\textwidth}{!}{\input{Components/figures/procurement-flow}}
+\caption{Luồng đấu thầu, hợp đồng, đơn hàng và hình thành tài sản}
+\label{fig:ch4-flow-purchase}
+\end{figure}
+
+\subsection{Duyệt kết quả và hình thành hợp đồng}
+QLTS lập phương án từ hồ sơ đạt sơ tuyển, báo giá hợp lệ và căn cứ lựa chọn. Giá lấy từ hồ sơ được duyệt, không nhập tùy ý tại bước chốt. Bản trình lưu phiên bản và dữ liệu căn cứ; Tài chính và Ban Giám hiệu xử lý đúng cấp. Giao dịch phê duyệt cuối bao gồm phương án, trạng thái gói thầu, bên thắng/thua, hợp đồng nháp, lịch sử và outbox. Lỗi ở một phần bắt buộc phải hoàn tác các phần còn lại.
+
+Hợp đồng kế thừa nguồn, nhà cung cấp và bảng hàng/giá đủ điều kiện. Những thông tin thực tế như ngày ký và hạn giao theo giấy được cán bộ có quyền hoàn thiện. Với luồng đơn kế hoạch đấu thầu, ghi nhận ký tạo cùng lúc một PO nháp; phát hành là bước riêng để doanh nghiệp thấy và thực hiện. Nguồn cũ thiếu bảng hàng được xử lý tương thích, không tự suy đoán giá.
+
+Nếu doanh nghiệp từ chối ký khi hợp đồng còn nháp, phản hồi được lưu cùng lý do. Việc thu hồi kết quả và lựa chọn lại phải bảo toàn lịch sử và đi qua thẩm quyền duyệt tương ứng. Từ chối không tự biến nhà thầu tiếp theo thành bên thắng.
+
+\subsection{Trạng thái PO và phản hồi doanh nghiệp}
+Trạng thái nghiệp vụ của PO được phân biệt với tiến độ nhận hàng và phản hồi NCC. Nhãn tiến độ có thể được tính từ dữ liệu nguồn thay vì là một quyết định độc lập. Với đơn kế hoạch đấu thầu không bắt phản hồi, việc QLTS lập đợt giao sau phát hành không tự ghi doanh nghiệp đã xác nhận.
+
+\begin{table}[H]
+\centering\small\caption{Trạng thái và điều kiện xử lý PO}
+\begin{tabularx}{\textwidth}{|p{2.6cm}|X|}\hline
+\textbf{Trạng thái/nhãn} & \textbf{Ý nghĩa và điều kiện} \\ \hline
+Nháp & Đơn chưa phát hành; được chỉnh/hủy theo luồng nguồn, chưa công bố cho NCC. \\ \hline
+Đã phát hành & Cho phép tiếp tục giao nhận; giữ căn cứ số lượng và giá đã duyệt. \\ \hline
+Nhập một phần & Có hàng nhập chính thức, còn phần chưa nhập hoặc cần xử lý. \\ \hline
+Chờ hoàn tất & Đã nhập đủ phần yêu cầu và cần kiểm tra các vướng mắc trước kết thúc. \\ \hline
+Hoàn tất đủ hàng & Điều kiện số lượng và giao nhận được đáp ứng; không tự ghi đã thanh toán. \\ \hline
+Đóng thiếu theo thỏa thuận & Kết thúc với phần hủy riêng, lý do và chứng từ; giữ lượng đặt gốc. \\ \hline
+Đã hủy & Theo điều kiện hủy của đơn; không dùng hủy để xóa chứng từ nhận đã có hiệu lực. \\ \hline
+\end{tabularx}
+\end{table}
+
+Một hợp đồng trong luồng đơn kế hoạch có một PO kế hoạch và PO có nhiều đợt giao. Quy tắc này được phân biệt với các đơn phân bổ và dữ liệu lịch sử, không được diễn giải thành quan hệ một--một bắt buộc của mọi hợp đồng trong toàn bộ schema.
+
+\subsection{Lưu kho tạm, nghiệm thu và nhập chính thức}
+Thiết kế tách dữ liệu đợt giao, hàng thực nhận, kết quả đạt/không đạt và phần nhập chính thức. Số lượng nhập lấy từ phần đạt còn lại. Một đợt có thể có nhiều biên bản hoặc lần nhập theo điều kiện; các lần xác nhận phải kiểm tra tổng đã sử dụng để không vượt nguồn. Phiếu nhập chính thức và tài sản nguồn được bảo vệ khỏi sửa/xóa tùy tiện.
+
+Hình~\ref{fig:ch4-sequence-stock} mô tả phần giao dịch dữ liệu của UC-05. Lưu tệp bên ngoài database cần cơ chế phối hợp riêng; không đưa gửi email hoặc tác dụng ngoài hệ thống vào vòng thử lại giao dịch.
+
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\input{Components/figures/sequence-stock}}
+\caption{Tương tác khi xác nhận nhập kho từ phần nghiệm thu đạt}
+\label{fig:ch4-sequence-stock}
+\end{figure}
+
+\subsection{Đóng thiếu và bảo toàn dữ liệu nguồn}
+Phần đóng thiếu được lưu cùng hồ sơ PO, bao gồm lượng đặt, lượng đã nhận theo căn cứ nhập, lượng hủy, giá trị tương ứng, lý do, chứng từ, người và thời điểm. Hệ thống chỉ cho đóng sau khi xử lý hết hàng lưu tạm và vấn đề giao nhận mở. Không giảm lượng đặt gốc hoặc sinh tài sản giả để vượt điều kiện hoàn tất.
+
+Quyết định đóng thiếu chỉ có hiệu lực trên PO theo phạm vi của thao tác. Nó không tự sửa điều khoản hợp đồng giấy, khoản đã trả hoặc giả định có hoàn tiền. Các thay đổi hợp đồng thực tế cần căn cứ và xử lý riêng, tránh để một thao tác kết thúc giao nhận trở thành điều chỉnh tài chính không được xác nhận.
+
+\subsection{Thiết kế cấp phát, thu hồi và điều chuyển}
+Tài sản nhập kho được quản lý theo ID ổn định. Hồ sơ cấp phát/thu hồi/điều chuyển tham chiếu ID này; trạng thái và vị trí chỉ cập nhật ở bước đủ điều kiện. Hình~\ref{fig:ch4-flow-transfer} thể hiện nguyên tắc chung; các bước duyệt cụ thể phụ thuộc loại phiếu và cấu hình có hiệu lực.
+
+\begin{figure}[H]\centering
+\resizebox{.82\textwidth}{!}{\input{Components/figures/asset-transfer}}
+\caption{Luồng thay đổi bên giữ và vị trí tài sản}
+\label{fig:ch4-flow-transfer}
+\end{figure}
+
+\section{Thiết kế dữ liệu và liên kết nguồn}
+\label{sec:ch4-csdl}
+\subsection{Mô hình khái niệm}
+Mô hình dữ liệu được trình bày theo hai mức. Mức khái niệm nhận diện các đối tượng và mối liên hệ trong bài toán; mức quan hệ giải thích cách tổ chức thành bảng và khóa. Các ảnh ERD do nhóm xây dựng được giữ nguyên, còn phần diễn giải và từ điển dữ liệu sử dụng tên bảng trong mã nguồn hiện tại. Cách trình bày này giúp phân biệt tên đối tượng nghiệp vụ với tên vật lý của bảng.
+
+Hình~\ref{fig:ch4-erd-chen} thể hiện mô hình thực thể--liên kết tổng thể của nhóm. Các đối tượng trung tâm gồm người dùng, đơn vị, hàng hóa, nhà cung cấp, nhu cầu mua sắm, gói thầu, hợp đồng, đơn hàng và tài sản. Khi đọc sơ đồ, cần lần theo chuỗi nguồn từ hồ sơ mua sắm đến hàng nhập và thiết bị cụ thể, thay vì xem mỗi thực thể như một danh sách độc lập.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.80\textheight,keepaspectratio]{Images/doantotnghiep-ERD.drawio.png}
+\caption{Sơ đồ thực thể--liên kết tổng thể của UNIASSET}
+\label{fig:ch4-erd-chen}
+\end{figure}
+
+\subsection{Quan hệ vật lý trọng tâm}
+Hình~\ref{fig:ch4-erd-module-source} trình bày bản thiết kế bảng theo các vùng nghiệp vụ: người dùng, nhà cung cấp, kế hoạch, mua sắm, danh mục tài sản, bàn giao và vị trí/kho. Sơ đồ tổng thể phục vụ nhận diện các nhóm liên kết; các bảng ở Mục~\ref{subsec:ch4-data-dictionary} giải thích rõ hơn các thuộc tính trọng tâm. Một số tên trong bản thiết kế khác tên bảng được sử dụng trong model, do đó Bảng~\ref{tab:ch4-erd-naming} cung cấp đối chiếu trước khi đi sâu vào dữ liệu.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{Images/erd_physical_modules-.png}
+\caption{Bản thiết kế dữ liệu theo các nhóm chức năng}
+\label{fig:ch4-erd-module-source}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Đối chiếu tên nghiệp vụ và tên bảng được sử dụng trong hiện thực}
+\label{tab:ch4-erd-naming}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|X|}\hline
+\textbf{Đối tượng nghiệp vụ} & \textbf{Cách lưu trữ và diễn giải} \\ \hline
+Doanh nghiệp, tài khoản NCC & \texttt{companies} lưu pháp nhân; \texttt{suppliers} lưu tài khoản gắn với công ty. Một công ty có thể có nhiều tài khoản. \\ \hline
+Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}; \path{procurement_plans} và các dòng kế hoạch. \\ \hline
+Gói thầu và hồ sơ tham gia & \texttt{biddings}, \path{bidding_notices}, \path{bidding_participants}; thông tin báo giá và tài liệu được liên kết theo nguồn. \\ \hline
+Phiếu gọi hàng & \texttt{orders} lưu đầu phiếu; \path{contract_execution_order_items} lưu dòng theo bảng hàng hợp đồng. \\ \hline
+Thiết bị cá biệt & \texttt{items} lưu từng thiết bị có mã định danh; không đồng nhất với \texttt{products} là danh mục mặt hàng. \\ \hline
+Nhận hàng và nhập kho & Đợt giao, lưu kho tạm, nghiệm thu, lần nhập chính thức và phiếu nhập là các đối tượng có trách nhiệm riêng. \\ \hline
+\end{tabularx}
+\end{table}
+
+Hình~\ref{fig:ch4-erd-overview} rút gọn nhóm hợp đồng và tiếp nhận theo các bảng hiện có. Đường liền thể hiện quan hệ khóa ngoại ở mức được nêu; đường đứt thể hiện liên kết qua bảng dòng hoặc bảng ánh xạ được lược bớt. Cardinality chỉ mô tả cấu trúc dữ liệu, còn điều kiện trạng thái và phạm vi được kiểm tra thêm ở nghiệp vụ.
+
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\input{Components/figures/erd-receiving}}
+\caption{Quan hệ vật lý rút gọn của hợp đồng, PO và tiếp nhận}
+\label{fig:ch4-erd-overview}
+\end{figure}
+
+Trong hình, (*) liên kết qua dòng nghiệm thu đạt; (**) liên kết qua dòng phiếu nhập và bảng ánh xạ nguồn. Một đợt giao có tối đa một hồ sơ lưu kho tạm theo ràng buộc duy nhất của \path{warehouse_custody_records.batch_id}. Hồ sơ nghiệm thu có bảng dòng riêng; nhập chính thức sử dụng các dòng đạt và ánh xạ chúng đến dòng phiếu nhập, tài sản cùng giao dịch nhập. Vì vậy, sự tồn tại của bảng \path{contract_execution_order_items} mới là căn cứ mô tả dòng PO; không được kết luận thiếu chức năng chỉ vì không có một bảng tên \path{purchase_order_lines}.
+
+\subsection{Các nhóm bảng và ý nghĩa}
+\begin{table}[H]
+\centering\small\caption{Ánh xạ nhóm dữ liệu và trách nhiệm}
+\label{tab:ch4-module-database}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+\textbf{Nhóm} & \textbf{Bảng tiêu biểu và vai trò} \\ \hline
+Tài khoản và doanh nghiệp & \texttt{users}, \texttt{roles}, \texttt{departments}; \texttt{companies}, \texttt{suppliers}. \\ \hline
+Ngành hàng và đánh giá NCC & \path{supplier_registrations}, \path{supplier_registration_groups}, \path{supplier_evaluations}; không phải hồ sơ tạo tài khoản. \\ \hline
+Kế hoạch và đấu thầu & \path{procurement_plans}, \path{bidding_package_items}, \path{bidding_participants}, \path{bidding_result_proposals}. \\ \hline
+Hợp đồng và đơn hàng & \texttt{contracts}, \texttt{orders}, \path{contract_execution_items}, \path{contract_execution_order_items}. \\ \hline
+Tiếp nhận và nghiệm thu & \path{contract_delivery_batches}, \path{warehouse_custody_records}, \path{contract_acceptance_records} và các bảng dòng. \\ \hline
+Nhập và tài sản & \path{contract_stock_releases}, \path{warehouse_receipts}, \path{warehouse_receipt_items}, \texttt{items} và ánh xạ nguồn. \\ \hline
+Theo dõi và chứng từ & \path{contract_payment_schedules}, \path{contract_evidence_documents}, outbox và lịch sử nghiệp vụ. \\ \hline
+\end{tabularx}
+\end{table}
+
+Danh sách trên phục vụ giải thích thiết kế, không phải thống kê tổng số bảng server. Các migration lịch sử có thể chứa cấu trúc của chức năng đã ngừng sử dụng; không lấy số file model hoặc số câu lệnh tạo bảng làm số bảng đang hoạt động. Muốn công bố tổng số cần xác định database, phiên bản và thời điểm kiểm tra catalog. Phụ lục~\ref{app:data-source} chỉ dẫn các nguồn đối chiếu được dùng trong báo cáo.
+
+\input{Components/main/chuong_4_data_dictionary}
+
+\subsection{Theo dõi thanh toán và định giá nhập}
+Lịch thanh toán lưu mốc, số tiền, hạn và tình trạng. Khoản thực trả có loại tạm ứng/thanh toán; khoản chưa trả không làm tăng tổng đã trả. Việc trả một phần giữ phần còn lại và khóa chống lặp. Giá trị hàng nhập lấy từ số lượng chính thức cùng căn cứ giá/thuế, bảo toàn tổng khi phân bổ nhiều đợt.
+
+Hai chỉ số nợ theo hàng nhập và tạm ứng còn dư được tính theo công thức ở Mục~\ref{subsec:c3-hai-truc}. Thiếu căn cứ định giá phải được hiển thị là chưa đủ dữ liệu thay vì ngầm coi giá trị bằng không. Việc đã kết thúc bàn giao không tự chuyển khoản tiền chưa trả thành đã trả.
+
+\section{Thiết kế giao dịch và xử lý lỗi}
+\subsection{Thứ tự khóa và kiểm tra lại}
+Trong các nghiệp vụ hợp đồng, danh sách nhóm bảng được khóa theo thứ tự nhất quán; ID trong cùng nhóm được chuẩn hóa, loại trùng và sắp tăng dần. Cách này giảm tranh chấp chéo và làm điều kiện kiểm tra dựa trên dữ liệu đã được khóa. Những thay đổi về quyền trong thời gian chờ tài nguyên phải được xem xét theo cơ chế kiểm tra quyền hiện hành của thao tác, không chỉ dựa vào thông tin từ lúc mở trang.
+
+Mã \path{contract-execution-locks.ts} sử dụng Read Committed và thử lại giới hạn khi gặp mã lỗi deadlock hoặc serialization của PostgreSQL. Vòng thử lại chỉ thực hiện phần database. Lưu tệp hoặc gửi thông báo là tác dụng ngoài hệ thống nên cần bố trí và bù trừ riêng, không gọi lại tự do trong vòng lặp này.
+
+\subsection{Phiên bản và chống lặp}
+Revision kiểm soát việc người dùng thao tác trên phiên bản đang có hiệu lực; khóa yêu cầu và dấu vân tay nội dung nhận biết gửi lại cùng hành động. Hai cơ chế có mục đích khác nhau. Kết hợp chúng với ràng buộc duy nhất giúp ngăn việc một thao tác duyệt, ghi tiền hoặc nhập hàng được nhân đôi khi client thử lại.
+
+Lỗi dữ liệu phải trả thông tin đủ để người dùng hiểu phần cần sửa; lỗi xung đột hướng dẫn tải lại hoặc thử lại đúng điều kiện. Nhật ký kỹ thuật phục vụ chẩn đoán, còn lịch sử nghiệp vụ phải thể hiện quyết định và chứng từ. Không để thông tin bí mật, token hoặc toàn bộ tham số nhạy cảm xuất hiện trong báo cáo minh chứng.
+
+\section{Thiết kế phiên, tệp và thông báo}
+\subsection{Làm mới phiên}
+Refresh token được lưu ở cookie theo chính sách HTTP; phía Redis giữ dữ liệu băm và vòng đời của họ phiên. Backend kiểm tra lại danh tính, trạng thái và dấu hiệu thay đổi thông tin xác thực trước khi cấp phiên mới. Client dùng một tác vụ refresh chung khi nhiều request cùng báo hết hạn, thử lại có giới hạn và bỏ phản hồi đã lỗi thời sau đăng xuất hoặc đăng nhập tài khoản khác.
+
+\subsection{Tệp nghiệp vụ}
+Tệp được lưu trên dịch vụ đối tượng; database lưu metadata và liên kết tới hợp đồng/nghiệp vụ tương ứng. Tải lên cần kiểm tra loại, kích thước và quyền theo loại tài liệu. Truy cập tệp riêng được kiểm tra lại trước khi cấp đường dẫn phù hợp. Khi lưu nghiệp vụ thất bại, đối tượng mới tải lên phải được xử lý bù trừ theo cơ chế triển khai, không để một bản ghi được báo thành công nhưng thiếu chứng từ bắt buộc.
+
+\subsection{Outbox và worker}
+Giao dịch nghiệp vụ ghi sự kiện vào outbox cùng dữ liệu quyết định. Worker claim sự kiện theo cơ chế có khóa, gửi qua dịch vụ email và lưu kết quả. Không lấy sự tồn tại của hàm SQL làm bằng chứng SMTP đã được cấu hình hoặc có tiến trình đang chạy. Trạng thái gửi thất bại và tình huống chưa rõ kết quả cần được theo dõi để xử lý, tránh hứa bảo đảm gửi đúng một lần trên mọi lỗi mạng.
+
+\section{Thiết kế giao diện}
+\label{sec:ch4-giao-dien}
+\subsection{Cấu trúc trang hợp đồng}
+Trang hợp đồng cung cấp mã, doanh nghiệp, trạng thái, nguồn và các thao tác theo quyền. Thông tin, phạm vi cung cấp, đơn hàng, thanh toán và chứng từ được nhóm rõ. Hai trục theo dõi có dữ liệu độc lập như minh họa ở Hình~\ref{fig:ch4-contract-screen}. Đây là sơ đồ bố cục nội dung, không phải ảnh chụp giao diện vận hành.
+
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\input{Components/figures/screen-contract}}
+\caption{Minh họa bố cục thông tin hợp đồng theo hai trục}
+\label{fig:ch4-contract-screen}
+\end{figure}
+
+\subsection{Trang PO và chuỗi tiếp nhận}
+Người dùng mở từng đợt để thấy số lượng thực nhận, nghiệm thu và nhập chính thức trên cùng ngữ cảnh. Mỗi khối nêu phần còn lại và thao tác có thể thực hiện; thông tin vận chuyển tùy chọn được thu gọn khi không cần. Các nút không được hiển thị như đã có quyền chỉ vì client suy đoán từ vai trò; server tiếp tục kiểm tra quyết định thực tế.
+
+Khi thiếu căn cứ, màn hình phải dùng nhãn dễ hiểu như số biên bản hoặc chứng từ, giải thích cần bổ sung ở bước nào. Trạng thái chưa có dữ liệu, dịch vụ không sẵn sàng và thiếu quyền phải được phân biệt. Nút hoàn tất cần chỉ rõ điều kiện còn thiếu; đóng thiếu là hành động riêng có xác nhận và bằng chứng.
+
+\section{Đánh đổi và giới hạn thiết kế}
+Một backend và một lược đồ dùng chung đơn giản hóa giao dịch liên thông nhưng tăng nhu cầu quản lý phụ thuộc. ORM kết hợp hàm SQL tận dụng mã hiện hữu, đổi lại cần thống nhất nơi kiểm tra quyền và cách chuyển lỗi. Lưu nguồn và lịch sử giúp đối soát nhưng làm tăng số cấu trúc cần bảo trì; chỉ bổ sung khi có đối tượng hoặc ràng buộc cần lưu, không tạo bảng riêng cho mọi nhãn hoặc chỉ số có thể tính.
+
+Thiết kế tập trung vào quản lý thiết bị và mua sắm nội bộ. Các endpoint kế toán chuyên sâu đã ngừng sử dụng không được mô tả như chức năng đang hoạt động. Tính đúng đắn của từng nhánh vẫn cần được kết luận từ kiểm thử phù hợp; sơ đồ và mô tả thiết kế không thay cho phép thử trên database hoặc trình duyệt.
+
+\section*{Tiểu kết chương 4}
+\addcontentsline{toc}{section}{Tiểu kết chương 4}
+Chương này đã xác định kiến trúc, phân quyền, dữ liệu và giao dịch cho các yêu cầu trọng tâm. Tuyến phê duyệt hai cấp, nguồn bảng hàng, chuỗi tiếp nhận và hai trục bàn giao--thanh toán được thể hiện rõ. Các sơ đồ kết nối với yêu cầu ở Chương 3 và tạo cơ sở giải thích mã nguồn, môi trường triển khai cùng kết quả kiểm thử trong ba chương tiếp theo.

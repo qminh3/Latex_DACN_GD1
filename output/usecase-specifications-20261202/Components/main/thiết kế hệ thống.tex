@@ -1,0 +1,3066 @@
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+
+\section{Mục tiêu của chương}
+
+Chương này trình bày quá trình phân tích và thiết kế hệ thống UNIASSET dựa trên các yêu cầu đã được xác định ở chương trước. Nội dung chương tập trung mô tả kiến trúc tổng thể của hệ thống, các tác nhân tham gia, các chức năng chính và cách thức tương tác giữa người dùng với hệ thống thông qua các sơ đồ Use Case.
+
+Bên cạnh đó, chương cũng trình bày thiết kế chi tiết cho từng phân hệ như quản lý ngân sách, mua sắm và đấu thầu, quản lý kho vật tư, quản lý tài sản . Các sơ đồ hoạt động, sơ đồ tuần tự và mô hình dữ liệu được sử dụng nhằm làm rõ luồng xử lý nghiệp vụ cũng như cơ sở cho quá trình hiện thực hệ thống ở các chương tiếp theo.
+
+\section{Giới thiệu ứng dụng UNIASSET}
+
+\subsection{Tên và ý nghĩa}
+
+\textbf{UNIASSET} là hệ thống quản lý tài sản và mua sắm dành cho môi trường giáo dục đại học. Tên gọi được ghép từ hai thành phần:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{UNI} --- viết tắt của \textit{University} (trường đại học), thể hiện phạm vi ứng dụng hướng đến các tổ chức giáo dục đại học.
+    \item \textbf{ASSET} --- từ tiếng Anh có nghĩa là \textit{tài sản}, phản ánh chức năng cốt lõi của hệ thống là quản lý toàn bộ vòng đời tài sản từ khi mua sắm đến khi thanh lý.
+\end{itemize}
+
+Tên UNIASSET truyền tải sứ mệnh của hệ thống: \textit{minh bạch hóa và số hóa quy trình mua sắm, quản lý ngân sách và theo dõi tài sản tại các cơ sở đại học}, thay thế quy trình thủ công và giấy tờ truyền thống bằng một nền tảng số hóa tập trung, có khả năng kiểm soát phê duyệt đa cấp và truy vết toàn bộ lịch sử giao dịch.
+
+\subsection{Mô tả tổng quan}
+
+UNIASSET là ứng dụng web nội bộ phục vụ ba nhóm đối tượng chính:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cán bộ nội bộ} (nhân viên, trưởng bộ phận, giám đốc phòng ban, ban giám hiệu): truy cập cổng quản lý nội bộ để lập kế hoạch mua sắm, phê duyệt ngân sách, điều phối đấu thầu, xác nhận hợp đồng và theo dõi tài sản.
+    \item \textbf{Nhà cung cấp} (partner director, partner employee): truy cập cổng Supplier Portal để nộp hồ sơ đăng ký, xem thông báo mời thầu, nộp hồ sơ dự thầu và theo dõi trạng thái hợp đồng.
+    \item \textbf{Quản trị viên / Developer}: quản lý tài khoản, cấu hình hệ thống và theo dõi audit log.
+\end{itemize}
+
+Hệ thống bao gồm năm module nghiệp vụ chính:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Module Quản lý hàng hóa}: Quản lý danh mục nhóm hàng, mặt hàng và đơn vị tính --- nền tảng dữ liệu dùng chung cho tất cả các module.
+    \item \textbf{Module Quản lý nhà cung cấp}: Toàn bộ vòng đời nhà cung cấp từ đăng ký, xét duyệt, đánh giá, xếp hạng đến quản lý blacklist và tài khoản Supplier Portal.
+    \item \textbf{Module Quản lý kế hoạch mua sắm}: Lập kế hoạch mua sắm theo năm tài chính, phân bổ và phê duyệt ngân sách theo quy trình nhiều cấp.
+    \item \textbf{Module Quản lý quá trình mua sắm}: Toàn bộ luồng đấu thầu (lập hồ sơ mời thầu, thu thập và chấm điểm hồ sơ dự thầu, công bố kết quả, ký hợp đồng, phát hành phiếu gọi hàng).
+    \item \textbf{Module Quản lý vật tư trong kho}: Nhập kho, quản lý tồn kho, theo dõi tài sản theo serial và xuất kho (thiết kế đề xuất).
+\end{enumerate}
+
+Điểm đặc trưng của UNIASSET là \textbf{cơ chế phê duyệt đa cấp} (L1 $\rightarrow$ L2 $\rightarrow$ L3 $\rightarrow$ Final) xuyên suốt tất cả các loại nghiệp vụ — từ kế hoạch mua sắm, ngân sách, hồ sơ mời thầu đến phiếu gọi hàng --- đảm bảo mọi quyết định đều được ghi nhận, có thể truy vết và tuân thủ quy trình kiểm soát nội bộ.
+
+% =====================================================================
+\section{Kiến trúc tổng quan hệ thống}
+
+\subsection{Mô hình kiến trúc}
+
+Hệ thống UNIASSET được xây dựng theo mô hình Client--Server, trong đó giao diện người dùng (Client) và hệ thống xử lý nghiệp vụ (Server) được tách biệt nhằm tăng khả năng mở rộng, bảo trì và phát triển trong tương lai.
+
+Về tổng thể, hệ thống được chia thành các module nghiệp vụ chính như quản lý ngân sách, quản lý mua sắm và đấu thầu, quản lý kho vật tư, quản lý tài sản, bảo trì cơ sở vật chất và quản lý nhà cung cấp. Các module này hoạt động trong cùng một hệ thống backend và trao đổi dữ liệu với giao diện người dùng thông qua các API.
+
+Kiến trúc của hệ thống gồm bốn tầng chính như sau:
+
+\begin{itemize}[leftmargin=*]
+	
+	\item \textbf{Tầng giao diện (Presentation Layer):}
+	
+	Được xây dựng bằng ReactJS, TypeScript và Ant Design. Đây là nơi người dùng thực hiện các thao tác như đăng nhập, quản lý tài sản, tạo yêu cầu mua sắm, theo dõi tiến độ xử lý hoặc tham gia đấu thầu. Hệ thống cung cấp giao diện riêng cho cán bộ nhà trường và doanh nghiệp cung cấp hàng hóa, dịch vụ.
+	
+	\item \textbf{Tầng xử lý nghiệp vụ (Business Logic Layer):}
+	
+	Được phát triển bằng Node.js, TypeScript và Express.js. Tầng này chịu trách nhiệm tiếp nhận yêu cầu từ người dùng, kiểm tra thông tin đăng nhập, phân quyền truy cập và xử lý các nghiệp vụ của hệ thống như phê duyệt yêu cầu, quản lý kho, theo dõi tài sản và điều phối quy trình đấu thầu.
+	
+	\item \textbf{Tầng dữ liệu (Data Layer):}
+	
+	PostgreSQL được sử dụng làm cơ sở dữ liệu chính để lưu trữ toàn bộ thông tin của hệ thống như người dùng, tài sản, vật tư, ngân sách, hợp đồng và hồ sơ đấu thầu. Để đảm bảo tính đồng bộ giữa cơ sở dữ liệu và mã nguồn, hệ thống sử dụng cơ chế sinh mã tự động (GenDB) dựa trên công cụ \texttt{sequelize-auto} để tạo các model TypeScript từ cấu trúc cơ sở dữ liệu hiện có.
+	
+	Ngoài ra, Redis được sử dụng để lưu trữ dữ liệu tạm thời và hỗ trợ các chức năng cần tốc độ truy xuất cao.
+	
+	\item \textbf{Tầng thông báo và tích hợp (Notification Layer):}
+	
+	Tầng này hỗ trợ gửi thông báo và kết nối với các dịch vụ bên ngoài. Hệ thống sử dụng Socket.IO cho các thông báo thời gian thực, SMTP để gửi email tự động và Firebase Cloud Messaging để gửi thông báo đẩy đến người dùng khi cần thiết.
+	
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/kientruc.png}
+	\caption{Kiến trúc tổng quan hệ thống UNIASSET}
+	\label{fig:kientruc}
+\end{figure}
+
+
+\subsection{Các nhóm người dùng trong hệ thống}
+
+Để đảm bảo an toàn dữ liệu và kiểm soát đúng phạm vi trách nhiệm của từng người dùng, hệ thống UNIASSET áp dụng cơ chế phân quyền theo vai trò (Role-Based Access Control -- RBAC).
+
+Mỗi người dùng khi đăng nhập sẽ được gán một hoặc nhiều vai trò tương ứng với vị trí công tác. Các quyền truy cập và chức năng được phép sử dụng sẽ phụ thuộc vào vai trò được cấp.
+
+\begin{table}[H]
+	\centering
+	\caption{Các nhóm người dùng trong hệ thống}
+	\label{tab:roles}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|p{4cm}|p{2cm}|X|}
+		\hline
+		\textbf{Nhóm người dùng} & \textbf{Cấp duyệt} & \textbf{Chức năng chính} \\
+		\hline
+		
+		Nhân viên / Cán bộ &
+		-- &
+		Tạo yêu cầu mua sắm, đề nghị cấp phát vật tư, theo dõi tiến độ xử lý và tra cứu thông tin tài sản. \\
+		
+		\hline
+		
+		Quản lý trực tiếp &
+		L1 &
+		Kiểm tra và phê duyệt các yêu cầu thuộc phạm vi quản lý của mình. \\
+		
+		\hline
+		
+		Trưởng đơn vị &
+		L2 &
+		Đánh giá nhu cầu, ngân sách và phê duyệt các yêu cầu ở cấp đơn vị. \\
+		
+		\hline
+		
+		Ban Giám hiệu /
+		Cấp có thẩm quyền &
+		L3 &
+		Phê duyệt cuối cùng đối với các yêu cầu quan trọng hoặc các giao dịch ở phạm vi toàn trường. \\
+		
+		\hline
+		
+		Cán bộ mua sắm &
+		-- &
+		Quản lý kế hoạch mua sắm, hồ sơ đấu thầu, hợp đồng và theo dõi quá trình thực hiện mua sắm. \\
+		
+		\hline
+		
+		Cán bộ kho &
+		-- &
+		Quản lý nhập kho, xuất kho, tồn kho và kiểm kê vật tư. \\
+		
+		\hline
+		
+		Nhà cung cấp &
+		-- &
+		Tham gia đấu thầu, nộp hồ sơ dự thầu và theo dõi kết quả lựa chọn nhà thầu. \\
+		
+		\hline
+		
+		Quản trị viên hệ thống &
+		-- &
+		Quản lý tài khoản, phân quyền người dùng, cấu hình hệ thống và theo dõi nhật ký hoạt động. \\
+		
+		\hline
+		
+	\end{tabularx}
+\end{table}
+\noindent
+Trong các sơ đồ Use Case, một số nhóm người dùng được tách riêng theo chức năng nghiệp vụ nhằm giúp sơ đồ dễ quan sát hơn. Ví dụ, cán bộ mua sắm và cán bộ kho được biểu diễn thành các actor riêng biệt mặc dù đều là nhân viên của nhà trường. Cách biểu diễn này giúp làm rõ trách nhiệm của từng nhóm người dùng trong các quy trình nghiệp vụ khác nhau.
+
+% ─────────────────────────────────────────────────────────
+\section{Sơ đồ Use Case tổng thể hệ thống}
+% ─────────────────────────────────────────────────────────
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Images/usecase/tong_quat.png}
+	\caption{Sơ đồ use case tổng thể hệ thống UNIASSET}
+	\label{fig:uc_tong_the}
+\end{figure}
+
+Sơ đồ use case tổng thể (Hình~\ref{fig:uc_tong_the}) minh họa toàn bộ các tác nhân và chức năng chính trong hệ thống UNIASSET. Hệ thống phục vụ hai khối người dùng độc lập:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Khối Nội bộ:} Bao gồm Ban Giám hiệu, Giám đốc phòng ban, Trưởng bộ phận, Quản lý, Nhân viên và Quản trị viên. Thực hiện toàn bộ nghiệp vụ quản lý hàng hóa, nhà cung cấp, kế hoạch mua sắm, quá trình đấu thầu và kho vật tư.
+	\item \textbf{Khối Doanh nghiệp:} Bao gồm Giám đốc công ty đối tác và Nhân viên công ty đối tác. Thực hiện các thao tác liên quan đến đấu thầu qua Supplier Portal.
+\end{itemize}
+
+Hệ thống gồm năm module nghiệp vụ chính: (1)~Quản lý hàng hóa, (2)~Quản lý nhà cung cấp, (3)~Quản lý kế hoạch mua sắm, (4)~Quản lý quá trình mua sắm, (5)~Quản lý vật tư trong kho.
+
+% ============================================================
+\section{Module 1 — Quản lý hàng hóa}
+% ============================================================
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{Images/usecase/Module1.png}
+	\caption{Sơ đồ use case Module 1 - Quản lý hàng hóa}
+	\label{fig:uc_m1}
+\end{figure}
+
+Module quản lý danh mục hàng hóa làm master data cho các module mua sắm và kho, được phân cấp ba tầng: Loại hàng hóa $\to$ Nhóm hàng hóa $\to$ Mặt hàng. Toàn bộ 9 use case của module đã được triển khai đầy đủ.
+
+% --- UC-1.01 ---
+\subsection*{Đặc tả use case UC-1.01 — Tạo loại hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.01 — Tạo loại hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo loại hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}) \\
+\hline
+\textbf{Mô tả} & Tạo mới một loại hàng hóa cấp cao nhất (\texttt{product\_category}) để phân loại catalog. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập và có quyền \texttt{productCategory:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Loại hàng hóa tồn tại trong hệ thống, sẵn sàng để gán nhóm hàng hóa. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm nút ``Tạo mới'' trong màn hình Quản lý loại hàng hóa. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị form tạo loại hàng hóa. \newline
+2. Người dùng nhập mã (\texttt{code}), tên (\texttt{name}), mô tả (tùy chọn). \newline
+3. Người dùng bấm ``Lưu''. \newline
+4. Hệ thống validate: mã/tên không trống, mã không trùng. \newline
+5. Hệ thống lưu record và thông báo thành công. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Mã trống: \textit{``Mã loại hàng hóa không được để trống''}. \newline
+\textbf{E2.} Trùng mã: \textit{``Mã loại hàng hóa đã tồn tại''}. \newline
+\textbf{E3.} Mất kết nối: hiển thị lỗi mạng, cho phép thử lại. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.02 ---
+\subsection*{Đặc tả use case UC-1.02 — Sửa loại hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.02 — Sửa loại hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa loại hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}); Trưởng bộ phận (\texttt{section\_head}) \\
+\hline
+\textbf{Mô tả} & Cập nhật thông tin loại hàng hóa đã có trong hệ thống. \\
+\hline
+\textbf{Tiền điều kiện} & Loại hàng hóa tồn tại, chưa bị xóa; người dùng có quyền \texttt{productCategory:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Bản ghi loại hàng hóa được cập nhật với thông tin mới. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm icon ``Sửa'' trên dòng loại hàng hóa cần chỉnh. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form, tự điền dữ liệu hiện tại. \newline
+2. Người dùng chỉnh sửa mã, tên hoặc mô tả. \newline
+3. Người dùng bấm ``Lưu''. \newline
+4. Hệ thống validate và cập nhật record. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} ID không tồn tại: trả lỗi 404. \newline
+\textbf{E2.} Mã đổi sang mã đã có: \textit{``Mã loại hàng hóa đã tồn tại''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.03 ---
+\subsection*{Đặc tả use case UC-1.03 — Xóa loại hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.03 — Xóa loại hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xóa loại hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}) \\
+\hline
+\textbf{Mô tả} & Xóa mềm (soft-delete) loại hàng hóa không còn sử dụng. \\
+\hline
+\textbf{Tiền điều kiện} & Loại hàng hóa không còn nhóm/sản phẩm con đang sử dụng. \\
+\hline
+\textbf{Hậu điều kiện} & Record có \texttt{deletedAt} $\neq$ null; không hiển thị trong danh sách. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm icon ``Xóa'' trên dòng loại hàng hóa. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị dialog xác nhận. \newline
+2. Người dùng xác nhận xóa. \newline
+3. Hệ thống kiểm tra ràng buộc (không có nhóm/sản phẩm con). \newline
+4. Hệ thống set \texttt{deletedAt = now()} và thông báo thành công. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Có nhóm/sản phẩm con: \textit{``Loại hàng hóa đang được sử dụng, không thể xóa''}. \newline
+\textbf{E2.} ID đã bị xóa trước đó: trả lỗi 404. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.04 ---
+\subsection*{Đặc tả use case UC-1.04 — Tạo mới hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.04 — Tạo mới hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo mới hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}); Trưởng bộ phận (\texttt{section\_head}) \\
+\hline
+\textbf{Mô tả} & Khai báo mặt hàng mới vào danh mục hệ thống. \\
+\hline
+\textbf{Tiền điều kiện} & Đã có ít nhất một nhóm hàng hóa; người dùng có quyền \texttt{product:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Mặt hàng tồn tại, sẵn sàng dùng cho PO, hợp đồng, kế hoạch mua sắm. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Tạo mới hàng hóa'' trên màn hình Danh sách hàng hóa. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form tạo hàng hóa. \newline
+2. Người dùng nhập mã, tên, đơn vị tính, chọn nhóm hàng hóa; tùy chọn: quy cách, xuất xứ, barcode. \newline
+3. Người dùng bấm ``Lưu''. \newline
+4. Hệ thống validate: mã/tên/đơn vị/nhóm không trống; mã không trùng. \newline
+5. Hệ thống tạo record và thông báo thành công. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trống trường bắt buộc: báo lỗi tương ứng từng trường. \newline
+\textbf{E2.} Trùng mã: \textit{``Mã hàng hóa đã tồn tại''}. \newline
+\textbf{E3.} Nhóm không tồn tại: \textit{``Nhóm hàng hóa không hợp lệ''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.05 ---
+\subsection*{Đặc tả use case UC-1.05 — Sửa thông tin hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.05 — Sửa thông tin hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa thông tin hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}); Trưởng bộ phận (\texttt{section\_head}) \\
+\hline
+\textbf{Mô tả} & Cập nhật thông tin mặt hàng đã tồn tại trong danh mục. \\
+\hline
+\textbf{Tiền điều kiện} & Mặt hàng tồn tại và chưa bị xóa; người dùng có quyền \texttt{product:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Mặt hàng được cập nhật với thông tin mới. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Sửa'' trên dòng hàng hóa. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form, tự điền dữ liệu hiện tại. \newline
+2. Người dùng chỉnh sửa các trường cần thiết. \newline
+3. Người dùng bấm ``Lưu'' $\to$ hệ thống validate $\to$ cập nhật. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trùng mã sau khi đổi: \textit{``Mã hàng hóa đã tồn tại''}. \newline
+\textbf{E2.} ID không tồn tại: trả lỗi 404. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.06 ---
+\subsection*{Đặc tả use case UC-1.06 — Xóa hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.06 — Xóa hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xóa hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}) \\
+\hline
+\textbf{Mô tả} & Soft-delete mặt hàng không còn sử dụng ra khỏi danh mục hoạt động. \\
+\hline
+\textbf{Tiền điều kiện} & Mặt hàng không nằm trong PO/hợp đồng đang active. \\
+\hline
+\textbf{Hậu điều kiện} & Mặt hàng có \texttt{deletedAt} $\neq$ null; không hiển thị trong danh sách. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Xóa'' trên dòng hàng hóa. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị dialog xác nhận. \newline
+2. Người dùng xác nhận. \newline
+3. Hệ thống kiểm tra ràng buộc. \newline
+4. Hệ thống thực hiện soft-delete. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Đang dùng trong HĐ/PO: \textit{``Hàng hóa đang được sử dụng trong hợp đồng/đơn hàng''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.07 ---
+\subsection*{Đặc tả use case UC-1.07 — Tạo nhóm hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.07 — Tạo nhóm hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo nhóm hàng hóa \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}); Trưởng bộ phận (\texttt{section\_head}) \\
+\hline
+\textbf{Mô tả} & Tạo nhóm hàng hóa là con của một loại hàng hóa. \\
+\hline
+\textbf{Tiền điều kiện} & Đã có ít nhất một loại hàng hóa (\texttt{product\_category}) làm cha. \\
+\hline
+\textbf{Hậu điều kiện} & Nhóm hàng hóa tồn tại, sẵn sàng để gán mặt hàng. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Tạo nhóm hàng hóa''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form. \newline
+2. Người dùng chọn loại hàng hóa cha, nhập mã nhóm và tên nhóm. \newline
+3. Bấm ``Lưu'' $\to$ validate (mã không trùng trong cùng loại) $\to$ lưu. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trùng mã trong loại: \textit{``Mã nhóm hàng hóa đã tồn tại''}. \newline
+\textbf{E2.} Loại hàng hóa không tồn tại: trả lỗi 404. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.08 ---
+\subsection*{Đặc tả use case UC-1.08 — Sửa / Xóa nhóm hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.08 — Sửa / Xóa nhóm hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa / Xóa nhóm hàng hóa \\
+\hline
+\textbf{Tác nhân} & Sửa: \texttt{admin}, \texttt{dept\_director}, \texttt{section\_head}; Xóa: \texttt{admin}, \texttt{dept\_director} \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa thông tin hoặc xóa nhóm hàng hóa không còn dùng. \\
+\hline
+\textbf{Tiền điều kiện} & Nhóm hàng hóa tồn tại; với xóa: không có mặt hàng con đang active. \\
+\hline
+\textbf{Hậu điều kiện} & Sửa: nhóm được cập nhật; Xóa: nhóm có \texttt{deletedAt} $\neq$ null. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Sửa'' hoặc ``Xóa'' trên dòng nhóm hàng hóa. \\
+\hline
+\textbf{Luồng chính (Sửa)} &
+1. Hệ thống mở form với dữ liệu hiện tại. \newline
+2. Người dùng chỉnh sửa và bấm ``Lưu'' $\to$ \texttt{PUT /api/product-group/:id}. \\
+\hline
+\textbf{Luồng chính (Xóa)} &
+1. Dialog xác nhận $\to$ hệ thống kiểm tra ràng buộc $\to$ soft-delete. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Xóa nhóm có mặt hàng con: \textit{``Nhóm đang được sử dụng, không thể xóa''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-1.09 ---
+\subsection*{Đặc tả use case UC-1.09 — Tra cứu hàng hóa}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-1.09 — Tra cứu hàng hóa}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu hàng hóa \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm, lọc và xem chi tiết hàng hóa trong danh mục. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập hệ thống. \\
+\hline
+\textbf{Hậu điều kiện} & Danh sách và (tùy chọn) chi tiết hàng hóa được hiển thị; không thay đổi dữ liệu. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào menu Hàng hóa hoặc chọn mặt hàng từ form mua sắm. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống tải danh sách hàng hóa (phân trang 20 mục/trang). \newline
+2. Người dùng nhập từ khóa hoặc chọn loại/nhóm để lọc. \newline
+3. Hệ thống trả về kết quả phù hợp. \newline
+4. Người dùng bấm vào 1 dòng để xem chi tiết (tùy chọn). \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả: hiển thị \textit{``Không tìm thấy hàng hóa nào phù hợp''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{Module 2 — Quản lý nhà cung cấp}
+% ============================================================
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{Images/usecase/module2.png}
+	\caption{Sơ đồ use case Module 2 — Quản lý nhà cung cấp}
+	\label{fig:uc_m2}
+\end{figure}
+
+Module quản lý hồ sơ nhà cung cấp, tích hợp luồng đăng ký qua landing page và workflow phê duyệt 3 cấp. Doanh nghiệp \textbf{không tự tạo tài khoản}; UC-2.07 chỉ thu thập thông tin qua form công khai và tài khoản được admin kích hoạt sau khi phê duyệt.
+
+% --- UC-2.03 ---
+\subsection*{Đặc tả use case UC-2.01 — Tạo mới nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.01 — Tạo mới nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo mới nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Nhân viên — cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Khai báo hồ sơ nhà cung cấp (NCC) vào hệ thống do nội bộ tạo. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{supplier:write}. \\
+\hline
+\textbf{Hậu điều kiện} & NCC tồn tại với \texttt{isActive=true}, sẵn sàng dùng cho đấu thầu, hợp đồng, PO. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Thêm NCC'' trong màn hình Danh sách NCC. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form tạo NCC. \newline
+2. Người dùng nhập: tên NCC, mã số thuế (MST), địa chỉ, ngành nghề, người liên hệ, số điện thoại, email. \newline
+3. Người dùng bấm ``Lưu''. \newline
+4. Hệ thống validate (MST duy nhất). \newline
+5. Hệ thống tạo record NCC với \texttt{isActive=true}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} MST trống: \textit{``Mã số thuế không được để trống''}. \newline
+\textbf{E2.} Trùng MST: \textit{``Đã tồn tại NCC với mã số thuế này''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.04 ---
+\subsection*{Đặc tả use case UC-2.02 — Sửa thông tin nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.02 — Sửa thông tin nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa thông tin nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Nhân viên — cán bộ mua sắm (\texttt{employee}); \texttt{manager}, \texttt{section\_head}, \texttt{dept\_director}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Cập nhật thông tin NCC khi có thay đổi (địa chỉ, người liên hệ, v.v.). \\
+\hline
+\textbf{Tiền điều kiện} & NCC tồn tại, chưa bị xóa; người dùng có quyền \texttt{supplier:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin NCC được cập nhật. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Sửa'' trong màn hình chi tiết NCC. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở form, tự điền dữ liệu hiện tại. \newline
+2. Người dùng chỉnh sửa các trường. \newline
+3. Bấm ``Lưu'' $\to$ validate $\to$ \texttt{PUT /api/supplier/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Đổi MST sang MST đã có: \textit{``Mã số thuế đã tồn tại''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.05 ---
+\subsection*{Đặc tả use case UC-2.03 — Xóa nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.03 — Xóa nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xóa nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}) \\
+\hline
+\textbf{Mô tả} & Xóa mềm NCC không còn hợp tác với đơn vị. \\
+\hline
+\textbf{Tiền điều kiện} & NCC không nằm trong hợp đồng hoặc PO đang active. \\
+\hline
+\textbf{Hậu điều kiện} & NCC có \texttt{deletedAt} $\neq$ null; không hiển thị trong danh sách. \\
+\hline
+\textbf{Kích hoạt} & Người dùng bấm ``Xóa'' trong màn hình danh sách NCC. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị dialog xác nhận. \newline
+2. Hệ thống kiểm tra ràng buộc HĐ/PO. \newline
+3. Thực hiện soft-delete $\to$ \texttt{DELETE /api/supplier/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Có HĐ/PO active: \textit{``NCC đang có hợp đồng hoặc đơn hàng''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.06 ---
+\subsection*{Đặc tả use case UC-2.04 — Đánh giá nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.04 — Đánh giá nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đánh giá nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Nhân viên — cán bộ mua sắm (\texttt{employee}) có quyền \texttt{supplierEvaluation:write} \\
+\hline
+\textbf{Mô tả} & Đánh giá năng lực NCC theo các tiêu chí sau khi hoàn thành hợp đồng/PO. \\
+\hline
+\textbf{Tiền điều kiện} & NCC đã có ít nhất một hợp đồng hoặc PO hoàn thành. \\
+\hline
+\textbf{Hậu điều kiện} & Bản đánh giá \texttt{supplier\_evaluation} được lưu với \texttt{evaluatorId} = người dùng hiện tại. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Đánh giá NCC} $\to$ ``Tạo đánh giá''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chọn NCC. \newline
+2. Nhập điểm theo tiêu chí: chất lượng, giá cả, giao hàng, hậu mãi. \newline
+3. Nhập nhận xét tổng hợp. \newline
+4. Bấm ``Lưu'' $\to$ \texttt{POST /api/supplier-evaluation}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không chọn NCC: hệ thống validate, báo lỗi bắt buộc. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.07 ---
+\subsection*{Đặc tả use case UC-2.05 — Tra cứu nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.05 — Tra cứu nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm, lọc và xem chi tiết thông tin NCC. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập. \\
+\hline
+\textbf{Hậu điều kiện} & Danh sách/chi tiết NCC được hiển thị; không thay đổi dữ liệu. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào menu \textit{Nhà cung cấp}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống tải danh sách NCC qua \texttt{GET /api/supplier}. \newline
+2. Người dùng nhập từ khóa, lọc theo trạng thái, ngành nghề. \newline
+3. Người dùng bấm vào dòng để xem chi tiết. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.08 ---
+\subsection*{Đặc tả use case UC-2.06 — Xem lịch sử đánh giá nhà cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.06 — Xem lịch sử đánh giá nhà cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xem lịch sử đánh giá nhà cung cấp \\
+\hline
+\textbf{Tác nhân} & Nhân viên — cán bộ mua sắm (\texttt{employee}) có quyền \texttt{supplierEvaluation:read} \\
+\hline
+\textbf{Mô tả} & Xem danh sách các lần đánh giá NCC theo thời gian. \\
+\hline
+\textbf{Tiền điều kiện} & NCC tồn tại và có ít nhất một bản đánh giá. \\
+\hline
+\textbf{Hậu điều kiện} & Lịch sử đánh giá được hiển thị; không thay đổi dữ liệu. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết NCC $\to$ tab \textit{Lịch sử đánh giá}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/supplier-evaluation?supplierId=...}. \newline
+2. Render bảng lịch sử: ngày, người đánh giá, điểm tổng, nhận xét. \newline
+3. Người dùng bấm vào dòng để xem chi tiết từng lần. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Chưa có đánh giá nào: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.09 ---
+\subsection*{Đặc tả use case UC-2.07 — Gửi yêu cầu đăng ký NCC qua landing page}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.07 — Gửi yêu cầu đăng ký NCC qua landing page}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Gửi yêu cầu đăng ký NCC qua landing page \\
+\hline
+\textbf{Tác nhân} & Doanh nghiệp chưa có tài khoản (\texttt{guest}) \\
+\hline
+\textbf{Mô tả} & Doanh nghiệp gửi thông tin để được xét duyệt trở thành NCC. Không tự tạo tài khoản — chỉ thu thập thông tin. \\
+\hline
+\textbf{Tiền điều kiện} & Không cần đăng nhập. Doanh nghiệp truy cập URL công khai \texttt{/register-supplier}. \\
+\hline
+\textbf{Hậu điều kiện} & Record NCC + tài khoản ở trạng thái \texttt{isActive=false}; chờ duyệt (UC-2.11) và kích hoạt (UC-2.13). Doanh nghiệp chưa thể đăng nhập. \\
+\hline
+\textbf{Kích hoạt} & Doanh nghiệp bấm ``Đăng ký nhà cung cấp'' từ landing page. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị form 4 bước (Doanh nghiệp $\to$ Người đại diện $\to$ Liên hệ $\to$ Xác nhận). \newline
+2. Doanh nghiệp điền thông tin công ty (tên, MST, địa chỉ, email, website), người đại diện (họ tên, chức vụ, CCCD), liên hệ (email, SĐT). \newline
+3. Doanh nghiệp bấm ``Gửi đăng ký''. \newline
+4. Hệ thống tạo record NCC và tài khoản với \texttt{isActive=false}; gửi email xác nhận. \newline
+5. Hệ thống chuyển sang trang ``Đăng ký thành công''. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trùng MST: \textit{``Mã số thuế đã được đăng ký''}. \newline
+\textbf{E2.} Trùng email: \textit{``Email đã tồn tại''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.10 ---
+\subsection*{Đặc tả use case UC-2.8 — Đăng ký nhóm hàng cung cấp}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.8 — Đăng ký nhóm hàng cung cấp}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đăng ký nhóm hàng cung cấp \\
+\hline
+\textbf{Tác nhân} & Nhân viên — cán bộ mua sắm (\texttt{employee}); Nhân viên/Giám đốc công ty đối tác (\texttt{partner\_employee}, \texttt{partner\_director}) \\
+\hline
+\textbf{Mô tả} & NCC khai báo danh mục nhóm hàng hóa có khả năng cung cấp. \\
+\hline
+\textbf{Tiền điều kiện} & NCC đã tồn tại (qua UC-2.03 hoặc UC-2.09). \\
+\hline
+\textbf{Hậu điều kiện} & Bản đăng ký nhóm hàng ở trạng thái \texttt{draft}, sẵn sàng trình duyệt. \\
+\hline
+\textbf{Kích hoạt} & Mở chi tiết NCC $\to$ tab \textit{Nhóm hàng cung cấp} $\to$ ``Thêm''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chọn NCC, chọn nhóm hàng hóa. \newline
+2. Tùy chọn: đính kèm tài liệu năng lực. \newline
+3. Bấm ``Lưu'' $\to$ \texttt{POST /api/supplier-registration} $\to$ trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trùng cặp NCC + nhóm: \textit{``Đã đăng ký nhóm hàng này cho NCC''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.11 ---
+\subsection*{Đặc tả use case UC-2.9 — Duyệt đăng ký NCC (3 cấp)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case  UC-2.9 — Duyệt đăng ký NCC (3 cấp)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Duyệt đăng ký NCC (3 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: Quản lý (\texttt{manager}); L2: Trưởng bộ phận (\texttt{section\_head}); L3: Giám đốc phòng ban (\texttt{dept\_director}) \\
+\hline
+\textbf{Mô tả} & Phê duyệt yêu cầu đăng ký NCC (cả UC-2.09 và UC-2.10) theo workflow 3 cấp. \\
+\hline
+\textbf{Tiền điều kiện} & Bản đăng ký ở trạng thái \texttt{submitted} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & Trạng thái \texttt{approved} (chuyển UC-2.13) hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào màn hình Đăng ký NCC $\to$ tab \textit{Chờ duyệt của tôi}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị danh sách đăng ký chờ duyệt tại cấp của actor. \newline
+2. Actor xem chi tiết qua \texttt{GET /api/supplier-registration/:id/approval-flow}. \newline
+3. Actor bấm ``Duyệt'': L1 $\to$ chuyển L2; L2 $\to$ chuyển L3; L3 $\to$ \texttt{approved}. \newline
+4. Hệ thống gửi thông báo cho cấp tiếp theo. \\
+\hline
+\textbf{Luồng thay thế} &
+\textbf{AF1.} Actor bấm ``Từ chối'' + nhập lý do $\to$ trạng thái \texttt{rejected}, dừng luồng. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Actor sai cấp: \textit{``Bạn không có quyền duyệt ở cấp này''} (trả 403). \newline
+\textbf{E2.} Đăng ký đã xử lý: hiển thị trạng thái, không cho thao tác. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.12 ---
+\subsection*{Đặc tả use case UC-2.10 — Đưa nhà cung cấp vào blacklist}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.1 — Đưa nhà cung cấp vào blacklist}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đưa nhà cung cấp vào blacklist \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}); Giám đốc phòng ban (\texttt{dept\_director}) \\
+\hline
+\textbf{Mô tả} & Đánh dấu NCC vi phạm, chặn khỏi luồng đấu thầu và mua sắm. \\
+\hline
+\textbf{Tiền điều kiện} & NCC tồn tại và đang \texttt{isActive=true}. \\
+\hline
+\textbf{Hậu điều kiện} & \texttt{isBlacklisted=true}; các \texttt{tender\_bid} đang pending bị hủy/khóa. \\
+\hline
+\textbf{Kích hoạt} & Mở chi tiết NCC $\to$ ``Đưa vào blacklist''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống mở dialog xác nhận + nhập lý do blacklist. \newline
+2. Actor xác nhận $\to$ \texttt{PUT /api/supplier/blacklist/:id}. \newline
+3. Hệ thống set \texttt{isBlacklisted=true}, lưu \texttt{blacklistReason} và \texttt{blacklistedAt}. \newline
+4. Hệ thống hủy/khóa các hồ sơ dự thầu đang pending của NCC. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} NCC đã trong blacklist: thông báo ``NCC đã bị blacklist trước đó''. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.13 ---
+\subsection*{Đặc tả use case UC-2.11 — Kích hoạt và cấp tài khoản NCC}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.11 — Kích hoạt và cấp tài khoản NCC}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Kích hoạt và cấp tài khoản NCC \\
+\hline
+\textbf{Tác nhân} & Quản trị viên (\texttt{admin}) \\
+\hline
+\textbf{Mô tả} & Sau khi UC-2.11 hoàn tất, admin kích hoạt NCC và gửi thông tin đăng nhập cho doanh nghiệp. \\
+\hline
+\textbf{Tiền điều kiện} & Bản đăng ký NCC ở trạng thái \texttt{approved}. \\
+\hline
+\textbf{Hậu điều kiện} & Doanh nghiệp có thể đăng nhập Supplier Portal (UC-2.14). \\
+\hline
+\textbf{Kích hoạt} & Admin vào màn hình NCC $\to$ mở chi tiết $\to$ bấm ``Kích hoạt''. \\
+\hline
+\textbf{Luồng chính} &
+1. Admin xem lại thông tin NCC. \newline
+2. (Tùy chọn) Admin sinh mật khẩu tạm thời. \newline
+3. Admin bấm ``Kích hoạt'' $\to$ \texttt{PUT /api/supplier/approve/:id}: set \texttt{isActive=true} cho cả \texttt{suppliers} và \texttt{supplier\_accounts}. \newline
+4. Hệ thống gửi email kèm thông tin đăng nhập cho doanh nghiệp. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} NCC chưa được duyệt: \textit{``NCC chưa qua duyệt đăng ký, không thể kích hoạt''}. \newline
+\textbf{E2.} Gửi email thất bại: vẫn kích hoạt nhưng cảnh báo gửi mail thủ công. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- UC-2.14 ---
+\subsection*{Đặc tả use case UC-2.12 — Đăng nhập Supplier Portal}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-2.12 — Đăng nhập Supplier Portal}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đăng nhập Supplier Portal \\
+\hline
+\textbf{Tác nhân} & Nhân viên công ty đối tác (\texttt{partner\_employee}); Giám đốc công ty đối tác (\texttt{partner\_director}) \\
+\hline
+\textbf{Mô tả} & Doanh nghiệp đăng nhập vào Supplier Portal để thực hiện các thao tác đấu thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Tài khoản đã được kích hoạt qua UC-2.13 (\texttt{isActive=true}); NCC không trong blacklist. \\
+\hline
+\textbf{Hậu điều kiện} & Doanh nghiệp đăng nhập thành công, nhận JWT 24h, được redirect vào Supplier Portal. \\
+\hline
+\textbf{Kích hoạt} & Doanh nghiệp truy cập trang đăng nhập, chọn chế độ \textit{Doanh nghiệp}. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng nhập email + mật khẩu. \newline
+2. Hệ thống gọi \texttt{POST /api/auth/supplier/login}. \newline
+3. Validate: account active, password đúng, NCC không blacklist. \newline
+4. Trả JWT 24h + thông tin user. \newline
+5. Redirect vào Supplier Portal. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Account chưa active: \textit{``Tài khoản chưa được kích hoạt''}. \newline
+\textbf{E2.} Mật khẩu sai: \textit{``Email hoặc mật khẩu không đúng''}. \newline
+\textbf{E3.} NCC trong blacklist: \textit{``Tài khoản đã bị khóa''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Module 3 --- Quản lý kế hoạch mua sắm}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/usecase/Module3.png}
+	\caption{Sơ đồ Use Case Module 3 --- Quản lý kế hoạch mua sắm}
+	\label{fig:uc_module3}
+\end{figure}
+
+Module 3 cung cấp chức năng lập kế hoạch mua sắm theo năm tài chính, quản lý ngân sách cấp tổng và cấp phòng ban, đồng thời hỗ trợ quy trình trình duyệt kế hoạch và ngân sách qua 3 cấp phê duyệt.
+
+% ---- UC-3.01 ----
+\subsection*{Đặc tả use case UC-3.01 --- Xem tổng hợp kế hoạch mua sắm}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.01 --- Xem tổng hợp kế hoạch mua sắm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xem tổng hợp kế hoạch mua sắm \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm tổng hợp (\texttt{manager}); mọi role có quyền \texttt{procurementPlan:read} \\
+\hline
+\textbf{Mô tả} & Xem danh sách kế hoạch mua sắm toàn hệ thống hoặc theo phạm vi đơn vị. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{procurementPlan:read}. \\
+\hline
+\textbf{Hậu điều kiện} & Danh sách kế hoạch mua sắm được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào menu \textit{Kế hoạch mua sắm}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/procurement-plan}. \newline
+2. Render bảng danh sách: mã, năm, đơn vị, trạng thái, tổng dự toán. \newline
+3. Người dùng click vào một kế hoạch → hệ thống gọi \texttt{GET /api/procurement-plan/detail/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có dữ liệu: hiển thị trạng thái rỗng (empty state). \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.04 ----
+\subsection*{Đặc tả use case UC-3.02 --- Khai báo ngân sách}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.02 --- Khai báo ngân sách}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Khai báo ngân sách \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{manager}) --- ngân sách năm; Trưởng phòng (\texttt{section\_head}) --- ngân sách phòng ban; \texttt{dept\_director}, \texttt{admin} (toàn quyền) \\
+\hline
+\textbf{Mô tả} & Khai báo ngân sách năm (\texttt{annual\_budget}) hoặc ngân sách phòng ban (\texttt{department\_budget}). \\
+\hline
+\textbf{Tiền điều kiện} & Có năm tài chính đang active. \\
+\hline
+\textbf{Hậu điều kiện} & Bản ngân sách được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Ngân sách} → chọn ``Tạo mới''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chọn năm tài chính. \newline
+2. Nhập hạng mục, số tiền và nguồn ngân sách. \newline
+3. Lưu → hệ thống gọi \texttt{POST /api/annual-budget} hoặc \texttt{POST /api/department-budget} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Năm tài chính chưa active: hệ thống trả lỗi, yêu cầu chọn năm hợp lệ. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.05 ----
+\subsection*{Đặc tả use case UC-3.03 --- Đăng ký kế hoạch mua sắm}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.03 --- Đăng ký kế hoạch mua sắm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đăng ký kế hoạch mua sắm \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị (\texttt{employee}); \texttt{manager}, \texttt{section\_head} (đại diện đơn vị) \\
+\hline
+\textbf{Mô tả} & Đơn vị đăng ký nhu cầu mua sắm trong năm bằng cách tạo bản kế hoạch có chứa các dòng mặt hàng. \\
+\hline
+\textbf{Tiền điều kiện} & Năm tài chính active; có ngân sách phòng ban tương ứng; người dùng có quyền \texttt{procurementPlan:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Kế hoạch mua sắm được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kế hoạch mua sắm} → ``Tạo đăng ký''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn năm tài chính và năm kế hoạch. \newline
+2. Thêm các dòng \texttt{procurement\_plan\_item}: chọn mặt hàng, nhập số lượng và đơn giá dự toán. \newline
+3. Lưu → hệ thống gọi \texttt{POST /api/procurement-plan} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Tổng dự toán vượt ngân sách phòng ban: hiển thị cảnh báo hoặc chặn theo cấu hình policy. \newline
+\textbf{E2.} Mặt hàng không hợp lệ hoặc không tồn tại: hệ thống trả lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.06 ----
+\subsection*{Đặc tả use case UC-3.04 --- Sửa / Hủy đăng ký kế hoạch}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.04 --- Sửa / Hủy đăng ký kế hoạch}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa / Hủy đăng ký kế hoạch \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị (\texttt{employee}) --- người tạo; \texttt{admin} (bypass) \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa hoặc hủy kế hoạch mua sắm chưa nộp hoặc đã bị từ chối. \\
+\hline
+\textbf{Tiền điều kiện} & Kế hoạch ở trạng thái \texttt{draft} hoặc \texttt{rejected}; actor là người tạo kế hoạch (hoặc admin). \\
+\hline
+\textbf{Hậu điều kiện} & Kế hoạch được cập nhật hoặc bị xóa mềm (soft delete). \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết kế hoạch → chọn ``Sửa'' hoặc ``Hủy''. \\
+\hline
+\textbf{Luồng chính} &
+\textbf{Sửa:} Người dùng cập nhật thông tin → hệ thống gọi \texttt{PUT /api/procurement-plan/:id}. \newline
+\textbf{Hủy:} Người dùng xác nhận hủy → hệ thống gọi \texttt{DELETE /api/procurement-plan/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Kế hoạch đã \texttt{submitted} hoặc \texttt{approved}: \textit{``Kế hoạch đang trong quá trình duyệt, không thể sửa''}. \newline
+\textbf{E2.} Không phải người tạo: hệ thống trả 403 Forbidden (admin bypass). \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.07 ----
+\subsection*{Đặc tả use case UC-3.05 --- Tổng hợp kế hoạch mua sắm}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.05 --- Tổng hợp kế hoạch mua sắm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tổng hợp kế hoạch mua sắm \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{manager}); \texttt{section\_head}, \texttt{dept\_director}, \texttt{ceo}, \texttt{board\_of\_directors} \\
+\hline
+\textbf{Mô tả} & Xem báo cáo tổng hợp kế hoạch mua sắm từ tất cả đơn vị, phân tích theo nhóm hàng, đơn vị và năm. \\
+\hline
+\textbf{Tiền điều kiện} & Quyền \texttt{procurementPlan:read} toàn cục hoặc theo phạm vi. \\
+\hline
+\textbf{Hậu điều kiện} & Báo cáo tổng hợp được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kế hoạch mua sắm} → tab \textit{Tổng hợp}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/procurement-plan?year=\&status=}. \newline
+2. Tính tổng dự toán theo nhóm hàng, theo đơn vị và theo năm. \newline
+3. Render báo cáo dạng bảng / biểu đồ. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có dữ liệu trong kỳ: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.08 ----
+\subsection*{Đặc tả use case UC-3.06 --- Trình phê duyệt kế hoạch}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.06 --- Trình phê duyệt kế hoạch}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Trình phê duyệt kế hoạch \\
+\hline
+\textbf{Tác nhân} & Nhân viên / cán bộ mua sắm (\texttt{employee}, \texttt{manager}) --- người sở hữu kế hoạch \\
+\hline
+\textbf{Mô tả} & Nộp kế hoạch mua sắm để chuyển vào luồng phê duyệt. \\
+\hline
+\textbf{Tiền điều kiện} & Kế hoạch ở trạng thái \texttt{draft}, đầy đủ thông tin và có ít nhất 1 dòng mặt hàng. \\
+\hline
+\textbf{Hậu điều kiện} & Kế hoạch chuyển sang \texttt{submitted}, \texttt{approval\_level = 1}; người duyệt L1 được thông báo. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết kế hoạch → ``Trình duyệt''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống validate kế hoạch đầy đủ thông tin và có ít nhất 1 item. \newline
+2. Gọi \texttt{PUT /api/procurement-plan/submit/:id}. \newline
+3. Trạng thái: \texttt{draft} → \texttt{submitted}, \texttt{approval\_level = 1}. \newline
+4. Gửi thông báo đến người duyệt L1 (\texttt{manager}). \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Kế hoạch chưa có dòng mặt hàng nào: \textit{``Kế hoạch chưa có hàng hóa nào''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.09 ----
+\subsection*{Đặc tả use case UC-3.07 --- Phê duyệt kế hoạch mua sắm (3 cấp)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.07 --- Phê duyệt kế hoạch mua sắm (3 cấp)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phê duyệt kế hoạch mua sắm (3 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: \texttt{manager}; L2: \texttt{section\_head}; L3 (final): \texttt{dept\_director}; L4 (4-cấp): \texttt{ceo}; Override: \texttt{board\_of\_directors}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Lãnh đạo duyệt kế hoạch mua sắm theo workflow nhiều cấp. \\
+\hline
+\textbf{Tiền điều kiện} & Kế hoạch đang ở trạng thái \texttt{submitted} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & Kế hoạch được \texttt{approved} (kích hoạt UC-3.11) hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào tab \textit{Chờ duyệt}, chọn kế hoạch cần xử lý. \\
+\hline
+\textbf{Luồng chính} &
+1. Lãnh đạo xem chi tiết kế hoạch. \newline
+2. Chọn ``Duyệt'': L1 → level 2; L2 → level 3; L3 → \texttt{approved}. \newline
+3. Hoặc ``Từ chối'' + nhập lý do → trạng thái \texttt{rejected}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Sai cấp duyệt: \textit{``Cấp duyệt hiện tại yêu cầu \{Quản lý/Trưởng phòng/Giám đốc bộ phận\}; bạn không đủ thẩm quyền''}. \newline
+\textbf{E2.} Kế hoạch đã ở trạng thái final: hệ thống trả lỗi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.11 ----
+\subsection*{Đặc tả use case UC-3.08 --- Trình sử dụng ngân sách}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.08 --- Trình sử dụng ngân sách}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Trình sử dụng ngân sách \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{manager}) --- ngân sách năm; Trưởng phòng (\texttt{section\_head}) --- ngân sách phòng ban \\
+\hline
+\textbf{Mô tả} & Nộp yêu cầu sử dụng ngân sách để chuyển vào luồng phê duyệt. \\
+\hline
+\textbf{Tiền điều kiện} & Bản ngân sách ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Bản ngân sách chuyển sang \texttt{submitted}, level 1. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết ngân sách → ``Trình duyệt''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống validate thông tin ngân sách đầy đủ. \newline
+2. Gọi \texttt{PUT /api/annual-budget/submit/:id} hoặc \texttt{PUT /api/department-budget/submit/:id}. \newline
+3. Trạng thái chuyển thành \texttt{submitted}, \texttt{level = 1}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Thông tin ngân sách chưa đầy đủ: hệ thống hiển thị lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.12 ----
+\subsection*{Đặc tả use case UC-3.09 --- Phê duyệt sử dụng ngân sách (3 cấp)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.09 --- Phê duyệt sử dụng ngân sách (3 cấp)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phê duyệt sử dụng ngân sách (3 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: \texttt{manager}; L2: \texttt{section\_head}; L3 (final): \texttt{dept\_director}; \texttt{ceo} cho ngân sách năm \\
+\hline
+\textbf{Mô tả} & Lãnh đạo duyệt yêu cầu sử dụng ngân sách theo workflow nhiều cấp. \\
+\hline
+\textbf{Tiền điều kiện} & Bản ngân sách đang ở trạng thái \texttt{submitted} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & Bản ngân sách được \texttt{approved} hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào tab \textit{Chờ duyệt} trong menu Ngân sách. \\
+\hline
+\textbf{Luồng chính} &
+1. Lãnh đạo xem chi tiết bản ngân sách. \newline
+2. Chọn ``Duyệt'' → level tiến lên; đến cấp final → \texttt{approved}. \newline
+3. Hoặc ``Từ chối'' + nhập lý do → \texttt{rejected}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Sai cấp duyệt: hệ thống trả 403 Forbidden. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-3.15 ----
+\subsection*{Đặc tả use case UC-3.10 --- Quản lý năm tài chính}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-3.10 --- Quản lý năm tài chính}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Quản lý năm tài chính \\
+\hline
+\textbf{Tác nhân} & Quản trị viên hệ thống (\texttt{admin}) \\
+\hline
+\textbf{Mô tả} & Tạo, sửa, xóa và kích hoạt năm tài chính. Chỉ một năm có thể là năm hiện hành tại một thời điểm. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{fiscalYear:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Năm tài chính được tạo/cập nhật/xóa; một năm được đánh dấu active. \\
+\hline
+\textbf{Kích hoạt} & Admin vào \textit{Cấu hình hệ thống → Năm tài chính}. \\
+\hline
+\textbf{Luồng chính} &
+1. Admin xem danh sách năm tài chính (\texttt{GET /api/fiscal-year/all}). \newline
+2. Tạo mới / sửa / xóa năm tài chính qua các API tương ứng. \newline
+3. Kích hoạt một năm → năm đó trở thành năm hiện hành. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Xóa năm đang có ngân sách: \textit{``Năm tài chính đang được sử dụng''}. \newline
+\textbf{E2.} Ngày kết thúc nhỏ hơn ngày bắt đầu: hệ thống báo lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Module 4 --- Quản lý quá trình mua sắm}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/usecase/Module4.png}
+	\caption{Sơ đồ Use Case Module 4 --- Quản lý quá trình mua sắm}
+	\label{fig:uc_module4}
+\end{figure}
+
+Module 4 bao gồm toàn bộ quy trình thực thi mua sắm: từ tạo dự án đấu thầu, phát hành hồ sơ mời thầu, tổ chức đánh giá hồ sơ dự thầu, ghi nhận kết quả trúng thầu, ký kết hợp đồng và phát hành phiếu gọi hàng (PO) theo hợp đồng.
+
+% ---- UC-4.01 ----
+\subsection*{Đặc tả use case UC-4.01 --- Tạo dự án mua sắm}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.01 --- Tạo dự án mua sắm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo dự án mua sắm \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee} có \texttt{biddingProject:write}); \texttt{manager}, \texttt{section\_head}, \texttt{dept\_director}, \texttt{ceo}, \texttt{board\_of\_directors}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Tạo dự án đấu thầu (\texttt{bidding\_project}) làm khung tổ chức cho toàn bộ luồng mua sắm. \\
+\hline
+\textbf{Tiền điều kiện} & Có kế hoạch mua sắm đã được phê duyệt (\texttt{approved}). \\
+\hline
+\textbf{Hậu điều kiện} & Dự án mua sắm được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Đấu thầu} → ``Tạo dự án mua sắm''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn kế hoạch mua sắm, nhập tên dự án, hình thức đấu thầu và thời gian dự kiến. \newline
+2. Lưu → hệ thống gọi \texttt{POST /api/bidding-project} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Kế hoạch mua sắm chưa được phê duyệt: \textit{``Kế hoạch mua sắm chưa được phê duyệt''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.02 ----
+\subsection*{Đặc tả use case UC-4.02 --- Cập nhật tiến độ dự án}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.02 --- Cập nhật tiến độ dự án}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Cập nhật tiến độ dự án \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm chủ trì (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Cập nhật trạng thái và tiến độ của dự án mua sắm qua các giai đoạn. \\
+\hline
+\textbf{Tiền điều kiện} & Dự án mua sắm tồn tại trong hệ thống. \\
+\hline
+\textbf{Hậu điều kiện} & Trạng thái dự án được cập nhật theo tiến độ thực tế. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết dự án → ``Cập nhật trạng thái''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chỉnh sửa các trường thông tin và chuyển trạng thái theo vòng đời: \texttt{draft} → \texttt{in\_progress} → \texttt{tender\_open} → \texttt{evaluating} → \texttt{completed} / \texttt{cancelled}. \newline
+2. Hệ thống gọi \texttt{PUT /api/bidding-project/:id} hoặc \texttt{PUT /api/bidding-project/update-status/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Chuyển trạng thái không hợp lệ theo vòng đời: hệ thống báo lỗi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.03 ----
+\subsection*{Đặc tả use case UC-4.03 --- Tạo hồ sơ thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.03 --- Tạo hồ sơ thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo hồ sơ thầu \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Tạo hồ sơ mời thầu (\texttt{tender\_post}) bao gồm danh sách mặt hàng, yêu cầu kỹ thuật và mốc thời gian. \\
+\hline
+\textbf{Tiền điều kiện} & Dự án mua sắm tồn tại. \\
+\hline
+\textbf{Hậu điều kiện} & Hồ sơ thầu được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết dự án → tab \textit{Hồ sơ thầu} → ``Tạo mới''. \\
+\hline
+\textbf{Luồng chính} &
+1. Nhập tên hồ sơ, mô tả, mốc thời gian và giá gói thầu dự kiến. \newline
+2. Thêm các dòng \texttt{tender\_post\_item}: mặt hàng, số lượng, yêu cầu kỹ thuật. \newline
+3. Lưu → \texttt{POST /api/tender-post} → trạng thái \texttt{draft}. \newline
+4. (Tùy chọn) Trình duyệt → \texttt{PUT /api/tender-post/submit/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Hồ sơ chưa có dòng mặt hàng nào: \textit{``Hồ sơ thầu chưa có hàng hóa''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.04 ----
+\subsection*{Đặc tả use case UC-4.04 --- Cập nhật kết quả thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.04 --- Cập nhật kết quả thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Cập nhật kết quả thầu \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Ghi nhận nhà cung cấp trúng thầu sau khi hoàn tất quá trình đánh giá hồ sơ dự thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Tất cả hồ sơ dự thầu (\texttt{tender\_bid}) đã được đánh giá (UC-4.18). \\
+\hline
+\textbf{Hậu điều kiện} & Kết quả trúng thầu được ghi nhận; NCC trúng thầu được thông báo. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở dự án → ``Cập nhật kết quả''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị tổng hợp đánh giá các hồ sơ dự thầu. \newline
+2. Người dùng chọn NCC trúng thầu và nhập lý do lựa chọn. \newline
+3. Gọi \texttt{POST /api/tender-result} (lần đầu) hoặc \texttt{PUT /api/tender-result/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Còn hồ sơ dự thầu chưa được đánh giá: \textit{``Còn hồ sơ dự thầu chưa được đánh giá''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.05 ----
+\subsection*{Đặc tả use case UC-4.05 --- Tạo hợp đồng mua sắm}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.05 --- Tạo hợp đồng mua sắm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo hợp đồng mua sắm \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Tạo hợp đồng mua sắm với nhà cung cấp trúng thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Có kết quả trúng thầu (UC-4.04) hoặc chỉ định thầu. \\
+\hline
+\textbf{Hậu điều kiện} & Hợp đồng được tạo ở trạng thái \texttt{active}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Hợp đồng} → ``Tạo HĐ''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn NCC, nhập số HĐ, ngày ký, ngày hiệu lực, giá trị và điều khoản thanh toán. \newline
+2. Liên kết với \texttt{tender\_result} nếu có. \newline
+3. Lưu → \texttt{POST /api/contract} → trạng thái \texttt{active}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Trùng số hợp đồng: \textit{``Số hợp đồng đã tồn tại''}. \newline
+\textbf{E2.} NCC trong blacklist: hệ thống trả lỗi không cho phép tạo HĐ. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.06 ----
+\subsection*{Đặc tả use case UC-4.06 --- Theo dõi thực hiện hợp đồng}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.06 --- Theo dõi thực hiện hợp đồng}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Theo dõi thực hiện hợp đồng \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Cập nhật tiến độ thực hiện hợp đồng, đánh dấu hoàn thành hoặc chấm dứt sớm. \\
+\hline
+\textbf{Tiền điều kiện} & Hợp đồng đang ở trạng thái \texttt{active}. \\
+\hline
+\textbf{Hậu điều kiện} & Hợp đồng được cập nhật, hoàn thành (\texttt{completed}) hoặc chấm dứt (\texttt{terminated}). \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết hợp đồng. \\
+\hline
+\textbf{Luồng chính} &
+\textbf{Cập nhật:} \texttt{PUT /api/contract/:id}. \newline
+\textbf{Hoàn thành:} \texttt{PUT /api/contract/complete/:id} → trạng thái \texttt{completed}. \newline
+\textbf{Chấm dứt:} \texttt{PUT /api/contract/terminate/:id} + nhập lý do → trạng thái \texttt{terminated}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Hợp đồng đã \texttt{completed} hoặc \texttt{terminated}: không cho phép cập nhật thêm. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.07 ----
+\subsection*{Đặc tả use case UC-4.07 --- Tạo phiếu gọi hàng (PO)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.07 --- Tạo phiếu gọi hàng (PO)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo phiếu gọi hàng (PO) \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Tạo Purchase Order để đặt hàng theo hợp đồng đã ký. \\
+\hline
+\textbf{Tiền điều kiện} & Hợp đồng đang ở trạng thái \texttt{active} (UC-4.05). \\
+\hline
+\textbf{Hậu điều kiện} & PO được tạo ở trạng thái \texttt{draft}, có thể trình duyệt. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết hợp đồng → tab \textit{PO} → ``Tạo PO''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn hợp đồng, chọn các items, nhập số lượng, đơn giá và ngày giao hàng dự kiến. \newline
+2. Lưu → \texttt{POST /api/purchase-order} → trạng thái \texttt{draft}. \newline
+3. Trình duyệt → \texttt{PUT /api/purchase-order/submit/:id} → trạng thái \texttt{pending}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Số lượng đặt vượt quá số lượng trong hợp đồng: hệ thống hiển thị cảnh báo. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.08 ----
+\subsection*{Đặc tả use case UC-4.08 --- Phê duyệt PO (3--4 cấp)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.08 --- Phê duyệt PO (3--4 cấp)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phê duyệt PO (3--4 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: \texttt{manager}; L2: \texttt{section\_head}; L3: \texttt{dept\_director}; L4 final (4-cấp): \texttt{ceo}; Override: \texttt{board\_of\_directors}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Lãnh đạo duyệt phiếu gọi hàng theo workflow nhiều cấp. \\
+\hline
+\textbf{Tiền điều kiện} & PO đang ở trạng thái \texttt{pending} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & PO được \texttt{approved} (kích hoạt nhập kho) hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào tab \textit{Chờ duyệt}. \\
+\hline
+\textbf{Luồng chính} &
+1. Lãnh đạo xem chi tiết PO. \newline
+2. Chọn ``Duyệt'' → \texttt{PUT /api/purchase-order/approve/:id}; cấp cuối → \texttt{approved}. \newline
+3. Hoặc ``Từ chối'' + lý do → \texttt{rejected}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Sai cấp duyệt: hệ thống trả 403 Forbidden. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.09 ----
+\subsection*{Đặc tả use case UC-4.09 --- Hủy PO}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.09 --- Hủy PO}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Hủy PO \\
+\hline
+\textbf{Tác nhân} & Người tạo PO (\texttt{employee}) hoặc \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Hủy phiếu gọi hàng chưa được nhập kho. \\
+\hline
+\textbf{Tiền điều kiện} & PO chưa được nhập kho. \\
+\hline
+\textbf{Hậu điều kiện} & PO chuyển sang trạng thái \texttt{cancelled}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết PO → ``Hủy''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog xác nhận + nhập lý do hủy. \newline
+2. Gọi \texttt{PUT /api/purchase-order/cancel/:id} → trạng thái \texttt{cancelled}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO đã được nhập kho: \textit{``PO đã được nhập kho, không thể hủy''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.11 ----
+\subsection*{Đặc tả use case UC-4.10 --- Cập nhật đơn hàng}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.10 --- Cập nhật đơn hàng}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Cập nhật đơn hàng \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa thông tin PO khi có thay đổi từ nhà cung cấp hoặc yêu cầu nội bộ. \\
+\hline
+\textbf{Tiền điều kiện} & PO ở một trong các trạng thái: \texttt{draft}, \texttt{pending}, \texttt{approved}. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin PO được cập nhật. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết PO → ``Sửa''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chỉnh sửa các trường thông tin. \newline
+2. Gọi \texttt{PUT /api/purchase-order/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO đã ở trạng thái \texttt{completed}: hệ thống trả 400 Bad Request. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.13 ----
+\subsection*{Đặc tả use case UC-4.11 --- Tra cứu PO / Hợp đồng}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.11 --- Tra cứu PO / Hợp đồng}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu PO / Hợp đồng \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng nội bộ đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm, lọc và xem chi tiết phiếu gọi hàng và hợp đồng mua sắm. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập hệ thống. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin PO / hợp đồng được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → PO} hoặc \textit{Hợp đồng}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/purchase-order} hoặc \texttt{GET /api/contract}. \newline
+2. Người dùng áp dụng bộ lọc (trạng thái, NCC, ngày) để thu hẹp kết quả. \newline
+3. Click xem chi tiết → \texttt{GET /api/purchase-order/detail/:id} hoặc \texttt{GET /api/contract/detail/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả phù hợp: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.14 ----
+\subsection*{Đặc tả use case UC-4.12 --- Phát hành thông báo thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case  UC-4.12 --- Phát hành thông báo thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phát hành thông báo thầu \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Công bố hồ sơ mời thầu để các NCC có thể xem và nộp hồ sơ dự thầu qua Supplier Portal. \\
+\hline
+\textbf{Tiền điều kiện} & Hồ sơ thầu đã được phê duyệt (\texttt{approved}). \\
+\hline
+\textbf{Hậu điều kiện} & Hồ sơ thầu chuyển sang \texttt{published}; NCC thuộc nhóm hàng tương ứng nhận thông báo. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết hồ sơ thầu → ``Phát hành''. \\
+\hline
+\textbf{Luồng chính} &
+1. Dialog nhập ngày phát hành và thời hạn nộp hồ sơ. \newline
+2. Gọi \texttt{PUT /api/tender-post/publish/:id}. \newline
+3. Trạng thái → \texttt{published}; hồ sơ hiển thị trong Supplier Portal. \newline
+4. Hệ thống gửi thông báo cho NCC có nhóm hàng tương ứng. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Hồ sơ chưa được phê duyệt: hệ thống trả lỗi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.15 ----
+\subsection*{Đặc tả use case UC-4.13 --- Lập tổ chuyên gia}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.13 --- Lập tổ chuyên gia}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Lập tổ chuyên gia \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm thư ký dự án (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Thành lập tổ chuyên gia để chấm thầu và đánh giá hồ sơ dự thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Dự án mua sắm đã tồn tại. \\
+\hline
+\textbf{Hậu điều kiện} & Tổ chuyên gia được tạo với danh sách thành viên. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở dự án → tab \textit{Tổ chuyên gia} → ``Tạo tổ''. \\
+\hline
+\textbf{Luồng chính} &
+1. Nhập tên tổ, chọn tổ trưởng và danh sách thành viên. \newline
+2. Gọi \texttt{POST /api/expert-committees}. \newline
+3. Thêm thành viên → \texttt{POST /api/expert-committees/:id/members}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Tổ trưởng không tồn tại hoặc không hợp lệ: hệ thống báo lỗi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.16 ----
+\subsection*{Đặc tả use case UC-4.14 --- Lập tổ thẩm định}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.14 --- Lập tổ thẩm định}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Lập tổ thẩm định \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Thành lập tổ thẩm định để kiểm tra và xác nhận kết quả đấu thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Dự án mua sắm đã tồn tại; tổ chuyên gia đã hoàn thành đánh giá. \\
+\hline
+\textbf{Hậu điều kiện} & Tổ thẩm định được tạo với danh sách thành viên. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở dự án → tab \textit{Tổ thẩm định} → ``Tạo tổ''. \\
+\hline
+\textbf{Luồng chính} &
+1. Nhập tên tổ, chọn tổ trưởng và danh sách thành viên. \newline
+2. Gọi \texttt{POST /api/review-committees}. \newline
+3. Thêm thành viên → \texttt{POST /api/review-committees/:id/members}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Thành viên trùng với tổ chuyên gia: hệ thống cảnh báo xung đột lợi ích. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.17 ----
+\subsection*{Đặc tả use case UC-4.15 --- Lập biên bản mở thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.15 --- Lập biên bản mở thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Lập biên bản mở thầu \\
+\hline
+\textbf{Tác nhân} & Thành viên tổ chuyên gia (người dùng có quyền \texttt{bidOpeningRecord:write}) \\
+\hline
+\textbf{Mô tả} & Ghi nhận biên bản mở thầu sau khi hết hạn nộp hồ sơ dự thầu. \\
+\hline
+\textbf{Tiền điều kiện} & Tổ chuyên gia đã được lập (UC-4.15); hết hạn nộp hồ sơ. \\
+\hline
+\textbf{Hậu điều kiện} & Biên bản mở thầu được tạo và lưu vào hệ thống. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Mở thầu} → ``Tạo biên bản''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn dự án; hệ thống tự động điền danh sách hồ sơ đã nộp. \newline
+2. Nhập thời gian mở thầu, người chứng kiến và ghi chú. \newline
+3. Gọi \texttt{POST /api/bid-opening-records}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Chưa hết hạn nộp hồ sơ: hệ thống không cho phép tạo biên bản. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.18 ----
+\subsection*{Đặc tả use case UC-4.16 --- Đánh giá hồ sơ thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.16 --- Đánh giá hồ sơ thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Đánh giá hồ sơ thầu \\
+\hline
+\textbf{Tác nhân} & Thành viên tổ chuyên gia (quyền \texttt{tenderEvaluation:write}) \\
+\hline
+\textbf{Mô tả} & Chấm điểm và nhận xét từng hồ sơ dự thầu theo tiêu chí đã định. \\
+\hline
+\textbf{Tiền điều kiện} & Biên bản mở thầu đã được lập (UC-4.17). \\
+\hline
+\textbf{Hậu điều kiện} & Toàn bộ hồ sơ dự thầu được đánh giá; sẵn sàng cho UC-4.04. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở dự án → ``Đánh giá hồ sơ''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị danh sách \texttt{tender\_bid}. \newline
+2. Người dùng nhập điểm theo từng tiêu chí và nhận xét. \newline
+3. Gọi \texttt{POST /api/tender-evaluation} (tạo mới) hoặc \texttt{PUT /api/tender-evaluation/:id} (cập nhật). \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Biên bản mở thầu chưa được lập: không cho phép đánh giá. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-4.19 ----
+\subsection*{Đặc tả use case UC-4.17 --- Nộp hồ sơ dự thầu}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-4.17 --- Nộp hồ sơ dự thầu}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Nộp hồ sơ dự thầu \\
+\hline
+\textbf{Tác nhân} & Nhân viên công ty đối tác (\texttt{partner\_employee}); Giám đốc công ty đối tác (\texttt{partner\_director}) \\
+\hline
+\textbf{Mô tả} & Nhà cung cấp nộp hồ sơ dự thầu qua Supplier Portal khi có hồ sơ mời thầu đang mở. \\
+\hline
+\textbf{Tiền điều kiện} & Đã đăng nhập Supplier Portal (UC-2.14); có hồ sơ thầu \texttt{published} thuộc nhóm hàng của NCC; trong thời hạn nộp. \\
+\hline
+\textbf{Hậu điều kiện} & Hồ sơ dự thầu được nộp ở trạng thái \texttt{submitted}. \\
+\hline
+\textbf{Kích hoạt} & NCC vào Portal → tab \textit{Hồ sơ thầu} → ``Nộp dự thầu''. \\
+\hline
+\textbf{Luồng chính} &
+1. Mở form: nhập giá dự thầu, thời gian giao hàng và mô tả. \newline
+2. Upload hồ sơ năng lực, báo giá và hồ sơ kỹ thuật. \newline
+3. Lưu nháp → \texttt{POST /api/tender-bid} → trạng thái \texttt{draft}. \newline
+4. Nộp chính thức → \texttt{PUT /api/tender-bid/submit/:id} → trạng thái \texttt{submitted}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Quá hạn nộp: \textit{``Đã quá thời hạn nộp hồ sơ''}. \newline
+\textbf{E2.} Hồ sơ thầu chưa \texttt{published}: NCC không thấy hồ sơ. \newline
+\textbf{E3.} NCC trong blacklist: hệ thống trả 403 Forbidden. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Module 5 --- Quản lý vật tư trong kho}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{Images/usecase/Module5.png}
+	\caption{Sơ đồ Use Case Module 5 --- Quản lý vật tư trong kho}
+	\label{fig:uc_module5}
+\end{figure}
+
+Module 5 quản lý toàn bộ nghiệp vụ kho vật tư: tạo và phê duyệt phiếu gọi hàng (PO), nhập kho khi nhận hàng từ nhà cung cấp, và (theo thiết kế đề xuất) xuất kho theo yêu cầu của đơn vị cùng báo cáo nhập-xuất-tồn.
+
+% =====================================================================
+\subsection*{Nhóm A --- PO và nhập kho (đã triển khai)}
+
+% ---- UC-5.01 ----
+\subsection*{Đặc tả use case UC-5.01 --- Tạo phiếu gọi hàng (PO)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.01 --- Tạo phiếu gọi hàng (PO)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo phiếu gọi hàng (PO) \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Tạo phiếu gọi hàng (PO) để đặt hàng từ nhà cung cấp, xem ở góc độ nghiệp vụ kho. \\
+\hline
+\textbf{Tiền điều kiện} & Có hợp đồng \texttt{active} (tùy chọn) hoặc cấu hình cho phép tạo PO không cần hợp đồng. \\
+\hline
+\textbf{Hậu điều kiện} & PO được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → PO} → ``Tạo PO''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn hợp đồng (tùy chọn), NCC, ngày dự kiến nhận hàng và kho nhận. \newline
+2. Thêm các dòng items (mặt hàng + số lượng). \newline
+3. Lưu → \texttt{POST /api/purchase-order} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO không có dòng items: hệ thống báo lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.02 ----
+\subsection*{Đặc tả use case UC-5.02 --- Sửa phiếu gọi hàng}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.02 --- Sửa phiếu gọi hàng}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa phiếu gọi hàng \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm người tạo (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa thông tin PO trước khi trình duyệt. \\
+\hline
+\textbf{Tiền điều kiện} & PO ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin PO được cập nhật. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết PO → ``Sửa''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chỉnh sửa các trường thông tin. \newline
+2. Gọi \texttt{PUT /api/purchase-order/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO đã được submit: hệ thống không cho phép sửa. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.03 ----
+\subsection*{Đặc tả use case UC-5.03 --- Trình duyệt PO}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.03 --- Trình duyệt PO}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Trình duyệt PO \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Nộp phiếu gọi hàng để chuyển vào luồng phê duyệt. \\
+\hline
+\textbf{Tiền điều kiện} & PO ở trạng thái \texttt{draft} và đầy đủ thông tin. \\
+\hline
+\textbf{Hậu điều kiện} & PO chuyển sang \texttt{pending}, \texttt{approval\_level = 1}; người duyệt L1 được thông báo. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết PO → ``Trình duyệt''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống validate thông tin PO đầy đủ. \newline
+2. Gọi \texttt{PUT /api/purchase-order/submit/:id}. \newline
+3. Trạng thái → \texttt{pending}, \texttt{approval\_level = 1}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO thiếu thông tin bắt buộc: hệ thống báo lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.04 ----
+\subsection*{Đặc tả use case UC-5.04 --- Phê duyệt PO (3 cấp)}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.04 --- Phê duyệt PO (3 cấp)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phê duyệt PO (3 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: \texttt{manager}; L2: \texttt{section\_head}; L3: \texttt{dept\_director}; Override: \texttt{ceo}, \texttt{board\_of\_directors}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Lãnh đạo duyệt phiếu gọi hàng theo workflow nhiều cấp. \\
+\hline
+\textbf{Tiền điều kiện} & PO đang ở trạng thái \texttt{pending} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & PO được \texttt{approved} (kích hoạt nhập kho) hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào tab \textit{Chờ duyệt}. \\
+\hline
+\textbf{Luồng chính} &
+1. Lãnh đạo xem chi tiết PO. \newline
+2. Chọn ``Duyệt'' → \texttt{PUT /api/purchase-order/approve/:id}; cấp cuối → \texttt{approved}. \newline
+3. Hoặc ``Từ chối'' + lý do → \texttt{rejected}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Sai cấp duyệt: hệ thống trả 403 Forbidden. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.05 ----
+\subsection*{Đặc tả use case UC-5.05 --- Hủy PO}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.05 --- Hủy PO}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Hủy PO \\
+\hline
+\textbf{Tác nhân} & Cán bộ mua sắm (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Hủy phiếu gọi hàng chưa được nhập kho. \\
+\hline
+\textbf{Tiền điều kiện} & PO chưa có phiếu nhập kho ở trạng thái \texttt{confirmed}. \\
+\hline
+\textbf{Hậu điều kiện} & PO chuyển sang trạng thái \texttt{cancelled}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết PO → ``Hủy''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog xác nhận + nhập lý do hủy. \newline
+2. Gọi \texttt{PUT /api/purchase-order/cancel/:id} → trạng thái \texttt{cancelled}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO đã được nhập kho: \textit{``PO đã được nhập kho, không thể hủy''}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.06 ----
+\subsection*{Đặc tả use case UC-5.06 --- Tra cứu PO}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.06 --- Tra cứu PO}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu PO \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng nội bộ đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm và xem chi tiết phiếu gọi hàng. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin PO được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → PO}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/purchase-order}. \newline
+2. Người dùng áp dụng bộ lọc để thu hẹp kết quả. \newline
+3. Click xem chi tiết → \texttt{GET /api/purchase-order/detail/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.07 ----
+\subsection*{Đặc tả use case UC-5.07 --- Tạo phiếu nhập kho từ PO}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.07 --- Tạo phiếu nhập kho từ PO}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo phiếu nhập kho từ PO \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee} có quyền \texttt{warehouseReceipt:write}) \\
+\hline
+\textbf{Mô tả} & Khi nhà cung cấp giao hàng, cán bộ kho tạo phiếu nhập kho tham chiếu PO. \\
+\hline
+\textbf{Tiền điều kiện} & PO đang ở trạng thái \texttt{approved}; người dùng có quyền \texttt{warehouseReceipt:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu nhập kho được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Phiếu nhập} → ``Tạo phiếu nhập''. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn PO → hệ thống tự động điền danh sách items. \newline
+2. Điều chỉnh số lượng thực nhận (có thể nhỏ hơn số lượng PO). \newline
+3. Nhập ngày nhận hàng, số hóa đơn NCC và upload file hóa đơn. \newline
+4. Lưu → \texttt{POST /api/warehouse-receipt} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} PO chưa được phê duyệt: \textit{``PO chưa được duyệt, không thể nhập kho''}. \newline
+\textbf{E2.} Số lượng nhập vượt quá số lượng PO: hệ thống hiển thị cảnh báo. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.08 ----
+\subsection*{Đặc tả use case UC-5.08 --- Sửa phiếu nhập kho}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.08 --- Sửa phiếu nhập kho}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa phiếu nhập kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa thông tin phiếu nhập kho trước khi xác nhận. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu nhập ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin phiếu nhập được cập nhật. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết phiếu nhập → ``Sửa''. \\
+\hline
+\textbf{Luồng chính} &
+1. Người dùng chỉnh sửa thông tin. \newline
+2. Gọi \texttt{PUT /api/warehouse-receipt/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu nhập đã được xác nhận (\texttt{confirmed}): không cho phép sửa. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.09 ----
+\subsection*{Đặc tả use case UC-5.09 --- Xác nhận nhập kho}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.09 --- Xác nhận nhập kho}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xác nhận nhập kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Xác nhận phiếu nhập kho sau khi kiểm đếm hàng hóa, kích hoạt tăng số lượng tồn kho. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu nhập ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu nhập chuyển sang \texttt{confirmed}; \texttt{inventory\_stocks.quantity\_on\_hand} tăng; PO chuyển sang \texttt{received} nếu nhập đủ số lượng. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết phiếu nhập → ``Xác nhận''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog xác nhận. \newline
+2. Gọi \texttt{PUT /api/warehouse-receipt/confirm/:id}. \newline
+3. Trạng thái → \texttt{confirmed}. \newline
+4. Trigger tăng \texttt{inventory\_stocks.quantity\_on\_hand}. \newline
+5. PO chuyển sang \texttt{received} nếu nhập đủ số lượng yêu cầu. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu nhập đã ở trạng thái final: không cho phép xác nhận lại. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.10 ----
+\subsection*{Đặc tả use case UC-5.10 --- Từ chối phiếu nhập kho}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.10 --- Từ chối phiếu nhập kho}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Từ chối phiếu nhập kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Từ chối phiếu nhập khi hàng nhập bị sai hoặc hỏng, trả lại nhà cung cấp. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu nhập ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu nhập chuyển sang \texttt{rejected}; PO vẫn ở trạng thái \texttt{approved} để chờ lần giao hàng tiếp theo. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết phiếu nhập → ``Từ chối''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog + nhập lý do từ chối. \newline
+2. Gọi \texttt{PUT /api/warehouse-receipt/reject/:id}. \newline
+3. Trạng thái → \texttt{rejected}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu nhập đã được xác nhận: không cho phép từ chối. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.11 ----
+\subsection*{Đặc tả use case UC-5.11 --- Tra cứu phiếu nhập kho}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.11 --- Tra cứu phiếu nhập kho}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu phiếu nhập kho \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng nội bộ đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm và xem chi tiết phiếu nhập kho. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin phiếu nhập kho được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Phiếu nhập}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/warehouse-receipt}. \newline
+2. Người dùng áp dụng bộ lọc để thu hẹp kết quả. \newline
+3. Click xem chi tiết → \texttt{GET /api/warehouse-receipt/detail/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\subsection*{Nhóm B --- Xuất kho và tồn kho (thiết kế đề xuất)}
+
+% ---- UC-5.12 ----
+\subsection*{Đặc tả use case UC-5.12 --- Tạo phiếu yêu cầu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.12 --- Tạo phiếu yêu cầu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tạo phiếu yêu cầu xuất kho \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Đơn vị tạo yêu cầu lấy vật tư từ kho để phục vụ nhu cầu nội bộ. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{warehouseIssueRequest:write}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu yêu cầu xuất kho được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Yêu cầu xuất kho} → ``Tạo yêu cầu''. \\
+\hline
+\textbf{Luồng chính} &
+1. Nhập lý do và ngày cần hàng. \newline
+2. Thêm items: chọn mặt hàng và số lượng; hệ thống hiển thị tồn kho hiện tại để đối chiếu. \newline
+3. Lưu → \texttt{POST /api/warehouse-issue-request} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu chưa có dòng items: hệ thống báo lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.13 ----
+\subsection*{Đặc tả use case UC-5.13 --- Sửa / Hủy yêu cầu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.13 --- Sửa / Hủy yêu cầu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Sửa / Hủy yêu cầu xuất kho \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị người tạo (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Chỉnh sửa hoặc hủy yêu cầu xuất kho chưa được nộp hoặc đã bị từ chối. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu yêu cầu ở trạng thái \texttt{draft} hoặc \texttt{rejected}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu yêu cầu được cập nhật hoặc xóa mềm. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết yêu cầu → ``Sửa'' hoặc ``Hủy''. \\
+\hline
+\textbf{Luồng chính} &
+\textbf{Sửa:} Người dùng cập nhật thông tin → \texttt{PUT /api/warehouse-issue-request/:id}. \newline
+\textbf{Hủy:} Xác nhận hủy → \texttt{DELETE /api/warehouse-issue-request/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu đã ở trạng thái \texttt{submitted} hoặc \texttt{approved}: không cho phép sửa/hủy. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.14 ----
+\subsection*{Đặc tả use case UC-5.14 --- Trình duyệt yêu cầu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.14 --- Trình duyệt yêu cầu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Trình duyệt yêu cầu xuất kho \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị người tạo (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Nộp phiếu yêu cầu xuất kho để chuyển vào luồng phê duyệt. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu yêu cầu ở trạng thái \texttt{draft} và có ít nhất 1 dòng item. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu chuyển sang \texttt{submitted}, \texttt{approval\_level = 1}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết yêu cầu → ``Trình duyệt''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống validate phiếu đầy đủ thông tin. \newline
+2. Gọi \texttt{PUT /api/warehouse-issue-request/submit/:id}. \newline
+3. Trạng thái → \texttt{submitted}, \texttt{approval\_level = 1}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu không có dòng items: hệ thống báo lỗi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.15 ----
+\subsection*{Đặc tả use case UC-5.15 --- Phê duyệt yêu cầu xuất kho (3 cấp) \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.15 --- Phê duyệt yêu cầu xuất kho (3 cấp) (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Phê duyệt yêu cầu xuất kho (3 cấp) \\
+\hline
+\textbf{Tác nhân} & L1: \texttt{manager}; L2: \texttt{section\_head}; L3: \texttt{dept\_director}; Override: \texttt{ceo}, \texttt{board\_of\_directors}, \texttt{admin} \\
+\hline
+\textbf{Mô tả} & Lãnh đạo duyệt yêu cầu xuất kho theo workflow nhiều cấp. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu yêu cầu đang ở trạng thái \texttt{submitted} tại cấp duyệt của actor. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu yêu cầu được \texttt{approved} (kích hoạt UC-5.16) hoặc \texttt{rejected}. \\
+\hline
+\textbf{Kích hoạt} & Lãnh đạo vào tab \textit{Chờ duyệt yêu cầu xuất kho}. \\
+\hline
+\textbf{Luồng chính} &
+1. Lãnh đạo xem chi tiết yêu cầu. \newline
+2. Chọn ``Duyệt'' → \texttt{PUT /api/warehouse-issue-request/approve/:id}; cấp cuối → \texttt{approved}. \newline
+3. Hoặc ``Từ chối'' + lý do → \texttt{PUT /api/warehouse-issue-request/reject/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Sai cấp duyệt: hệ thống trả 403 Forbidden. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.16 ----
+\subsection*{Đặc tả use case UC-5.16 --- Lập phiếu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.16 --- Lập phiếu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Lập phiếu xuất kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Cán bộ kho lập phiếu xuất từ yêu cầu đã duyệt, chọn lô xuất theo nguyên tắc FIFO/FEFO. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu yêu cầu xuất kho đã được \texttt{approved} (UC-5.15). \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu xuất kho được tạo ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Phiếu xuất} → ``Tạo phiếu xuất'' → chọn yêu cầu. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống tự điền items từ phiếu yêu cầu. \newline
+2. Gợi ý chọn lô (\texttt{warehouse\_receipt\_item}) theo FIFO/FEFO; cán bộ có thể chỉnh sửa lô. \newline
+3. Lưu → \texttt{POST /api/warehouse-issue} → trạng thái \texttt{draft}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Tồn kho không đủ để xuất: hệ thống cảnh báo hoặc chặn theo policy. \newline
+\textbf{E2.} Lô hàng gần hết hạn: hệ thống hiển thị cảnh báo. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.17 ----
+\subsection*{Đặc tả use case UC-5.17 --- Xác nhận xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.17 --- Xác nhận xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xác nhận xuất kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Xác nhận phiếu xuất kho, kích hoạt giảm số lượng tồn kho. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu xuất ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu xuất chuyển sang \texttt{confirmed}; \texttt{inventory\_stocks.quantity\_on\_hand} giảm; phiếu yêu cầu xuất kho chuyển sang \texttt{processed}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết phiếu xuất → ``Xác nhận xuất''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog xác nhận. \newline
+2. Gọi \texttt{PUT /api/warehouse-issue/confirm/:id}. \newline
+3. Trạng thái → \texttt{confirmed}. \newline
+4. Trigger giảm \texttt{inventory\_stocks.quantity\_on\_hand}. \newline
+5. Phiếu yêu cầu xuất kho chuyển sang \texttt{processed}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Tồn kho đã thay đổi so với lúc lập phiếu: kiểm tra lại, cảnh báo hoặc chặn. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.18 ----
+\subsection*{Đặc tả use case UC-5.18 --- Xác nhận nhận hàng \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.18 --- Xác nhận nhận hàng (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xác nhận nhận hàng \\
+\hline
+\textbf{Tác nhân} & Nhân viên đơn vị người yêu cầu (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Nhân viên đơn vị xác nhận đã nhận vật tư từ kho. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu xuất kho ở trạng thái \texttt{confirmed}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu xuất chuyển sang \texttt{received}; phiếu yêu cầu xuất kho chuyển sang \texttt{completed}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở phiếu yêu cầu xuất kho của mình → ``Xác nhận nhận hàng''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống hiển thị danh sách items và số lượng đã xuất. \newline
+2. Người dùng chọn ``Nhận đủ'' hoặc nhập số lượng thực nhận. \newline
+3. Gọi \texttt{PUT /api/warehouse-issue/receive/:id}. \newline
+4. Trạng thái phiếu xuất → \texttt{received}; phiếu yêu cầu → \texttt{completed}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Nhận thiếu hơn số lượng xuất: hệ thống tạo phiếu báo cáo chênh lệch. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.19 ----
+\subsection*{Đặc tả use case UC-5.19 --- Hủy phiếu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.19 --- Hủy phiếu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Hủy phiếu xuất kho \\
+\hline
+\textbf{Tác nhân} & Cán bộ kho (\texttt{employee}) \\
+\hline
+\textbf{Mô tả} & Hủy phiếu xuất kho trước khi xác nhận. \\
+\hline
+\textbf{Tiền điều kiện} & Phiếu xuất ở trạng thái \texttt{draft}. \\
+\hline
+\textbf{Hậu điều kiện} & Phiếu xuất chuyển sang \texttt{cancelled}; phiếu yêu cầu trở lại trạng thái \texttt{approved}. \\
+\hline
+\textbf{Kích hoạt} & Người dùng mở chi tiết phiếu xuất → ``Hủy''. \\
+\hline
+\textbf{Luồng chính} &
+1. Hiển thị dialog + nhập lý do hủy. \newline
+2. Gọi \texttt{PUT /api/warehouse-issue/cancel/:id}. \newline
+3. Trạng thái → \texttt{cancelled}; phiếu yêu cầu trở lại \texttt{approved}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Phiếu xuất đã được xác nhận (\texttt{confirmed}): \textit{``Phiếu xuất đã xác nhận, không thể hủy''}; phải làm phiếu nhập trả. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.20 ----
+\subsection*{Đặc tả use case UC-5.20 --- Tra cứu phiếu xuất kho \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.20 --- Tra cứu phiếu xuất kho (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Tra cứu phiếu xuất kho \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng nội bộ đã đăng nhập (\texttt{staff:login}) \\
+\hline
+\textbf{Mô tả} & Tìm kiếm và xem chi tiết phiếu xuất kho. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập. \\
+\hline
+\textbf{Hậu điều kiện} & Thông tin phiếu xuất được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Phiếu xuất}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/warehouse-issue}. \newline
+2. Người dùng áp dụng bộ lọc. \newline
+3. Click xem chi tiết → \texttt{GET /api/warehouse-issue/detail/:id}. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có kết quả: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.21 ----
+\subsection*{Đặc tả use case UC-5.21 --- Xem tồn kho theo mặt hàng \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.21 --- Xem tồn kho theo mặt hàng (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Xem tồn kho theo mặt hàng \\
+\hline
+\textbf{Tác nhân} & Mọi người dùng nội bộ có quyền \texttt{inventory:read} \\
+\hline
+\textbf{Mô tả} & Xem số lượng tồn kho hiện tại theo mặt hàng, nhóm hàng và lô. \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{inventory:read}. \\
+\hline
+\textbf{Hậu điều kiện} & Bảng tồn kho được hiển thị. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Tồn kho}. \\
+\hline
+\textbf{Luồng chính} &
+1. Hệ thống gọi \texttt{GET /api/inventory-stock}. \newline
+2. Render bảng: mặt hàng | số lượng tồn | hạn cận | giá trị tồn. \newline
+3. Người dùng có thể lọc theo lô hoặc hạn sử dụng. \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Không có dữ liệu tồn kho: hiển thị empty state. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---- UC-5.22 ----
+\subsection*{Đặc tả use case UC-5.22 --- Báo cáo nhập-xuất-tồn (NXT) \textnormal{(thiết kế đề xuất)}}
+\begin{table}[H]
+\centering
+\caption{Đặc tả use case UC-5.22 --- Báo cáo nhập-xuất-tồn (NXT) (thiết kế đề xuất)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|}
+\hline
+\textbf{Tên use case} & Báo cáo nhập-xuất-tồn (NXT) \\
+\hline
+\textbf{Tác nhân} & \texttt{admin}; cán bộ kho (\texttt{employee} có quyền \texttt{inventoryReport:read}); \texttt{section\_head}, \texttt{dept\_director}, \texttt{ceo}, \texttt{board\_of\_directors} (theo phạm vi) \\
+\hline
+\textbf{Mô tả} & Tổng hợp báo cáo nhập-xuất-tồn theo kỳ (ngày/tháng/quý/năm). \\
+\hline
+\textbf{Tiền điều kiện} & Người dùng có quyền \texttt{inventoryReport:read}. \\
+\hline
+\textbf{Hậu điều kiện} & Báo cáo NXT được hiển thị; người dùng có thể xuất Excel. \\
+\hline
+\textbf{Kích hoạt} & Người dùng vào \textit{Kho → Báo cáo NXT}. \\
+\hline
+\textbf{Luồng chính} &
+1. Chọn kỳ báo cáo + bộ lọc (kho, nhóm hàng, mặt hàng). \newline
+2. Gọi \texttt{GET /api/inventory-report/nxt?from=\&to=\&groupId=}. \newline
+3. Hệ thống tính: tồn đầu kỳ, tổng nhập, tổng xuất, tồn cuối kỳ. \newline
+4. Render bảng NXT + nút xuất Excel (\texttt{GET /api/inventory-report/nxt/export}). \\
+\hline
+\textbf{Luồng ngoại lệ} &
+\textbf{E1.} Ngày bắt đầu lớn hơn ngày kết thúc: hệ thống báo lỗi validation. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Thiết kế giao diện người dùng}
+
+\subsection{Nguyên tắc thiết kế}
+
+Giao diện UNIASSET được thiết kế theo các nguyên tắc sau:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Nhất quán:} Sử dụng bộ component Ant Design xuyên suốt toàn bộ ứng dụng, đảm bảo font chữ, màu sắc, khoảng cách và hành vi của các phần tử tương tác nhất quán.
+    \item \textbf{Phân quyền theo giao diện:} Các menu, nút hành động và tab chức năng được hiển thị hoặc ẩn dựa trên role và quyền của người dùng đang đăng nhập. Người dùng không bao giờ thấy chức năng mà họ không có quyền truy cập.
+    \item \textbf{Phản hồi rõ ràng:} Mọi hành động phê duyệt, gửi form, hay lỗi validation đều được phản hồi ngay lập tức qua Toast notification (Ant Design \texttt{message} / \texttt{notification}). Trạng thái loading được thể hiện bằng skeleton và spinner.
+    \item \textbf{Truy vết minh bạch:} Mọi tài liệu có quy trình phê duyệt đều hiển thị timeline lịch sử phê duyệt (ai duyệt / từ chối, lúc nào, ghi chú gì), giúp người dùng theo dõi trạng thái mà không cần liên hệ qua email.
+\end{itemize}
+
+\subsection{Cấu trúc điều hướng}
+
+Ứng dụng có hai cổng giao diện riêng biệt:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cổng nội bộ} (Internal Portal): Dành cho cán bộ nhà trường. Sidebar bên trái gồm các mục: \textit{Trang chủ}, \textit{Hàng hóa}, \textit{Nhà cung cấp}, \textit{Kế hoạch mua sắm}, \textit{Đấu thầu \& Hợp đồng}, \textit{Phiếu gọi hàng}, \textit{Kho \& Tài sản}, \textit{Báo cáo}, \textit{Quản trị} (chỉ admin). Các mục menu được ẩn/hiện theo role.
+    \item \textbf{Supplier Portal}: Dành cho nhà cung cấp. Giao diện đơn giản hơn với các mục: \textit{Hồ sơ công ty}, \textit{Gói thầu}, \textit{Hồ sơ dự thầu của tôi}, \textit{Hợp đồng}, \textit{Đơn hàng}.
+\end{itemize}
+
+\subsection{Mô tả các màn hình chính}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả các màn hình chính của cổng nội bộ}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Màn hình} & \textbf{Mô tả và thành phần chính} \\
+\hline
+Trang chủ (Dashboard) & Hiển thị tổng quan: số kế hoạch đang chờ duyệt, số gói thầu đang mở, cảnh báo PO sắp đến hạn, biểu đồ ngân sách đã dùng theo phòng ban. \\
+\hline
+Danh sách kế hoạch mua sắm & Bảng phân trang với bộ lọc (năm tài chính, phòng ban, trạng thái). Mỗi hàng hiển thị badge trạng thái màu sắc. Nút \textit{Trình duyệt} / \textit{Duyệt} hiện theo quyền. \\
+\hline
+Chi tiết kế hoạch & Thông tin kế hoạch + bảng dòng hàng + timeline phê duyệt dọc (Ant Design \texttt{Steps} hoặc \texttt{Timeline}). \\
+\hline
+Quản lý gói thầu & Danh sách gói thầu với filter theo trạng thái (Nháp / Chờ duyệt / Đã đăng / Đang thu hồ sơ / Đang chấm). Nút \textit{Tạo gói thầu} ở góc trên phải. \\
+\hline
+Chi tiết gói thầu & Tab layout: \textit{Thông tin chung} / \textit{Hồ sơ dự thầu} / \textit{Kết quả chấm điểm} / \textit{Lịch sử}. \\
+\hline
+Chấm điểm hồ sơ & Giao diện bảng điểm với các tiêu chí chấm theo hàng, nhà cung cấp theo cột. Tổng điểm được tính tự động. \\
+\hline
+Quản lý nhập kho & Danh sách phiếu gọi hàng chờ nhận hàng. Click vào PO → form nhập kho với số lượng thực nhận, serial number, ghi chú. \\
+\hline
+Danh sách tài sản & Bảng tài sản với filter phòng ban + trạng thái (\texttt{in\_use}, \texttt{in\_maintenance}, \texttt{disposed}). Hỗ trợ export Excel. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả các màn hình chính của Supplier Portal}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Màn hình} & \textbf{Mô tả và thành phần chính} \\
+\hline
+Gói thầu công khai & Danh sách gói thầu đang mở với bộ lọc theo ngành hàng và hạn nộp. Mỗi gói thầu hiển thị đếm ngược thời gian còn lại. \\
+\hline
+Nộp hồ sơ dự thầu & Form nhiều bước (Ant Design \texttt{Steps}): \textit{Thông tin dự thầu} → \textit{Tài liệu đính kèm} → \textit{Xác nhận}. \\
+\hline
+Hồ sơ công ty & Quản lý thông tin công ty, tài liệu năng lực, danh sách nhân viên và phân quyền. \\
+\hline
+Theo dõi đơn hàng & Danh sách PO được giao cho công ty, trạng thái và ngày giao hàng dự kiến. \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Thiết kế cơ sở dữ liệu}
+Cơ sở dữ liệu của hệ thống UNIASSET được thiết kế nhằm quản lý xuyên suốt các nghiệp vụ mua sắm, đấu thầu, tiếp nhận hàng hóa, quản lý kho và theo dõi vòng đời tài sản. Mô hình dữ liệu cần bảo đảm khả năng truy vết từ nhu cầu mua sắm ban đầu đến đơn hàng, kết quả tiếp nhận và tài sản được đưa vào sử dụng; đồng thời hỗ trợ phân quyền người dùng, lưu trữ chứng từ và kiểm soát tính toàn vẹn dữ liệu.
+
+Để trình bày mô hình ở mức dễ theo dõi, phần này sử dụng hai góc nhìn bổ trợ cho nhau. Thứ nhất, mô hình thực thể--liên kết (ERD) theo Chen Notation mô tả các thực thể nghiệp vụ và quan hệ khái niệm giữa chúng. Thứ hai, lược đồ quan hệ được chia theo module trình bày các bảng, khóa chính (PK), khóa ngoại (FK) và các liên kết ở mức gần với thiết kế cơ sở dữ liệu quan hệ. Hai góc nhìn này không thay thế nhau mà phục vụ các mục đích khác nhau trong quá trình phân tích và triển khai.
+\subsection{Nguyên tắc thiết kế cơ sở dữ liệu}
+
+Thiết kế cơ sở dữ liệu của UNIASSET tuân theo các nguyên tắc chính sau:
+
+\begin{enumerate}
+	\item \textbf{Phân tách dữ liệu theo trách nhiệm nghiệp vụ.} Mỗi bảng biểu diễn một đối tượng hoặc một sự kiện nghiệp vụ có ý nghĩa riêng. Thông tin danh mục, thông tin giao dịch và lịch sử phát sinh không được gộp tùy tiện vào cùng một bảng.
+	\item \textbf{Sử dụng khóa chính và khóa ngoại.} Mỗi thực thể có khóa chính để định danh duy nhất. Khóa ngoại thể hiện quan hệ giữa các bảng và hỗ trợ kiểm soát tính toàn vẹn tham chiếu.
+	\item \textbf{Biểu diễn quan hệ nhiều--nhiều bằng bảng liên kết.} Khi hai thực thể có quan hệ N:M, mô hình quan hệ cần có bảng trung gian phù hợp. Bảng trung gian có thể lưu thêm thuộc tính của mối quan hệ, chẳng hạn số lượng, đơn giá, thời điểm hoặc trạng thái.
+	\item \textbf{Tách danh mục sản phẩm khỏi tài sản cụ thể.} Bảng \texttt{products} mô tả loại sản phẩm hoặc model; bảng \texttt{items} mô tả từng tài sản vật lý cần định danh và theo dõi riêng, chẳng hạn bằng mã tài sản hoặc số serial.
+	\item \textbf{Bảo toàn lịch sử nghiệp vụ.} Các sự kiện như phê duyệt, điều chuyển, tiếp nhận, đánh giá và bảo trì cần được ghi nhận bằng các bản ghi lịch sử hoặc giao dịch tương ứng, thay vì chỉ ghi đè trạng thái hiện tại.
+	\item \textbf{Kiểm soát dữ liệu bằng ràng buộc và giao dịch.} Các quy tắc về số lượng, đơn giá, ngân sách, trạng thái và tính duy nhất cần được triển khai bằng constraint của cơ sở dữ liệu và logic giao dịch ở backend khi cần thiết.
+\end{enumerate}
+\subsection{Mô hình thực thể liên kết (ERD)}
+
+Hình~\ref{fig:erd} trình bày mô hình thực thể liên kết (Entity-Relationship Diagram) của hệ thống UNIASSET. Mô hình thể hiện toàn bộ các thực thể nghiệp vụ cốt lõi và mối quan hệ giữa chúng, bao gồm: quản lý người dùng và phân quyền, quản lý ngân sách và kế hoạch mua sắm, luồng đấu thầu từ hồ sơ mời thầu đến kết quả và hợp đồng, quản lý phiếu gọi hàng, nhập kho và theo dõi tài sản.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Images/diagram/ERD.png}
+    \caption{Mô hình thực thể liên kết (ERD) của hệ thống UNIASSET}
+    \label{fig:erd}
+\end{figure}
+
+\subsection{Mô tả các thực thể và quan hệ chính}
+
+Hệ thống UNIASSET được tổ chức thành các nhóm thực thể theo từng module nghiệp vụ như sau.
+
+\subsubsection*{Nhóm 1 — Quản lý người dùng và phân quyền}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{users}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{user\_id} & UUID / INT & Khóa chính, định danh người dùng \\
+\hline
+\texttt{email} & VARCHAR & Email đăng nhập, duy nhất trong hệ thống \\
+\hline
+\texttt{password\_hash} & VARCHAR & Mật khẩu đã được băm (bcrypt) \\
+\hline
+\texttt{full\_name} & VARCHAR & Họ và tên đầy đủ \\
+\hline
+\texttt{department\_id} & FK & Phòng ban người dùng thuộc về \\
+\hline
+\texttt{is\_active} & BOOLEAN & Trạng thái tài khoản (kích hoạt / khóa) \\
+\hline
+\texttt{created\_at} & TIMESTAMP & Thời gian tạo tài khoản \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{roles}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{role\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{role\_key} & VARCHAR & Mã role hệ thống (\texttt{manager}, \texttt{section\_head}, ...) \\
+\hline
+\texttt{name} & VARCHAR & Tên hiển thị \\
+\hline
+\texttt{permissions} & JSONB / TEXT & Danh sách quyền được gán cho role \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng \texttt{user\_roles} (bảng trung gian nhiều-nhiều) lưu trữ quan hệ gán role cho người dùng theo phòng ban: \texttt{(user\_id, role\_id, department\_id)}.
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{departments}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{department\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{name} & VARCHAR & Tên phòng ban \\
+\hline
+\texttt{code} & VARCHAR & Mã phòng ban \\
+\hline
+\texttt{parent\_id} & FK (self) & Phòng ban cấp cha (hỗ trợ cấu trúc cây) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Nhóm 2 — Quản lý nhà cung cấp và hàng hóa}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{suppliers}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{supplier\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{name} & VARCHAR & Tên công ty nhà cung cấp \\
+\hline
+\texttt{tax\_code} & VARCHAR & Mã số thuế \\
+\hline
+\texttt{status} & ENUM & Trạng thái: \texttt{active}, \texttt{blacklisted}, \texttt{pending} \\
+\hline
+\texttt{rating} & DECIMAL & Điểm đánh giá tổng hợp \\
+\hline
+\texttt{is\_active} & BOOLEAN & Tài khoản Supplier Portal còn hoạt động \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{products} (mặt hàng)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{product\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{name} & VARCHAR & Tên mặt hàng \\
+\hline
+\texttt{product\_group\_id} & FK & Nhóm hàng hóa \\
+\hline
+\texttt{unit} & VARCHAR & Đơn vị tính \\
+\hline
+\texttt{unit\_price} & DECIMAL & Đơn giá tham chiếu \\
+\hline
+\texttt{status} & ENUM & Trạng thái: \texttt{active}, \texttt{inactive} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Nhóm 3 — Quản lý ngân sách và kế hoạch mua sắm}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{annual\_budgets} và \texttt{department\_budgets}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{budget\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{fiscal\_year\_id} & FK & Năm tài chính liên kết \\
+\hline
+\texttt{department\_id} & FK & Phòng ban sở hữu ngân sách \\
+\hline
+\texttt{total\_amount} & DECIMAL & Tổng ngân sách được phân bổ \\
+\hline
+\texttt{used\_amount} & DECIMAL & Số tiền đã sử dụng \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{submitted}, \texttt{approved}, \texttt{rejected} \\
+\hline
+\texttt{approval\_level} & INT & Cấp phê duyệt hiện tại (1--3) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{procurement\_plans}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{plan\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{department\_id} & FK & Phòng ban đăng ký kế hoạch \\
+\hline
+\texttt{fiscal\_year\_id} & FK & Năm tài chính \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{submitted}, \texttt{approved}, \texttt{rejected} \\
+\hline
+\texttt{approval\_level} & INT & Cấp phê duyệt hiện tại \\
+\hline
+\texttt{total\_estimated} & DECIMAL & Tổng dự toán \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng \texttt{procurement\_plan\_items} lưu từng dòng mặt hàng của kế hoạch: \texttt{(item\_id, plan\_id, product\_id, quantity, unit\_price\_estimated)}.
+
+\subsubsection*{Nhóm 4 — Quản lý đấu thầu}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{bidding\_projects} (dự án mua sắm)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{project\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{plan\_id} & FK & Kế hoạch mua sắm liên kết \\
+\hline
+\texttt{name} & VARCHAR & Tên dự án mua sắm \\
+\hline
+\texttt{bidding\_method} & ENUM & Hình thức đấu thầu \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{in\_progress}, \texttt{tender\_open}, \texttt{evaluating}, \texttt{completed} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{tender\_posts} (hồ sơ mời thầu)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{tender\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{project\_id} & FK & Dự án mua sắm \\
+\hline
+\texttt{deadline} & TIMESTAMP & Thời hạn nộp hồ sơ \\
+\hline
+\texttt{estimated\_value} & DECIMAL & Giá gói thầu dự kiến \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{submitted}, \texttt{approved}, \texttt{published} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{tender\_bids} (hồ sơ dự thầu)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{bid\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{tender\_id} & FK & Hồ sơ mời thầu \\
+\hline
+\texttt{supplier\_id} & FK & Nhà cung cấp nộp hồ sơ \\
+\hline
+\texttt{bid\_price} & DECIMAL & Giá dự thầu \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{submitted} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Các bảng \texttt{expert\_committees}, \texttt{review\_committees} và bảng trung gian thành viên lưu trữ thông tin tổ chuyên gia và tổ thẩm định. Bảng \texttt{tender\_evaluations} lưu kết quả chấm điểm từng hồ sơ. Bảng \texttt{tender\_results} ghi nhận nhà cung cấp trúng thầu.
+
+\subsubsection*{Nhóm 5 — Hợp đồng và phiếu gọi hàng}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{contracts} (hợp đồng)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{contract\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{contract\_no} & VARCHAR & Số hợp đồng, duy nhất \\
+\hline
+\texttt{supplier\_id} & FK & Nhà cung cấp ký hợp đồng \\
+\hline
+\texttt{tender\_result\_id} & FK & Kết quả trúng thầu liên kết (nullable) \\
+\hline
+\texttt{value} & DECIMAL & Giá trị hợp đồng \\
+\hline
+\texttt{sign\_date} & DATE & Ngày ký \\
+\hline
+\texttt{start\_date} & DATE & Ngày hiệu lực \\
+\hline
+\texttt{end\_date} & DATE & Ngày kết thúc \\
+\hline
+\texttt{status} & ENUM & \texttt{active}, \texttt{completed}, \texttt{terminated} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{purchase\_orders} (phiếu gọi hàng)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{po\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{contract\_id} & FK & Hợp đồng liên kết \\
+\hline
+\texttt{supplier\_id} & FK & Nhà cung cấp \\
+\hline
+\texttt{expected\_date} & DATE & Ngày giao hàng dự kiến \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{pending}, \texttt{approved}, \texttt{received}, \texttt{cancelled} \\
+\hline
+\texttt{approval\_level} & INT & Cấp phê duyệt hiện tại \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng \texttt{purchase\_order\_items} lưu từng dòng hàng của PO: \texttt{(item\_id, po\_id, product\_id, quantity, unit\_price)}.
+
+\subsubsection*{Nhóm 6 — Quản lý kho và tài sản}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{warehouse\_receipts} (phiếu nhập kho)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{receipt\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{po\_id} & FK & Phiếu gọi hàng tham chiếu \\
+\hline
+\texttt{received\_date} & DATE & Ngày nhận hàng thực tế \\
+\hline
+\texttt{invoice\_no} & VARCHAR & Số hóa đơn nhà cung cấp \\
+\hline
+\texttt{status} & ENUM & \texttt{draft}, \texttt{confirmed}, \texttt{rejected} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mô tả bảng \texttt{assets} (tài sản)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|p{2.5cm}|X|}
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+\hline
+\texttt{asset\_id} & UUID / INT & Khóa chính \\
+\hline
+\texttt{product\_id} & FK & Mặt hàng tương ứng \\
+\hline
+\texttt{receipt\_item\_id} & FK & Dòng phiếu nhập kho tạo ra tài sản \\
+\hline
+\texttt{department\_id} & FK & Phòng ban đang sử dụng \\
+\hline
+\texttt{serial\_no} & VARCHAR & Số serial / mã định danh vật lý \\
+\hline
+\texttt{purchase\_date} & DATE & Ngày nhập về \\
+\hline
+\texttt{status} & ENUM & \texttt{in\_use}, \texttt{in\_maintenance}, \texttt{disposed} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng \texttt{maintenance\_disposals} ghi nhận lịch sử bảo trì và thanh lý tài sản: \texttt{(record\_id, asset\_id, type, date, reason, cost)}.
+
+\subsection{Sơ đồ hoạt động các luồng nghiệp vụ chính}
+
+Bên cạnh mô hình dữ liệu, hệ thống UNIASSET có ba luồng hoạt động nghiệp vụ trọng tâm được mô hình hóa bằng Activity Diagram nhằm làm rõ trình tự xử lý và điều kiện rẽ nhánh trong từng quy trình.
+
+\subsubsection*{Sơ đồ hoạt động 1 --- Luồng phê duyệt đa cấp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/diagram/Acti_phe_duyet.png}
+    \caption{Sơ đồ hoạt động luồng phê duyệt đa cấp}
+    \label{fig:acti-phe-duyet}
+\end{figure}
+
+Mô tả:
+
+Quy trình phê duyệt đa cấp trong hệ thống UNIASSET bắt đầu khi người dùng (nhân viên hoặc cán bộ) tạo một tài liệu nghiệp vụ --- có thể là kế hoạch mua sắm, ngân sách, hồ sơ mời thầu hoặc phiếu gọi hàng --- và bấm nút ``Trình duyệt''. Hệ thống kiểm tra tính hợp lệ của tài liệu (các trường bắt buộc, ràng buộc nghiệp vụ); nếu không hợp lệ, hệ thống thông báo lỗi và yêu cầu chỉnh sửa.
+
+Khi tài liệu hợp lệ, \texttt{ApprovalService} chuyển trạng thái sang \texttt{submitted} và gửi thông báo đến người phê duyệt cấp L1 (Quản lý trực tiếp). Người phê duyệt L1 xem xét tài liệu:
+\begin{itemize}[leftmargin=*]
+    \item Nếu \textbf{từ chối}: hệ thống ghi nhận lý do, trả tài liệu về trạng thái \texttt{rejected} và thông báo cho người tạo. Quy trình kết thúc.
+    \item Nếu \textbf{phê duyệt}: hệ thống chuyển tài liệu lên cấp L2 (Trưởng đơn vị) và lặp lại bước xem xét tương tự.
+\end{itemize}
+
+Tương tự, L2 có thể từ chối hoặc chuyển tiếp lên L3 (Ban Giám hiệu / Cấp có thẩm quyền). Khi L3 phê duyệt, \texttt{ApprovalService} đánh dấu tài liệu là \texttt{approved} và gửi thông báo xác nhận đến tất cả các bên liên quan. Toàn bộ lịch sử phê duyệt --- người duyệt, thời điểm, ghi chú --- được lưu lại để truy vết.
+
+\subsubsection*{Sơ đồ hoạt động 2 --- Luồng đấu thầu}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/diagram/Acti_dau_thau.png}
+    \caption{Sơ đồ hoạt động luồng đấu thầu}
+    \label{fig:acti-dau-thau}
+\end{figure}
+
+Mô tả:
+
+Luồng đấu thầu bắt đầu khi cán bộ mua sắm tạo hồ sơ mời thầu (\texttt{tender\_post}) dựa trên kế hoạch mua sắm đã được duyệt. Hồ sơ mời thầu trải qua quy trình phê duyệt nội bộ tương tự luồng phê duyệt đa cấp; sau khi được phê duyệt, hệ thống tự động đăng hồ sơ lên Supplier Portal và gửi thông báo đến các nhà cung cấp đã đăng ký nhóm hàng phù hợp.
+
+Trong thời gian thu hồ sơ, nhà cung cấp truy cập Supplier Portal để xem thông tin gói thầu và nộp hồ sơ dự thầu (\texttt{tender\_bid}). Hệ thống kiểm tra điều kiện hợp lệ của nhà cung cấp (không trong blacklist, đã đăng ký nhóm hàng tương ứng):
+\begin{itemize}[leftmargin=*]
+    \item Nếu \textbf{không hợp lệ}: hệ thống từ chối và thông báo lý do.
+    \item Nếu \textbf{hợp lệ}: hồ sơ dự thầu được lưu lại.
+\end{itemize}
+
+Khi đến hạn nộp hồ sơ, hệ thống đóng gói thầu và chuyển sang giai đoạn chấm điểm. Tổ chuyên gia đánh giá từng hồ sơ theo các tiêu chí đã định sẵn. Hệ thống tổng hợp điểm, xác định nhà cung cấp trúng thầu và lưu kết quả vào \texttt{tender\_results}. Cán bộ mua sắm công bố kết quả và tiến hành ký hợp đồng với nhà cung cấp trúng thầu.
+
+\subsubsection*{Sơ đồ hoạt động 3 --- Luồng nhập kho vật tư}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/diagram/Acti_them_vt.png}
+    \caption{Sơ đồ hoạt động luồng nhập kho vật tư}
+    \label{fig:acti-them-vt}
+\end{figure}
+
+Mô tả:
+
+Luồng nhập kho vật tư được kích hoạt khi một phiếu gọi hàng (\texttt{purchase\_order}) đã được phê duyệt và nhà cung cấp giao hàng. Cán bộ kho mở danh sách phiếu gọi hàng đang chờ nhận, chọn PO cần xử lý và bấm ``Xác nhận nhập kho''. Hệ thống hiển thị form nhập kho gồm các dòng mặt hàng theo PO.
+
+Cán bộ kho điền số lượng thực nhận và (nếu có) số serial/mã định danh cho từng mặt hàng. Hệ thống kiểm tra dữ liệu đầu vào:
+\begin{itemize}[leftmargin=*]
+    \item Nếu \textbf{số lượng không hợp lệ} (vượt quá số lượng đặt hoặc để trống): thông báo lỗi, yêu cầu điền lại.
+    \item Nếu \textbf{hợp lệ}: hệ thống thực hiện toàn bộ nghiệp vụ trong một database transaction nguyên tử.
+\end{itemize}
+
+Trong transaction, hệ thống lần lượt: tạo bản ghi phiếu nhập kho (\texttt{warehouse\_receipt}), tự động sinh bản ghi tài sản (\texttt{assets}) cho từng dòng hàng có serial number, cập nhật số tồn kho (\texttt{inventory\_stock}) và cập nhật trạng thái PO sang \texttt{received}. Nếu bất kỳ bước nào thất bại, toàn bộ transaction bị rollback để đảm bảo tính nhất quán dữ liệu. Khi transaction hoàn thành, hệ thống thông báo nhập kho thành công cho cán bộ kho.
+
+% =====================================================================
+\section{Sơ đồ tuần tự các luồng nghiệp vụ chính}
+
+Sơ đồ tuần tự (Sequence Diagram) mô tả chi tiết trình tự trao đổi thông điệp giữa các thành phần hệ thống --- Client (trình duyệt), Controller, Service Layer và Database --- trong ba luồng nghiệp vụ trọng tâm nhất của UNIASSET. Các sơ đồ này bổ sung cho sơ đồ Use Case bằng cách thể hiện \textit{cách thức} hệ thống xử lý từng yêu cầu theo chiều dọc thời gian.
+
+\subsection{Sơ đồ tuần tự --- Luồng lập và phê duyệt kế hoạch}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Images/diagram/SE_lap_phe_duyet.png}
+    \caption{Sơ đồ tuần tự luồng lập và phê duyệt kế hoạch mua sắm}
+    \label{fig:se-lap-phe-duyet}
+\end{figure}
+
+Mô tả:
+
+Sơ đồ tuần tự này minh họa các bước tương tác giữa bốn thành phần: Người dùng (Nhân viên), Client (trình duyệt), Server (\texttt{ProcurementPlanController} + \texttt{ApprovalService}) và Database trong quy trình lập và phê duyệt kế hoạch mua sắm. Quy trình diễn ra như sau:
+
+\begin{enumerate}[leftmargin=*]
+    \item Người dùng điền thông tin kế hoạch mua sắm trên giao diện và bấm ``Lưu nháp''. Client gửi yêu cầu \texttt{POST /api/procurement-plan} lên Server.
+    \item Server validate dữ liệu đầu vào (năm tài chính, ngân sách phòng ban, danh sách mặt hàng). Nếu hợp lệ, hệ thống lưu kế hoạch vào Database với trạng thái \texttt{draft} và trả về phản hồi thành công.
+    \item Người dùng xem lại kế hoạch và bấm ``Trình duyệt''. Client gửi yêu cầu \texttt{PUT /api/procurement-plan/:id/submit}.
+    \item \texttt{ProcurementPlanService} chuyển trạng thái sang \texttt{submitted} và gọi \texttt{ApprovalService} để khởi tạo luồng phê duyệt.
+    \item \texttt{ApprovalService} xác định người phê duyệt ở cấp L1 dựa trên cấu hình phòng ban, lưu bản ghi approval flow vào Database và gửi thông báo qua Socket.IO kèm email đến người phê duyệt L1.
+    \item Người phê duyệt L1 đăng nhập, xem yêu cầu và thực hiện hành động:
+    \begin{itemize}[leftmargin=*]
+        \item Nếu \textbf{phê duyệt}: \texttt{ApprovalService} cập nhật cấp duyệt lên L2, gửi thông báo tiếp cho người duyệt L2. Quy trình lặp lại tương tự đến khi đạt cấp Final.
+        \item Nếu \textbf{từ chối}: \texttt{ApprovalService} cập nhật trạng thái kế hoạch về \texttt{rejected}, lưu lý do từ chối và gửi thông báo cho người tạo.
+    \end{itemize}
+    \item Khi cấp Final phê duyệt, hệ thống cập nhật trạng thái kế hoạch thành \texttt{approved} và gửi thông báo xác nhận đến tất cả các bên liên quan.
+\end{enumerate}
+
+\subsection{Sơ đồ tuần tự --- Luồng đấu thầu}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Images/diagram/SE_dau_thau.png}
+    \caption{Sơ đồ tuần tự luồng đấu thầu}
+    \label{fig:se-dau-thau}
+\end{figure}
+
+Mô tả:
+
+Sơ đồ tuần tự này minh họa các bước tương tác giữa ba nhóm thành phần: Cán bộ mua sắm (Internal Portal), Nhà cung cấp (Supplier Portal) và Server (\texttt{TenderController} + \texttt{TenderService} + \texttt{NotificationService}) trong quy trình đấu thầu. Quy trình diễn ra như sau:
+
+\begin{enumerate}[leftmargin=*]
+    \item Cán bộ mua sắm tạo hồ sơ mời thầu (\texttt{tender\_post}) dựa trên kế hoạch mua sắm đã duyệt và trình duyệt nội bộ theo quy trình phê duyệt đa cấp. Sau khi được phê duyệt, cán bộ bấm ``Đăng gói thầu''.
+    \item Server cập nhật trạng thái hồ sơ mời thầu thành \texttt{published} và gọi \texttt{NotificationService}. Hệ thống phát sự kiện Socket.IO \texttt{tender:published} đồng thời gửi email đến các nhà cung cấp đã đăng ký nhóm hàng liên quan.
+    \item Nhà cung cấp đăng nhập Supplier Portal, xem danh sách gói thầu đang mở qua \texttt{GET /api/tender-post?status=published}.
+    \item Nhà cung cấp chọn gói thầu, điền thông tin dự thầu và bấm ``Nộp hồ sơ''. Client gửi yêu cầu \texttt{POST /api/tender-bid} lên Server.
+    \item Server kiểm tra điều kiện hợp lệ của nhà cung cấp (không trong blacklist, chưa hết hạn nộp, đã đăng ký nhóm hàng phù hợp):
+    \begin{itemize}[leftmargin=*]
+        \item Nếu \textbf{không hợp lệ}: Server trả lỗi tương ứng, Client hiển thị thông báo thất bại.
+        \item Nếu \textbf{hợp lệ}: hồ sơ dự thầu được lưu vào Database với trạng thái \texttt{submitted}.
+    \end{itemize}
+    \item Sau khi hết hạn nộp hồ sơ, cán bộ mua sắm khóa gói thầu và chuyển sang giai đoạn chấm điểm. Tổ chuyên gia nhập điểm cho từng hồ sơ theo các tiêu chí đã định qua \texttt{POST /api/tender-evaluation}.
+    \item \texttt{TenderService} tổng hợp điểm, xác định nhà cung cấp đạt điểm cao nhất và lưu kết quả vào \texttt{tender\_results}. Hệ thống gửi thông báo kết quả cho tất cả nhà cung cấp đã nộp hồ sơ.
+\end{enumerate}
+
+\subsection{Sơ đồ tuần tự --- Luồng nhập kho vật tư}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Images/diagram/SE_them_hang.png}
+    \caption{Sơ đồ tuần tự luồng nhập kho vật tư}
+    \label{fig:se-them-hang}
+\end{figure}
+
+Mô tả:
+
+Sơ đồ tuần tự này minh họa các bước tương tác giữa ba thành phần: Cán bộ kho (Client), Server (\texttt{WarehouseController} + \texttt{WarehouseService}) và Database trong quy trình xác nhận nhập kho từ phiếu gọi hàng đã được phê duyệt. Quy trình diễn ra như sau:
+
+\begin{enumerate}[leftmargin=*]
+    \item Cán bộ kho vào màn hình \textit{Phiếu gọi hàng chờ nhận} và chọn PO cần xử lý. Client gọi \texttt{GET /api/purchase-order/:id} để tải danh sách dòng hàng từ Server.
+    \item Server trả về thông tin PO kèm danh sách mặt hàng. Client hiển thị form nhập kho để cán bộ kho điền số lượng thực nhận, số serial (nếu có) và số hóa đơn nhà cung cấp.
+    \item Cán bộ kho bấm ``Xác nhận nhập kho''. Client gửi yêu cầu \texttt{POST /api/warehouse-receipt} lên Server.
+    \item Server validate dữ liệu đầu vào (số lượng không vượt quá số lượng đặt, các trường bắt buộc không để trống). Nếu không hợp lệ, Server trả lỗi và Client hiển thị thông báo để cán bộ kho chỉnh sửa.
+    \item Nếu hợp lệ, \texttt{WarehouseService} khởi tạo một Sequelize database transaction và thực hiện tuần tự các bước sau trong cùng một transaction:
+    \begin{itemize}[leftmargin=*]
+        \item Tạo bản ghi phiếu nhập kho (\texttt{warehouse\_receipt}) và các dòng chi tiết (\texttt{warehouse\_receipt\_items}).
+        \item Với mỗi dòng hàng có serial number, tự động tạo bản ghi tài sản (\texttt{assets}) tương ứng.
+        \item Cập nhật số lượng tồn kho trong bảng \texttt{inventory\_stock}.
+        \item Cập nhật trạng thái PO từ \texttt{approved} sang \texttt{received}.
+    \end{itemize}
+    \item Nếu tất cả các bước hoàn thành thành công, transaction được commit. Nếu bất kỳ bước nào xảy ra lỗi, toàn bộ transaction bị rollback để tránh dữ liệu không nhất quán.
+    \item Server trả về phản hồi thành công. Client hiển thị thông báo ``Nhập kho thành công'' và cập nhật lại danh sách phiếu gọi hàng.
+\end{enumerate}
+
+% =====================================================================
+\section{Tiểu kết chương}
+
+Chương này đã trình bày quá trình phân tích và thiết kế hệ thống UNIASSET dựa trên các yêu cầu nghiệp vụ đã được xác định ở chương trước. Các nội dung chính bao gồm kiến trúc tổng quan của hệ thống, mô hình phân quyền người dùng, các sơ đồ Use Case và đặc tả chức năng cho từng phân hệ nghiệp vụ.
+
+Bên cạnh đó, chương cũng đã xây dựng các mô hình thiết kế quan trọng như sơ đồ hoạt động, sơ đồ tuần tự, mô hình cơ sở dữ liệu. Những nội dung này giúp mô tả rõ cách thức các thành phần trong hệ thống tương tác với nhau, cách dữ liệu được quản lý và cách người dùng thực hiện các nghiệp vụ trên hệ thống.
+
+Thông qua quá trình phân tích và thiết kế, hệ thống UNIASSET đã được mô hình hóa một cách đầy đủ từ góc độ nghiệp vụ đến kỹ thuật, tạo cơ sở cho việc triển khai các chức năng thực tế. Các thiết kế được trình bày trong chương này sẽ là nền tảng để tiến hành hiện thực, kiểm thử và đánh giá hệ thống ở chương tiếp theo.

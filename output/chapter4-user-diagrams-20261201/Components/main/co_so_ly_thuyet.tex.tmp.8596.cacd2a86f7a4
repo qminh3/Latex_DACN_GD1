@@ -1,0 +1,374 @@
+\chapter{Cơ sở lý thuyết và công nghệ nền tảng}
+Sự phát triển mạnh mẽ của chuyển đổi số trong lĩnh vực giáo dục và nhu cầu nâng cao hiệu quả quản trị nội bộ ngày càng cao đã đặt ra những thách thức mới cho các phương thức quản lý tài sản, kho vật tư và mua sắm truyền thống tại các trường đại học công lập. Đặc biệt là các vấn đề liên quan đến tính minh bạch, khả năng truy vết, kiểm soát ngân sách thời gian thực, tuân thủ quy định pháp luật và tốc độ xử lý quy trình phê duyệt.
+Chương này trình bày cơ sở lý thuyết và các công nghệ nền tảng được lựa chọn để xây dựng hệ thống UNIASSET – Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học, nhằm giải quyết triệt để các thách thức trên.
+\section{Cơ sở lý thuyết}
+\subsubsection{Quản lý tài sản công và quy trình đấu thầu}
+
+Theo Luật Quản lý, sử dụng tài sản công năm 2017 \cite{luat-qlts-2017}, tài sản công tại các đơn vị sự nghiệp công lập bao gồm 
+\textbf{tài sản cố định} (nhà cửa, đất đai, máy móc thiết bị) và \textbf{tài sản lưu động} 
+(vật tư tiêu hao, hàng hóa dự trữ). Công tác quản lý tài sản công đòi hỏi kiểm soát chặt chẽ 
+toàn bộ vòng đời tài sản, từ hình thành thông qua mua sắm hoặc đầu tư, đến quá trình sử dụng, 
+bảo trì và cuối cùng là thanh lý hoặc điều chuyển.
+
+Vòng đời tài sản trong hệ thống quản lý được mô hình hóa qua các giai đoạn:
+
+\begin{center}
+	\textit{Mua sắm/Đầu tư $\rightarrow$ Nhập kho $\rightarrow$ Cấp phát sử dụng $\rightarrow$ 
+		Bảo trì/Bảo dưỡng $\rightarrow$ Điều chuyển hoặc Thanh lý}
+\end{center}
+
+Bên cạnh đó, Luật Đấu thầu năm 2023 \cite{luat-dau-thau-2023} quy định chặt chẽ các hình thức lựa chọn nhà thầu 
+dựa trên giá trị gói thầu và tính chất mua sắm, bao gồm chỉ định thầu, chào hàng cạnh tranh 
+và đấu thầu rộng rãi. Các quy định này nhằm đảm bảo nguyên tắc 
+\textbf{công khai, minh bạch, cạnh tranh và hiệu quả kinh tế} trong việc sử dụng ngân sách nhà nước.
+
+Do đó, việc xây dựng hệ thống quản lý tích hợp cần đảm bảo vừa kiểm soát đầy đủ vòng đời tài sản, 
+vừa tự động hóa quy trình mua sắm và đấu thầu theo đúng hành lang pháp lý hiện hành.
+\subsection{ Mô hình kiến trúc (MVC)}
+
+Hệ thống UNIASSET được thiết kế theo mô hình kiến trúc MVC (Model–View–Controller) kết hợp với nguyên tắc phân tách theo module nghiệp vụ. Đây là mô hình kiến trúc phổ biến trong phát triển ứng dụng web doanh nghiệp, đặc biệt phù hợp với hệ thống có nhiều nghiệp vụ phức tạp và độc lập như quản lý tài sản, mua sắm, kho vật tư và bảo trì.
+
+\begin{itemize}
+	\item \textbf{Model}: Đại diện cho dữ liệu và logic nghiệp vụ. Trong UNIASSET, Model bao gồm các entity PostgreSQL (tài sản, hợp đồng, yêu cầu mua sắm, ngân sách). Thay vì viết model thủ công theo hướng ORM code-first truyền thống, hệ thống áp dụng cơ chế \textbf{Codegen} (GenDB) thông qua công cụ \texttt{sequelize-auto}: công cụ tự động quét cấu trúc database hiện có (Schema Introspection), áp mẫu Template để chuyển đổi kiểu dữ liệu (PostgreSQL \texttt{VARCHAR} $\rightarrow$ Sequelize \texttt{DataType.STRING} / TypeScript \texttt{string}), và xuất ra các file TypeScript model tương ứng. Nhờ đó, schema PostgreSQL là \textit{nguồn sự thật duy nhất} (single source of truth), đảm bảo model luôn đồng bộ với cơ sở dữ liệu thực tế.
+	\item \textbf{View}: Tầng giao diện người dùng, được xây dựng bằng ReactJS + Ant Design. Hiển thị dữ liệu và nhận tương tác từ người dùng.
+	\item \textbf{Controller}: Tiếp nhận HTTP request từ View, kiểm tra xác thực (JWT), phân quyền (RBAC), gọi Service layer xử lý nghiệp vụ và trả về kết quả JSON. Trong Express.js, Controller là các route handler được tổ chức theo module nghiệp vụ.
+\end{itemize}
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/Blank diagram.png}
+	\caption{Mô hình MVC và luồng xử lý tổng quát}
+	\label{fig:my_image}
+\end{figure}
+\noindent \textbf{Quy trình hoạt động của MVC} có thể mô tả theo các bước:
+\begin{enumerate}
+	\item Người dùng thao tác trên giao diện (View) và gửi yêu cầu đến hệ thống.
+	\item Controller tiếp nhận yêu cầu, kiểm tra tham số và quyền truy cập, sau đó gọi Model để truy xuất hoặc cập nhật dữ liệu.
+	\item Model xử lý nghiệp vụ và thao tác với cơ sở dữ liệu, trả kết quả về Controller.
+	\item Controller định dạng dữ liệu phản hồi và trả về View để hiển thị cho người dùng.
+\end{enumerate}
+
+\noindent \textbf{Lý do chọn MVC:}
+\begin{itemize}
+	\item \textbf{Tách biệt rõ ràng:} thay đổi giao diện (thêm cột bảng, đổi màu dashboard) không ảnh hưởng logic nghiệp vụ. Thêm module mới (ví dụ: quản lý bất động sản) không làm ảnh hưởng đến các module hiện có.
+	\item \textbf{Kiểm thử độc lập:} Service layer và Repository có thể được unit test độc lập với Controller và View.
+	\item \textbf{Phù hợp client–server:} React và Express.js giao tiếp thuần qua REST API, hỗ trợ mở rộng sang mobile app trong tương lai.
+\end{itemize}
+
+\noindent \textbf{Hạn chế:}
+\begin{itemize}
+	\item Nếu không thiết kế tốt, Controller dễ bị ``phình'' (fat controller); do đó cần tách logic sang Service layer.
+	\item Yêu cầu đội phát triển tuân thủ cấu trúc dự án và quy ước rõ ràng.
+\end{itemize}
+
+\subsection{RESTful API}
+REST (Representational State Transfer) là phong cách kiến trúc dùng để thiết kế API, trong đó tài nguyên (resource) được định danh qua URI và thao tác thông qua các phương thức HTTP chuẩn. RESTful API phù hợp với hệ thống vì cho phép frontend (ReactJS) và backend (NodeJs) giao tiếp rõ ràng, dễ mở rộng sang ứng dụng mobile hoặc đối tác tích hợp trong tương lai.
+
+\subsubsection{Các đặc trưng cốt lõi của REST}
+\begin{itemize}
+	\item \textbf{Stateless:} mỗi request chứa đầy đủ thông tin cần thiết; server không phụ thuộc trạng thái phiên của request trước đó.
+	\item \textbf{Resource-oriented:} Sử dụng URI để biểu diễn tài nguyên (\texttt{/api/purchase-requests}, \texttt{/api/assets…}).
+	\item \textbf{Chuẩn hóa HTTP:} sử dụng phương thức HTTP và mã trạng thái (status code) để biểu đạt kết quả.
+	\end{itemize}
+\subsubsection{Phương thức HTTP và mục đích sử dụng}
+		\begin{itemize}
+			\item \textbf{GET:} truy vấn tài nguyên.
+			\item \textbf{POST:} tạo mới tài nguyên .
+			\item \textbf{PUT/PATCH:} cập nhật tài nguyên .
+			\item \textbf{DELETE:} xóa hoặc vô hiệu hóa tài nguyên.
+		\end{itemize}
+Khi chúng ta gửi một yêu cầu HTTP nào đó thường sẽ có một số status code để nhận biết:
+		\begin{itemize}
+			\item 200 - OK - Trả về thành công
+			\item 201 - CREATED - Trả về khi một tài nguyên được tạo thành công.
+			\item 204 - NO CONTENT - Trả về khi xóa tài nguyên thành công
+			\item 400 - BAD REQUEST - Yêu cầu không không hợp lệ
+			\item 401 - UNAUTHORIZED - Yêu cầu cần được xác thực
+			\item 403 - FORBIDDEN - Yêu cầu bị từ chối, không cho phép thực hiện.
+			\item 404 - NOT FOUND - Không tìm thấy tài nguyên từ URI.
+			\item 405 - METHOD NOT ALLOWED - Phương thức không cho phép với user hiện tại
+			
+		\end{itemize}
+		\subsubsection{Lý do chọn RESTful API cho đề tài}
+		\begin{itemize}
+			\item \textbf{Dễ tài liệu hóa và kiểm thử:} có thể sử dụng Swagger/OpenAPI để chuẩn hóa tài liệu API.
+			\item \textbf{Phù hợp phân quyền:} dễ áp dụng RBAC theo endpoint và phương thức.
+			\item \textbf{Dễ mở rộng tích hợp:} các đối tác hoặc ứng dụng khác có thể truy cập API theo chuẩn chung.
+		\end{itemize}		
+\subsection{RBAC – Kiểm soát truy cập dựa trên vai trò}
+
+\textbf{Role-Based Access Control (RBAC)} là mô hình kiểm soát truy cập được chuẩn hóa theo NIST RBAC Model \cite{nist-rbac} (ANSI/INCITS 359-2004). Trong RBAC, quyền hạn (Permission) được gán cho Vai trò (Role) thay vì gán trực tiếp cho người dùng. Người dùng có thể được gán một hoặc nhiều Role, từ đó thừa hưởng tập quyền tương ứng.
+
+\textbf{Cơ chế triển khai trong hệ thống:} 
+Module RBAC được xây dựng dưới dạng một bảng ánh xạ giữa (route path, HTTP method) và danh sách các Role được phép truy cập. Cách tiếp cận này cho phép kiểm soát truy cập ở mức endpoint một cách linh hoạt và dễ mở rộng.
+
+\textbf{Luồng kiểm tra truy cập:}
+
+Middleware RBAC thực hiện kiểm tra theo ba bước tuần tự:
+\begin{enumerate}
+	\item Xác thực JWT hợp lệ và chưa hết hạn.
+	
+	\item Kiểm tra Role của người dùng có nằm trong danh sách được phép truy cập endpoint hay không.
+	
+	\item Trong trường hợp cần kiểm soát theo phạm vi dữ liệu (ví dụ: chỉ được duyệt yêu cầu của đơn vị mình), tầng Service sẽ thực hiện kiểm tra bổ sung.
+\end{enumerate}
+
+Cơ chế này đảm bảo nguyên tắc \textbf{least privilege} và tăng cường tính bảo mật của hệ thống.
+
+\subsection{Single Page Application (SPA)}
+
+\textbf{Single Page Application (SPA)} là kiến trúc ứng dụng web trong đó toàn bộ ứng dụng được tải một lần duy nhất dưới dạng HTML/CSS/JS. Các thay đổi giao diện sau đó được xử lý hoàn toàn phía client thông qua JavaScript, trong khi server chỉ cung cấp dữ liệu thông qua các API call. Cách tiếp cận này giúp giảm thiểu việc tải lại toàn bộ trang và mang lại trải nghiệm người dùng mượt mà hơn so với mô hình Multi-Page Application truyền thống.
+
+\textbf{Triển khai trong hệ thống:} 
+Frontend của hệ thống được xây dựng trên nền tảng ReactJS , kết hợp với React Router DOM  để quản lý điều hướng phía client. Hệ thống hỗ trợ nested routes nhằm tái sử dụng layout, lazy loading cho các module lớn để tối ưu hiệu năng, và cơ chế bảo vệ route (route protection) dựa trên RBAC. Nhờ đó, kiến trúc frontend được phân tách rõ ràng với backend, đồng thời đảm bảo khả năng mở rộng và tối ưu trải nghiệm người dùng.
+\section{Công nghệ sử dụng}
+
+\subsection{Công nghệ Frontend}
+
+\subsubsection{ReactJS và TypeScript}
+ReactJS là một thư viện JavaScript mã nguồn mở được phát triển bởi Meta (trước đây là Facebook) và được công bố vào năm 2013 (Facebook, 2013)\cite{react-facebook-2013}. React hiện là một trong những thư viện frontend phổ biến nhất thế giới; theo khảo sát Stack Overflow Developer Survey 2024, tỷ lệ sử dụng đạt khoảng 39,5\% trong cộng đồng lập trình viên (Stack Overflow, 2024)\cite{stackoverflow-survey-2024}.
+
+React tập trung vào việc xây dựng giao diện người dùng (UI) cho các ứng dụng web, đặc biệt là các ứng dụng một trang (Single Page Application -- SPA). Thay vì xây dựng ứng dụng theo cách truyền thống, React áp dụng mô hình \textit{component-based architecture}\cite{react-2026}., cho phép phân tách giao diện thành các thành phần (component) độc lập, có khả năng tái sử dụng cao và dễ dàng bảo trì (React, 2026).
+
+\textbf{Các đặc điểm nổi bật của ReactJS:}
+
+\begin{itemize}[leftmargin=1.5em]
+	\item \textbf{Virtual DOM:} React không thao tác trực tiếp lên DOM thật mà duy trì một bản sao ảo (Virtual DOM). Cơ chế \textit{reconciliation} giúp cải thiện đáng kể hiệu năng.
+	
+	\item \textbf{JSX (JavaScript XML):} Cho phép viết cú pháp giống HTML trực tiếp trong JavaScript (React, 2026)\cite{react-2026}.
+	
+	\item \textbf{Hệ sinh thái:} React Router, React Query (TanStack, 2026)\cite{tanstack-2026}.
+\end{itemize}
+
+TypeScript là ngôn ngữ lập trình do Microsoft phát triển, bổ sung hệ thống kiểu tĩnh (static typing) vào JavaScript. Việc kết hợp React với TypeScript mang lại các lợi ích:
+
+\begin{itemize}
+	\item Phát hiện lỗi kiểu dữ liệu tại compile time
+	\item Hỗ trợ autocomplete chính xác trong IDE
+	\item Refactoring an toàn
+	\item Code dễ đọc và tự tài liệu hóa
+\end{itemize}
+
+\textbf{So sánh công nghệ:}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{3.5cm}}
+		\toprule
+		Tiêu chí & React + TypeScript & Angular & Vue.js 3 \\
+		\midrule
+		Kiến trúc & Linh hoạt & Opinionated & Nhẹ, dễ học \\
+		TypeScript & Tốt & Rất tốt & Tốt \\
+		Hệ sinh thái & Rất phong phú & Đầy đủ & Đang phát triển \\
+		Hiệu năng & Virtual DOM & Change Detection & Virtual DOM \\
+		Độ khó & Trung bình & Cao & Thấp \\
+		Phù hợp QTTB & Rất cao & Trung bình & Trung bình \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh React, Angular và Vue.js}
+\end{table}
+
+\subsubsection{Ant Design}
+
+Ant Design  là bộ thư viện UI components mã nguồn mở do Ant Group (Alibaba) phát triển, được thiết kế đặc biệt cho các ứng dụng quản trị doanh nghiệp. Antd cung cấp hơn 60 component chuyên dụng với thiết kế nhất quán theo hệ thống Ant Design Language.
+
+Các component chính:
+
+\begin{itemize}
+	\item Table: virtual scroll, filter, sort
+	\item Form: validation, dynamic fields
+	\item DatePicker
+	\item Upload
+	\item Statistic, Progress
+	\item Notification
+\end{itemize}
+
+\textbf{So sánh:}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{3.5cm}}
+		\toprule
+		Tiêu chí & Ant Design & MUI & Tailwind \\
+		\midrule
+		Triết lý & Component & Material & Utility CSS \\
+		Table & Rất mạnh & Cần Pro & Không có \\
+		Form & Mạnh & Trung bình & Không có \\
+		Upload & Có sẵn & Cần config & Không có \\
+		Phù hợp QTTB & Rất cao & Trung bình & Thấp \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh Ant Design, MUI và Tailwind}
+\end{table}
+
+\subsection{Công nghệ Backend}
+
+\subsubsection{Node.js}
+
+NodeJS hay Node.js là một môi trường chạy JavaScript phía máy chủ\cite{nodejs-2024}, được xây dựng trên Javascript Runtime của Chrome. Ra mắt vào năm 2009 bởi Ryan Dahl, NodeJS đã mở ra khả năng sử dụng JavaScript không chỉ trong trình duyệt mà còn trên server. Chúng ta có thể xây dựng được các ứng dụng mạng một cách nhanh chóng và dễ dàng mở rộng. Sử dụng kỹ thuật điều khiển theo sự kiện, nhập/xuất không đồng bộ để tối thiểu tổng chi phí và tối đa khả năng mở rộng.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.55\textwidth]{Images/nodejs.jpg}
+	\caption{Các thành phần, tính năng nổi bật của NodeJSs}
+	\label{fig:logo_nodejs}
+\end{figure}
+Điểm kỹ thuật cốt lõi của Node.js là mô hình I/O không chặn (Non-blocking I/O) kết hợp với vòng lặp sự kiện đơn luồng (Event Loop). Thay vì tạo thread mới cho mỗi kết nối (tốn bộ nhớ và có chi phí context-switching), Node.js đưa các tác vụ I/O chờ đợi (truy vấn DB, đọc file, gọi API) vào hàng đợi sự kiện và tiếp tục nhận request mới. Khi tác vụ I/O hoàn thành, callback tương ứng được thực thi. Mô hình này đặc biệt phù hợp với QTTB – nơi phần lớn thời gian xử lý request là chờ kết quả từ PostgreSQL Stored Procedure hoặc Redis.
+
+\textbf{Ưu điểm:}
+\begin{itemize}
+	\item Hiệu năng cao với I/O-bound
+	\item Sử dụng JavaScript trên cả front-end và back-end giúp giảm sự phức tạp trong phát triển, cho phép tái sử dụng mã dễ dàng hơn.
+	\item Khả năng tương thích với nhiều thiết bị, nhiều hệ điều hành như MacOS, Window, Linux,. . . NodeJS có thể được sử dụng để xây dựng ứng dụng desktop, mobile, và server-side, giúp quá trình phát triển tiết kiệm thời gian và công sức.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{3.5cm}}
+		\toprule
+		Tiêu chí & Node.js & Spring Boot & FastAPI \\
+		\midrule
+		Mô hình & Non-blocking & Multi-thread & Async \\
+		Hiệu năng & Rất cao & Cao & Cao \\
+		Startup & Nhanh & Chậm & Nhanh \\
+		Phù hợp & Rất cao & Cao & Trung bình \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh Node.js, Spring Boot và FastAPI}
+\end{table}
+
+\subsubsection{Express.js}
+
+ExpressJS là một framework ứng dụng web mã nguồn mở và miễn phí được xây dựng dựa trên nền tảng Node.js \cite{expressjs-2024}. Đây là công cụ phổ biến giúp lập trình viên thiết kế và phát triển các ứng dụng web hoặc API một cách nhanh chóng và hiệu quả. ExpressJS yêu cầu lập trình viên chỉ cần nắm vững JavaScript, nhờ đó giúp đơn giản hóa việc xây dựng ứng dụng web và API
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.55\textwidth]{Images/express.jpeg}
+	\caption{ExpressJS giúp dễ dàng tạo ra các ứng dụng web và API}
+	\label{fig:express}
+\end{figure}
+Vì ExpressJS là một framework của Node.js, nó cung cấp nhiều module được xây dựng sẵn, giúp lập trình viên không cần phải viết lại những chức năng cơ bản, từ đó tối ưu hóa thời gian phát triển. Với ExpressJS, có thể dễ dàng tạo ứng dụng web một trang, nhiều trang hoặc ứng dụng web kết hợp bằng cách sử dụng các cấu trúc linh hoạt mà framework hỗ trợ. Framework này khá nhẹ, giúp tổ chức các ứng dụng web ở phía máy chủ thành một kiến trúc MVC hoàn hảo hơn
+
+Ưu điểm:
+\begin{itemize}
+	\item Linh hoạt kiến trúc
+	\item Cho phép thiết lập các middleware để xử lý HTTP request và response.
+	\item Hỗ trợ phát triển ứng dụng theo mô hình MVC, một kiến trúc phổ biến trong lập trình web
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{3.5cm}}
+		\toprule
+		Tiêu chí & Express & NestJS & Fastify \\
+		\midrule
+		Kiến trúc & Linh hoạt & Opinionated & Linh hoạt \\
+		TypeScript & Tốt & Rất tốt & Tốt \\
+		Hiệu năng & Tốt & Tốt & Rất tốt \\
+		Độ khó & Thấp & Cao & Thấp \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh Express, NestJS và Fastify}
+\end{table}
+
+\subsection{Công nghệ Database}
+
+\subsubsection{PostgreSQL}
+
+PostgreSQL ) là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở (RDBMS) \cite{postgresql-2024} mạnh mẽ, 
+tuân thủ chặt chẽ chuẩn SQL và được đánh giá cao về độ ổn định, tính toàn vẹn dữ liệu và khả năng mở rộng. Hệ quản trị này hỗ trợ nhiều kiểu dữ liệu nâng cao như JSONB, UUID, mảng (array), đồng thời cho phép thực hiện các truy vấn phức tạp và đảm bảo tính nhất quán 
+thông qua cơ chế giao dịch ACID.
+
+Trong phạm vi hệ thống, PostgreSQL được lựa chọn nhờ các tính năng nổi bật sau:
+
+\begin{itemize}
+	\item \textbf{ACID Transactions:} Đảm bảo tính toàn vẹn dữ liệu trong các nghiệp vụ đa bước như phê duyệt yêu cầu mua sắm kết hợp cập nhật ngân sách và ghi log.
+	
+	\item \textbf{Stored Procedure:} Cho phép đóng gói các nghiệp vụ phức tạp (thống kê, tìm kiếm nâng cao) ngay tại database, giúp tăng hiệu năng và giảm tải cho backend.
+	
+	\item \textbf{Trigger:} Tự động hóa các tác vụ như cập nhật ngân sách cam kết hoặc cảnh báo tồn kho khi phát sinh giao dịch.
+	
+	\item \textbf{JSONB:} Hỗ trợ lưu trữ dữ liệu bán cấu trúc linh hoạt (metadata, cấu hình workflow) mà không cần thiết kế thêm nhiều bảng phụ.
+	
+	\item \textbf{Soft Delete:} Dữ liệu không bị xóa vật lý mà được đánh dấu trạng thái, giúp đảm bảo khả năng truy vết và phục hồi phục vụ kiểm toán.
+\end{itemize}
+
+Nhờ các đặc điểm trên, PostgreSQL đặc biệt phù hợp với các hệ thống quản lý nghiệp vụ phức tạp, yêu cầu tính nhất quán cao và khả năng mở rộng như hệ thống quản lý tài sản và mua sắm tích hợp.
+
+\subsubsection{Sequelize ORM}
+
+Sequelize  là thư viện Object-Relational Mapping (ORM) phổ biến trong hệ sinh thái Node.js \cite{sequelize-2024}, 
+hỗ trợ nhiều hệ quản trị cơ sở dữ liệu như PostgreSQL, MySQL, MSSQL và SQLite. Trong hệ thống này, 
+Sequelize không được sử dụng theo hướng truyền thống (code-first), mà áp dụng mô hình 
+\textbf{Database-first} kết hợp với cơ chế sinh mã tự động (GenDB).
+
+Theo cách tiếp cận này, schema PostgreSQL được xem là nguồn sự thật duy nhất (single source of truth). 
+Toàn bộ model TypeScript được sinh tự động từ cấu trúc database thông qua công cụ GenDB, 
+giúp đảm bảo tính đồng bộ tuyệt đối giữa tầng dữ liệu và tầng ứng dụng, đồng thời giảm thiểu sai sót 
+khi thay đổi schema.
+
+Ngoài ra, hệ thống xây dựng một lớp base model dùng chung nhằm chuẩn hóa các thao tác CRUD 
+(Create, Read, Update, Delete) và xử lý lỗi tập trung, giúp đảm bảo tính nhất quán trong toàn bộ codebase.
+
+Các ưu điểm chính của cách tiếp cận này bao gồm:
+
+\begin{itemize}
+	\item \textbf{Tự động sinh model từ database:} 
+	Giảm thiểu công sức viết model thủ công, đồng thời đảm bảo model luôn phản ánh chính xác schema thực tế.
+	
+	\item \textbf{Hỗ trợ Stored Procedure hiệu quả:} 
+	Sequelize có thể gọi trực tiếp các Stored Procedure trong PostgreSQL, 
+	phù hợp với các nghiệp vụ phức tạp đã được tối ưu tại tầng database.
+	
+	\item \textbf{Chuẩn hóa thao tác CRUD:} 
+	Các phương thức truy vấn được đóng gói trong base class, 
+	giúp giảm lặp code và tăng tính nhất quán khi phát triển.
+	
+	\item \textbf{Hỗ trợ Transaction:} 
+	Cho phép thực hiện nhiều thao tác database trong cùng một transaction, 
+	đảm bảo tính toàn vẹn dữ liệu trong các nghiệp vụ quan trọng.
+	
+	\item \textbf{Tích hợp tốt với TypeScript:} 
+	Cung cấp typing rõ ràng cho model và query result, 
+	giúp phát hiện lỗi sớm và hỗ trợ IDE tốt hơn.
+\end{itemize}
+
+Nhờ cách tiếp cận Database-first kết hợp GenDB, Sequelize trong hệ thống không chỉ đóng vai trò 
+là một ORM đơn thuần mà còn trở thành cầu nối hiệu quả giữa schema PostgreSQL và tầng nghiệp vụ, 
+đảm bảo hiệu năng, tính nhất quán và khả năng mở rộng trong dài hạn.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{p{3cm} p{3cm} p{3cm} p{3cm} p{2cm}}
+		\toprule
+		Tiêu chí & Sequelize & Prisma & TypeORM & Knex \\
+		\midrule
+		Triết lý & DB-first & Schema-first & Hybrid & Query builder \\
+		TypeScript & Tốt & Rất tốt & Tốt & Trung bình \\
+		Stored Proc & Tốt & Hạn chế & Trung bình & Tốt \\
+		Auto-gen & Có & Có & Ít & Không \\
+		Phù hợp QTTB & Rất cao & Trung bình & Trung bình & Thấp \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh ORM}
+\end{table}
+
+\subsubsection{Cơ chế GenDB}
+
+GenDB là công cụ sinh tự động model TypeScript từ schema PostgreSQL theo hướng \textbf{Database-first}, trong đó database đóng vai trò nguồn sự thật duy nhất. Khi schema thay đổi, chỉ cần chạy lại GenDB để đồng bộ toàn bộ model mà không cần chỉnh sửa thủ công.
+
+Các đặc điểm chính:
+\begin{itemize}
+	\item \textbf{Đồng bộ schema và code:} Model luôn phản ánh chính xác cấu trúc database.
+	
+	\item \textbf{Hỗ trợ Stored Procedure:} Ánh xạ trực tiếp thành method trong code, thuận tiện cho nghiệp vụ phức tạp.
+	
+	\item \textbf{Zone Marker:} Bảo vệ code tùy chỉnh khi tái sinh model, tránh bị ghi đè.
+\end{itemize}
+
+Cơ chế này giúp giảm lỗi do lệch schema, tăng tốc phát triển và đảm bảo tính nhất quán toàn hệ thống.
+\subsubsection{Cơ chế kiểm soát truy cập dựa trên vai trò (RBAC) và Multi-tenancy}
+\begin{itemize}
+	\item \textbf{RBAC (Role-Based Access Control):} Hệ thống sử dụng mô hình phân quyền RBAC với 3 cấp phê duyệt (L1 – Quản lý, L2 – Trưởng bộ phận, L3 – Giám đốc phòng ban và Ban Giám hiệu). Khi tạo tài khoản, người dùng mặc định nhận role Nhân viên; chỉ Ban Giám hiệu, Giám đốc phòng ban và Trưởng bộ phận mới có quyền nâng role.
+	\item \textbf{Multi-tenant Isolation:} Áp dụng cơ chế cô lập dữ liệu giữa khối nội bộ và khối doanh nghiệp. Nhà thầu chỉ có thể truy cập và thao tác trên dữ liệu liên quan đến gói thầu và hồ sơ năng lực của chính mình (Self-data), không thể xem dữ liệu của các đơn vị khác.
+\end{itemize}
+
+\subsubsection{Công nghệ truyền thông và thông báo}
+\textbf{SMTP (Simple Mail Transfer Protocol)} được sử dụng để tự động hóa việc gửi email thông tin đăng nhập, mật khẩu khởi tạo và các thông báo phê duyệt hồ sơ đến người dùng.

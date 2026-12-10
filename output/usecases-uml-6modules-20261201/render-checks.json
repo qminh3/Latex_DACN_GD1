@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "renders": [
+    {
+      "page": 1,
+      "name": "00 - Tổng quan hệ thống theo module",
+      "width": 1612,
+      "height": 2068,
+      "vertices": 42
+    },
+    {
+      "page": 2,
+      "name": "01 - Module 1 — Quản lý hàng hóa",
+      "width": 1586,
+      "height": 1221,
+      "vertices": 13
+    },
+    {
+      "page": 3,
+      "name": "02 - Module 2 — Quản lý nhà cung cấp",
+      "width": 1598,
+      "height": 1641,
+      "vertices": 20
+    },
+    {
+      "page": 4,
+      "name": "03 - Module 3 — Quản lý kế hoạch mua sắm",
+      "width": 1622,
+      "height": 1641,
+      "vertices": 22
+    },
+    {
+      "page": 5,
+      "name": "04 - Module 4 — Quản lý đấu thầu",
+      "width": 1592,
+      "height": 1641,
+      "vertices": 20
+    },
+    {
+      "page": 6,
+      "name": "05 - Module 5 — Hợp đồng và phiếu gọi hàng",
+      "width": 1597,
+      "height": 1641,
+      "vertices": 18
+    },
+    {
+      "page": 7,
+      "name": "06A - Module 6 — Tiếp nhận và nhập kho",
+      "width": 1622,
+      "height": 1221,
+      "vertices": 15
+    },
+    {
+      "page": 8,
+      "name": "06B - Module 6 — Vòng đời tài sản",
+      "width": 1643,
+      "height": 1431,
+      "vertices": 18
+    }
+  ]
+}

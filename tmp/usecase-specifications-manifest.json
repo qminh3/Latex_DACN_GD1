@@ -1,0 +1,1216 @@
+{
+  "count": 75,
+  "groupCounts": {
+    "common": 4,
+    "catalog": 7,
+    "supplier": 11,
+    "planning": 11,
+    "tender": 12,
+    "contract": 12,
+    "receiving": 8,
+    "lifecycle": 10
+  },
+  "records": [
+    {
+      "id": "UC-C-01",
+      "name": "Đăng nhập và quản lý phiên",
+      "actor": "Người dùng nội bộ hoặc người dùng doanh nghiệp.",
+      "pre": "Có tài khoản còn hiệu lực; đăng nhập đúng cổng tương ứng.",
+      "trigger": "Người dùng gửi thông tin đăng nhập hoặc tiếp tục làm việc khi phiên cần làm mới.",
+      "steps": [
+        "Người dùng chọn cổng, nhập thông tin và yêu cầu đăng nhập.",
+        "Hệ thống kiểm tra tài khoản, trạng thái và thiết lập phiên với danh tính, vai trò, phạm vi phù hợp.",
+        "Trong khi sử dụng, hệ thống kiểm tra phiên; nếu đủ điều kiện thì làm mới phiên và tiếp tục yêu cầu.",
+        "Khi đăng xuất, hệ thống kết thúc phiên và đưa người dùng về màn hình đăng nhập."
+      ],
+      "alternative": "Nếu access token hết hạn nhưng phiên làm mới còn hợp lệ, cấp mã mới rồi thử lại yêu cầu có giới hạn.",
+      "exception": "Sai thông tin, tài khoản bị khóa hoặc phiên làm mới không hợp lệ: từ chối; không khôi phục danh tính đã đăng xuất.",
+      "post": "Có phiên hợp lệ đúng loại tài khoản, hoặc kết thúc phiên và yêu cầu đăng nhập lại khi không thể làm mới.",
+      "relation": ""
+    },
+    {
+      "id": "UC-C-02",
+      "name": "Quản trị người dùng và quyền",
+      "actor": "Quản trị viên có quyền quản lý người dùng và vai trò.",
+      "pre": "Đã đăng nhập nội bộ và có quyền quản trị đối tượng cần xử lý.",
+      "trigger": "Quản trị viên mở danh sách người dùng hoặc cấu hình vai trò.",
+      "steps": [
+        "Tìm người dùng hoặc vai trò cần quản lý.",
+        "Xem thông tin hiện hành, cập nhật trạng thái, đơn vị hoặc quyền được phép gán.",
+        "Hệ thống kiểm tra giá trị và phạm vi, sau đó lưu thay đổi và kết quả thao tác."
+      ],
+      "alternative": "Tạo mới người dùng hoặc ngừng sử dụng tài khoản theo chức năng được cấp.",
+      "exception": "Thông tin trùng, đơn vị không hợp lệ hoặc thiếu quyền: không lưu; quyền quản trị không thay thế điều kiện duyệt nghiệp vụ.",
+      "post": "Thông tin quản trị được cập nhật; các thao tác tiếp theo được kiểm tra theo quyền hiện hành.",
+      "relation": ""
+    },
+    {
+      "id": "UC-C-03",
+      "name": "Gửi thông báo nghiệp vụ",
+      "actor": "Người thực hiện nghiệp vụ; dịch vụ SMTP là tác nhân hỗ trợ gửi email.",
+      "pre": "Có sự kiện thông báo hợp lệ từ nghiệp vụ; kênh gửi và đối tượng nhận được xác định theo cấu hình.",
+      "trigger": "Một thay đổi nghiệp vụ cần thông báo được ghi nhận thành công.",
+      "steps": [
+        "Hệ thống xác định nội dung và người nhận từ sự kiện nghiệp vụ.",
+        "Ghi thông báo hoặc sự kiện email cùng quyết định liên quan theo cơ chế của kênh.",
+        "Với email, tiến trình gửi nhận sự kiện sau khi giao dịch hoàn tất, gửi qua SMTP và lưu kết quả."
+      ],
+      "alternative": "Không có người nhận hợp lệ thì đánh dấu bỏ qua theo quy tắc của sự kiện.",
+      "exception": "Dịch vụ gửi không sẵn sàng: lưu trạng thái lỗi để xử lý; không đảo quyết định nghiệp vụ đã hoàn tất.",
+      "post": "Thông báo có trạng thái theo dõi; không coi email đã gửi chỉ vì hồ sơ nghiệp vụ đã thành công.",
+      "relation": ""
+    },
+    {
+      "id": "UC-C-04",
+      "name": "Lưu / tra cứu chứng từ",
+      "actor": "Người dùng có quyền trên hồ sơ; S3/MinIO là dịch vụ lưu trữ hỗ trợ.",
+      "pre": "Có hồ sơ nghiệp vụ và quyền đọc hoặc ghi loại chứng từ tương ứng.",
+      "trigger": "Người dùng chọn tải lên hoặc mở chứng từ của hồ sơ.",
+      "steps": [
+        "Hệ thống kiểm tra hồ sơ, phạm vi truy cập và yêu cầu đối với tệp.",
+        "Khi tải lên, kiểm tra tệp, lưu đối tượng và metadata cùng liên kết nghiệp vụ phù hợp.",
+        "Khi tra cứu, kiểm tra lại quyền rồi cung cấp cách tải hoặc xem tệp được phép."
+      ],
+      "alternative": "Người dùng tra cứu chứng từ đã lưu mà không tải tệp mới.",
+      "exception": "Tệp sai loại, quá giới hạn, không thuộc hồ sơ hoặc lưu trữ lỗi: báo rõ lý do; không báo hoàn thành khi thiếu chứng từ bắt buộc.",
+      "post": "Chứng từ được gắn đúng hồ sơ hoặc được cung cấp cho người có quyền; dữ liệu công ty khác không bị lộ.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M1-01",
+      "name": "Tra cứu danh mục hàng hóa",
+      "actor": "Người dùng nội bộ có quyền xem danh mục.",
+      "pre": "Có phiên nội bộ hợp lệ và quyền đọc dữ liệu hàng hóa.",
+      "trigger": "Người dùng mở danh mục hàng hóa.",
+      "steps": [
+        "Hệ thống tải danh sách mặt hàng theo phạm vi và thứ tự ổn định.",
+        "Người dùng xem tên, mã, nhóm và thông tin hiển thị.",
+        "Chọn một mặt hàng để xem chi tiết hoặc chuyển trang danh sách."
+      ],
+      "alternative": "Thực hiện lọc/tìm kiếm khi cần thu hẹp kết quả.",
+      "exception": "Không có dữ liệu thì hiển thị danh sách rỗng; thiếu quyền hoặc truy vấn lỗi thì thông báo đúng nguyên nhân.",
+      "post": "Danh sách được hiển thị; không làm thay đổi danh mục hay số lượng tài sản.",
+      "relation": "UC-M1-02 mở rộng thao tác tra cứu khi có tiêu chí lọc."
+    },
+    {
+      "id": "UC-M1-02",
+      "name": "Lọc / tìm kiếm hàng hóa",
+      "actor": "Người dùng nội bộ đang tra cứu hàng hóa.",
+      "pre": "Được phép đọc danh mục và đang ở màn hình tra cứu.",
+      "trigger": "Nhập từ khóa hoặc chọn tiêu chí lọc.",
+      "steps": [
+        "Người dùng nhập từ khóa hoặc chọn nhóm/loại theo bộ lọc có sẵn.",
+        "Hệ thống kiểm tra tham số và truy vấn các mặt hàng phù hợp.",
+        "Hiển thị kết quả và cho phép đổi tiêu chí hoặc chuyển trang."
+      ],
+      "alternative": "Xóa bộ lọc để trở lại danh sách theo điều kiện mặc định.",
+      "exception": "Tiêu chí sai định dạng bị từ chối; không có kết quả là trạng thái rỗng, không phải lỗi hệ thống.",
+      "post": "Danh sách phản ánh tiêu chí đang dùng, không thay đổi dữ liệu gốc.",
+      "relation": "Mở rộng UC-M1-01 khi có tiêu chí lọc."
+    },
+    {
+      "id": "UC-M1-03",
+      "name": "Xem thông tin hàng hóa",
+      "actor": "Người dùng nội bộ có quyền xem mặt hàng.",
+      "pre": "Mặt hàng tồn tại và nằm trong phạm vi được đọc.",
+      "trigger": "Chọn một mặt hàng từ danh sách hoặc hồ sơ liên quan.",
+      "steps": [
+        "Hệ thống xác định mặt hàng theo mã định danh.",
+        "Tải thông tin mô tả và liên kết danh mục của mặt hàng.",
+        "Hiển thị chi tiết để người dùng đối chiếu hoặc dùng cho nhu cầu mua sắm."
+      ],
+      "alternative": "Quay lại danh sách mà không thay đổi thông tin.",
+      "exception": "Mặt hàng không tồn tại hoặc không được phép xem: không trả thông tin ngoài phạm vi.",
+      "post": "Người dùng xem được mô tả sản phẩm; thông tin này không được hiểu là một thiết bị cá biệt đã nhập kho.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M1-04",
+      "name": "Quản lý mặt hàng",
+      "actor": "Cán bộ có quyền quản lý danh mục hàng hóa.",
+      "pre": "Đã đăng nhập, có quyền ghi; nhóm/loại được chọn còn hợp lệ.",
+      "trigger": "Chọn thêm mặt hàng hoặc chỉnh sửa mặt hàng hiện có.",
+      "steps": [
+        "Nhập tên, mã và các thông tin được phép sửa.",
+        "Hệ thống kiểm tra dữ liệu và liên kết nhóm/loại.",
+        "Người dùng xác nhận; hệ thống lưu và trả lại bản ghi để đối chiếu."
+      ],
+      "alternative": "Hủy biểu mẫu trước khi lưu thì không thay đổi dữ liệu.",
+      "exception": "Thiếu thông tin, giá trị trùng hoặc danh mục nguồn không hợp lệ: không ghi và chỉ ra phần cần sửa.",
+      "post": "Mặt hàng được tạo/cập nhật hợp lệ; các chứng từ đã chốt giữ căn cứ lịch sử của mình.",
+      "relation": "Bao gồm UC-M1-05: Kiểm tra dữ liệu hàng hóa."
+    },
+    {
+      "id": "UC-M1-05",
+      "name": "Kiểm tra dữ liệu hàng hóa",
+      "actor": "Cán bộ quản lý danh mục; hệ thống thực hiện kiểm tra.",
+      "pre": "Có yêu cầu tạo hoặc cập nhật mặt hàng.",
+      "trigger": "Yêu cầu lưu mặt hàng được gửi tới hệ thống.",
+      "steps": [
+        "Đọc các trường đầu vào được cho phép.",
+        "Kiểm tra trường bắt buộc, kiểu dữ liệu và các giá trị liên kết.",
+        "Nếu hợp lệ, cho phép tiếp tục lưu; nếu không, trả lỗi cho trường hoặc ràng buộc tương ứng."
+      ],
+      "alternative": "Trường tùy chọn không được cung cấp được xử lý theo quy tắc tạo hoặc cập nhật.",
+      "exception": "Trường được bảo vệ, dữ liệu không hợp lệ hoặc nguồn không tồn tại: dừng lưu, không tự suy đoán giá trị.",
+      "post": "Có kết quả kiểm tra rõ ràng trước khi ghi mặt hàng.",
+      "relation": "Được bao gồm trong UC-M1-04, không phải một bước nhập liệu độc lập."
+    },
+    {
+      "id": "UC-M1-06",
+      "name": "Quản lý loại và nhóm hàng",
+      "actor": "Cán bộ có quyền quản lý loại/nhóm hàng.",
+      "pre": "Có quyền trên danh mục cần xử lý.",
+      "trigger": "Mở chức năng thêm hoặc chỉnh sửa loại/nhóm hàng.",
+      "steps": [
+        "Xem danh mục và quan hệ phân loại hiện có.",
+        "Nhập tên, mã, mô tả hoặc quan hệ phân loại được phép cập nhật.",
+        "Hệ thống kiểm tra và lưu thay đổi, hiển thị danh mục sau cập nhật."
+      ],
+      "alternative": "Chọn ngừng dùng một loại/nhóm khi không còn áp dụng.",
+      "exception": "Trùng mã, quan hệ nguồn sai hoặc thao tác ảnh hưởng dữ liệu đã tham chiếu: từ chối theo quy tắc tương ứng.",
+      "post": "Cấu trúc phân loại nhất quán và hồ sơ lịch sử vẫn tra cứu được.",
+      "relation": "UC-M1-07 mở rộng khi có yêu cầu ngừng dùng hợp lệ."
+    },
+    {
+      "id": "UC-M1-07",
+      "name": "Ngừng dùng nhóm / loại hàng",
+      "actor": "Cán bộ quản lý loại/nhóm hàng.",
+      "pre": "Loại/nhóm tồn tại; người dùng có quyền và thao tác ngừng dùng được phép.",
+      "trigger": "Chọn ngừng sử dụng một loại hoặc nhóm.",
+      "steps": [
+        "Hệ thống tải trạng thái và các liên kết cần kiểm tra.",
+        "Người dùng xác nhận yêu cầu ngừng dùng.",
+        "Hệ thống thực hiện khi đủ điều kiện và cập nhật khả năng chọn trong thao tác mới."
+      ],
+      "alternative": "Hủy xác nhận thì danh mục giữ trạng thái hiện tại.",
+      "exception": "Ràng buộc tham chiếu hoặc trạng thái không cho phép: không xóa dữ liệu để ép hoàn thành.",
+      "post": "Danh mục được xử lý theo chính sách ngừng dùng; thông tin đã dùng trong chứng từ được bảo toàn.",
+      "relation": "Mở rộng UC-M1-06 tại điểm xử lý ngừng dùng."
+    },
+    {
+      "id": "UC-M2-01",
+      "name": "Đăng ký doanh nghiệp",
+      "actor": "Người đại diện doanh nghiệp chưa có tài khoản.",
+      "pre": "Chưa có tài khoản trùng với danh tính đăng ký; có thông tin doanh nghiệp và liên hệ cần khai báo.",
+      "trigger": "Mở cổng doanh nghiệp và chọn đăng ký.",
+      "steps": [
+        "Nhập thông tin công ty và tài khoản theo biểu mẫu.",
+        "Hệ thống kiểm tra thông tin, sự trùng lặp và liên kết công ty phù hợp.",
+        "Ghi nhận đăng ký ở trạng thái cần xét duyệt và thông báo cách theo dõi kết quả."
+      ],
+      "alternative": "Nếu đã có tài khoản, quay về đăng nhập thay vì tạo lại.",
+      "exception": "Email trùng, thông tin không hợp lệ hoặc lỗi ghi dữ liệu: không tạo đăng ký dở dang.",
+      "post": "Có đăng ký được lưu để xét duyệt; chưa tự cấp quyền tham gia mọi gói thầu.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-02",
+      "name": "Duyệt / vô hiệu hóa tài khoản",
+      "actor": "Cán bộ nội bộ có quyền quản lý tài khoản NCC.",
+      "pre": "Tài khoản NCC tồn tại; người xử lý có quyền đối với quyết định tài khoản.",
+      "trigger": "Chọn duyệt, từ chối hoặc vô hiệu hóa tài khoản.",
+      "steps": [
+        "Xem tài khoản, công ty, vai trò và trạng thái hiện hành.",
+        "Chọn quyết định, nhập lý do khi cần và xác nhận.",
+        "Hệ thống kiểm tra quyền, điều kiện công ty và lưu trạng thái cùng người/thời điểm xử lý."
+      ],
+      "alternative": "Từ chối đăng ký hoặc vô hiệu hóa tài khoản đang dùng theo quyền được cấp.",
+      "exception": "Không đủ quyền gán vai trò, công ty bị hạn chế hoặc dữ liệu đã đổi: từ chối quyết định không hợp lệ.",
+      "post": "Trạng thái tài khoản phản ánh quyết định; không đồng nghĩa đã cấp nhóm hàng cho công ty.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-03",
+      "name": "Xem hồ sơ doanh nghiệp mình",
+      "actor": "Giám đốc hoặc nhân viên doanh nghiệp đã được duyệt.",
+      "pre": "Phiên NCC hợp lệ và gắn với một công ty.",
+      "trigger": "Mở trang hồ sơ doanh nghiệp.",
+      "steps": [
+        "Hệ thống xác định công ty từ phiên đăng nhập.",
+        "Tải thông tin pháp nhân, liên hệ và thông tin được phép xem.",
+        "Hiển thị hồ sơ cùng các thao tác phù hợp vai trò."
+      ],
+      "alternative": "Chuyển sang chỉnh sửa nếu người dùng là giám đốc và được phép.",
+      "exception": "Phiên không hợp lệ hoặc yêu cầu công ty khác: từ chối, không sử dụng mã công ty từ giao diện thay danh tính phiên.",
+      "post": "Người dùng xem đúng hồ sơ công ty của mình; chưa làm thay đổi thông tin.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-04",
+      "name": "Quản lý hồ sơ và blacklist",
+      "actor": "Cán bộ nội bộ có quyền quản lý nhà cung cấp.",
+      "pre": "Có quyền đọc/ghi công ty tương ứng.",
+      "trigger": "Mở công ty cần quản lý từ danh sách nhà cung cấp.",
+      "steps": [
+        "Xem thông tin pháp nhân, liên hệ, hoạt động và tình trạng hạn chế.",
+        "Cập nhật các trường được phép hoặc quyết định đưa vào/bỏ hạn chế kèm lý do theo chức năng.",
+        "Hệ thống kiểm tra và lưu thay đổi cùng lịch sử liên quan."
+      ],
+      "alternative": "Chỉ tra cứu hoặc lọc theo trạng thái mà không thay đổi hồ sơ.",
+      "exception": "Thông tin định danh trùng, thiếu lý do hoặc không có quyền: giữ nguyên dữ liệu hiện hành.",
+      "post": "Hồ sơ công ty và điều kiện giao dịch được cập nhật; không xóa các hợp đồng lịch sử.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-05",
+      "name": "Đăng ký nhóm hàng cung cấp",
+      "actor": "Giám đốc hoặc nhân viên NCC được phép gửi đăng ký nhóm hàng.",
+      "pre": "Công ty đủ điều kiện; có ít nhất một nhóm hàng hợp lệ để đăng ký.",
+      "trigger": "Chọn tạo hoặc hoàn thiện đơn đăng ký nhóm hàng.",
+      "steps": [
+        "Chọn các nhóm muốn cung cấp và nhập ghi chú cần thiết.",
+        "Hệ thống kiểm tra danh sách nhóm, công ty và tình trạng đăng ký.",
+        "Lưu hồ sơ và gửi xét duyệt theo trạng thái cho phép."
+      ],
+      "alternative": "Lưu nháp hoặc chỉnh lại hồ sơ được trả về trước khi gửi.",
+      "exception": "Nhóm trùng, nhóm không hợp lệ hoặc hồ sơ không còn cho sửa: từ chối; không tự cấp nhóm khi mới gửi.",
+      "post": "Có đơn đăng ký gắn đúng công ty và trạng thái xử lý rõ ràng.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-06",
+      "name": "Đánh giá nhà cung cấp",
+      "actor": "Cán bộ QLTS có quyền đánh giá NCC.",
+      "pre": "Hợp đồng đủ điều kiện đánh giá: đã nhập đủ và xử lý xong vướng mắc theo quy tắc hiện hành.",
+      "trigger": "Chọn đánh giá hoặc mở đánh giá hợp đồng đã có.",
+      "steps": [
+        "Chọn đúng công ty và hợp đồng cần đánh giá.",
+        "Nhập điểm chất lượng, giá, giao hàng, dịch vụ cùng nhận xét.",
+        "Hệ thống kiểm tra thang điểm, quyền và điều kiện hợp đồng; lưu đánh giá và cập nhật tổng hợp."
+      ],
+      "alternative": "Nếu đã có đánh giá, mở bản ghi để chỉnh sửa theo quyền và phiên bản.",
+      "exception": "Chưa đủ điều kiện bàn giao, điểm ngoài thang hoặc trùng đánh giá: không tạo bản ghi mới để tính điểm hai lần.",
+      "post": "Đánh giá gắn đúng hợp đồng, điểm tổng hợp và số lượt phản ánh các bản ghi có hiệu lực.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-07",
+      "name": "Xem kết quả và điểm đánh giá",
+      "actor": "Người dùng NCC thuộc công ty được đánh giá.",
+      "pre": "Đã đăng nhập và chỉ đọc dữ liệu của công ty mình.",
+      "trigger": "Mở phần kết quả đăng ký hoặc điểm đánh giá.",
+      "steps": [
+        "Hệ thống xác định công ty từ phiên.",
+        "Tải trạng thái đăng ký, các đánh giá được phép xem và số liệu tổng hợp.",
+        "Hiển thị kết quả, thời điểm, nhận xét và mức xếp loại theo thang điểm."
+      ],
+      "alternative": "Chưa có đánh giá thì hiển thị Chưa xếp loại; lọc theo kỳ/hợp đồng nếu màn hình hỗ trợ.",
+      "exception": "Không có quyền hoặc dùng mã công ty khác: không cung cấp kết quả ngoài phạm vi.",
+      "post": "NCC biết kết quả và các phản hồi liên quan; không tự sửa điểm do nội bộ ghi nhận.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-08",
+      "name": "Duyệt đăng ký nhóm hàng",
+      "actor": "Cán bộ có quyền xét duyệt đăng ký nhóm hàng.",
+      "pre": "Đơn đang chờ duyệt; công ty và nhóm đăng ký đủ điều kiện.",
+      "trigger": "Mở đơn và chọn phê duyệt hoặc từ chối.",
+      "steps": [
+        "Đối chiếu thông tin công ty và nhóm hàng đã đăng ký.",
+        "Chọn quyết định và nhập lý do khi từ chối.",
+        "Hệ thống kiểm tra lại trạng thái; phê duyệt thì cấp nhóm hàng, lưu người/thời điểm xử lý và kết quả."
+      ],
+      "alternative": "Từ chối đơn có lý do; công ty theo dõi để hoàn thiện hồ sơ theo luồng cho phép.",
+      "exception": "Đơn đã được xử lý, nhóm không còn hợp lệ hoặc mất quyền: không ghi đè quyết định.",
+      "post": "Đơn có kết quả nhất quán; chỉ đơn được duyệt mới làm phát sinh quyền nhóm hàng tương ứng.",
+      "relation": "Nhánh phê duyệt bao gồm UC-M2-10: Cấp nhóm hàng cho công ty."
+    },
+    {
+      "id": "UC-M2-09",
+      "name": "Cập nhật hồ sơ doanh nghiệp",
+      "actor": "Giám đốc doanh nghiệp.",
+      "pre": "Phiên NCC hợp lệ, có quyền cập nhật hồ sơ công ty mình.",
+      "trigger": "Chọn chỉnh sửa hồ sơ doanh nghiệp.",
+      "steps": [
+        "Hệ thống tải thông tin công ty hiện hành.",
+        "Giám đốc cập nhật các trường pháp nhân, liên hệ hoặc ngân hàng được cho phép.",
+        "Hệ thống kiểm tra dữ liệu và phạm vi, lưu và hiển thị hồ sơ sau cập nhật."
+      ],
+      "alternative": "Chỉ sửa thông tin cá nhân theo chức năng hồ sơ tài khoản, không gửi thay đổi công ty.",
+      "exception": "Nhân viên gửi trường của công ty, thông tin trùng hoặc trường được bảo vệ: từ chối.",
+      "post": "Thông tin công ty được cập nhật đúng quyền; các hồ sơ đã chốt giữ căn cứ riêng nếu có.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M2-10",
+      "name": "Cấp nhóm hàng cho công ty",
+      "actor": "Cán bộ xét duyệt đăng ký; hệ thống thực hiện cấp nhóm.",
+      "pre": "Có quyết định duyệt hợp lệ và danh sách nhóm đã được kiểm tra.",
+      "trigger": "Đơn đăng ký chuyển sang được phê duyệt.",
+      "steps": [
+        "Lấy công ty và nhóm hàng từ đơn được duyệt.",
+        "Bổ sung liên kết công ty--nhóm hàng còn thiếu.",
+        "Lưu nhất quán với quyết định duyệt; liên kết đã có không được tạo trùng."
+      ],
+      "alternative": "Nhóm đã được cấp trước đó được giữ một liên kết hợp lệ.",
+      "exception": "Lỗi ghi liên kết hoặc dữ liệu nguồn không hợp lệ: không để đơn báo duyệt thành công nhưng thiếu kết quả cấp nhóm.",
+      "post": "Công ty có các nhóm được duyệt, không được tự thêm nhóm ngoài đơn.",
+      "relation": "Được bao gồm trong nhánh phê duyệt của UC-M2-08."
+    },
+    {
+      "id": "UC-M2-11",
+      "name": "Quản lý nhân viên công ty",
+      "actor": "Giám đốc doanh nghiệp.",
+      "pre": "Có phiên giám đốc và quyền quản lý nhân viên của chính công ty.",
+      "trigger": "Mở trang nhân viên và chọn thêm, sửa hoặc vô hiệu hóa.",
+      "steps": [
+        "Xem danh sách tài khoản thuộc công ty.",
+        "Nhập hoặc sửa thông tin nhân viên trong phạm vi trường được phép.",
+        "Hệ thống kiểm tra danh tính, vai trò và công ty; lưu kết quả quản lý."
+      ],
+      "alternative": "Ngừng sử dụng tài khoản nhân viên khi không còn làm việc, giữ lịch sử hành động đã có.",
+      "exception": "Email trùng, chuyển nhân viên sang công ty khác hoặc thao tác ngoài quyền: từ chối.",
+      "post": "Tài khoản nhân viên được quản lý trong đúng công ty; không tự cấp vai trò nội bộ.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M3-01",
+      "name": "Lập / trình ngân sách đơn vị",
+      "actor": "Cán bộ phụ trách ngân sách của đơn vị.",
+      "pre": "Đơn vị, năm tài chính và phạm vi ngân sách còn hợp lệ; người dùng có quyền lập hồ sơ.",
+      "trigger": "Chọn tạo hoặc hoàn thiện ngân sách đơn vị.",
+      "steps": [
+        "Chọn năm tài chính, đơn vị và các thông tin ngân sách cần lập.",
+        "Nhập số tiền, nội dung và lưu hồ sơ để kiểm tra.",
+        "Gửi hồ sơ; hệ thống kiểm tra quyền, trạng thái và chuyển đến bước xét duyệt tương ứng."
+      ],
+      "alternative": "Lưu nháp để tiếp tục bổ sung trước khi trình.",
+      "exception": "Sai năm/đơn vị, số tiền không hợp lệ hoặc hồ sơ không còn cho sửa: không chuyển bước.",
+      "post": "Có hồ sơ ngân sách gắn đúng nguồn và trạng thái; chưa được coi là hạn mức đã duyệt chỉ từ việc gửi.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M3-02",
+      "name": "Duyệt ngân sách đơn vị",
+      "actor": "Người có thẩm quyền duyệt ngân sách theo phạm vi đơn vị.",
+      "pre": "Hồ sơ đã được trình và đang đến bước người dùng được phép xử lý.",
+      "trigger": "Mở ngân sách chờ duyệt và chọn quyết định.",
+      "steps": [
+        "Xem đơn vị, kỳ tài chính, số tiền và các căn cứ của hồ sơ.",
+        "Chấp thuận hoặc từ chối theo quyền, ghi nhận xét/lý do tương ứng.",
+        "Hệ thống kiểm tra lại trạng thái, ghi quyết định và cập nhật kết quả ngân sách nhất quán."
+      ],
+      "alternative": "Yêu cầu chỉnh sửa hoặc từ chối có lý do theo nhánh hồ sơ cho phép.",
+      "exception": "Sai bước, sai đơn vị hoặc dữ liệu đã được người khác xử lý: không áp dụng quyết định.",
+      "post": "Kết quả và lịch sử duyệt được lưu; không tự áp tuyến duyệt kế hoạch cho ngân sách đơn vị.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M3-03",
+      "name": "Lập / gửi đề xuất mua sắm",
+      "actor": "Nhân viên hoặc đại diện đơn vị có quyền lập nhu cầu mua sắm.",
+      "pre": "Có đơn vị sử dụng hợp lệ và mặt hàng được phép đề xuất.",
+      "trigger": "Chọn lập hoặc sửa đề xuất mua sắm.",
+      "steps": [
+        "Nhập mục đích, mặt hàng, số lượng và thông tin dự kiến cần thiết.",
+        "Hệ thống kiểm tra các dòng nhu cầu và phạm vi đơn vị.",
+        "Người dùng lưu, kiểm tra rồi gửi đề xuất để xét duyệt."
+      ],
+      "alternative": "Lưu nháp hoặc hoàn thiện hồ sơ được trả lại trước khi gửi lại.",
+      "exception": "Số lượng không hợp lệ, nguồn ngân sách không phù hợp hoặc hồ sơ bị khóa: từ chối thao tác.",
+      "post": "Đề xuất có nguồn đơn vị và các dòng hàng rõ ràng; chưa tạo PO hoặc tài sản.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M3-04",
+      "name": "Xét duyệt nhu cầu đơn vị",
+      "actor": "Trưởng đơn vị hoặc người được giao xét duyệt nhu cầu.",
+      "pre": "Đề xuất đã gửi và thuộc phạm vi, bước xử lý của người duyệt.",
+      "trigger": "Mở đề xuất cần xem xét.",
+      "steps": [
+        "Đối chiếu mục đích, mặt hàng, số lượng và nhu cầu thực tế.",
+        "Ghi quyết định và số lượng được chấp thuận theo biểu mẫu nghiệp vụ.",
+        "Hệ thống lưu kết quả, người/thời điểm xử lý và trả trạng thái mới."
+      ],
+      "alternative": "Từ chối hoặc yêu cầu chỉnh sửa với lý do khi nhu cầu chưa phù hợp.",
+      "exception": "Sai quyền, giá trị duyệt không hợp lệ hoặc trạng thái đã thay đổi: giữ nguyên kết quả hiện hành.",
+      "post": "Có kết quả duyệt nhu cầu làm đầu vào cho tổng hợp kế hoạch theo điều kiện nguồn.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M3-05",
+      "name": "Tổng hợp kế hoạch mua sắm",
+      "actor": "Cán bộ QLTS được phép lập kế hoạch.",
+      "pre": "Có nhu cầu đã được duyệt và còn khả năng tổng hợp trong phạm vi xử lý.",
+      "trigger": "Chọn tạo hoặc hoàn thiện kế hoạch mua sắm.",
+      "steps": [
+        "Chọn kỳ, đơn vị và các nhu cầu đủ điều kiện.",
+        "Tổng hợp mặt hàng, số lượng, dự toán và thông tin nguồn ngân sách.",
+        "Hệ thống kiểm tra liên kết nguồn, lưu kế hoạch nháp để người lập đối chiếu."
+      ],
+      "alternative": "Điều chỉnh dòng hoặc bỏ nhu cầu khỏi bản nháp trước khi trình.",
+      "exception": "Nguồn không còn hợp lệ, lượng vượt phần được phép hoặc sai phạm vi: không lưu liên kết sai.",
+      "post": "Có kế hoạch nháp giữ nguồn từng nhu cầu, chưa được dùng như kế hoạch đã phê duyệt.",
+      "relation": "Bao gồm UC-M3-06; liên quan quy trình tổng hợp UC-01 ở Chương 3."
+    },
+    {
+      "id": "UC-M3-06",
+      "name": "Chọn nhu cầu đã được duyệt",
+      "actor": "Cán bộ QLTS lập kế hoạch.",
+      "pre": "Đang tổng hợp một kế hoạch được phép chỉnh sửa.",
+      "trigger": "Mở danh sách nhu cầu nguồn cho kế hoạch.",
+      "steps": [
+        "Hệ thống liệt kê các nhu cầu đã được duyệt, đúng phạm vi và còn phần có thể sử dụng.",
+        "Cán bộ chọn nhu cầu và lượng cần đưa vào kế hoạch.",
+        "Hệ thống kiểm tra lại nguồn và giữ liên kết đến từng dòng được chọn."
+      ],
+      "alternative": "Thay đổi hoặc bỏ lựa chọn trước khi lưu kế hoạch.",
+      "exception": "Nhu cầu đã bị thay đổi, hết phần sử dụng hoặc chưa duyệt: không cho tổng hợp từ nguồn đó.",
+      "post": "Các dòng kế hoạch có nguồn hợp lệ và có thể truy ngược đơn vị đề xuất.",
+      "relation": "Được bao gồm trong UC-M3-05; không phải bước phê duyệt nhu cầu lần nữa."
+    },
+    {
+      "id": "UC-M3-07",
+      "name": "Trình kế hoạch mua sắm",
+      "actor": "Cán bộ QLTS được phép trình kế hoạch.",
+      "pre": "Kế hoạch ở trạng thái cho phép trình và đã đủ thông tin, nguồn hợp lệ.",
+      "trigger": "Chọn trình kế hoạch mua sắm.",
+      "steps": [
+        "Hệ thống tải lại kế hoạch và các dòng nguồn.",
+        "Kiểm tra thông tin, dự toán, quyền và trạng thái hiện hành.",
+        "Ghi nhận trình, lưu thời điểm/lịch sử và chuyển hồ sơ đến Tài chính thẩm định."
+      ],
+      "alternative": "Kế hoạch được trả lại có thể hoàn thiện và trình lại khi đủ điều kiện.",
+      "exception": "Thiếu dòng, nguồn sai hoặc hồ sơ đã chuyển bước: không gửi hồ sơ chưa hợp lệ.",
+      "post": "Kế hoạch chờ thẩm định, các thao tác sửa bị giới hạn theo trạng thái.",
+      "relation": "Là một mục tiêu trong quy trình UC-01 ở Chương 3."
+    },
+    {
+      "id": "UC-M3-08",
+      "name": "Thẩm định kế hoạch",
+      "actor": "Người thẩm định Tài chính thuộc P-TC, có chức danh và quyền phù hợp.",
+      "pre": "Kế hoạch đã trình, đang ở cấp thẩm định và thuộc phạm vi được xử lý.",
+      "trigger": "Mở kế hoạch chờ thẩm định.",
+      "steps": [
+        "Xem nhu cầu nguồn, dự toán và thông tin ngân sách.",
+        "Ghi nhận xét và kiến nghị phương thức mua sắm theo yêu cầu của hồ sơ.",
+        "Chấp thuận thẩm định; hệ thống lưu quyết định và chuyển đến Ban Giám hiệu."
+      ],
+      "alternative": "Trả lại yêu cầu bổ sung khi hồ sơ chưa đủ căn cứ.",
+      "exception": "Sai chức danh/đơn vị, thiếu nội dung bắt buộc hoặc hồ sơ đã đổi: không chuyển cấp.",
+      "post": "Hồ sơ đã thẩm định được chuyển đúng cấp; chưa được coi là kế hoạch được duyệt cuối.",
+      "relation": "UC-M3-10 mở rộng tại tình huống cần bổ sung; liên quan UC-01."
+    },
+    {
+      "id": "UC-M3-09",
+      "name": "Phê duyệt kế hoạch",
+      "actor": "Ban Giám hiệu có quyền phê duyệt kế hoạch.",
+      "pre": "Kế hoạch đã qua Tài chính, đang đến cấp phê duyệt cuối và đủ điều kiện nguồn.",
+      "trigger": "Mở kế hoạch chờ phê duyệt và chọn quyết định.",
+      "steps": [
+        "Xem nội dung kế hoạch và kết quả thẩm định.",
+        "Đối chiếu dự toán, phương thức mua sắm và phạm vi cần phê duyệt.",
+        "Xác nhận phê duyệt; hệ thống ghi quyết định, người/thời điểm và trạng thái có hiệu lực."
+      ],
+      "alternative": "Từ chối hoặc trả lại có căn cứ theo thao tác của cấp duyệt.",
+      "exception": "Hồ sơ chưa đến cấp cuối, nguồn thay đổi hoặc không đủ quyền: không phê duyệt.",
+      "post": "Kế hoạch được duyệt trở thành nguồn hợp lệ cho bước mua sắm tiếp theo.",
+      "relation": "Kết thúc nhánh thành công của quy trình UC-01 ở Chương 3."
+    },
+    {
+      "id": "UC-M3-10",
+      "name": "Trả lại yêu cầu bổ sung",
+      "actor": "Người thẩm định hoặc người duyệt được phép trả hồ sơ ở bước hiện tại.",
+      "pre": "Kế hoạch đang chờ xử lý và còn cho phép trả lại.",
+      "trigger": "Người xem xét nhận thấy cần bổ sung căn cứ.",
+      "steps": [
+        "Chọn trả lại và nhập lý do/nội dung cần bổ sung.",
+        "Hệ thống kiểm tra thẩm quyền, bước xử lý và lý do.",
+        "Ghi quyết định trả lại, chuyển hồ sơ về trạng thái phù hợp để QLTS hoàn thiện."
+      ],
+      "alternative": "Hủy thao tác trả lại để tiếp tục xem xét.",
+      "exception": "Lý do trống, sai cấp hoặc hồ sơ đã được xử lý: không thay đổi trạng thái.",
+      "post": "Người lập biết nội dung cần sửa; lịch sử quyết định trước vẫn được giữ.",
+      "relation": "Mở rộng UC-M3-08 khi cần bổ sung; không dùng mũi tên này thay cho toàn bộ tuyến duyệt."
+    },
+    {
+      "id": "UC-M3-11",
+      "name": "Tra cứu hồ sơ và lịch sử",
+      "actor": "Người lập nhu cầu, QLTS hoặc người xem hồ sơ được cấp quyền.",
+      "pre": "Có phiên hợp lệ và quyền đọc hồ sơ trong phạm vi tương ứng.",
+      "trigger": "Mở danh sách, chi tiết hoặc lịch sử kế hoạch/nhu cầu.",
+      "steps": [
+        "Chọn hồ sơ theo bộ lọc và phạm vi được phép.",
+        "Hệ thống tải nội dung, các dòng nguồn và trạng thái hiện hành.",
+        "Hiển thị lịch sử người xử lý, thời điểm, nhận xét và kết quả của các bước."
+      ],
+      "alternative": "Chỉ xem một loại hồ sơ hoặc một khoảng thời gian theo chức năng tra cứu.",
+      "exception": "Không tìm thấy hoặc không có quyền: không trả dữ liệu đơn vị ngoài phạm vi.",
+      "post": "Người dùng biết nguồn và tiến độ hồ sơ; thao tác tra cứu không cập nhật quyết định.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-01",
+      "name": "Quản lý gói thầu / HSMT",
+      "actor": "Cán bộ QLTS có quyền chuẩn bị gói thầu.",
+      "pre": "Nguồn kế hoạch/nhu cầu hợp lệ theo luồng; có quyền và danh mục mặt hàng phù hợp.",
+      "trigger": "Chọn tạo hoặc chỉnh sửa gói thầu và HSMT.",
+      "steps": [
+        "Nhập tên, mô tả, thông tin thực hiện và chọn nguồn mua sắm.",
+        "Khai báo danh sách mặt hàng, số lượng, dự toán và yêu cầu liên quan.",
+        "Hệ thống kiểm tra dữ liệu và lưu hồ sơ để chuẩn bị công bố."
+      ],
+      "alternative": "Chỉnh sửa bản nháp hoặc bổ sung tài liệu trước khi công bố.",
+      "exception": "Nguồn chưa đủ điều kiện, số lượng không hợp lệ hoặc gói đã bị khóa theo trạng thái: không lưu thay đổi sai.",
+      "post": "Có hồ sơ gói thầu với các dòng hàng và nguồn rõ ràng; chưa tự công bố ra cổng NCC.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-02",
+      "name": "Tra cứu thông báo mời thầu",
+      "actor": "Đại diện hoặc nhân viên NCC đủ điều kiện xem thông báo.",
+      "pre": "Có quyền sử dụng cổng doanh nghiệp và thông báo thuộc phạm vi được xem.",
+      "trigger": "Mở danh sách thông báo mời thầu hoặc chọn một thông báo.",
+      "steps": [
+        "Hệ thống xác định công ty và điều kiện truy cập.",
+        "Liệt kê thông báo được công bố; người dùng tìm và chọn gói phù hợp.",
+        "Hiển thị mặt hàng, yêu cầu tài liệu, hạn nộp và hành động có thể thực hiện."
+      ],
+      "alternative": "Xem thông báo đã kết thúc trong phạm vi cho phép để tra cứu kết quả, không mở nộp mới.",
+      "exception": "Thông báo chưa công khai hoặc công ty không đủ điều kiện: không cung cấp tài liệu riêng không được phép.",
+      "post": "NCC có thông tin chính thức để chuẩn bị hồ sơ; thời hạn hiển thị không thay kiểm tra lúc nộp.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-03",
+      "name": "Công bố / quản lý thông báo",
+      "actor": "Cán bộ QLTS có quyền quản lý thông báo mời thầu.",
+      "pre": "Gói thầu hợp lệ; thông báo có nội dung và cửa sổ nhận hồ sơ đáp ứng quy tắc.",
+      "trigger": "Chọn công bố hoặc thao tác quản lý thông báo ở trạng thái được phép.",
+      "steps": [
+        "Kiểm tra nội dung công bố, thời điểm bắt đầu/kết thúc và các loại tài liệu yêu cầu.",
+        "Hệ thống đối chiếu thời gian, trạng thái gói và quyền người thao tác.",
+        "Lưu chuyển trạng thái, thời điểm công bố/đóng tương ứng và cung cấp thông báo trên cổng NCC."
+      ],
+      "alternative": "Chỉnh thông tin hoặc kết thúc thông báo theo điều kiện của trạng thái hiện hành.",
+      "exception": "Khoảng thời gian sai, thay đổi không được phép khi đã có hồ sơ hoặc dữ liệu bị khóa: báo lý do và không cập nhật.",
+      "post": "Trạng thái công bố và khả năng tiếp nhận hồ sơ nhất quán, có lịch sử thao tác.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-04",
+      "name": "Soạn / sửa hồ sơ dự thầu",
+      "actor": "Giám đốc hoặc nhân viên NCC được phép xử lý hồ sơ dự thầu.",
+      "pre": "Công ty đủ điều kiện; hồ sơ ở trạng thái cho phép soạn/sửa và cửa sổ nghiệp vụ chưa khóa.",
+      "trigger": "Chọn chuẩn bị hồ sơ hoặc sửa hồ sơ có thể chỉnh.",
+      "steps": [
+        "Hệ thống tải yêu cầu của gói và hồ sơ thuộc công ty.",
+        "Người dùng nhập báo giá, thời gian thực hiện và tải các tài liệu theo yêu cầu.",
+        "Kiểm tra nội dung, lưu hồ sơ nháp hoặc nội dung sửa theo trạng thái được phép."
+      ],
+      "alternative": "Sau khi rút hợp lệ, hoàn thiện rồi nộp lại khi còn thời hạn.",
+      "exception": "Hồ sơ đã khóa, tài liệu sai hoặc sửa hồ sơ công ty khác: không ghi thay đổi.",
+      "post": "Có bản hồ sơ được lưu đúng công ty; lưu nháp không được tính là đã nộp chính thức.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-05",
+      "name": "Sơ tuyển và so sánh báo giá",
+      "actor": "Cán bộ QLTS có quyền xem xét hồ sơ và báo giá.",
+      "pre": "Có các hồ sơ thuộc gói; quyền đọc tài liệu và thời điểm xem xét đáp ứng quy tắc.",
+      "trigger": "Mở danh sách tham gia và màn hình so sánh.",
+      "steps": [
+        "Tải hồ sơ, báo giá theo dòng và tài liệu đủ điều kiện xem.",
+        "Ghi nhận sơ tuyển đạt/không đạt và căn cứ đối với hồ sơ được xử lý.",
+        "Đối chiếu các phương án theo giá, nội dung và điều kiện; chọn căn cứ để lập phương án kết quả."
+      ],
+      "alternative": "Hồ sơ không đạt được lưu lý do và không đưa vào nguồn lựa chọn đủ điều kiện.",
+      "exception": "Thiếu căn cứ bắt buộc, sai quyền hoặc hồ sơ đang thay đổi: không ghi kết luận trên nguồn lỗi thời.",
+      "post": "Có kết quả sơ tuyển và bảng so sánh hỗ trợ lựa chọn; không tự chọn bên thắng từ thứ tự giá.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M4-06",
+      "name": "Nộp hồ sơ dự thầu",
+      "actor": "Giám đốc hoặc nhân viên NCC được phép nộp hồ sơ.",
+      "pre": "Công ty đủ điều kiện, thông báo đang nhận hồ sơ, bản hồ sơ đáp ứng yêu cầu.",
+      "trigger": "Người dùng bấm nộp hồ sơ dự thầu.",
+      "steps": [
+        "Hệ thống tải hồ sơ hiện hành của công ty và gói thầu.",
+        "Kiểm tra nội dung, dòng báo giá, tài liệu, thời hạn và trạng thái.",
+        "Ghi nhận nộp cùng thời điểm và tài khoản thực hiện, trả kết quả cho NCC."
+      ],
+      "alternative": "Nếu chưa đủ nội dung, quay về hoàn thiện hồ sơ trước khi nộp.",
+      "exception": "Hết hạn, tài khoản/công ty bị hạn chế hoặc hồ sơ bị khóa: không chuyển sang đã nộp.",
+      "post": "Có hồ sơ nộp chính thức đúng công ty và thời điểm; không nhân đôi khi gửi lại cùng thao tác.",
+      "relation": "Bao gồm UC-M4-08; thuộc quy trình UC-02 ở Chương 3."
+    },
+    {
+      "id": "UC-M4-07",
+      "name": "Lập / trình phương án kết quả",
+      "actor": "Cán bộ QLTS có quyền chuẩn bị phương án kết quả.",
+      "pre": "Gói thầu đến giai đoạn xét kết quả; có hồ sơ đủ điều kiện lựa chọn.",
+      "trigger": "Chọn lập hoặc trình phương án kết quả.",
+      "steps": [
+        "Chọn hồ sơ đề xuất trúng thầu từ nguồn đủ điều kiện, xem giá và dòng hàng.",
+        "Nhập căn cứ lựa chọn, đối chiếu các phương án và hoàn thiện hồ sơ trình.",
+        "Hệ thống lưu phiên bản/căn cứ khi trình và chuyển đến Tài chính thẩm định."
+      ],
+      "alternative": "Hoàn thiện phương án bị trả lại và trình lại theo trạng thái cho phép.",
+      "exception": "Hồ sơ không đạt sơ tuyển, giá hoặc nguồn thay đổi, sai phạm vi: không trình phương án không còn hợp lệ.",
+      "post": "Có phương án đang chờ xét duyệt; chưa có bên trúng thầu chính thức chỉ từ quyết định của người lập.",
+      "relation": "Là bước chuẩn bị của quy trình UC-03 ở Chương 3."
+    },
+    {
+      "id": "UC-M4-08",
+      "name": "Kiểm tra hồ sơ và hạn nộp",
+      "actor": "Người dùng NCC gửi hồ sơ; hệ thống thực hiện kiểm tra.",
+      "pre": "Có yêu cầu nộp hồ sơ cho một gói thầu xác định.",
+      "trigger": "UC-M4-06 thực hiện bước xác minh trước khi ghi nhận nộp.",
+      "steps": [
+        "Đối chiếu danh tính công ty, điều kiện hoạt động và hồ sơ nguồn.",
+        "Kiểm tra dòng báo giá và các tài liệu yêu cầu.",
+        "So sánh thời điểm máy chủ với cửa sổ nhận hồ sơ và kiểm tra trạng thái khóa; trả kết quả cho thao tác nộp."
+      ],
+      "alternative": "Thiếu thành phần có thể bổ sung thì trả thông tin cần hoàn thiện khi vẫn còn thời hạn.",
+      "exception": "Cửa sổ đã đóng dù màn hình mở từ trước, hoặc hồ sơ không thuộc công ty: dừng nộp.",
+      "post": "Chỉ hồ sơ đáp ứng đồng thời các điều kiện mới được tiếp tục ghi nhận nộp.",
+      "relation": "Được bao gồm trong UC-M4-06; không phải bước xác định bên thắng."
+    },
+    {
+      "id": "UC-M4-09",
+      "name": "Thẩm định phương án kết quả",
+      "actor": "Người thẩm định Tài chính đúng đơn vị/chức danh.",
+      "pre": "Phương án đã trình và đang đến bước Tài chính; người xử lý khác người chuẩn bị.",
+      "trigger": "Mở phương án kết quả chờ thẩm định.",
+      "steps": [
+        "Xem bảng so sánh, hồ sơ lựa chọn và căn cứ đã trình.",
+        "Kiểm tra tính phù hợp của phương án và ghi nhận xét.",
+        "Chấp thuận thẩm định; hệ thống kiểm tra phiên bản, lưu quyết định và chuyển cấp cuối."
+      ],
+      "alternative": "Trả lại phương án kèm lý do để QLTS xử lý lại.",
+      "exception": "Dữ liệu căn cứ thay đổi, sai người/bước hoặc không đủ quyền: không chuyển cấp.",
+      "post": "Có quyết định thẩm định; chưa tự công bố kết quả trúng thầu hoặc tạo hợp đồng.",
+      "relation": "Thuộc quy trình UC-03 ở Chương 3."
+    },
+    {
+      "id": "UC-M4-10",
+      "name": "Rút hồ sơ dự thầu",
+      "actor": "Giám đốc hoặc nhân viên NCC được phép rút hồ sơ.",
+      "pre": "Hồ sơ thuộc công ty, đã nộp và còn đủ điều kiện rút trước khi khóa theo quy tắc.",
+      "trigger": "Chọn rút hồ sơ dự thầu.",
+      "steps": [
+        "Hệ thống tải trạng thái và thời hạn hiện hành.",
+        "Người dùng nhập lý do theo yêu cầu và xác nhận rút.",
+        "Hệ thống kiểm tra lại, lưu trạng thái, thời điểm và tài khoản rút hồ sơ."
+      ],
+      "alternative": "Nếu vẫn còn thời hạn, có thể hoàn thiện và nộp lại theo luồng cho phép.",
+      "exception": "Hết hạn, đã khóa xét kết quả hoặc hồ sơ không thuộc công ty: từ chối rút.",
+      "post": "Hồ sơ rút không được xem là hồ sơ đang nộp hợp lệ; lịch sử nộp/rút còn nguyên.",
+      "relation": "Là nhánh xử lý hồ sơ trong UC-02 ở Chương 3."
+    },
+    {
+      "id": "UC-M4-11",
+      "name": "Phê duyệt kết quả cuối",
+      "actor": "Ban Giám hiệu có quyền quyết định kết quả cuối.",
+      "pre": "Phương án đã qua Tài chính, đúng cấp cuối, nguồn và phiên bản còn hiệu lực; bảo đảm phân tách người xử lý.",
+      "trigger": "Mở phương án và chọn phê duyệt cuối.",
+      "steps": [
+        "Xem căn cứ lựa chọn và nhận xét thẩm định.",
+        "Hệ thống kiểm tra lại quyền, bước, bản chụp nguồn và hồ sơ được chọn.",
+        "Ghi quyết định, trạng thái gói, kết quả các bên, hợp đồng nháp và lịch sử/sự kiện cần thiết trong cùng giao dịch."
+      ],
+      "alternative": "Từ chối hoặc trả lại có căn cứ theo quyền của cấp quyết định.",
+      "exception": "Nguồn đã đổi, sai người/bước hoặc lỗi tạo hợp đồng: không ghi một phần kết quả; gửi lặp không tạo thêm hợp đồng.",
+      "post": "Kết quả chính thức và hợp đồng nháp nhất quán; gửi thông báo thực hiện theo cơ chế sau giao dịch.",
+      "relation": "Bao gồm UC-M4-12; là quyết định cuối của UC-03 ở Chương 3."
+    },
+    {
+      "id": "UC-M4-12",
+      "name": "Tạo hợp đồng nháp",
+      "actor": "Ban Giám hiệu thực hiện quyết định; hệ thống tạo hợp đồng.",
+      "pre": "Có kết quả được phê duyệt hợp lệ, nhà cung cấp và báo giá nguồn đủ điều kiện.",
+      "trigger": "Quyết định kết quả cuối được ghi nhận trong giao dịch.",
+      "steps": [
+        "Lấy công ty, giá trị và các dòng hàng từ nguồn được duyệt.",
+        "Tạo hợp đồng nháp và bảng hàng theo các liên kết nguồn cần giữ.",
+        "Trả hợp đồng cho kết quả xử lý, kiểm soát để cùng quyết định không sinh bản trùng."
+      ],
+      "alternative": "Yêu cầu lặp đúng cùng kết quả sử dụng lại hợp đồng đã hình thành thay vì tạo mới.",
+      "exception": "Nguồn giá/hàng không hợp lệ hoặc ghi hợp đồng thất bại: hoàn tác quyết định liên quan theo giao dịch.",
+      "post": "Có hợp đồng nháp để cán bộ hoàn thiện; chưa có ngày ký hoặc quyền giao hàng chỉ từ việc tạo nháp.",
+      "relation": "Được bao gồm trong UC-M4-11; đầu ra được xử lý tiếp tại nhóm hợp đồng."
+    },
+    {
+      "id": "UC-M5-01",
+      "name": "Hoàn thiện thông tin hợp đồng",
+      "actor": "Cán bộ QLTS được phân quyền quản lý hợp đồng.",
+      "pre": "Hợp đồng thuộc nguồn được duyệt, còn cho hoàn thiện thông tin ở trạng thái hiện hành.",
+      "trigger": "Mở hợp đồng và chọn chỉnh sửa thông tin/bảng hàng được phép.",
+      "steps": [
+        "Đối chiếu công ty, giá trị và bảng hàng kế thừa từ kết quả thầu.",
+        "Nhập các ngày, hạn giao, thông tin phụ trách và điều khoản cần ghi theo hợp đồng giấy.",
+        "Hệ thống kiểm tra nguồn, giá và trường được sửa; lưu để tiếp tục ghi nhận ký khi đủ điều kiện."
+      ],
+      "alternative": "Với hồ sơ cũ thiếu nguồn, thực hiện bước đối chiếu theo luồng tương thích được cho phép.",
+      "exception": "Sửa trái dữ liệu đã chốt, thiếu nguồn giá hoặc trạng thái khóa: từ chối; không tự suy đoán đơn giá.",
+      "post": "Hợp đồng được hoàn thiện theo quyền và giữ liên kết kết quả thầu, chưa tự chuyển sang đã ký.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M5-02",
+      "name": "Tra cứu hợp đồng / bảng hàng",
+      "actor": "Người dùng nội bộ có quyền đọc; người dùng NCC của công ty ký hợp đồng.",
+      "pre": "Hợp đồng tồn tại và người dùng có quyền xem theo loại tài khoản.",
+      "trigger": "Mở danh sách hoặc chi tiết hợp đồng.",
+      "steps": [
+        "Hệ thống xác minh quyền và công ty đối với phiên doanh nghiệp.",
+        "Tải thông tin hợp đồng, bảng hàng và các khối dữ liệu được phép đọc.",
+        "Hiển thị nguồn, trạng thái và thao tác phù hợp; cho mở chứng từ theo quyền riêng."
+      ],
+      "alternative": "Chuyển giữa thông tin, bảng hàng, PO và tiến độ mà không sửa dữ liệu.",
+      "exception": "Mã hợp đồng không thuộc phạm vi hoặc tệp không đủ quyền: không trả dữ liệu ngoài phạm vi.",
+      "post": "Người dùng xem đúng hợp đồng và bảng hàng; việc đọc không tạo xác nhận ký hay giao nhận.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M5-03",
+      "name": "Ghi nhận ký HĐ thầu kế hoạch",
+      "actor": "Cán bộ QLTS có quyền ghi nhận ký hợp đồng.",
+      "pre": "Hợp đồng đấu thầu kế hoạch còn nháp, nguồn được duyệt và bảng hàng đủ điều kiện; có căn cứ ký theo giấy.",
+      "trigger": "Chọn ghi nhận hợp đồng đã ký.",
+      "steps": [
+        "Đối chiếu thông tin, bảng giá và ngày ký thực tế.",
+        "Hệ thống kiểm tra quyền, trạng thái và nguồn kế hoạch.",
+        "Ghi nhận ký và chuẩn bị PO kế hoạch nháp trong cùng giao dịch; trả lại trạng thái và đơn liên quan."
+      ],
+      "alternative": "Nếu thiếu thông tin, quay về hoàn thiện trước khi ghi nhận ký.",
+      "exception": "Nguồn thay đổi hoặc tạo PO lỗi: không để hợp đồng ghi nhận ký thành công một phần; gửi lặp không sinh đơn mới.",
+      "post": "Hợp đồng được ghi nhận đã ký và có PO nháp phù hợp; phát hành đơn là hành động tiếp theo.",
+      "relation": "Bao gồm UC-M5-04 trong luồng đấu thầu kế hoạch; thuộc UC-04 ở Chương 3."
+    },
+    {
+      "id": "UC-M5-04",
+      "name": "Chuẩn bị PO kế hoạch nháp",
+      "actor": "Cán bộ ghi nhận ký; hệ thống chuẩn bị đơn từ nguồn hợp đồng.",
+      "pre": "Đang thực hiện ghi nhận ký hợp đồng kế hoạch có nguồn và bảng hàng hợp lệ.",
+      "trigger": "UC-M5-03 đến bước hình thành PO nháp.",
+      "steps": [
+        "Lấy nguồn kế hoạch, nhu cầu và các dòng hàng hợp đồng.",
+        "Kiểm tra lượng có thể phân bổ, tạo đầu PO và các dòng với giá đã chốt.",
+        "Lưu liên kết nguồn và kết quả tạo đơn trong cùng giao dịch ghi nhận ký."
+      ],
+      "alternative": "Thao tác lặp đúng nguồn sử dụng đơn đã hình thành theo cơ chế chống trùng.",
+      "exception": "Lượng nguồn không còn đủ, thiếu giá hoặc lỗi ghi dòng: hoàn tác thao tác liên quan.",
+      "post": "PO nháp có căn cứ lượng/giá, chưa được coi là đã phát hành cho NCC.",
+      "relation": "Được bao gồm trong UC-M5-03; không tạo tài sản hoặc phiếu nhập."
+    },
+    {
+      "id": "UC-M5-05",
+      "name": "Phát hành / quản lý PO",
+      "actor": "Cán bộ QLTS có quyền quản lý PO.",
+      "pre": "Có PO với hợp đồng và nguồn lượng/giá hợp lệ; trạng thái cho phép hành động được chọn.",
+      "trigger": "Mở PO để kiểm tra, cập nhật nháp, hủy nháp hoặc phát hành.",
+      "steps": [
+        "Xem công ty, hợp đồng, dòng hàng và lượng còn được phép phân bổ.",
+        "Hoàn thiện các thông tin được sửa khi đơn còn nháp.",
+        "Khi phát hành, hệ thống kiểm tra lại nguồn/trạng thái, lưu quyết định và cho phép tiếp tục giao nhận theo luồng."
+      ],
+      "alternative": "Hủy nháp có lý do để giải phóng phần giữ chỗ theo quy tắc.",
+      "exception": "Vượt lượng của hợp đồng/nhu cầu, đơn đã phát hành bị sửa dòng hoặc nguồn không hợp lệ: từ chối.",
+      "post": "PO phản ánh đúng hành động hợp lệ; đơn phát hành giữ căn cứ hàng/giá và được NCC thấy theo phạm vi.",
+      "relation": "Thuộc UC-04; hoàn tất hoặc đóng thiếu được đặc tả riêng."
+    },
+    {
+      "id": "UC-M5-06",
+      "name": "Phản hồi PO / báo đợt giao",
+      "actor": "Giám đốc hoặc nhân viên NCC được phép thao tác đơn hàng.",
+      "pre": "PO đã phát hành, thuộc công ty và còn cho phản hồi/lập đợt giao.",
+      "trigger": "NCC mở đơn và chọn xác nhận hoặc báo đợt giao.",
+      "steps": [
+        "Hệ thống tải PO và các dòng còn có thể giao.",
+        "NCC ghi phản hồi cần thiết hoặc khai báo ngày dự kiến, mặt hàng và số lượng của đợt.",
+        "Hệ thống kiểm tra lượng, trạng thái và quyền, lưu phản hồi hoặc đợt giao cùng người thực hiện."
+      ],
+      "alternative": "Với đơn kế hoạch không bắt xác nhận NCC, tiếp tục đợt giao theo luồng cho phép mà không giả lập dấu xác nhận.",
+      "exception": "Đơn ngoài công ty, vượt lượng hoặc đơn đã kết thúc: không ghi nhận.",
+      "post": "Có phản hồi/đợt giao hợp lệ; khai báo giao chưa được tính là hàng nhà trường đã nhận.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M5-07",
+      "name": "Ghi nhận khoản tiền đã trả",
+      "actor": "Cán bộ QLTS được phép ghi nhận thanh toán theo giấy.",
+      "pre": "Hợp đồng theo dõi theo giấy đã ký/đang thực hiện/đã bàn giao; có căn cứ chuyển tiền thực tế và phần giá trị có thể ghi nhận.",
+      "trigger": "Chọn ghi nhận khoản đã trả hoặc thanh toán một mốc.",
+      "steps": [
+        "Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu.",
+        "Hệ thống đối chiếu phần còn lại và yêu cầu chống lặp.",
+        "Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử."
+      ],
+      "alternative": "Trả một phần mốc; điều chỉnh/hủy ghi nhận theo quyền, có lý do và giữ dấu vết.",
+      "exception": "Số tiền sai/vượt phần được phép, thiếu căn cứ hoặc dùng lại mã yêu cầu với dữ liệu khác: không ghi thêm.",
+      "post": "Tổng thực trả được tính đúng một lần; số lượng giao nhận không thay đổi và hệ thống không chuyển tiền ngân hàng.",
+      "relation": "Là mục tiêu ghi nhận trong UC-07 ở Chương 3."
+    },
+    {
+      "id": "UC-M5-08",
+      "name": "Theo dõi giao hàng / khoản trả",
+      "actor": "Nội bộ có quyền xem hợp đồng; NCC thuộc công ty liên quan.",
+      "pre": "Được đọc hợp đồng và dữ liệu tiến độ tương ứng.",
+      "trigger": "Mở khối tiến độ giao hàng và theo dõi khoản trả.",
+      "steps": [
+        "Hệ thống tổng hợp lượng hợp đồng, thực nhận, đạt, đã nhập và phần còn lại.",
+        "Tổng hợp mốc/tiền đã trả, ngày đáo hạn và thực trả có hiệu lực.",
+        "Hiển thị hai trục cùng nhãn sớm/đúng/trễ hoặc chưa đủ căn cứ theo dữ liệu."
+      ],
+      "alternative": "Chưa có hạn hoặc chưa đủ nguồn định giá thì hiển thị thiếu dữ liệu, không suy thành đã hoàn thành.",
+      "exception": "Không đủ quyền đọc hoặc nguồn không truy cập được: thông báo rõ, không hiển thị số tổng giả.",
+      "post": "Có bức tranh tiến độ độc lập giữa hàng và tiền; xem tiến độ không thay đổi chứng từ.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M5-09",
+      "name": "Đối chiếu tiến độ PO",
+      "actor": "Cán bộ QLTS có quyền đọc và xử lý tiến độ PO.",
+      "pre": "PO tồn tại và thuộc phạm vi được đọc/xử lý.",
+      "trigger": "Mở đối chiếu tiến độ một PO.",
+      "steps": [
+        "Đối chiếu lượng đặt với nguồn giao, nghiệm thu và nhập theo từng dòng.",
+        "Hệ thống chỉ ra lượng thiếu và các vấn đề hoặc hàng lưu tạm còn mở.",
+        "Hiển thị điều kiện tiếp tục nhận, hoàn tất đủ hàng hoặc xem xét đóng thiếu theo quyền."
+      ],
+      "alternative": "Người dùng chỉ xem kết quả, chưa thực hiện hành động kết thúc.",
+      "exception": "Nguồn thay đổi hoặc không đủ căn cứ: không kết luận đơn đủ điều kiện đóng chỉ từ nhãn cũ.",
+      "post": "Người xử lý biết phần còn lại và vướng mắc; không tự sửa lượng đặt.",
+      "relation": "UC-M5-10 mở rộng khi cần quyết định xử lý thiếu; liên quan UC-06."
+    },
+    {
+      "id": "UC-M5-10",
+      "name": "Đóng thiếu theo thỏa thuận",
+      "actor": "Cán bộ có thẩm quyền đóng thiếu PO.",
+      "pre": "PO thiếu hàng nhưng đủ điều kiện kết thúc theo thỏa thuận; không còn hàng lưu tạm hoặc vấn đề giao nhận chưa xử lý.",
+      "trigger": "Chọn đóng thiếu sau khi đối chiếu tiến độ.",
+      "steps": [
+        "Xem lượng đặt, đã nhập, lượng hủy và giá trị tương ứng.",
+        "Nhập lý do, căn cứ/biên bản thỏa thuận và xác nhận.",
+        "Hệ thống kiểm tra lại điều kiện, lưu bản chụp đóng thiếu, người/thời điểm và trạng thái kết thúc."
+      ],
+      "alternative": "Nếu chưa có thỏa thuận hoặc còn vướng mắc, hủy thao tác và tiếp tục xử lý hàng.",
+      "exception": "Thiếu căn cứ, còn đợt/vấn đề mở hoặc trạng thái đã đổi: từ chối đóng; không tạo tài sản để bù lượng thiếu.",
+      "post": "PO kết thúc đúng nhánh, giữ lượng đặt gốc và lượng nhập thực; không tự điều chỉnh tiền đã trả hay hợp đồng giấy.",
+      "relation": "Mở rộng UC-M5-09 theo điều kiện thiếu và có thỏa thuận; thuộc UC-06."
+    },
+    {
+      "id": "UC-M5-11",
+      "name": "Hoàn tất PO đủ hàng",
+      "actor": "Cán bộ có thẩm quyền hoàn tất PO.",
+      "pre": "PO ở trạng thái cho kết thúc, đã nhập đủ từ nguồn hợp lệ và không còn vướng mắc theo quy tắc.",
+      "trigger": "Chọn hoàn tất PO đủ hàng.",
+      "steps": [
+        "Hệ thống đọc lại đơn và dữ liệu nhập theo các dòng nguồn.",
+        "Kiểm tra đủ lượng và điều kiện kết thúc hiện hành.",
+        "Ghi trạng thái hoàn tất cùng lịch sử và trả lại tiến độ mới."
+      ],
+      "alternative": "Đơn đã hoàn tất được trả kết quả hiện hành mà không tạo thêm chứng từ.",
+      "exception": "Còn thiếu, còn vấn đề mở hoặc mất quyền: không hoàn tất, nêu phần cần xử lý.",
+      "post": "PO được kết thúc theo luồng đủ hàng; không làm phát sinh thanh toán ngoài dữ liệu đã ghi nhận.",
+      "relation": "Là nhánh đủ hàng của UC-06; khác nhánh đóng thiếu UC-M5-10."
+    },
+    {
+      "id": "UC-M5-12",
+      "name": "Từ chối ký hợp đồng",
+      "actor": "Người dùng NCC đủ điều kiện của công ty trúng thầu.",
+      "pre": "Hợp đồng còn nháp, kết quả trúng thầu còn hiệu lực và chưa có phản hồi từ chối theo quy tắc.",
+      "trigger": "Chọn từ chối ký hợp đồng.",
+      "steps": [
+        "Xem hợp đồng nháp và kết quả nguồn thuộc công ty.",
+        "Nhập lý do từ chối ký và xác nhận.",
+        "Hệ thống kiểm tra nguồn, quyền và trạng thái, lưu phản hồi để nội bộ xử lý theo thẩm quyền."
+      ],
+      "alternative": "Hủy thao tác để tiếp tục đối chiếu hợp đồng mà không gửi phản hồi.",
+      "exception": "Hợp đồng đã ký, kết quả bị thu hồi, lý do trống hoặc sai công ty: không ghi phản hồi trái điều kiện.",
+      "post": "Có căn cứ NCC từ chối; không tự trao thầu cho công ty khác hoặc xóa kết quả lịch sử.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-01",
+      "name": "Quản lý vị trí và kho",
+      "actor": "Cán bộ có quyền quản lý vị trí và kho.",
+      "pre": "Có đơn vị quản lý hợp lệ và quyền đọc/ghi kho, tòa nhà hoặc phòng tương ứng.",
+      "trigger": "Mở danh mục vị trí hoặc kho để thêm/cập nhật.",
+      "steps": [
+        "Xem cấu trúc vị trí và các kho hiện có.",
+        "Nhập tên, mã, đơn vị quản lý và các thông tin được phép.",
+        "Hệ thống kiểm tra quan hệ, trạng thái và lưu danh mục cho các nghiệp vụ sử dụng."
+      ],
+      "alternative": "Ngừng sử dụng vị trí theo điều kiện khi không còn phù hợp.",
+      "exception": "Mã trùng, quan hệ không hợp lệ hoặc còn tài sản/ràng buộc không cho xử lý: từ chối thao tác.",
+      "post": "Có nơi lưu giữ và vị trí sử dụng hợp lệ; sửa danh mục không tự bàn giao tài sản.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-02",
+      "name": "Phân công nghiệm thu",
+      "actor": "Cán bộ có quyền phân công nghiệm thu hợp đồng.",
+      "pre": "Hợp đồng tồn tại và nhân viên được chọn đáp ứng chính sách phân công.",
+      "trigger": "Mở khối phân công nghiệm thu.",
+      "steps": [
+        "Xem các phân công đang hiệu lực.",
+        "Chọn nhân viên và ghi căn cứ phân công.",
+        "Hệ thống kiểm tra quyền và điều kiện nhân viên, lưu phân công để dùng khi lập/xác nhận nghiệm thu."
+      ],
+      "alternative": "Thu hồi phân công có lý do theo quyền; giữ lịch sử người đã thực hiện biên bản.",
+      "exception": "Nhân viên không hợp lệ, phân công trùng hoặc thiếu quyền: không cấp quyền nghiệm thu.",
+      "post": "Có danh sách người được nghiệm thu theo hợp đồng; admin hoặc người quản kho không tự có phân công.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-03",
+      "name": "Tiếp nhận / lưu kho tạm",
+      "actor": "Cán bộ tiếp nhận thuộc phạm vi QLTS được giao xử lý.",
+      "pre": "PO/đợt giao cho phép tiếp nhận; kho nhận và các dòng nguồn hợp lệ.",
+      "trigger": "Nhà cung cấp bàn giao hàng đến điểm tiếp nhận.",
+      "steps": [
+        "Mở đợt giao và đối chiếu lượng khai báo với hàng thực tế.",
+        "Ghi ngày, lượng thực nhận, serial quan sát và căn cứ bàn giao khi cần.",
+        "Hệ thống kiểm tra lượng, ghi nhận tiếp nhận và phần lưu kho tạm theo nguồn."
+      ],
+      "alternative": "Ghi thực nhận khác khai báo để thể hiện đúng thiếu/chênh lệch theo quy tắc tiếp nhận.",
+      "exception": "Vượt nguồn, kho không hợp lệ hoặc đợt không còn cho nhận: không ghi nhận; gửi lặp không tăng lượng thực nhận.",
+      "post": "Có lượng hàng giữ tạm làm nguồn kiểm tra; chưa sinh tài sản sử dụng.",
+      "relation": "Là mốc đầu trong UC-05 ở Chương 3."
+    },
+    {
+      "id": "UC-M6-04",
+      "name": "Lập / xác nhận nghiệm thu",
+      "actor": "Nhân viên có phân công nghiệm thu còn hiệu lực.",
+      "pre": "Đợt đã thực nhận, có hàng lưu kho tạm còn có thể nghiệm thu; hợp đồng cho phép và người dùng được phân công.",
+      "trigger": "Chọn lập hoặc xác nhận biên bản nghiệm thu.",
+      "steps": [
+        "Chọn các dòng lưu kho tạm cần kiểm tra.",
+        "Nhập ngày, tham chiếu biên bản, lượng đạt/không đạt và lý do với phần không đạt.",
+        "Hệ thống kiểm tra tổng lượng, quyền và nguồn; lưu nháp hoặc xác nhận theo hành động."
+      ],
+      "alternative": "Nghiệm thu từng phần; phần chưa kiểm tra vẫn chờ, phần không đạt chuyển sang xử lý riêng.",
+      "exception": "Không có phân công, vượt lượng chưa nghiệm thu, thiếu căn cứ hoặc nguồn đã đổi: không xác nhận.",
+      "post": "Có kết quả nghiệm thu theo dòng và người xác nhận; chỉ phần đạt có hiệu lực mới dùng để nhập.",
+      "relation": "UC-M6-06 mở rộng khi có hàng không đạt; thuộc UC-05."
+    },
+    {
+      "id": "UC-M6-05",
+      "name": "Tra cứu phiếu nhập / tài sản",
+      "actor": "Cán bộ hoặc người dùng nội bộ có quyền tra cứu phiếu nhập/tài sản.",
+      "pre": "Có quyền đọc dữ liệu theo phạm vi kho, đơn vị hoặc hồ sơ liên quan.",
+      "trigger": "Mở danh sách phiếu nhập hoặc tra cứu thiết bị.",
+      "steps": [
+        "Tìm theo mã phiếu, PO, mặt hàng, mã tài sản hoặc bộ lọc được cung cấp.",
+        "Hệ thống tải chứng từ, dòng nhập và tài sản nguồn trong phạm vi cho phép.",
+        "Hiển thị vị trí, trạng thái và đường dẫn về căn cứ nhập."
+      ],
+      "alternative": "Không có kết quả thì hiển thị danh sách rỗng và cho đổi bộ lọc.",
+      "exception": "Không đủ quyền hoặc mã không tồn tại: không trả thông tin ngoài phạm vi.",
+      "post": "Người dùng đối chiếu được tài sản với nguồn nhập; chứng từ chính thức không bị sửa từ thao tác đọc.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-06",
+      "name": "Xử lý phần hàng không đạt",
+      "actor": "Cán bộ QLTS có quyền xử lý hàng không đạt.",
+      "pre": "Có lượng không đạt từ biên bản có hiệu lực và còn phần chưa được xử lý.",
+      "trigger": "Chọn xử lý phần hàng không đạt trong chuỗi tiếp nhận.",
+      "steps": [
+        "Xem lượng không đạt, lý do và các quyết định xử lý đã có.",
+        "Chọn cách xử lý được hỗ trợ, nhập số lượng và căn cứ trả/thay thế tương ứng.",
+        "Hệ thống kiểm tra nguồn, lưu hồ sơ xử lý và cập nhật phần còn phải giải quyết."
+      ],
+      "alternative": "Nhà cung cấp giao thay thế được ghi bằng nguồn giao lại phù hợp, không đổi hàng lỗi thành hàng đạt.",
+      "exception": "Vượt phần còn lại, biên bản không còn hiệu lực hoặc thiếu căn cứ: không ghi quyết định.",
+      "post": "Hàng lỗi có trạng thái xử lý và căn cứ; chưa tạo tài sản cho phần chưa đạt.",
+      "relation": "Mở rộng UC-M6-04 khi xuất hiện hàng không đạt."
+    },
+    {
+      "id": "UC-M6-07",
+      "name": "Xác nhận nhập kho phần đạt",
+      "actor": "Cán bộ QLTS có quyền xác nhận nhập kho phần đạt.",
+      "pre": "Có lượng nghiệm thu đạt còn lại, lưu kho tạm và kho nhận hợp lệ; hợp đồng/PO cho phép nhập.",
+      "trigger": "Chọn phần đạt và xác nhận nhập chính thức.",
+      "steps": [
+        "Xem các dòng đạt và lượng chưa được dùng để nhập.",
+        "Chọn lượng nhập, ngày và thông tin chứng từ cần thiết.",
+        "Hệ thống khóa/kiểm tra lại nguồn, tạo phiếu và dòng nhập, tài sản và liên kết nguồn trong cùng giao dịch."
+      ],
+      "alternative": "Chỉ nhập một phần lượng đạt; phần còn lại có thể nhập lần sau theo điều kiện.",
+      "exception": "Vượt lượng đạt còn lại, thiếu quyền hoặc ghi tài sản lỗi: hoàn tác, không để chứng từ và tài sản lệch nhau.",
+      "post": "Nhập đúng lượng chính thức và có tài sản tương ứng; gửi lặp không nhân đôi lượng.",
+      "relation": "Bao gồm UC-M6-08; là mốc nhập chính thức trong UC-05."
+    },
+    {
+      "id": "UC-M6-08",
+      "name": "Tạo tài sản và lưu nguồn",
+      "actor": "Cán bộ xác nhận nhập; hệ thống tạo tài sản và ánh xạ nguồn.",
+      "pre": "Đang có giao dịch nhập chính thức hợp lệ từ lượng đạt được chọn.",
+      "trigger": "UC-M6-07 đến bước hình thành tài sản.",
+      "steps": [
+        "Xác định mặt hàng, số lượng, giá và dòng nhập nguồn.",
+        "Sinh từng tài sản với ID/mã định danh, vị trí kho và thông tin cần lưu.",
+        "Ghi liên kết tài sản--dòng nhập--nguồn nghiệm thu và kiểm tra số bản ghi tạo đúng lượng."
+      ],
+      "alternative": "Nhiều thiết bị cùng mặt hàng dùng chung dòng nhập nhưng có các tài sản cá biệt khác nhau.",
+      "exception": "Mã trùng hoặc thiếu liên kết nguồn: không báo nhập thành công, hoàn tác phần dữ liệu của giao dịch.",
+      "post": "Mỗi tài sản có nguồn truy vết và định danh riêng; không tạo cho hàng chưa giao hoặc không đạt.",
+      "relation": "Được bao gồm trong UC-M6-07, không kích hoạt độc lập từ PO nháp."
+    },
+    {
+      "id": "UC-M6-09",
+      "name": "Yêu cầu cấp phát tài sản",
+      "actor": "Người dùng/đại diện đơn vị có quyền yêu cầu tài sản.",
+      "pre": "Đơn vị nhận hợp lệ và có nhu cầu sử dụng mặt hàng.",
+      "trigger": "Chọn lập yêu cầu cấp phát tài sản.",
+      "steps": [
+        "Nhập mặt hàng, số lượng, đơn vị nhận và mục đích sử dụng.",
+        "Hệ thống kiểm tra dữ liệu và phạm vi người lập.",
+        "Gửi yêu cầu để QLTS xem xét khả năng đáp ứng từ kho và đề xuất thiết bị phù hợp."
+      ],
+      "alternative": "Đơn vị phản hồi đề xuất của QLTS; phần chưa đáp ứng có thể được kết thúc với căn cứ, không tự tạo đề xuất mua sắm.",
+      "exception": "Sai đơn vị, số lượng không hợp lệ hoặc thiếu lý do: không gửi yêu cầu.",
+      "post": "Có yêu cầu và nguồn đơn vị rõ ràng; chưa thay đổi nơi giữ tài sản.",
+      "relation": "Là đầu vào cho luồng cấp phát thuộc UC-08 ở Chương 3."
+    },
+    {
+      "id": "UC-M6-10",
+      "name": "Thẩm định / duyệt cấp phát",
+      "actor": "Người có thẩm quyền duyệt của phòng nhận và QLTS theo từng bước.",
+      "pre": "Phiếu cấp phát đã được trình, tài sản nguồn và phân công/bước xử lý còn hiệu lực.",
+      "trigger": "Mở hồ sơ chờ thẩm định hoặc duyệt cấp phát.",
+      "steps": [
+        "Phòng nhận xem xét nhu cầu theo bước được giao.",
+        "Bộ phận được giao đánh giá tình trạng tài sản trước xuất và ghi kết quả.",
+        "Người có thẩm quyền QLTS quyết định sau khi đủ đánh giá; hệ thống lưu lịch sử và trạng thái."
+      ],
+      "alternative": "Từ chối toàn bộ hoặc xử lý các dòng không đạt theo luồng hỗ trợ.",
+      "exception": "Thiếu đánh giá, sai bước/phân công hoặc tài sản không khả dụng: không duyệt để xuất kho.",
+      "post": "Có phiếu đủ điều kiện chuyển sang giao; duyệt chưa được coi là bên nhận đã nhận thiết bị.",
+      "relation": "Thuộc UC-08; tuyến duyệt cấp phát khác tuyến duyệt kế hoạch mua sắm."
+    },
+    {
+      "id": "UC-M6-11",
+      "name": "Giao / nhận tài sản cấp phát",
+      "actor": "Cán bộ xuất/giao tài sản và người được giao kiểm nhận tại đơn vị nhận.",
+      "pre": "Phiếu đã được duyệt; tài sản khả dụng và đúng người được phân công ở bước tương ứng.",
+      "trigger": "Thực hiện xuất giao hoặc xác nhận nhận tài sản cấp phát.",
+      "steps": [
+        "Bên giao đối chiếu thiết bị và ghi xuất/giao theo phiếu.",
+        "Bên nhận kiểm tra từng thiết bị, ghi chấp nhận hoặc từ chối với căn cứ được yêu cầu.",
+        "Hệ thống cập nhật kết quả từng dòng, vị trí/bên giữ khi đủ điều kiện và xác định phần việc còn lại."
+      ],
+      "alternative": "Một số tài sản bị từ chối được xử lý riêng trước khi kết thúc phiếu.",
+      "exception": "Tài sản không đúng nguồn, đã nằm trong thao tác xung đột hoặc sai người xác nhận: không bàn giao.",
+      "post": "Kết quả giao nhận phản ánh từng tài sản; chưa ghi nhận toàn bộ thành công khi còn phần từ chối.",
+      "relation": "UC-M6-12 mở rộng khi có phần từ chối; thuộc UC-08."
+    },
+    {
+      "id": "UC-M6-12",
+      "name": "Xử lý tài sản bị từ chối",
+      "actor": "Cán bộ QLTS/người được giao nhận lại tài sản bị từ chối.",
+      "pre": "Có tài sản bị từ chối trong phiếu cấp phát và đang chờ xử lý trả kho.",
+      "trigger": "Mở phần từ chối và chọn xác nhận hàng trả lại.",
+      "steps": [
+        "Xem tài sản, lý do từ chối và trạng thái bàn giao.",
+        "Đối chiếu thiết bị thực trả, tình trạng và kho nhận.",
+        "Hệ thống ghi nhận trả lại hợp lệ, cập nhật phần cần xử lý và điều kiện kết thúc phiếu."
+      ],
+      "alternative": "Chỉ một phần đã quay về kho thì xử lý đúng phần được hỗ trợ, phần còn lại tiếp tục chờ.",
+      "exception": "Chưa nhận thực tế, sai tài sản hoặc trạng thái không cho trả: không đánh dấu tài sản đã về kho.",
+      "post": "Tài sản bị từ chối có kết quả xử lý và nơi giữ đúng thực tế; không tạo thiết bị thay thế giả.",
+      "relation": "Mở rộng UC-M6-11 khi có thiết bị bị từ chối."
+    },
+    {
+      "id": "UC-M6-13",
+      "name": "Thu hồi tài sản về kho",
+      "actor": "Người lập phiếu, người duyệt QLTS, bên giữ và người nhận kho được giao từng bước.",
+      "pre": "Tài sản đang được đơn vị giữ, thuộc phạm vi thu hồi; kho nhận hợp lệ và không có xung đột.",
+      "trigger": "Lập hoặc xử lý phiếu thu hồi tài sản.",
+      "steps": [
+        "Chọn đơn vị giữ, thiết bị, kho nhận và lý do; trình phiếu.",
+        "Các bên duyệt, đánh giá và chấp nhận thu hồi theo đúng bước.",
+        "Kho kiểm tra lại thiết bị thực nhận rồi xác nhận nhập, cập nhật vị trí/trạng thái và lịch sử."
+      ],
+      "alternative": "Từ chối đề xuất hoặc yêu cầu làm rõ kết quả kiểm tra theo quyền ở bước hiện tại.",
+      "exception": "Sai người giữ, thiếu đánh giá hoặc tài sản đang ở hồ sơ xung đột: không cập nhật về kho.",
+      "post": "Tài sản thu hồi giữ ID và có chứng từ/nguồn biến động; vị trí kho chỉ đổi ở bước đủ điều kiện.",
+      "relation": "Là một nhánh của UC-08; không đồng nhất với nhập mới tài sản mua sắm."
+    },
+    {
+      "id": "UC-M6-14",
+      "name": "Điều chuyển tài sản",
+      "actor": "Người lập, trưởng phòng, QLTS và người bàn giao được phân công.",
+      "pre": "Có tài sản đủ điều kiện luân chuyển nội bộ và nguồn/đích hợp lệ trong phạm vi luồng hiện hành.",
+      "trigger": "Lập hoặc xử lý phiếu điều chuyển vị trí sử dụng.",
+      "steps": [
+        "Chọn thiết bị, nơi đi/nơi đến, lý do và trình hồ sơ.",
+        "Trưởng phòng và QLTS xử lý đúng bước; phân công người thực hiện.",
+        "Ghi xác nhận đã chuyển cùng căn cứ, đánh giá và xác nhận nhận trước khi cập nhật vị trí/kết thúc."
+      ],
+      "alternative": "Một dòng không được duyệt thì giữ kết quả riêng; chuyển giữa đơn vị theo chuỗi thu hồi--cấp phát phù hợp, không mở chuyển trực tiếp trái phạm vi.",
+      "exception": "Sai phòng/đích, thiếu đánh giá, chưa giao hoặc tài sản xung đột: không đổi vị trí như đã hoàn thành.",
+      "post": "Tài sản giữ ID, có lịch sử và vị trí đúng sau bàn giao; phiếu chỉ hoàn tất khi đủ điều kiện.",
+      "relation": "Bổ sung góc nhìn điều chuyển trong UC-08 ở Chương 3."
+    },
+    {
+      "id": "UC-M6-15",
+      "name": "Báo hỏng / đề nghị sửa chữa",
+      "actor": "Người sử dụng hoặc cán bộ thuộc phạm vi tài sản.",
+      "pre": "Thiết bị tồn tại và người dùng được phép gửi yêu cầu liên quan.",
+      "trigger": "Phát hiện hỏng và chọn lập yêu cầu sửa chữa.",
+      "steps": [
+        "Chọn thiết bị, mô tả hiện tượng và thông tin phát sinh.",
+        "Bổ sung hình ảnh/căn cứ theo yêu cầu biểu mẫu.",
+        "Hệ thống kiểm tra phạm vi, dữ liệu và ghi yêu cầu để bộ phận có thẩm quyền xử lý."
+      ],
+      "alternative": "Bổ sung thông tin hoặc theo dõi yêu cầu đã có thay vì tạo nhiều yêu cầu trùng cho cùng tình huống.",
+      "exception": "Thiết bị ngoài phạm vi, dữ liệu thiếu hoặc trạng thái không phù hợp: không gửi yêu cầu sai nguồn.",
+      "post": "Có hồ sơ báo hỏng gắn đúng tài sản; chưa mặc nhiên ghi nhận đã sửa xong.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-16",
+      "name": "Duyệt / xử lý sửa chữa",
+      "actor": "Người được giao quyền duyệt và xử lý sửa chữa.",
+      "pre": "Yêu cầu hợp lệ, đang đến bước người dùng được phép xử lý.",
+      "trigger": "Mở hồ sơ sửa chữa chờ xử lý.",
+      "steps": [
+        "Xem thiết bị, hiện tượng, đánh giá và lịch sử liên quan.",
+        "Ghi quyết định hoặc phương án xử lý, phân công theo chức năng được phép.",
+        "Ghi kết quả thực hiện và cập nhật trạng thái hồ sơ/tài sản khi đáp ứng điều kiện kết thúc."
+      ],
+      "alternative": "Từ chối có lý do hoặc yêu cầu bổ sung khi chưa đủ căn cứ sửa chữa.",
+      "exception": "Sai quyền/bước, chưa có kết quả bắt buộc hoặc hồ sơ đã đổi: không xác nhận hoàn thành.",
+      "post": "Quyết định và kết quả sửa được lưu theo thiết bị; không xóa lịch sử các lần sửa trước.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-17",
+      "name": "Tra cứu lịch sử tài sản",
+      "actor": "Người dùng có quyền đọc lịch sử thiết bị.",
+      "pre": "Tài sản tồn tại và thuộc phạm vi được tra cứu.",
+      "trigger": "Mở tài sản và chọn lịch sử.",
+      "steps": [
+        "Hệ thống xác minh quyền đọc thiết bị.",
+        "Tải các nguồn nhập, bàn giao, thu hồi, điều chuyển, sửa chữa và đánh giá có liên kết.",
+        "Sắp xếp theo thời gian và hiển thị người, căn cứ cùng trạng thái liên quan."
+      ],
+      "alternative": "Mở một chứng từ nguồn để xem chi tiết nếu có quyền của chứng từ.",
+      "exception": "Chứng từ hạn chế hoặc ngoài phạm vi: không cung cấp nội dung riêng dù thấy tham chiếu lịch sử.",
+      "post": "Người dùng truy vết vòng đời theo cùng ID; không tạo hoặc sửa một sự kiện lịch sử từ thao tác đọc.",
+      "relation": ""
+    },
+    {
+      "id": "UC-M6-18",
+      "name": "Đánh giá tình trạng tài sản",
+      "actor": "Nhân viên được giao quyền đánh giá tài sản ở hồ sơ/bước tương ứng.",
+      "pre": "Thiết bị và hồ sơ đánh giá hợp lệ; người dùng có phân công hoặc quyền theo ngữ cảnh.",
+      "trigger": "Chọn đánh giá tình trạng thiết bị.",
+      "steps": [
+        "Đối chiếu thiết bị và tiêu chí cần đánh giá.",
+        "Ghi tình trạng, khả năng sử dụng, nhận xét và đề xuất xử lý theo biểu mẫu.",
+        "Hệ thống kiểm tra nội dung/quyền và lưu kết quả cùng người, thời điểm, hồ sơ nguồn."
+      ],
+      "alternative": "Thực hiện đánh giá ở bước cấp phát/thu hồi/điều chuyển khi luồng tương ứng yêu cầu.",
+      "exception": "Không có phân công, tiêu chí không hợp lệ hoặc hồ sơ đã khóa: không ghi đánh giá.",
+      "post": "Có căn cứ tình trạng để hỗ trợ quyết định tiếp theo; đánh giá không tự coi là đã sửa hay đã bàn giao.",
+      "relation": ""
+    }
+  ]
+}

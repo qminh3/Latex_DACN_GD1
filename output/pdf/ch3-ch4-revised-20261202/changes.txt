@@ -1,0 +1,6 @@
+Đã chỉnh cách diễn đạt Chương 3 và Chương 4.
+Bỏ phần hiện trạng bị lặp; thống nhất quy trình phê duyệt; giữ tám kịch bản nghiệp vụ.
+Giữ nguyên phần mở đầu và định hướng thiết kế Chương 4 do người dùng chỉnh.
+Giữ các sơ đồ, 75 đặc tả use case và cấu trúc báo cáo.
+Các thay đổi chỉ áp dụng cho nội dung báo cáo và các tệp được tạo khi biên dịch.
+Bản trước khi sửa: E:\BCDATN\backups\plain-language-ch3-ch4-20261202-182502

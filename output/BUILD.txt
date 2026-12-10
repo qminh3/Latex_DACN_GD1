@@ -1,0 +1,23 @@
+UNIASSET - Nguồn báo cáo LaTeX
+
+Mở main.tex bằng trình soạn thảo LaTeX, chọn XeLaTeX và Biber.
+Cần font Times New Roman và bộ gói LaTeX được dùng trong main.tex.
+
+Biên dịch tại thư mục đã giải nén:
+  xelatex -interaction=nonstopmode -halt-on-error main.tex
+  biber main
+  xelatex -interaction=nonstopmode -halt-on-error main.tex
+  xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+Nguồn chương nằm trong Components/main; phụ lục nằm trong appendices.
+Images/source-diagrams/doantotnghiep-original.drawio là bản gốc tải từ
+liên kết do tác giả cung cấp. Các ảnh trong Images/usecase cũng được giữ
+nguyên. Chúng chưa được sửa trực tiếp; Phụ lục D đối chiếu các điểm khác
+với đặc tả hiện tại. Không dùng các trang thiết kế cũ làm DDL cập nhật DB.
+
+report-verification.json ghi phạm vi kiểm tra tài liệu và nguồn minh chứng
+kiểm thử ứng dụng. Lần biên tập này không chạy thêm kiểm thử ứng dụng,
+không thay đổi mã ứng dụng và không ghi database.
+
+Bốn báo cáo mẫu chỉ dùng tham khảo cách tổ chức và viết; không kèm theo
+gói nguồn này, không sao chép kết quả hoặc số liệu của các báo cáo đó.

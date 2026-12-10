@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,text width=7.5cm,minimum height=.8cm},arr/.style={->,thick}]
+\node[box] (need) at (0,0) {Nhu cầu đã được trưởng đơn vị xem xét};
+\node[box] (draft) at (0,-1.5) {QLTS tổng hợp và trình kế hoạch};
+\node[box] (finance) at (0,-3) {Cấp 1: Phòng Tài chính thẩm định};
+\node[box] (board) at (0,-4.5) {Cấp 2: Ban Giám hiệu phê duyệt};
+\node[box] (approved) at (0,-6) {Kế hoạch được duyệt làm nguồn mua sắm};
+\draw[arr] (need)--(draft);\draw[arr] (draft)--(finance);
+\draw[arr] (finance)--node[right]{Chấp thuận}(board);
+\draw[arr] (board)--node[right]{Chấp thuận}(approved);
+\draw[arr] (finance.west)--++(-1.4,0)|-node[pos=.25,left,align=center]{Trả lại\\có lý do}(draft.west);
+\draw[arr] (board.east)--++(1.5,0)|-node[pos=.25,right,align=center]{Xử lý lại\\theo quyết định}(draft.east);
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+UNIASSET - BỘ SƠ ĐỒ USE CASE
+
+MỞ TOÀN BỘ SƠ ĐỒ
+1. Mở Draw.io / diagrams.net.
+2. Chọn File > Open From > Device.
+3. Chọn UNIASSET_UseCases.drawio.
+4. Chuyển giữa 16 trang bằng thanh tên trang ở phía dưới.
+
+ĐƯA MỘT SƠ ĐỒ VÀO TỆP ĐANG CÓ
+Chọn File > Import From > Device, rồi chọn tệp tương ứng trong thư mục
+pages của gói ZIP. Mỗi tệp trong pages chỉ chứa một sơ đồ.
+
+CHỈNH SỬA VÀ XUẤT CHO BÁO CÁO
+Tác nhân, hình ellipse, nhãn, ghi chú và đường nối đều là đối tượng
+Draw.io, có thể sửa trực tiếp. SVG và PDF theo từng trang nằm trong
+thư mục figures của gói ZIP. Có thể chèn PDF vào LaTeX bằng includegraphics.
+
+PHẠM VI
+00 Tổng quan                         08 Hợp đồng và theo dõi thanh toán
+01 Xác thực và quản trị              09 PO và đợt giao hàng
+02 Danh mục và vị trí                10 Tiếp nhận, nghiệm thu, nhập kho
+03 Ngân sách và đề xuất              11 Cấp phát và bàn giao
+04 Tổng hợp và duyệt kế hoạch        12 Thu hồi về kho
+05 Doanh nghiệp và NCC               13 Điều chuyển
+06 Gói thầu và hồ sơ dự thầu          14 Sửa chữa và đánh giá
+07 Đánh giá và duyệt kết quả          15 Tra cứu, chứng từ, thông báo
+
+QUY ƯỚC
+- Một người có thể đảm nhiệm nhiều vai trò tác nhân. Quyền thực hiện
+  còn phụ thuộc đơn vị, hồ sơ, trạng thái và phân công hiện hành.
+- Đường liền là liên kết tham gia, không phải thứ tự xử lý.
+- Include là hành vi bắt buộc thuộc use case gốc. Không dùng include
+  để mô tả việc bước này xảy ra trước bước kia.
+- Trang tổng quan gom các mục tiêu; các trang chi tiết phân rã tiếp.
+  Không cộng số ellipse thành số chức năng độc lập của hệ thống.
+- Kế hoạch và kết quả thầu qua Tài chính rồi Ban Giám hiệu. Các hồ sơ
+  ngân sách, tài sản và ngành hàng có chính sách riêng.
+- Thanh toán chỉ theo dõi khoản tiền đã chuyển ngoài hệ thống.
+- Các mã UC trong bộ hình này độc lập với mã đặc tả trong báo cáo cũ;
+  cần ánh xạ khi đưa vào báo cáo, không thay hàng loạt mã tham chiếu.
+
+Bộ hình là tệp mới độc lập. Báo cáo, sơ đồ gốc, mã ứng dụng và database
+không được sửa trong quá trình tạo bộ hình này.

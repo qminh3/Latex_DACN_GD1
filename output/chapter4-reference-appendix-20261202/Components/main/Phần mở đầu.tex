@@ -1,0 +1,345 @@
+\chapter{Giới thiệu đề tài}
+
+\section{Tổng quan về đề tài}
+\subsection{Bối cảnh nghiên cứu}
+Trong bối cảnh chuyển đổi số đang diễn ra mạnh mẽ trên toàn cầu, lĩnh vực giáo dục đại học cũng không nằm ngoài xu thế này. Tại Việt Nam, quá trình chuyển đổi số quốc gia đang được thúc đẩy theo Nghị quyết 52-NQ/TW \cite{nq-52-tw} của Bộ Chính trị và Chiến lược phát triển kinh tế -- xã hội giai đoạn 2021--2030, tầm nhìn đến năm 2045. Trong đó, giáo dục đại học giữ vai trò chiến lược trong việc cung cấp nguồn nhân lực chất lượng cao, phục vụ cho công cuộc công nghiệp hóa và hiện đại hóa đất nước.
+
+
+Các trường đại học công lập, với tư cách là đơn vị sự nghiệp công lập, đang quản lý một khối lượng lớn tài sản công (TSC). Theo báo cáo của Bộ Giáo dục và Đào tạo giai đoạn 2023--2024\cite{bo-gddt-2024}, tổng giá trị tài sản cố định tại các cơ sở giáo dục đại học công lập ước tính đạt \textbf{hàng trăm nghìn tỷ đồng}. Các tài sản này bao gồm cơ sở hạ tầng (giảng đường, ký túc xá, phòng thí nghiệm), thiết bị giảng dạy, máy móc kỹ thuật, vật tư tiêu hao và nhiều loại tài sản cố định khác.
+
+
+Theo Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 \cite{luat-qlts-2017} (được hợp nhất thành văn bản 97/VBHN-VPQH năm 2025), tài sản công tại các đơn vị sự nghiệp phải được quản lý chặt chẽ, minh bạch và hiệu quả, đồng thời tuân thủ đầy đủ các quy định về hình thành, sử dụng, bảo trì, thanh lý và báo cáo. Bên cạnh đó, Luật Đấu thầu số 22/2023/QH15 \cite{luat-dau-thau-2023} (hợp nhất văn bản 126/VBHN-VPQH năm 2025, sửa đổi bởi Luật số 90/2025/QH15) quy định rõ ràng về quy trình mua sắm và lựa chọn nhà thầu nhằm đảm bảo tính cạnh tranh, công bằng và tiết kiệm ngân sách nhà nước.
+
+
+Về cơ chế tài chính, Nghị định số 60/2021/NĐ-CP \cite{nd-60-2021} (được sửa đổi, bổ sung bởi Nghị định 111/2025/NĐ-CP) đã phân loại các đơn vị sự nghiệp công lập theo \textbf{4 mức độ tự chủ tài chính}. Trong đó, nhiều trường đại học đã đạt mức tự chủ cao. Ví dụ, Đại học Quốc gia Hà Nội đạt khoảng \textbf{36\%} \cite{bo-gddt-2024} tự đảm bảo chi thường xuyên trong giai đoạn 2024--2025 và tiếp tục tăng trong các năm tiếp theo. Dự toán chi ngân sách nhà nước cho lĩnh vực giáo dục -- đào tạo năm 2026 dự kiến đạt khoảng \textbf{630.000 tỷ đồng}\cite{bo-tc-2026}, tăng thêm \textbf{134.000 tỷ đồng} so với năm 2025. Điều này đặt ra yêu cầu cấp thiết trong việc kiểm soát chi tiêu, tối ưu hóa sử dụng tài sản và vật tư nhằm tránh lãng phí.
+
+
+Tuy nhiên, trong bối cảnh số hóa toàn diện, việc ứng dụng công nghệ thông tin vào quản lý tài sản công tại các trường đại học vẫn còn nhiều hạn chế. Phần lớn các đơn vị vẫn kết hợp giữa phương pháp quản lý thủ công (sổ sách, giấy tờ) và các công cụ rời rạc như Excel hoặc phần mềm kế toán riêng lẻ. Điều này dẫn đến tình trạng thiếu đồng bộ dữ liệu, khó truy vết lịch sử giao dịch và chưa đáp ứng được yêu cầu báo cáo theo thời gian thực từ các cơ quan quản lý nhà nước.
+
+
+\subsection{Thực trạng và các vấn đề phổ biến trong quản lý hiện tại}
+
+Theo các nghiên cứu và báo cáo gần đây \cite{tap-chi-ktmt-2025,
+	bao-nhan-dan-2025, bo-tc-2026} ( Tạp chí Kinh tế Môi trường 2025, Báo Nhân Dân 2025, và các khảo sát của Bộ Tài chính năm 2026), thực trạng quản lý TSC tại các trường đại học công lập vẫn tồn tại nhiều bất cập nghiêm trọng:
+
+\begin{itemize}
+	\item \textbf{Quản lý thủ công và thiếu đồng bộ:} Nhiều trường vẫn sử dụng Excel hoặc phần mềm kế toán cơ bản để theo dõi tài sản, dẫn đến sai sót trong kiểm kê hàng năm, tồn kho ứ đọng vật tư tiêu hao (giấy A4, văn phòng phẩm, hóa chất thí nghiệm) hoặc thiết bị hỏng hóc không được phát hiện kịp thời. Một số trường có khối lượng TSC lên đến hàng nghìn tỷ đồng nhưng chưa có hệ thống số hóa vòng đời tài sản từ mua sắm đến thanh lý.
+	\item \textbf{Khó khăn trong kiểm soát ngân sách:} Phân bổ ngân sách theo khoa/phòng ban thường dựa trên kế hoạch thủ công, không có cơ chế tự động trừ lùi và cảnh báo vượt hạn mức. Điều này dẫn đến tình trạng chi tiêu vượt ngân sách năm hoặc lãng phí nguồn lực.
+	\item \textbf{Quy trình mua sắm và đấu thầu chậm trễ :} Mua sắm vật tư nhỏ (dưới 50 triệu VNĐ) và gói thầu lớn (>50 triệu VNĐ) vẫn phụ thuộc nhiều vào giấy tờ, không tích hợp kiểm tra ngân sách realtime, dễ vi phạm Luật Đấu thầu 2023 (sửa đổi 2025). Theo báo cáo của Bộ Tài chính năm 2026 \cite{bo-tc-2026}, một số trường còn gặp khó khăn trong việc lưu trữ hồ sơ đấu thầu và đánh giá nhà thầu.
+	\item \textbf{Bảo trì và vận hành cơ sở vật chất thụ động :} Báo hỏng hóc thường được xử lý thủ công, thiếu kế hoạch bảo trì định kỳ, dẫn đến tài sản xuống cấp nhanh chóng. Kiểm kê tài sản hàng năm vẫn chủ yếu dựa vào lực lượng thủ công, dễ bỏ sót hoặc sai lệch.
+	\item \textbf{Thiếu minh bạch và truy vết:}Lịch sử phê duyệt, điều chuyển, thanh lý tài sản không được lưu trữ đầy đủ, gây khó khăn cho công tác kiểm toán nhà nước và tự chủ tài chính.
+\end{itemize}
+
+Từ những hạn chế nêu trên có thể thấy rằng, công tác quản lý tài sản công, kho vật tư và hoạt động mua sắm trong các trường đại học hiện nay đang tồn tại khoảng cách lớn giữa yêu cầu quản trị hiện đại và năng lực thực tế của hệ thống quản lý. Do đó, việc nghiên cứu và xây dựng một hệ thống phần mềm tích hợp phục vụ quản lý tài sản, kho vật tư và quy trình mua sắm là một hướng tiếp cận cần thiết và có ý nghĩa thực tiễn ca.
+
+\subsection{Căn cứ pháp lý và yêu cầu quản trị}
+
+Hệ thống quản lý tài sản và mua sắm tại các trường đại học công lập chịu sự điều chỉnh của nhiều văn bản quy phạm pháp luật quan trọng, tạo nên áp lực tuân thủ ngày càng cao:
+
+\begin{itemize}
+	\item \textbf{Luật Quản lý, sử dụng tài sản công số 15/2017/QH14\cite{luat-qlts-2017}:} Quy định nguyên tắc quản lý, sử dụng và xử lý tài sản công tại các đơn vị sự nghiệp công lập.
+	
+	\item \textbf{Luật Đấu thầu số 22/2023/QH15 \cite{luat-dau-thau-2023} (hiệu lực từ 01/01/2024):} Quy định chặt chẽ các ngưỡng giá trị và trình tự lựa chọn nhà thầu, nhằm tăng cường tính cạnh tranh và minh bạch.
+	
+	\item \textbf{Nghị định 151/2017/NĐ-CP\cite{nd-151-2017}:} Quy định chi tiết thi hành một số điều của Luật Quản lý, sử dụng tài sản công.
+	
+	\item \textbf{Nghị định 60/2021/NĐ-CP\cite{nd-60-2021}:} Quy định cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập, yêu cầu minh bạch trong chi tiêu và kiểm soát ngân sách.
+\end{itemize}
+
+Sự phức tạp và thường xuyên thay đổi của hành lang pháp lý này đặt ra yêu cầu cấp thiết: các trường đại học cần một hệ thống phần mềm có khả năng cập nhật linh hoạt theo quy định pháp luật, giúp chuẩn hóa quy trình nghiệp vụ, giảm thiểu rủi ro vi phạm không chủ ý, đồng thời hỗ trợ lưu trữ đầy đủ hồ sơ phục vụ công tác thanh tra, kiểm toán.
+
+\vspace{0.3cm}
+
+Từ những thách thức nêu trên, đề tài đặt ra bài toán nghiên cứu trung tâm như sau:
+
+\begin{center}
+	\textit{``Làm thế nào để xây dựng một hệ thống phần mềm tích hợp, vừa chuẩn hóa và tự động hóa các quy trình quản lý tài sản, kho vật tư và mua sắm, vừa đảm bảo tuân thủ pháp luật và kiểm soát ngân sách theo thời gian thực trong môi trường trường đại học công lập Việt Nam?''}
+\end{center}
+
+\section{Tính cấp thiết của đề tài}
+
+Trong xu thế chuyển đổi số quốc gia theo Quyết định 749/QĐ-TTg \cite{qd-749-ttg}, việc số hóa quy trình quản lý nội bộ tại các trường đại học không chỉ là xu hướng mà còn là yêu cầu tất yếu.
+
+Theo khảo sát tổng hợp từ báo cáo của Bộ Giáo dục và Đào tạo (2024) \cite{bo-gddt-2024} và Bộ Tài chính (2026) \cite{bo-tc-2026} về thực trạng quản lý tài sản công tại các cơ sở giáo dục đại học, hơn 75\% đơn vị cho rằng hệ thống quản lý hiện tại chưa đáp ứng nhu cầu quản trị tổng thể. Ngoài ra, thời gian xử lý một quy trình mua sắm trung bình kéo dài từ \textbf{7–15 ngà}y làm việc do phụ thuộc vào giấy tờ thủ công và quy trình phê duyệt tuần tự; trong khi với hệ thống số hóa, con số này có thể giảm xuống còn \textbf{2–5 ngày}.
+
+Mặc dù trên thị trường đã tồn tại các hệ thống ERP như MISA, SAP hay Oracle, chi phí triển khai trung bình dao động từ \textbf{500 triệu đến 2 tỷ đồng}, vượt quá khả năng của nhiều trường đại học công lập.
+
+Việc xây dựng hệ thống \textbf{UNIASSET} mang lại các lợi ích:
+
+\begin{itemize}
+	\item \textbf{Kiểm sát ngân sách hiệu quả : } Với cơ chế tự chủ tài chính, Ban Giám hiệu phải chịu trách nhiệm trực tiếp về hiệu quả sử dụng mọi nguồn ngân sách. Tuy nhiên, phương pháp quản lý hiện tại không cung cấp khả năng theo dõi số dư ngân sách của từng khoa, phòng ban theo thời gian thực. Hệ thống đề xuất giải quyết vấn đề này bằng cách tự động trừ ngân sách ngay khi yêu cầu mua sắm được phê duyệt, gửi cảnh báo khi hạn mức sắp cạn và ngăn chặn hoàn toàn các yêu cầu vượt ngân sách trước khi phát sinh.
+	\item \textbf{Chuẩn hóa quy trình nghiệp vụ: } Các quy trình quan trọng như lập kế hoạch mua sắm, phê duyệt yêu cầu, tổ chức đấu thầu và thanh toán hiện đang được thực hiện không nhất quán giữa các đơn vị do thiếu một quy trình chuẩn. Hệ thống sẽ mã hóa toàn bộ các quy trình này thành các luồng phê duyệt điện tử có thể cấu hình (configurable workflow), đảm bảo mọi giao dịch đều đi qua đúng chuỗi phê duyệt theo thẩm quyền, giảm thiểu sai sót và rủi ro pháp lý.
+	\item \textbf{Nâng cao tính minh bạch và khả năng kiểm toán: } Luật Đấu thầu 2023 và các quy định về quản lý tài sản công yêu cầu lưu trữ đầy đủ hồ sơ, biên bản và lịch sử phê duyệt của mọi giao dịch. Hệ thống ghi nhận dấu vết kiểm toán (audit trail) đầy đủ cho mọi thao tác: ai tạo, ai duyệt, duyệt lúc nào, nội dung thay đổi gì. Đây là nền tảng không thể thiếu để phục vụ công tác kiểm tra, thanh tra của các cơ quan nhà nước.
+	\item \textbf{Tối ưu hóa quản lý tài sản và vật tư: } Tài sản cố định và vật tư tiêu hao là hai loại tài sản chiếm tỷ trọng lớn trong ngân sách của trường đại học. Việc không kiểm soát chặt vòng đời tài sản dẫn đến bảo trì không kịp thời, tài sản hỏng hóc kéo dài ảnh hưởng đến hoạt động giảng dạy; đồng thời tồn kho vật tư không được quản lý chính xác gây lãng phí hoặc thiếu hụt đột xuất. Hệ thống giải quyết cả hai vấn đề này thông qua module theo dõi vòng đời tài sản và module quản lý kho với cảnh báo tồn kho tối thiểu.
+	\item \textbf{Hỗ trợ ra quyết định dựa trên dữ liệu: }Dashboard tổng hợp và hệ thống báo cáo đa chiều (theo thời gian, đơn vị, loại tài sản, danh mục chi tiêu) cho phép Ban Giám hiệu và các cấp quản lý đưa ra quyết định dựa trên dữ liệu chính xác, thay vì phụ thuộc vào báo cáo thủ công không đồng bộ từ các phòng ban. Đây là bước tiến quan trọng hướng tới mô hình quản lý đại học thông minh (Smart University). 
+\end{itemize}
+\section{Định hướng giải pháp của đề tài}
+
+Xuất phát từ những khó khăn trong công tác quản lý tài sản, kho vật tư và mua sắm hiện nay, đề tài định hướng xây dựng một hệ thống quản lý tập trung trên nền tảng web nhằm hỗ trợ số hóa và chuẩn hóa các quy trình quản lý nội bộ trong trường đại học.
+
+Hệ thống được phát triển theo mô hình ứng dụng web hiện đại với kiến trúc client--server, trong đó frontend và backend được tách biệt nhằm đảm bảo khả năng mở rộng, dễ bảo trì và thuận tiện cho việc tích hợp trong tương lai. Toàn bộ dữ liệu được lưu trữ tập trung trên cơ sở dữ liệu thống nhất nhằm đảm bảo tính đồng bộ giữa các phòng ban và hạn chế tình trạng dữ liệu phân tán.
+
+Giải pháp được đề xuất tập trung vào các định hướng chính sau:
+
+\begin{enumerate}
+	
+	\item \textbf{Quản lý tài sản tập trung:} 
+	
+	Hệ thống hỗ trợ quản lý toàn bộ thông tin tài sản bao gồm mã tài sản, tên tài sản, đơn vị sử dụng, vị trí, tình trạng và lịch sử sử dụng. Người dùng có thể theo dõi trạng thái tài sản theo thời gian thực nhằm hỗ trợ kiểm kê và quản lý vòng đời tài sản.
+	
+	\item \textbf{Quản lý kho vật tư:}
+	
+	Hệ thống hỗ trợ quản lý nhập -- xuất -- tồn kho đối với các loại vật tư và thiết bị. Mọi giao dịch kho được ghi nhận tập trung nhằm hỗ trợ kiểm soát tồn kho và giảm thiểu sai lệch dữ liệu.
+	
+	\item \textbf{Quản lý mua sắm và phê duyệt:}
+	
+	Hệ thống hỗ trợ tạo và xử lý các yêu cầu mua sắm nội bộ thông qua quy trình phê duyệt nhiều cấp theo vai trò. Người dùng có thể theo dõi trạng thái xử lý yêu cầu và lịch sử phê duyệt trực tiếp trên hệ thống.
+	
+	\item \textbf{Quản lý nhà cung cấp:}
+	
+	Hệ thống cho phép lưu trữ và quản lý thông tin nhà cung cấp nhằm hỗ trợ công tác mua sắm, tra cứu thông tin và đánh giá quá trình hợp tác.
+	
+	\item \textbf{Quản lý ngân sách:}
+	
+	Hệ thống hỗ trợ theo dõi ngân sách của từng đơn vị và tự động cập nhật số liệu khi phát sinh giao dịch mua sắm nhằm tăng khả năng kiểm soát chi tiêu.
+	
+	\item \textbf{Báo cáo và thống kê:}
+	
+	Hệ thống cung cấp các chức năng thống kê và báo cáo nhằm hỗ trợ nhà quản lý theo dõi tình hình tài sản, tồn kho, ngân sách và hoạt động mua sắm.
+	
+	\item \textbf{Khả năng mở rộng và tích hợp:}
+	
+	Hệ thống được thiết kế theo hướng mở nhằm đảm bảo khả năng mở rộng trong tương lai như tích hợp ứng dụng di động, QR Code hoặc các hệ thống quản lý khác của nhà trường.
+	
+\end{enumerate}
+
+Bên cạnh các chức năng nghiệp vụ, hệ thống còn hướng đến việc nâng cao tính minh bạch, giảm thao tác thủ công và hỗ trợ công tác quản lý nội bộ hiệu quả hơn trong môi trường đại học.
+
+\section{Mục đích và mục tiêu nghiên cứu}
+\subsection{Mục đích nghiên cứu}
+Mục đích cốt lõi của đề tài là nghiên cứu và đề xuất một giải pháp công nghệ tích hợp nhằm giải quyết bài toán quản lý tài sản công, kho vật tư và quy trình mua sắm trong các trường đại học công lập Việt Nam. Thông qua việc ứng dụng kiến trúc phần mềm hiện đại và tự động hóa quy trình nghiệp vụ, đề tài hướng tới việc loại bỏ tình trạng dữ liệu phân tán, thiếu kiểm soát ngân sách và không tuân thủ quy trình pháp lý. Bên cạnh đó, đề tài cũng nhằm xây dựng nền tảng dữ liệu tập trung để hỗ trợ ra quyết định quản trị dựa trên dữ liệu thời gian thực.
+
+
+\subsection{Câu hỏi nghiên cứu}
+\begin{enumerate}
+    \item[\textbf{RQ1}] Làm thế nào tổ chức ứng dụng theo các mô-đun có trách nhiệm rõ ràng, vừa chia sẻ dữ liệu vừa duy trì được liên kết từ đề xuất, kế hoạch, đấu thầu, hợp đồng đến tài sản?
+    \item[\textbf{RQ2}] Làm thế nào kiểm soát việc xem, sửa và phê duyệt theo vai trò, đơn vị, doanh nghiệp và trạng thái hồ sơ, thay vì chỉ dựa vào chức danh hoặc giao diện?
+    \item[\textbf{RQ3}] Làm thế nào theo dõi nhiều đợt giao, nghiệm thu từng phần và nhập kho mà không vượt số lượng, sinh trùng tài sản hoặc phụ thuộc vào tiến độ thanh toán?
+    \item[\textbf{RQ4}] Làm thế nào kiểm chứng các yêu cầu bằng kịch bản xuyên suốt, tình huống sai quyền, gửi lặp và cập nhật đồng thời, đồng thời phân biệt kết quả đã đo với mục tiêu cần đánh giá thêm?
+\end{enumerate}
+
+
+
+\subsection{Mục tiêu tổng quát}
+
+Xây dựng và phát triển một hệ thống quản lý tài sản, kho vật tư và mua sắm trên nền tảng web nhằm hỗ trợ số hóa và chuẩn hóa các quy trình quản lý nội bộ trong trường đại học. 
+
+Giải pháp hướng đến việc tự động hóa các quy trình nghiệp vụ như quản lý tài sản, quản lý kho vật tư, quản lý mua sắm và phê duyệt, đồng thời hỗ trợ quản lý dữ liệu tập trung, tăng tính minh bạch và nâng cao hiệu quả vận hành. Bên cạnh đó, hệ thống còn hỗ trợ thống kê, báo cáo và theo dõi thông tin theo thời gian thực, góp phần hỗ trợ công tác quản lý và ra quyết định trong nhà trường.
+
+\subsection{Mục tiêu cụ thể}
+
+Để đạt được mục tiêu tổng quát đã đề ra, đề tài xác định các mục tiêu cụ thể như sau:
+
+
+
+\begin{enumerate}
+	
+	\item \textbf{Phân tích và đặc tả yêu cầu hệ thống.}
+	
+	Khảo sát quy trình quản lý tài sản và mua sắm trong trường đại học; xác định các nhóm người dùng, yêu cầu chức năng, phi chức năng và quy tắc nghiệp vụ.
+	
+	\item \textbf{Thiết kế kiến trúc và cơ sở dữ liệu.}
+	
+	Xây dựng kiến trúc \textit{Modular Monolith} theo hướng phân lớp, thiết kế cơ sở dữ liệu PostgreSQL và tổ chức các phân hệ nghiệp vụ có khả năng tích hợp, bảo trì và mở rộng.
+	
+	\item \textbf{Phát triển các chức năng quản lý và mua sắm.}
+	
+	Hiện thực các chức năng quản lý người dùng, phân quyền, nhà cung cấp, ngân sách, kế hoạch mua sắm, phê duyệt đa cấp, đấu thầu, hợp đồng, đơn đặt hàng và tiếp nhận hàng hóa.
+	
+	\item \textbf{Phát triển các chức năng quản lý tài sản.}
+	
+	Xây dựng các chức năng quản lý danh mục hàng hóa, định danh tài sản, vị trí sử dụng, điều chuyển, bảo trì, đánh giá tình trạng và theo dõi lịch sử tài sản.
+	
+	\item \textbf{Tự động hóa tầng truy cập dữ liệu.}
+	
+	Áp dụng phương pháp \textit{Database-first}, công cụ \textit{GenDB} và cơ chế \textit{Zone Marker} để tự động sinh model Sequelize, đồng bộ với PostgreSQL và bảo vệ mã nguồn tùy chỉnh.
+	
+	\item \textbf{Xây dựng giao diện và tích hợp hệ thống.}
+	
+	Phát triển ứng dụng web dành cho cán bộ nội bộ và nhà cung cấp, tích hợp frontend và backend thông qua \textit{RESTful API}, hỗ trợ tương tác và theo dõi quy trình nghiệp vụ.
+	
+	\item \textbf{Triển khai, kiểm thử và đánh giá hệ thống.}
+	
+	Triển khai hệ thống, kiểm thử chức năng, phân quyền, tính nhất quán dữ liệu và các luồng nghiệp vụ tích hợp; đánh giá kết quả, xác định hạn chế và đề xuất hướng phát triển.
+	
+\end{enumerate}
+
+\section{Phạm vi và giới hạn của đề tài}
+\subsection{Phạm vi nghiệp vụ}
+Đối tượng trọng tâm là thiết bị và tài sản cần theo dõi theo từng đơn vị hiện vật, chẳng hạn máy tính, máy in, máy chiếu và thiết bị phòng thí nghiệm. \textbf{Sản phẩm} là loại hàng trong danh mục; \textbf{tài sản cá biệt} là một thiết bị cụ thể có mã định danh và lịch sử riêng. Hai máy tính cùng loại có thể nằm trên một dòng đặt hàng với số lượng hai, nhưng sau nhập kho sẽ có hai hồ sơ tài sản để quản lý độc lập.
+
+Phạm vi xử lý bao gồm:
+\begin{itemize}
+    \item Tài khoản, vai trò, phòng ban, vị trí, danh mục sản phẩm và hồ sơ nhà cung cấp.
+    \item Ngân sách nội bộ, đề xuất và kế hoạch mua sắm theo luồng được lựa chọn; không đồng nhất số liệu quản lý này với sổ kế toán.
+    \item Đấu thầu nội bộ, thông báo mời thầu, hồ sơ dự thầu, sơ tuyển, phương án kết quả và phê duyệt lựa chọn nhà cung cấp. Luồng tạo mới tập trung vào đấu thầu; báo giá nhanh RFQ lịch sử chỉ được duy trì theo chính sách tương thích.
+    \item Hợp đồng, bảng hàng, hạn giao, PO, đợt giao, lưu kho tạm, nghiệm thu, nhập kho chính thức và hình thành tài sản.
+    \item Cấp phát, bàn giao, thu hồi, điều chuyển, yêu cầu sửa chữa, bảo trì và đánh giá tình trạng tài sản.
+    \item Lịch đáo hạn, ghi nhận tạm ứng hoặc thanh toán đã thực hiện bên ngoài, lưu chứng từ và đối chiếu với giá trị hàng nhập lũy kế.
+    \item Thông báo, tra cứu, lọc, phân trang và báo cáo trong phạm vi các nghiệp vụ trên.
+\end{itemize}
+
+\subsection{Các nội dung ngoài phạm vi}
+Hệ thống không thực hiện chuyển tiền, kết nối ngân hàng hoặc kho bạc, lập sổ cái, định khoản, kê khai thuế hay phát hành hóa đơn điện tử có giá trị pháp lý. Tệp hóa đơn và biên bản được quản lý như chứng từ đính kèm; việc tải tệp lên không tương đương xác minh tính hợp pháp của chứng từ. Các thỏa thuận hợp đồng và việc chuyển tiền được thực hiện theo hồ sơ, thủ tục ngoài hệ thống.
+
+Đề tài cũng không bao phủ quản lý bất động sản, dự án xây dựng, toàn bộ nghiệp vụ vật tư tiêu hao theo sổ kho số lượng, hoặc toàn bộ thủ tục đấu thầu công. Ứng dụng di động chuyên biệt, RFID, tích hợp hệ thống kế toán và ký số pháp lý là các hướng phát triển tiếp theo. Việc quản lý mã tài sản hoặc nhãn mã vạch trong ứng dụng web không được xem là đã hoàn thành các hướng mở rộng này.
+
+Kết quả thử nghiệm sử dụng dữ liệu và tài khoản được chuẩn bị cho các tình huống xác định. Bộ dữ liệu mô phỏng không đại diện cho số liệu vận hành thật của toàn bộ trường đại học. Tình trạng có chức năng trong mã nguồn cũng cần được phân biệt với việc đã triển khai đúng phiên bản và kiểm thử trên môi trường vận hành.
+
+\subsection{Phạm vi kỹ thuật}
+Giao diện sử dụng React và TypeScript. Backend sử dụng Node.js, Express và TypeScript, tổ chức theo hướng \textit{Modular Monolith}. PostgreSQL lưu dữ liệu quan hệ; Sequelize hỗ trợ truy cập dữ liệu, kết hợp các hàm cơ sở dữ liệu cho những thao tác nghiệp vụ phù hợp. Hệ thống không bắt buộc mọi API phải được hiện thực bằng hàm SQL.
+
+Redis được sử dụng cho các nhu cầu quản lý phiên và mã làm mới theo thiết kế xác thực. Tệp nghiệp vụ được lưu trên dịch vụ lưu trữ đối tượng tương thích S3/MinIO, còn cơ sở dữ liệu lưu thông tin liên kết tệp. Email nghiệp vụ được ghi vào hàng đợi và xử lý sau giao dịch. Các thành phần này phải được cấu hình và kiểm tra riêng khi triển khai; việc có mô-đun tích hợp chưa đủ chứng minh dịch vụ bên ngoài đã hoạt động.
+
+\section{Đối tượng nghiên cứu và sử dụng}
+\subsection{Đối tượng nghiên cứu}
+Đề tài tập trung nghiên cứu và mô hình hóa ba nhóm đối tượng chính:
+\begin{enumerate}
+	\item Các quy trình quản lý tài sản công tại trường đại học: vòng đời tài sản từ nhập kho đến thanh lý, quy trình kiểm kê và bảo trì theo Luật Quản lý, sử dụng tài sản công 2017.
+	\item Quy trình mua sắm và đấu thầu theo quy định của Luật Đấu thầu 2023: từ lập kế hoạch, xây dựng hồ sơ mời thầu, đánh giá hồ sơ dự thầu đến ký kết và thực hiện hợp đồng.
+	\item Quy trình quản lý ngân sách nội bộ: phân bổ, kiểm soát chi tiêu và điều chuyển ngân sách theo cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập.
+\end{enumerate}
+
+\subsection{Đối tượng sử dụng}
+Hệ thống được xây dựng nhằm phục vụ các cá nhân và đơn vị tham gia vào quá trình quản lý tài sản, ngân sách và mua sắm trong trường đại học. Căn cứ vào chức năng, trách nhiệm và phạm vi truy cập, người sử dụng được phân thành ba nhóm chính: \textbf{người dùng nội bộ, quản trị hệ thống và nhà cung cấp}.
+
+Các nhóm người dùng được tổ chức trên hai môi trường truy cập: \textit{Internal Portal} dành cho nhân sự của đơn vị và \textit{Supplier Portal} dành cho doanh nghiệp bên ngoài. Nhóm quản trị hệ thống sử dụng môi trường nội bộ nhưng được cấp quyền quản trị riêng.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Các nhóm đối tượng sử dụng hệ thống UNIASSET}
+	\label{tab:nhom-doi-tuong-su-dung}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|p{2.8cm}|p{4.4cm}|p{6.4cm}|}
+		\hline
+		\textbf{Nhóm người dùng} &
+		\textbf{Đối tượng đại diện} &
+		\textbf{Chức năng và trách nhiệm chính} \\
+		\hline
+		
+		Người dùng nội bộ &
+		Nhân viên, quản lý, trưởng phòng, giám đốc và cán bộ phụ trách nghiệp vụ &
+		Lập và xử lý hồ sơ mua sắm; quản lý ngân sách, tài sản, kho; thực hiện phê duyệt theo thẩm quyền và theo dõi tiến trình nghiệp vụ. \\
+		\hline
+		
+		Quản trị hệ thống &
+		Quản trị viên và nhân sự kỹ thuật &
+		Quản lý tài khoản, vai trò, phân quyền, thông tin tổ chức, cấu hình và vận hành hệ thống. \\
+		\hline
+		
+		Nhà cung cấp &
+		Doanh nghiệp cung cấp, người đại diện và nhân viên được ủy quyền &
+		Đăng ký tham gia hệ thống, quản lý thông tin doanh nghiệp, tiếp cận thông báo mời thầu, nộp hồ sơ dự thầu và theo dõi thông tin liên quan. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\noindent\textbf{a) Người dùng nội bộ}
+
+Người dùng nội bộ gồm nhân viên lập nhu cầu và yêu cầu tài sản, cán bộ QLTS xử lý mua sắm và tiếp nhận, người thẩm định Tài chính, người phê duyệt thuộc Ban Giám hiệu và các bên nhận tài sản. Vai trò được xét cùng đơn vị công tác, phân công và trạng thái hồ sơ. Các nhóm tác nhân cùng quyền nghiệp vụ được đặc tả tại Chương~\ref{chap:phan-tich-yeu-cau}, thay vì gán một cấp duyệt cố định cho từng chức danh ở mọi quy trình.
+
+\noindent\textbf{b) Quản trị hệ thống}
+
+Nhóm quản trị hệ thống bao gồm quản trị viên (\texttt{admin}) và tài khoản kỹ thuật (\texttt{dev}). Nhóm này chịu trách nhiệm quản lý cấu hình, tài khoản người dùng, thông tin tổ chức, phân quyền và hỗ trợ vận hành hệ thống.
+
+Quản trị hệ thống được phân biệt với các chức danh phê duyệt nghiệp vụ. Việc có quyền quản trị kỹ thuật không đồng nghĩa với trách nhiệm phê duyệt các đề xuất mua sắm, ngân sách hoặc tài sản trong quy trình quản lý thông thường.
+
+\noindent\textbf{c) Nhà cung cấp}
+
+Nhóm người dùng bên ngoài gồm các doanh nghiệp cung cấp hàng hóa, thiết bị và dịch vụ có nhu cầu tham gia vào hoạt động mua sắm của đơn vị. Các đối tượng này sử dụng \textit{Supplier Portal}, được phân tách với môi trường quản lý nội bộ.
+
+Trong phạm vi doanh nghiệp, hệ thống phân biệt người đại diện hoặc giám đốc công ty (\texttt{partner\_director}) và nhân viên công ty (\texttt{partner\_employee}) theo nhiệm vụ được giao. Các tài khoản nhà cung cấp được quản lý riêng với tài khoản nhân sự nội bộ và chỉ được truy cập khi đáp ứng các điều kiện về trạng thái tài khoản và doanh nghiệp.
+
+Việc phân tách hai nhóm tài khoản nhằm giới hạn phạm vi truy cập, tránh để doanh nghiệp bên ngoài tiếp cận những thông tin nội bộ như ngân sách, hồ sơ phê duyệt hoặc dữ liệu của các nhà cung cấp khác.
+
+
+
+\subsection{Phân cấp phê duyệt theo nghiệp vụ}
+Hệ thống không áp dụng một chuỗi ba cấp cố định cho mọi loại hồ sơ. Đối với kế hoạch mua sắm, nhu cầu được trưởng đơn vị xem xét trước khi bộ phận QLTS tổng hợp; kế hoạch sau tổng hợp qua \textbf{hai cấp}: Phòng Tài chính thẩm định và Ban Giám hiệu phê duyệt cuối. Phương án kết quả đấu thầu cũng phải được QLTS lập, Tài chính thẩm định và Ban Giám hiệu quyết định trước khi hình thành kết quả trúng thầu.
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Trách nhiệm trong luồng duyệt kế hoạch và kết quả đấu thầu}
+    \label{tab:phan-cap-phe-duyet}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{3.4cm}|X|}\hline
+        \textbf{Bước} & \textbf{Bên thực hiện} & \textbf{Nội dung} \\ \hline
+        Chuẩn bị & QLTS & Lập, kiểm tra và trình hồ sơ có đầy đủ căn cứ. \\ \hline
+        Cấp 1 & Phòng Tài chính & Thẩm định hồ sơ đến lượt, ghi nhận xét và chuyển bước hoặc trả lại. \\ \hline
+        Cấp 2 & Ban Giám hiệu & Phê duyệt cuối hoặc trả lại theo quy tắc của loại hồ sơ. \\ \hline
+    \end{tabularx}
+\end{table}
+
+Các nghiệp vụ như duyệt nhu cầu, đăng ký ngành hàng, cấp phát và điều chuyển có điều kiện riêng. Sự tồn tại của cột cấp duyệt trong dữ liệu không đồng nghĩa mọi hồ sơ đều đi qua cùng một tuyến. Quyền quyết định phải được kiểm tra cùng đơn vị đang có hiệu lực, bước xử lý và trạng thái hồ sơ; tài khoản quản trị kỹ thuật không mặc nhiên thay thế các bên phê duyệt nghiệp vụ.
+
+\subsection{Nguyên tắc phân quyền và phạm vi sử dụng}
+
+Hệ thống áp dụng cơ chế phân quyền dựa trên vai trò (\textit{Role-Based Access Control -- RBAC}), kết hợp các quyền thao tác cụ thể và phạm vi dữ liệu được phép truy cập. Việc kiểm soát người dùng không chỉ dựa trên chức danh mà còn phụ thuộc vào loại tài khoản, đơn vị công tác và trạng thái của đối tượng nghiệp vụ.
+
+Cơ chế kiểm soát truy cập được tổ chức theo các nguyên tắc chính:
+
+\begin{itemize}
+	\item \textbf{Phân biệt nhóm tài khoản:}
+	Người dùng nội bộ và nhà cung cấp sử dụng các luồng xác thực riêng, giúp giới hạn quyền truy cập giữa hai môi trường.
+	
+	\item \textbf{Phân quyền theo vai trò và chức năng:}
+	Các thao tác như tạo, chỉnh sửa, phê duyệt hoặc quản lý hồ sơ được xác định theo vai trò và quyền được cấp cho người dùng.
+	
+	\item \textbf{Giới hạn phạm vi dữ liệu:}
+	Người dùng chỉ được truy cập các hồ sơ, tài sản hoặc thông tin nghiệp vụ thuộc phạm vi trách nhiệm và quyền hạn tương ứng.
+	
+	\item \textbf{Kiểm soát phê duyệt theo quy trình:}
+	Quyền phê duyệt cần được xác định dựa trên cấp xử lý hiện tại, chức danh hoặc người được chỉ định, đồng thời tuân thủ các điều kiện chuyển trạng thái của hồ sơ.
+	
+	\item \textbf{Kiểm soát trạng thái tài khoản:}
+	Các tài khoản không còn hiệu lực hoặc doanh nghiệp chưa được chấp thuận, bị vô hiệu hóa hay thuộc danh sách hạn chế không được sử dụng các chức năng yêu cầu quyền truy cập tương ứng.
+\end{itemize}
+
+Về mặt kỹ thuật, hệ thống kết hợp xác thực bằng thông tin đăng nhập, quản lý phiên làm việc và cơ chế mã thông báo để xác định danh tính người dùng. Các điều kiện truy cập được kiểm tra tại tầng máy chủ thông qua quyền chức năng và thông tin vai trò. Việc kiểm soát này là cơ sở để bảo vệ dữ liệu nghiệp vụ và hạn chế những thao tác không phù hợp với thẩm quyền.
+
+Như vậy, việc xác định rõ đối tượng nghiên cứu, nhóm người sử dụng, cơ chế phân cấp phê duyệt và phạm vi truy cập tạo nền tảng cho quá trình phân tích yêu cầu, thiết kế kiến trúc và hiện thực các phân hệ .
+
+
+\section{Phương pháp nghiên cứu và thực hiện}
+\textbf{Nghiên cứu tài liệu và xác định phạm vi:} tìm hiểu tài liệu nghiệp vụ, văn bản tham khảo và mô tả sản phẩm liên quan; đối chiếu với các tình huống quản lý thiết bị cần hỗ trợ. Các nhận xét dựa trên tài liệu được phân biệt với số liệu khảo sát tại đơn vị thực tế; báo cáo không suy diễn kết quả phỏng vấn khi chưa có biên bản hoặc dữ liệu khảo sát.
+
+\textbf{Phân tích và mô hình hóa:} xác định tác nhân, trường hợp sử dụng, trạng thái và quy tắc kiểm tra. Các mô hình nghiệp vụ được dùng làm cơ sở thiết kế dữ liệu và giao diện, đặc biệt ở những điểm có thể nhầm lẫn như sản phẩm--tài sản, PO--phiếu nhập và bàn giao--thanh toán.
+
+\textbf{Phát triển theo từng luồng nghiệp vụ:} hiện thực dần các mô-đun và kiểm tra luồng xuyên suốt. Ưu tiên tái sử dụng đối tượng dữ liệu đã có; chỉ bổ sung cấu trúc lưu trữ khi cần biểu diễn một đối tượng hoặc ràng buộc mới. Những chức năng ngoài mục tiêu quản lý tài sản được giữ ngoài phạm vi thay vì mở rộng không kiểm soát.
+
+\textbf{Kiểm thử và đối chiếu:} kết hợp kiểm thử tự động cho quy tắc, API và giao dịch với kiểm tra giao diện theo kịch bản. Những trường hợp quan trọng gồm sai quyền, hết hạn phiên, gửi lặp, cập nhật đồng thời, nhập vượt số lượng, lỗi giữa giao dịch và đóng PO thiếu hàng. Kết quả phải gắn với phiên bản, môi trường và dữ liệu thử; kiểm thử trên cơ sở dữ liệu tạm không được xem là bằng chứng dịch vụ email hoặc lưu trữ thật đã hoạt động trên server.
+
+\section{Cấu trúc báo cáo}
+Nội dung báo cáo được tổ chức thành tám chương theo tiến trình từ xác định bài toán đến thiết kế, hiện thực và đánh giá. Các chương sau sử dụng yêu cầu và câu hỏi nghiên cứu đã xác định để đối chiếu với mã nguồn và kết quả kiểm chứng; các tình huống chưa chạy được phân biệt với kết quả đã có minh chứng.
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Định hướng nội dung các phần của báo cáo}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\textwidth}{|p{2.4cm}|X|}\hline
+        \textbf{Nội dung} & \textbf{Vai trò trong báo cáo} \\ \hline
+        Chương 1 & Xác định bài toán, mục tiêu, phạm vi và phương pháp thực hiện. \\ \hline
+        Chương 2 & Trình bày cơ sở lý thuyết, khảo sát hệ thống liên quan và lý do lựa chọn công nghệ. \\ \hline
+        Chương 3 & Phân tích tác nhân, quy trình, đặc tả yêu cầu và tiêu chí kiểm chứng. \\ \hline
+        Chương 4 & Thiết kế kiến trúc, dữ liệu, phân quyền, giao dịch và giao diện đáp ứng yêu cầu. \\ \hline
+        Chương 5 & Mô tả hiện thực, tổ chức mã nguồn và các thành phần của luồng nghiệp vụ. \\ \hline
+        Chương 6 & Trình bày cấu hình môi trường, pipeline, triển khai và bảo toàn dữ liệu. \\ \hline
+        Chương 7 & Công bố phương pháp, kịch bản, kết quả kiểm tra và giới hạn minh chứng. \\ \hline
+        Chương 8 & Tổng kết đóng góp, hạn chế và hướng hoàn thiện theo mục tiêu quản lý thiết bị. \\ \hline
+    \end{tabularx}
+\end{table}
+
+\section*{Tiểu kết chương 1}
+\addcontentsline{toc}{section}{Tiểu kết chương 1}
+Chương này xác định UNIASSET là hệ thống quản lý thiết bị và tài sản có liên kết với mua sắm, nhà cung cấp và quá trình tiếp nhận. Phạm vi được giới hạn ở các nghiệp vụ phục vụ quản lý tài sản; thanh toán chỉ được theo dõi theo hợp đồng và chứng từ thực tế, độc lập với bàn giao. Các mục tiêu về phân quyền, truy vết, số lượng và tính nhất quán tạo cơ sở để phân tích yêu cầu, thiết kế và đánh giá ở những chương tiếp theo.

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "name": "00 - Tổng quan theo module",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "01 - Module 1 - Quản lý hàng hóa",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "02 - Module 2 - Quản lý nhà cung cấp",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "03 - Module 3 - Quản lý kế hoạch mua sắm",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "04 - Module 4 - Quản lý quy trình mua sắm",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    },
+    {
+      "name": "05 - Module 5 - Quản lý kho và tài sản",
+      "useCases": 0,
+      "retainedUseCases": 0,
+      "referenceErrors": [],
+      "textOverflow": []
+    }
+  ]
+}

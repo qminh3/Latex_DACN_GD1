@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,box/.style={draw,align=center,text width=3.6cm,minimum height=1cm},rel/.style={->}]
+\node[box] (plan) at (-4.5,0) {Nhu cầu / Kế hoạch};
+\node[box] (bid) at (0,0) {Gói thầu / Hồ sơ};
+\node[box] (company) at (4.5,0) {Doanh nghiệp / Tài khoản};
+\node[box] (contract) at (0,-2) {Kết quả / Hợp đồng};
+\node[box] (pay) at (4.5,-2) {Lịch và khoản đã trả};
+\node[box] (po) at (0,-4) {PO / Đợt giao};
+\node[box] (accept) at (-4.5,-4) {Lưu kho tạm / Nghiệm thu};
+\node[box] (stock) at (0,-6) {Phiếu nhập / Tài sản};
+\node[box] (location) at (-4.5,-6) {Kho / Vị trí / Đơn vị};
+\node[box] (movement) at (4.5,-6) {Cấp phát / Thu hồi\\Điều chuyển / Sửa chữa};
+\draw[rel] (plan)--(bid);\draw[rel] (company)--(bid);\draw[rel] (bid)--(contract);
+\draw[rel] (company)--(contract);\draw[rel] (contract)--(pay);\draw[rel] (contract)--(po);
+\draw[rel] (po)--(accept);\draw[rel] (accept)--(stock);\draw[rel] (po)--(stock);
+\draw[rel] (location)--(stock);\draw[rel] (stock)--(movement);
+\end{tikzpicture}

@@ -1,0 +1,175 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-09: Yêu cầu cấp phát tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-09: Yêu cầu cấp phát tài sản}\label{tab:spec-uc-m6-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Yêu cầu cấp phát tài sản. \\ \hline
+Tác nhân & Người dùng/đại diện đơn vị có quyền yêu cầu tài sản. \\ \hline
+Kích hoạt & Chọn lập yêu cầu cấp phát tài sản. \\ \hline
+Tiền điều kiện & Đơn vị nhận hợp lệ và có nhu cầu sử dụng mặt hàng. \\ \hline
+Luồng chính & \textbf{1.} Nhập mặt hàng, số lượng, đơn vị nhận và mục đích sử dụng. \newline \textbf{2.} Hệ thống kiểm tra dữ liệu và phạm vi người lập. \newline \textbf{3.} Gửi yêu cầu để QLTS xem xét khả năng đáp ứng từ kho và đề xuất thiết bị phù hợp. \\ \hline
+Luồng thay thế & Đơn vị phản hồi đề xuất của QLTS; phần chưa đáp ứng có thể được kết thúc với căn cứ, không tự tạo đề xuất mua sắm. \\ \hline
+Ngoại lệ & Sai đơn vị, số lượng không hợp lệ hoặc thiếu lý do: không gửi yêu cầu. \\ \hline
+Hậu điều kiện & Có yêu cầu và nguồn đơn vị rõ ràng; chưa thay đổi nơi giữ tài sản. \\ \hline
+Liên hệ & Là đầu vào cho luồng cấp phát thuộc UC-08 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-10: Thẩm định / duyệt cấp phát}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-10: Thẩm định / duyệt cấp phát}\label{tab:spec-uc-m6-10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Thẩm định / duyệt cấp phát. \\ \hline
+Tác nhân & Người có thẩm quyền duyệt của phòng nhận và QLTS theo từng bước. \\ \hline
+Kích hoạt & Mở hồ sơ chờ thẩm định hoặc duyệt cấp phát. \\ \hline
+Tiền điều kiện & Phiếu cấp phát đã được trình, tài sản nguồn và phân công/bước xử lý còn hiệu lực. \\ \hline
+Luồng chính & \textbf{1.} Phòng nhận xem xét nhu cầu theo bước được giao. \newline \textbf{2.} Bộ phận được giao đánh giá tình trạng tài sản trước xuất và ghi kết quả. \newline \textbf{3.} Người có thẩm quyền QLTS quyết định sau khi đủ đánh giá; hệ thống lưu lịch sử và trạng thái. \\ \hline
+Luồng thay thế & Từ chối toàn bộ hoặc xử lý các dòng không đạt theo luồng hỗ trợ. \\ \hline
+Ngoại lệ & Thiếu đánh giá, sai bước/phân công hoặc tài sản không khả dụng: không duyệt để xuất kho. \\ \hline
+Hậu điều kiện & Có phiếu đủ điều kiện chuyển sang giao; duyệt chưa được coi là bên nhận đã nhận thiết bị. \\ \hline
+Liên hệ & Thuộc UC-08; tuyến duyệt cấp phát khác tuyến duyệt kế hoạch mua sắm. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-11: Giao / nhận tài sản cấp phát}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-11: Giao / nhận tài sản cấp phát}\label{tab:spec-uc-m6-11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Giao / nhận tài sản cấp phát. \\ \hline
+Tác nhân & Cán bộ xuất/giao tài sản và người được giao kiểm nhận tại đơn vị nhận. \\ \hline
+Kích hoạt & Thực hiện xuất giao hoặc xác nhận nhận tài sản cấp phát. \\ \hline
+Tiền điều kiện & Phiếu đã được duyệt; tài sản khả dụng và đúng người được phân công ở bước tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Bên giao đối chiếu thiết bị và ghi xuất/giao theo phiếu. \newline \textbf{2.} Bên nhận kiểm tra từng thiết bị, ghi chấp nhận hoặc từ chối với căn cứ được yêu cầu. \newline \textbf{3.} Hệ thống cập nhật kết quả từng dòng, vị trí/bên giữ khi đủ điều kiện và xác định phần việc còn lại. \\ \hline
+Luồng thay thế & Một số tài sản bị từ chối được xử lý riêng trước khi kết thúc phiếu. \\ \hline
+Ngoại lệ & Tài sản không đúng nguồn, đã nằm trong thao tác xung đột hoặc sai người xác nhận: không bàn giao. \\ \hline
+Hậu điều kiện & Kết quả giao nhận phản ánh từng tài sản; chưa ghi nhận toàn bộ thành công khi còn phần từ chối. \\ \hline
+Liên hệ & UC-M6-12 mở rộng khi có phần từ chối; thuộc UC-08. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-12: Xử lý tài sản bị từ chối}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-12: Xử lý tài sản bị từ chối}\label{tab:spec-uc-m6-12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xử lý tài sản bị từ chối. \\ \hline
+Tác nhân & Cán bộ QLTS/người được giao nhận lại tài sản bị từ chối. \\ \hline
+Kích hoạt & Mở phần từ chối và chọn xác nhận hàng trả lại. \\ \hline
+Tiền điều kiện & Có tài sản bị từ chối trong phiếu cấp phát và đang chờ xử lý trả kho. \\ \hline
+Luồng chính & \textbf{1.} Xem tài sản, lý do từ chối và trạng thái bàn giao. \newline \textbf{2.} Đối chiếu thiết bị thực trả, tình trạng và kho nhận. \newline \textbf{3.} Hệ thống ghi nhận trả lại hợp lệ, cập nhật phần cần xử lý và điều kiện kết thúc phiếu. \\ \hline
+Luồng thay thế & Chỉ một phần đã quay về kho thì xử lý đúng phần được hỗ trợ, phần còn lại tiếp tục chờ. \\ \hline
+Ngoại lệ & Chưa nhận thực tế, sai tài sản hoặc trạng thái không cho trả: không đánh dấu tài sản đã về kho. \\ \hline
+Hậu điều kiện & Tài sản bị từ chối có kết quả xử lý và nơi giữ đúng thực tế; không tạo thiết bị thay thế giả. \\ \hline
+Liên hệ & Mở rộng UC-M6-11 khi có thiết bị bị từ chối. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-13: Thu hồi tài sản về kho}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-13: Thu hồi tài sản về kho}\label{tab:spec-uc-m6-13}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Thu hồi tài sản về kho. \\ \hline
+Tác nhân & Người lập phiếu, người duyệt QLTS, bên giữ và người nhận kho được giao từng bước. \\ \hline
+Kích hoạt & Lập hoặc xử lý phiếu thu hồi tài sản. \\ \hline
+Tiền điều kiện & Tài sản đang được đơn vị giữ, thuộc phạm vi thu hồi; kho nhận hợp lệ và không có xung đột. \\ \hline
+Luồng chính & \textbf{1.} Chọn đơn vị giữ, thiết bị, kho nhận và lý do; trình phiếu. \newline \textbf{2.} Các bên duyệt, đánh giá và chấp nhận thu hồi theo đúng bước. \newline \textbf{3.} Kho kiểm tra lại thiết bị thực nhận rồi xác nhận nhập, cập nhật vị trí/trạng thái và lịch sử. \\ \hline
+Luồng thay thế & Từ chối đề xuất hoặc yêu cầu làm rõ kết quả kiểm tra theo quyền ở bước hiện tại. \\ \hline
+Ngoại lệ & Sai người giữ, thiếu đánh giá hoặc tài sản đang ở hồ sơ xung đột: không cập nhật về kho. \\ \hline
+Hậu điều kiện & Tài sản thu hồi giữ ID và có chứng từ/nguồn biến động; vị trí kho chỉ đổi ở bước đủ điều kiện. \\ \hline
+Liên hệ & Là một nhánh của UC-08; không đồng nhất với nhập mới tài sản mua sắm. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-14: Điều chuyển tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-14: Điều chuyển tài sản}\label{tab:spec-uc-m6-14}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Điều chuyển tài sản. \\ \hline
+Tác nhân & Người lập, trưởng phòng, QLTS và người bàn giao được phân công. \\ \hline
+Kích hoạt & Lập hoặc xử lý phiếu điều chuyển vị trí sử dụng. \\ \hline
+Tiền điều kiện & Có tài sản đủ điều kiện luân chuyển nội bộ và nguồn/đích hợp lệ trong phạm vi luồng hiện hành. \\ \hline
+Luồng chính & \textbf{1.} Chọn thiết bị, nơi đi/nơi đến, lý do và trình hồ sơ. \newline \textbf{2.} Trưởng phòng và QLTS xử lý đúng bước; phân công người thực hiện. \newline \textbf{3.} Ghi xác nhận đã chuyển cùng căn cứ, đánh giá và xác nhận nhận trước khi cập nhật vị trí/kết thúc. \\ \hline
+Luồng thay thế & Một dòng không được duyệt thì giữ kết quả riêng; chuyển giữa đơn vị theo chuỗi thu hồi--cấp phát phù hợp, không mở chuyển trực tiếp trái phạm vi. \\ \hline
+Ngoại lệ & Sai phòng/đích, thiếu đánh giá, chưa giao hoặc tài sản xung đột: không đổi vị trí như đã hoàn thành. \\ \hline
+Hậu điều kiện & Tài sản giữ ID, có lịch sử và vị trí đúng sau bàn giao; phiếu chỉ hoàn tất khi đủ điều kiện. \\ \hline
+Liên hệ & Bổ sung góc nhìn điều chuyển trong UC-08 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-15: Báo hỏng / đề nghị sửa chữa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-15: Báo hỏng / đề nghị sửa chữa}\label{tab:spec-uc-m6-15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Báo hỏng / đề nghị sửa chữa. \\ \hline
+Tác nhân & Người sử dụng hoặc cán bộ thuộc phạm vi tài sản. \\ \hline
+Kích hoạt & Phát hiện hỏng và chọn lập yêu cầu sửa chữa. \\ \hline
+Tiền điều kiện & Thiết bị tồn tại và người dùng được phép gửi yêu cầu liên quan. \\ \hline
+Luồng chính & \textbf{1.} Chọn thiết bị, mô tả hiện tượng và thông tin phát sinh. \newline \textbf{2.} Bổ sung hình ảnh/căn cứ theo yêu cầu biểu mẫu. \newline \textbf{3.} Hệ thống kiểm tra phạm vi, dữ liệu và ghi yêu cầu để bộ phận có thẩm quyền xử lý. \\ \hline
+Luồng thay thế & Bổ sung thông tin hoặc theo dõi yêu cầu đã có thay vì tạo nhiều yêu cầu trùng cho cùng tình huống. \\ \hline
+Ngoại lệ & Thiết bị ngoài phạm vi, dữ liệu thiếu hoặc trạng thái không phù hợp: không gửi yêu cầu sai nguồn. \\ \hline
+Hậu điều kiện & Có hồ sơ báo hỏng gắn đúng tài sản; chưa mặc nhiên ghi nhận đã sửa xong. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-16: Duyệt / xử lý sửa chữa}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-16: Duyệt / xử lý sửa chữa}\label{tab:spec-uc-m6-16}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Duyệt / xử lý sửa chữa. \\ \hline
+Tác nhân & Người được giao quyền duyệt và xử lý sửa chữa. \\ \hline
+Kích hoạt & Mở hồ sơ sửa chữa chờ xử lý. \\ \hline
+Tiền điều kiện & Yêu cầu hợp lệ, đang đến bước người dùng được phép xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem thiết bị, hiện tượng, đánh giá và lịch sử liên quan. \newline \textbf{2.} Ghi quyết định hoặc phương án xử lý, phân công theo chức năng được phép. \newline \textbf{3.} Ghi kết quả thực hiện và cập nhật trạng thái hồ sơ/tài sản khi đáp ứng điều kiện kết thúc. \\ \hline
+Luồng thay thế & Từ chối có lý do hoặc yêu cầu bổ sung khi chưa đủ căn cứ sửa chữa. \\ \hline
+Ngoại lệ & Sai quyền/bước, chưa có kết quả bắt buộc hoặc hồ sơ đã đổi: không xác nhận hoàn thành. \\ \hline
+Hậu điều kiện & Quyết định và kết quả sửa được lưu theo thiết bị; không xóa lịch sử các lần sửa trước. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-17: Tra cứu lịch sử tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-17: Tra cứu lịch sử tài sản}\label{tab:spec-uc-m6-17}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu lịch sử tài sản. \\ \hline
+Tác nhân & Người dùng có quyền đọc lịch sử thiết bị. \\ \hline
+Kích hoạt & Mở tài sản và chọn lịch sử. \\ \hline
+Tiền điều kiện & Tài sản tồn tại và thuộc phạm vi được tra cứu. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác minh quyền đọc thiết bị. \newline \textbf{2.} Tải các nguồn nhập, bàn giao, thu hồi, điều chuyển, sửa chữa và đánh giá có liên kết. \newline \textbf{3.} Sắp xếp theo thời gian và hiển thị người, căn cứ cùng trạng thái liên quan. \\ \hline
+Luồng thay thế & Mở một chứng từ nguồn để xem chi tiết nếu có quyền của chứng từ. \\ \hline
+Ngoại lệ & Chứng từ hạn chế hoặc ngoài phạm vi: không cung cấp nội dung riêng dù thấy tham chiếu lịch sử. \\ \hline
+Hậu điều kiện & Người dùng truy vết vòng đời theo cùng ID; không tạo hoặc sửa một sự kiện lịch sử từ thao tác đọc. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-18: Đánh giá tình trạng tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-18: Đánh giá tình trạng tài sản}\label{tab:spec-uc-m6-18}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đánh giá tình trạng tài sản. \\ \hline
+Tác nhân & Nhân viên được giao quyền đánh giá tài sản ở hồ sơ/bước tương ứng. \\ \hline
+Kích hoạt & Chọn đánh giá tình trạng thiết bị. \\ \hline
+Tiền điều kiện & Thiết bị và hồ sơ đánh giá hợp lệ; người dùng có phân công hoặc quyền theo ngữ cảnh. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu thiết bị và tiêu chí cần đánh giá. \newline \textbf{2.} Ghi tình trạng, khả năng sử dụng, nhận xét và đề xuất xử lý theo biểu mẫu. \newline \textbf{3.} Hệ thống kiểm tra nội dung/quyền và lưu kết quả cùng người, thời điểm, hồ sơ nguồn. \\ \hline
+Luồng thay thế & Thực hiện đánh giá ở bước cấp phát/thu hồi/điều chuyển khi luồng tương ứng yêu cầu. \\ \hline
+Ngoại lệ & Không có phân công, tiêu chí không hợp lệ hoặc hồ sơ đã khóa: không ghi đánh giá. \\ \hline
+Hậu điều kiện & Có căn cứ tình trạng để hỗ trợ quyết định tiếp theo; đánh giá không tự coi là đã sửa hay đã bàn giao. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

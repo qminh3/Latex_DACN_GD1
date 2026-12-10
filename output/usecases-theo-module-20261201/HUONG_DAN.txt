@@ -1,0 +1,35 @@
+UNIASSET - USE CASE THEO MODULE NGHIỆP VỤ
+
+Bộ này gồm 6 trang:
+00. Tổng quan theo module
+01. Module 1 - Quản lý hàng hóa
+02. Module 2 - Quản lý nhà cung cấp
+03. Module 3 - Quản lý kế hoạch mua sắm
+04. Module 4 - Quản lý quy trình mua sắm
+05. Module 5 - Quản lý kho và tài sản
+
+Mở toàn bộ: File > Open From > Device, chọn
+UNIASSET_UseCases_TheoModule.drawio.
+
+Ghép một module vào tệp đang có: File > Import From > Device, chọn
+tệp tương ứng trong thư mục pages của gói ZIP.
+
+Thư mục figures có ảnh PNG, SVG và PDF từng trang để đưa vào báo cáo.
+Tất cả tác nhân, use case, nhãn và đường nối trong tệp Draw.io đều sửa được.
+
+Cách chia module dựa trên bộ Module1–Module5 của tác giả. Module 5 được
+diễn giải là kho và tài sản để bao gồm nghiệp vụ cấp phát, thu hồi,
+điều chuyển, sửa chữa và đánh giá đang có trong hệ thống.
+
+Tài khoản, phân quyền và thông báo là chức năng dùng chung, thể hiện ở
+sơ đồ tổng quan. Một module có nhiều luồng nghiệp vụ bên trong; không
+tách mỗi bước như ký hợp đồng hoặc nghiệm thu thành module mới.
+
+Các mã UC-M1 đến UC-M5 là mã của bộ sơ đồ này. Khi đưa vào báo cáo cần
+ánh xạ với mã đặc tả hiện có, không thay hàng loạt mã tham chiếu.
+
+Đường liền biểu diễn tham gia, không phải trình tự xử lý. Include chỉ
+dùng cho hành vi bắt buộc được bao gồm trong use case gốc.
+
+Quyền cụ thể tiếp tục phụ thuộc đơn vị, công ty, phân công và trạng thái.
+Bộ này là bản mới độc lập, không sửa báo cáo hoặc sơ đồ gốc của tác giả.

@@ -1,0 +1,258 @@
+{
+  "fullPdfPages": 161,
+  "chapter4Start": 64,
+  "chapter4End": 132,
+  "chapter4Pages": 69,
+  "specifications": 75,
+  "allSpecificationsOnSinglePages": true,
+  "groups": {
+    "common": 4,
+    "catalog": 7,
+    "supplier": 11,
+    "planning": 11,
+    "tender": 12,
+    "contract": 12,
+    "receiving": 8,
+    "lifecycle": 10
+  },
+  "specificationPages": {
+    "UC-C-01": [
+      6
+    ],
+    "UC-C-02": [
+      7
+    ],
+    "UC-C-03": [
+      7
+    ],
+    "UC-C-04": [
+      8
+    ],
+    "UC-M1-01": [
+      10
+    ],
+    "UC-M1-02": [
+      10
+    ],
+    "UC-M1-03": [
+      11
+    ],
+    "UC-M1-04": [
+      11
+    ],
+    "UC-M1-05": [
+      12
+    ],
+    "UC-M1-06": [
+      12
+    ],
+    "UC-M1-07": [
+      13
+    ],
+    "UC-M2-01": [
+      15
+    ],
+    "UC-M2-02": [
+      15
+    ],
+    "UC-M2-03": [
+      16
+    ],
+    "UC-M2-04": [
+      16
+    ],
+    "UC-M2-05": [
+      17
+    ],
+    "UC-M2-06": [
+      17
+    ],
+    "UC-M2-07": [
+      18
+    ],
+    "UC-M2-08": [
+      18
+    ],
+    "UC-M2-09": [
+      19
+    ],
+    "UC-M2-10": [
+      19
+    ],
+    "UC-M2-11": [
+      20
+    ],
+    "UC-M3-01": [
+      22
+    ],
+    "UC-M3-02": [
+      22
+    ],
+    "UC-M3-03": [
+      23
+    ],
+    "UC-M3-04": [
+      23
+    ],
+    "UC-M3-05": [
+      24
+    ],
+    "UC-M3-06": [
+      24
+    ],
+    "UC-M3-07": [
+      25
+    ],
+    "UC-M3-08": [
+      25
+    ],
+    "UC-M3-09": [
+      26
+    ],
+    "UC-M3-10": [
+      26
+    ],
+    "UC-M3-11": [
+      27
+    ],
+    "UC-M4-01": [
+      29
+    ],
+    "UC-M4-02": [
+      29
+    ],
+    "UC-M4-03": [
+      30
+    ],
+    "UC-M4-04": [
+      30
+    ],
+    "UC-M4-05": [
+      31
+    ],
+    "UC-M4-06": [
+      31
+    ],
+    "UC-M4-07": [
+      32
+    ],
+    "UC-M4-08": [
+      32
+    ],
+    "UC-M4-09": [
+      33
+    ],
+    "UC-M4-10": [
+      33
+    ],
+    "UC-M4-11": [
+      34
+    ],
+    "UC-M4-12": [
+      34
+    ],
+    "UC-M5-01": [
+      36
+    ],
+    "UC-M5-02": [
+      36
+    ],
+    "UC-M5-03": [
+      37
+    ],
+    "UC-M5-04": [
+      37
+    ],
+    "UC-M5-05": [
+      38
+    ],
+    "UC-M5-06": [
+      38
+    ],
+    "UC-M5-07": [
+      39
+    ],
+    "UC-M5-08": [
+      39
+    ],
+    "UC-M5-09": [
+      40
+    ],
+    "UC-M5-10": [
+      40
+    ],
+    "UC-M5-11": [
+      41
+    ],
+    "UC-M5-12": [
+      41
+    ],
+    "UC-M6-01": [
+      42
+    ],
+    "UC-M6-02": [
+      43
+    ],
+    "UC-M6-03": [
+      43
+    ],
+    "UC-M6-04": [
+      44
+    ],
+    "UC-M6-05": [
+      44
+    ],
+    "UC-M6-06": [
+      45
+    ],
+    "UC-M6-07": [
+      45
+    ],
+    "UC-M6-08": [
+      46
+    ],
+    "UC-M6-09": [
+      48
+    ],
+    "UC-M6-10": [
+      48
+    ],
+    "UC-M6-11": [
+      49
+    ],
+    "UC-M6-12": [
+      49
+    ],
+    "UC-M6-13": [
+      50
+    ],
+    "UC-M6-14": [
+      50
+    ],
+    "UC-M6-15": [
+      51
+    ],
+    "UC-M6-16": [
+      51
+    ],
+    "UC-M6-17": [
+      52
+    ],
+    "UC-M6-18": [
+      52
+    ]
+  },
+  "missingReferences": 0,
+  "overfullBoxes": 0,
+  "reviewedRenderedPages": 69,
+  "chapter3Unchanged": true,
+  "mainTexUnchanged": true,
+  "chapter4ParentUnchanged": true,
+  "backup": "E:\\BCDATN\\backups\\usecase-specifications-20261202",
+  "existingWarnings": [
+    "Duplicate chapter 3 labels sec:c3-hien-trang and tab:c3-van-de.",
+    "csquotes Vietnamese style warning."
+  ],
+  "rootPdfSha256": "f4382c04df73b298be6a104179239669e293e553d3ea53a7c5de484adb10b505",
+  "rootPdfBytes": 7041655
+}

@@ -1,0 +1,1071 @@
+{
+  "date": "2026-12-01",
+  "diagram_pages": 8,
+  "business_modules": 6,
+  "style": "UML use-case; module containers, two columns, meaningful include/extend and actor generalization",
+  "diagram_sha256": "beaba566871b4bf5e0f2476ef3dbd37226f2d7486e2f7d14e6b80028610d58eb",
+  "pages": [
+    {
+      "name": "00 - Tổng quan hệ thống theo module",
+      "module": "Tổng quan",
+      "actors": {
+        "user": {
+          "x": 80,
+          "y": 210,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người dùng"
+        },
+        "admin": {
+          "x": 80,
+          "y": 400,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Quản trị\nhệ thống"
+        },
+        "staff": {
+          "x": 80,
+          "y": 840,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Nhân viên\nđơn vị"
+        },
+        "qlts": {
+          "x": 80,
+          "y": 1220,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ QLTS\n(P-QT-CSVC)"
+        },
+        "smtp": {
+          "x": 1370,
+          "y": 190,
+          "w": 225,
+          "h": 95,
+          "side": "right",
+          "label": "Email SMTP"
+        },
+        "storage": {
+          "x": 1370,
+          "y": 345,
+          "w": 225,
+          "h": 95,
+          "side": "right",
+          "label": "Lưu trữ tệp\nS3 / MinIO"
+        },
+        "finance": {
+          "x": 1440,
+          "y": 1000,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Tài chính\n(P-TC)"
+        },
+        "board": {
+          "x": 1440,
+          "y": 1250,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Ban Giám hiệu"
+        },
+        "supplier": {
+          "x": 1440,
+          "y": 1600,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Doanh nghiệp\ncung cấp"
+        }
+      },
+      "cases": {
+        "UC-C-01": {
+          "x": 345,
+          "y": 207,
+          "w": 385,
+          "h": 115,
+          "label": "Đăng nhập và quản lý phiên"
+        },
+        "UC-C-02": {
+          "x": 875,
+          "y": 207,
+          "w": 385,
+          "h": 115,
+          "label": "Quản trị người dùng và quyền"
+        },
+        "UC-C-03": {
+          "x": 345,
+          "y": 347,
+          "w": 385,
+          "h": 115,
+          "label": "Gửi thông báo nghiệp vụ"
+        },
+        "UC-C-04": {
+          "x": 875,
+          "y": 347,
+          "w": 385,
+          "h": 115,
+          "label": "Lưu / tra cứu chứng từ"
+        },
+        "UC-TQ-M1A": {
+          "x": 345,
+          "y": 577,
+          "w": 385,
+          "h": 115,
+          "label": "Quản lý danh mục hàng hóa"
+        },
+        "UC-TQ-M1B": {
+          "x": 875,
+          "y": 577,
+          "w": 385,
+          "h": 115,
+          "label": "Tra cứu hàng hóa"
+        },
+        "UC-TQ-M2A": {
+          "x": 345,
+          "y": 817,
+          "w": 385,
+          "h": 115,
+          "label": "Quản lý hồ sơ doanh nghiệp"
+        },
+        "UC-TQ-M2B": {
+          "x": 875,
+          "y": 817,
+          "w": 385,
+          "h": 115,
+          "label": "Quản lý ngành hàng và đánh giá"
+        },
+        "UC-TQ-M3A": {
+          "x": 345,
+          "y": 1057,
+          "w": 385,
+          "h": 115,
+          "label": "Lập / tổng hợp kế hoạch"
+        },
+        "UC-TQ-M3B": {
+          "x": 875,
+          "y": 1057,
+          "w": 385,
+          "h": 115,
+          "label": "Thẩm định / duyệt kế hoạch"
+        },
+        "UC-TQ-M4A": {
+          "x": 345,
+          "y": 1297,
+          "w": 385,
+          "h": 115,
+          "label": "Quản lý gói thầu và HSMT"
+        },
+        "UC-TQ-M4B": {
+          "x": 875,
+          "y": 1297,
+          "w": 385,
+          "h": 115,
+          "label": "Dự thầu và chọn nhà thầu"
+        },
+        "UC-TQ-M5A": {
+          "x": 345,
+          "y": 1537,
+          "w": 385,
+          "h": 115,
+          "label": "Hoàn thiện hợp đồng và PO"
+        },
+        "UC-TQ-M5B": {
+          "x": 875,
+          "y": 1537,
+          "w": 385,
+          "h": 115,
+          "label": "Theo dõi giao hàng / khoản trả"
+        },
+        "UC-TQ-M6A": {
+          "x": 345,
+          "y": 1777,
+          "w": 385,
+          "h": 115,
+          "label": "Tiếp nhận và nhập kho"
+        },
+        "UC-TQ-M6B": {
+          "x": 875,
+          "y": 1777,
+          "w": 385,
+          "h": 115,
+          "label": "Quản lý vòng đời tài sản"
+        }
+      },
+      "relations": [],
+      "notes": "Sơ đồ tổng quan gom các mục tiêu theo module. Quyền chi tiết xem từng sơ đồ con; quản trị kỹ thuật không thay thẩm quyền nghiệp vụ."
+    },
+    {
+      "name": "01 - Module 1 — Quản lý hàng hóa",
+      "module": "M1 — Quản lý hàng hóa",
+      "actors": {
+        "staff": {
+          "x": 80,
+          "y": 280,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người dùng\nnội bộ"
+        },
+        "catalog": {
+          "x": 80,
+          "y": 760,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ quản lý\ndanh mục"
+        }
+      },
+      "cases": {
+        "UC-M1-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu danh mục hàng hóa"
+        },
+        "UC-M1-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Lọc / tìm kiếm hàng hóa"
+        },
+        "UC-M1-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Xem thông tin hàng hóa"
+        },
+        "UC-M1-04": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý mặt hàng"
+        },
+        "UC-M1-05": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Kiểm tra dữ liệu hàng hóa"
+        },
+        "UC-M1-06": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý loại và nhóm hàng"
+        },
+        "UC-M1-07": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Ngừng dùng nhóm / loại hàng"
+        }
+      },
+      "relations": [
+        [
+          "extend",
+          "UC-M1-02",
+          "UC-M1-01",
+          "có tiêu chí lọc"
+        ],
+        [
+          "include",
+          "UC-M1-04",
+          "UC-M1-05",
+          ""
+        ],
+        [
+          "extend",
+          "UC-M1-07",
+          "UC-M1-06",
+          "có yêu cầu ngừng dùng hợp lệ"
+        ]
+      ],
+      "notes": "Cán bộ quản lý danh mục kế thừa hành vi tra cứu của người dùng nội bộ; quyền ghi vẫn cần được cấp theo phạm vi.\nSản phẩm trong danh mục khác với tài sản cá biệt được hình thành sau nhập kho."
+    },
+    {
+      "name": "02 - Module 2 — Quản lý nhà cung cấp",
+      "module": "M2 — Quản lý nhà cung cấp",
+      "actors": {
+        "guest": {
+          "x": 80,
+          "y": 220,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Doanh nghiệp\nchưa có tài khoản"
+        },
+        "supplier": {
+          "x": 80,
+          "y": 570,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người dùng\ndoanh nghiệp"
+        },
+        "director": {
+          "x": 80,
+          "y": 1070,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Giám đốc\ndoanh nghiệp"
+        },
+        "employee": {
+          "x": 80,
+          "y": 1370,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Nhân viên\ndoanh nghiệp"
+        },
+        "staff": {
+          "x": 1440,
+          "y": 650,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Cán bộ quản lý\nnhà cung cấp"
+        }
+      },
+      "cases": {
+        "UC-M2-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Đăng ký doanh nghiệp"
+        },
+        "UC-M2-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Duyệt / vô hiệu hóa tài khoản"
+        },
+        "UC-M2-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Xem hồ sơ doanh nghiệp mình"
+        },
+        "UC-M2-04": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý hồ sơ và blacklist"
+        },
+        "UC-M2-05": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Đăng ký nhóm hàng cung cấp"
+        },
+        "UC-M2-06": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Đánh giá nhà cung cấp"
+        },
+        "UC-M2-07": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Xem kết quả và điểm đánh giá"
+        },
+        "UC-M2-08": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Duyệt đăng ký nhóm hàng"
+        },
+        "UC-M2-09": {
+          "x": 340,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Cập nhật hồ sơ doanh nghiệp"
+        },
+        "UC-M2-10": {
+          "x": 870,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Cấp nhóm hàng cho công ty"
+        },
+        "UC-M2-11": {
+          "x": 340,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý nhân viên công ty"
+        }
+      },
+      "relations": [
+        [
+          "include",
+          "UC-M2-08",
+          "UC-M2-10",
+          ""
+        ]
+      ],
+      "notes": "Giám đốc và nhân viên kế thừa các hành vi chung của tài khoản doanh nghiệp đã được duyệt.\nĐăng ký tài khoản khác đăng ký nhóm hàng. Giám đốc có thêm quyền quản lý hồ sơ công ty và nhân viên."
+    },
+    {
+      "name": "03 - Module 3 — Quản lý kế hoạch mua sắm",
+      "module": "M3 — Quản lý kế hoạch mua sắm",
+      "actors": {
+        "budget": {
+          "x": 80,
+          "y": 210,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ phụ trách\nngân sách"
+        },
+        "unit": {
+          "x": 80,
+          "y": 490,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người lập nhu cầu /\nđại diện đơn vị"
+        },
+        "qlts": {
+          "x": 80,
+          "y": 890,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ QLTS\n(P-QT-CSVC)"
+        },
+        "board": {
+          "x": 80,
+          "y": 1270,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Ban Giám hiệu"
+        },
+        "budgethead": {
+          "x": 1440,
+          "y": 210,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người có quyền\nduyệt ngân sách"
+        },
+        "head": {
+          "x": 1440,
+          "y": 500,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Trưởng đơn vị /\nngười duyệt nhu cầu"
+        },
+        "finance": {
+          "x": 1440,
+          "y": 950,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người thẩm định\nTài chính (P-TC)"
+        }
+      },
+      "cases": {
+        "UC-M3-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Lập / trình ngân sách đơn vị"
+        },
+        "UC-M3-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Duyệt ngân sách đơn vị"
+        },
+        "UC-M3-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Lập / gửi đề xuất mua sắm"
+        },
+        "UC-M3-04": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Xét duyệt nhu cầu đơn vị"
+        },
+        "UC-M3-05": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Tổng hợp kế hoạch mua sắm"
+        },
+        "UC-M3-06": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Chọn nhu cầu đã được duyệt"
+        },
+        "UC-M3-07": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Trình kế hoạch mua sắm"
+        },
+        "UC-M3-08": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Thẩm định kế hoạch"
+        },
+        "UC-M3-09": {
+          "x": 340,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Phê duyệt kế hoạch"
+        },
+        "UC-M3-10": {
+          "x": 870,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Trả lại yêu cầu bổ sung"
+        },
+        "UC-M3-11": {
+          "x": 340,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu hồ sơ và lịch sử"
+        }
+      },
+      "relations": [
+        [
+          "include",
+          "UC-M3-05",
+          "UC-M3-06",
+          ""
+        ],
+        [
+          "extend",
+          "UC-M3-10",
+          "UC-M3-08",
+          "cần bổ sung hồ sơ"
+        ]
+      ],
+      "notes": "Kế hoạch: QLTS chuẩn bị → Tài chính thẩm định → BGH phê duyệt. Trình tự này được diễn giải trong đặc tả, không dùng include thay bước.\nNgân sách đơn vị và nhu cầu mua sắm có thẩm quyền riêng, khác tuyến phê duyệt kế hoạch."
+    },
+    {
+      "name": "04 - Module 4 — Quản lý đấu thầu",
+      "module": "M4 — Quản lý đấu thầu",
+      "actors": {
+        "qlts": {
+          "x": 80,
+          "y": 590,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ QLTS\n(P-QT-CSVC)"
+        },
+        "supplier": {
+          "x": 1440,
+          "y": 680,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Đại diện /\nnhân viên NCC"
+        },
+        "finance": {
+          "x": 80,
+          "y": 1110,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người thẩm định\nTài chính (P-TC)"
+        },
+        "board": {
+          "x": 80,
+          "y": 1370,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Ban Giám hiệu"
+        }
+      },
+      "cases": {
+        "UC-M4-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý gói thầu / HSMT"
+        },
+        "UC-M4-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu thông báo mời thầu"
+        },
+        "UC-M4-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Công bố / quản lý thông báo"
+        },
+        "UC-M4-04": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Soạn / sửa hồ sơ dự thầu"
+        },
+        "UC-M4-05": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Sơ tuyển và so sánh báo giá"
+        },
+        "UC-M4-06": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Nộp hồ sơ dự thầu"
+        },
+        "UC-M4-07": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Lập / trình phương án kết quả"
+        },
+        "UC-M4-08": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Kiểm tra hồ sơ và hạn nộp"
+        },
+        "UC-M4-09": {
+          "x": 340,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Thẩm định phương án kết quả"
+        },
+        "UC-M4-10": {
+          "x": 870,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Rút hồ sơ dự thầu"
+        },
+        "UC-M4-11": {
+          "x": 340,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Phê duyệt kết quả cuối"
+        },
+        "UC-M4-12": {
+          "x": 870,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Tạo hợp đồng nháp"
+        }
+      },
+      "relations": [
+        [
+          "include",
+          "UC-M4-06",
+          "UC-M4-08",
+          ""
+        ],
+        [
+          "include",
+          "UC-M4-11",
+          "UC-M4-12",
+          ""
+        ]
+      ],
+      "notes": "Nộp / sửa / rút hồ sơ phụ thuộc thời hạn và trạng thái. Kết quả qua Tài chính rồi BGH; duyệt cuối bao gồm tạo hợp đồng nháp.\nĐấu thầu là Module 4 riêng. Hợp đồng nháp tạo sau duyệt kết quả được tiếp tục xử lý tại Module 5."
+    },
+    {
+      "name": "05 - Module 5 — Hợp đồng và phiếu gọi hàng",
+      "module": "M5 — Quản lý hợp đồng và PO",
+      "actors": {
+        "qlts": {
+          "x": 80,
+          "y": 820,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ QLTS\nđược phân quyền"
+        },
+        "supplier": {
+          "x": 1440,
+          "y": 810,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Đại diện /\nnhân viên NCC"
+        }
+      },
+      "cases": {
+        "UC-M5-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Hoàn thiện thông tin hợp đồng"
+        },
+        "UC-M5-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu hợp đồng / bảng hàng"
+        },
+        "UC-M5-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Ghi nhận ký HĐ thầu kế hoạch"
+        },
+        "UC-M5-04": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Chuẩn bị PO kế hoạch nháp"
+        },
+        "UC-M5-05": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Phát hành / quản lý PO"
+        },
+        "UC-M5-06": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Phản hồi PO / báo đợt giao"
+        },
+        "UC-M5-07": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Ghi nhận khoản tiền đã trả"
+        },
+        "UC-M5-08": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Theo dõi giao hàng / khoản trả"
+        },
+        "UC-M5-09": {
+          "x": 340,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Đối chiếu tiến độ PO"
+        },
+        "UC-M5-10": {
+          "x": 870,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Đóng thiếu theo thỏa thuận"
+        },
+        "UC-M5-11": {
+          "x": 340,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Hoàn tất PO đủ hàng"
+        },
+        "UC-M5-12": {
+          "x": 870,
+          "y": 1330,
+          "w": 390,
+          "h": 120,
+          "label": "Từ chối ký hợp đồng"
+        }
+      },
+      "relations": [
+        [
+          "include",
+          "UC-M5-03",
+          "UC-M5-04",
+          ""
+        ],
+        [
+          "extend",
+          "UC-M5-10",
+          "UC-M5-09",
+          "thiếu; có thỏa thuận; hết vướng mắc"
+        ]
+      ],
+      "notes": "Điểm mở rộng của đối chiếu tiến độ là quyết định xử lý phần thiếu; người dùng có thể chỉ xem tiến độ mà không đóng thiếu.\nGhi nhận tiền độc lập với giao nhận, theo chứng từ ngoài hệ thống. Include tạo PO chỉ áp dụng HĐ đấu thầu kế hoạch."
+    },
+    {
+      "name": "06A - Module 6 — Tiếp nhận và nhập kho",
+      "module": "M6 — Quản lý kho và tài sản",
+      "actors": {
+        "qlts": {
+          "x": 80,
+          "y": 610,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Cán bộ tiếp nhận /\nnhập kho QLTS"
+        },
+        "assigner": {
+          "x": 1440,
+          "y": 220,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người có quyền\nphân công nghiệm thu"
+        },
+        "acceptor": {
+          "x": 1440,
+          "y": 560,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người được\nphân công nghiệm thu"
+        }
+      },
+      "cases": {
+        "UC-M6-01": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Quản lý vị trí và kho"
+        },
+        "UC-M6-02": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Phân công nghiệm thu"
+        },
+        "UC-M6-03": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Tiếp nhận / lưu kho tạm"
+        },
+        "UC-M6-04": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Lập / xác nhận nghiệm thu"
+        },
+        "UC-M6-05": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu phiếu nhập / tài sản"
+        },
+        "UC-M6-06": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Xử lý phần hàng không đạt"
+        },
+        "UC-M6-07": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Xác nhận nhập kho phần đạt"
+        },
+        "UC-M6-08": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Tạo tài sản và lưu nguồn"
+        }
+      },
+      "relations": [
+        [
+          "extend",
+          "UC-M6-06",
+          "UC-M6-04",
+          "có hàng không đạt"
+        ],
+        [
+          "include",
+          "UC-M6-07",
+          "UC-M6-08",
+          ""
+        ]
+      ],
+      "notes": "Lưu kho tạm chưa sinh tài sản. Chỉ nhập phần nghiệm thu đạt còn lại; nhập chính thức bao gồm tạo tài sản và giữ nguồn.\nNgười nghiệm thu cần phân công còn hiệu lực. Đây là góc nhìn A của Module 6, không phải một module độc lập."
+    },
+    {
+      "name": "06B - Module 6 — Vòng đời tài sản",
+      "module": "M6 — Quản lý kho và tài sản",
+      "actors": {
+        "unit": {
+          "x": 80,
+          "y": 700,
+          "w": 65,
+          "h": 92,
+          "side": "left",
+          "label": "Người sử dụng /\nđơn vị được phân công"
+        },
+        "approver": {
+          "x": 1440,
+          "y": 235,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người có thẩm quyền\nduyệt cấp phát"
+        },
+        "qlts": {
+          "x": 1440,
+          "y": 700,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Cán bộ QLTS /\nngười được phân công"
+        },
+        "technical": {
+          "x": 1440,
+          "y": 1140,
+          "w": 65,
+          "h": 92,
+          "side": "right",
+          "label": "Người được quyền\nsửa chữa / đánh giá"
+        }
+      },
+      "cases": {
+        "UC-M6-09": {
+          "x": 340,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Yêu cầu cấp phát tài sản"
+        },
+        "UC-M6-10": {
+          "x": 870,
+          "y": 280,
+          "w": 390,
+          "h": 120,
+          "label": "Thẩm định / duyệt cấp phát"
+        },
+        "UC-M6-11": {
+          "x": 340,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Giao / nhận tài sản cấp phát"
+        },
+        "UC-M6-12": {
+          "x": 870,
+          "y": 490,
+          "w": 390,
+          "h": 120,
+          "label": "Xử lý tài sản bị từ chối"
+        },
+        "UC-M6-13": {
+          "x": 340,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Thu hồi tài sản về kho"
+        },
+        "UC-M6-14": {
+          "x": 870,
+          "y": 700,
+          "w": 390,
+          "h": 120,
+          "label": "Điều chuyển tài sản"
+        },
+        "UC-M6-15": {
+          "x": 340,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Báo hỏng / đề nghị sửa chữa"
+        },
+        "UC-M6-16": {
+          "x": 870,
+          "y": 910,
+          "w": 390,
+          "h": 120,
+          "label": "Duyệt / xử lý sửa chữa"
+        },
+        "UC-M6-17": {
+          "x": 340,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Tra cứu lịch sử tài sản"
+        },
+        "UC-M6-18": {
+          "x": 870,
+          "y": 1120,
+          "w": 390,
+          "h": 120,
+          "label": "Đánh giá tình trạng tài sản"
+        }
+      },
+      "relations": [
+        [
+          "extend",
+          "UC-M6-12",
+          "UC-M6-11",
+          "có tài sản bị từ chối"
+        ]
+      ],
+      "notes": "Người sử dụng tham gia yêu cầu, kiểm nhận hoặc bàn giao; không có nghĩa được thực hiện tất cả các bước xử lý.\nMỗi luồng cấp phát, thu hồi, điều chuyển và sửa chữa có thẩm quyền riêng. Giữ nguyên ID và lịch sử của tài sản."
+    }
+  ]
+}

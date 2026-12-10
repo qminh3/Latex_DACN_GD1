@@ -1,0 +1,21 @@
+{
+  "fullPdfPages": 119,
+  "chapter4PdfStartPage": 62,
+  "chapter4PdfEndPage": 90,
+  "chapter4Pages": 29,
+  "chapter4Extract": "Chuong_4_Phan_tich_va_thiet_ke.pdf",
+  "missingReferences": 0,
+  "overfullBoxes": 0,
+  "newFigures": 18,
+  "newTables": 18,
+  "reviewedChapter4Pages": 29,
+  "chapter3Change": "Only introductory paragraph of section 3.10; original UC-01..UC-08 retained.",
+  "backup": "backups/chapter4-user-diagrams-20261201-234958",
+  "existingWarnings": [
+    "Duplicate labels sec:c3-hien-trang and tab:c3-van-de in original chapter 3.",
+    "csquotes language style warning for Vietnamese."
+  ],
+  "mainTexUnchanged": true,
+  "updatedRootPdf": "E:\\BCDATN\\main.pdf",
+  "rootPdfSha256": "30ef223643111208aa334ce3b1bc681b548b0a02611efd0989922e0bab6042f3"
+}

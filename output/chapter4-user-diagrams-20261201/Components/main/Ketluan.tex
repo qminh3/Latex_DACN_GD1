@@ -1,0 +1,64 @@
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+Sau quá trình phân tích nghiệp vụ, thiết kế kiến trúc và đề xuất giải pháp kỹ thuật chi tiết ở các chương trước, chương này sẽ tổng kết lại những kết quả nghiên cứu chính mà đề tài đã đạt được. Đồng thời, chương này cũng nhìn nhận khách quan những hạn chế còn tồn tại và xác định lộ trình cụ thể để phát triển đề tài thành Đồ án Tốt nghiệp hoàn chỉnh trong giai đoạn tiếp theo..
+
+% =====================================================================
+\section{Tổng kết các kết quả đạt được}
+
+Trong khuôn khổ Đồ án Chuyên ngành, đề tài \textit{``UNIASSET --- Hệ thống quản lý tài sản và mua sắm cho môi trường đại học''} đã hoàn thành các mục tiêu đặt ra ban đầu. Nhóm đã tiếp cận bài toán một cách có hệ thống, bắt đầu từ việc phân tích thực trạng quản lý mua sắm và tài sản tại các cơ sở giáo dục đại học --- vốn còn phụ thuộc nhiều vào giấy tờ và quy trình thủ công --- đến việc đề xuất, thiết kế và hiện thực hóa một hệ thống số hóa toàn diện. Các kết quả có thể tóm lược qua ba khía cạnh chính:
+
+\textbf{Thứ nhất, về cơ sở lý luận và công nghệ nền tảng:} Đề tài đã phân tích sâu các vấn đề nghiệp vụ đặc thù của môi trường đại học như thiếu minh bạch trong quá trình đấu thầu, khó truy vết trong chuỗi phê duyệt đa cấp và phân tán dữ liệu tài sản theo phòng ban. Từ đó, nhóm lựa chọn thành công bộ công nghệ hiện đại phù hợp: kiến trúc Modular Monolith với Node.js + Express.js, ReactJS + Ant Design, PostgreSQL Database-first với \texttt{sequelize-auto}, Redis session, và tích hợp đa kênh thông báo (Socket.IO, SMTP).
+
+\textbf{Thứ hai, về thiết kế kiến trúc và giải pháp kỹ thuật:} Nhóm đã xây dựng được bộ hồ sơ thiết kế tương đối đầy đủ bao gồm mô hình kiến trúc tổng thể theo mô hình Client-Server , sơ đồ Use Case  được đặc tả chi tiết trên 5 module nghiệp vụ, ERD , Activity Diagram và Sequence Diagram cho 3 luồng trọng tâm. Đặc biệt, \texttt{ApprovalService} được thiết kế như một dịch vụ dùng chung xuyên suốt hệ thống, xử lý nhất quán workflow phê duyệt đa cấp .
+
+\textbf{Thứ ba, về hiện thực hệ thống:} Hệ thống UNIASSET đang được triển khai các chức năng cơ bản cho phần backend và giao diện cho người dùng một cách đơn giản.
+
+% =====================================================================
+\section{Đánh giá}
+
+\subsection*{Ưu điểm}
+\addcontentsline{toc}{subsection}{Ưu điểm}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Tính khoa học và logic cao:} Giải pháp đề xuất xuất phát từ phân tích thực trạng và xác định đúng nguyên nhân gốc rễ của bài toán, đảm bảo tính liên kết chặt chẽ giữa yêu cầu nghiệp vụ thực tế và giải pháp kỹ thuật.
+
+    \item \textbf{Tính toàn vẹn của thiết kế:} Hệ thống được mô tả đầy đủ từ mức kiến trúc tổng thể đến thiết kế chi tiết từng tầng, với các use case được đặc tả đầy đủ và mô hình dữ liệu phản ánh đúng các mối quan hệ nghiệp vụ phức tạp.
+
+    \item \textbf{Tính thực tiễn cao:} Luồng đấu thầu được thiết kế tuân thủ Luật Đấu thầu 2023, cơ chế phê duyệt đa cấp phản ánh đúng cơ cấu tổ chức của trường đại học, và Supplier Portal giải quyết thực tế nhà cung cấp cần một kênh tương tác riêng biệt với nhà trường.
+
+    \item \textbf{Kiến trúc mở rộng được:} Modular Monolith cho phép thêm module mới mà không ảnh hưởng module hiện có. Database-first với \texttt{sequelize-auto} đảm bảo model TypeScript luôn đồng bộ với Database thực tế, giảm thiểu lỗi không nhất quán giữa code và database.
+\end{itemize}
+
+\subsection*{Hạn chế}
+\addcontentsline{toc}{subsection}{Hạn chế}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Chưa kiểm thử hiệu năng quy mô lớn:} Hệ thống chưa trải qua các bài kiểm thử tải (load test, stress test) trong điều kiện có nhiều người dùng đồng thời, đặc biệt ở các luồng có nhiều join bảng phức tạp như luồng đấu thầu.
+
+    \item \textbf{Frontend chưa phủ toàn bộ chức năng:} Một số chức năng nâng cao ở Module 4 (quản lý khiếu nại, bảo lãnh hợp đồng) và toàn bộ Module 5 (xuất kho, tài sản) chưa có giao diện hoàn chỉnh trên Frontend.
+
+    \item \textbf{Chưa triển khai môi trường production:} Hệ thống hiện chỉ chạy ở môi trường local/demo với Docker Compose, chưa được deploy lên môi trường cloud hay server thực tế với cấu hình bảo mật đầy đủ.
+\end{itemize}
+
+% =====================================================================
+\section{Định hướng phát triển cho đồ án tốt nghiệp}
+
+Kế thừa nền tảng đã xây dựng, giai đoạn Đồ án Tốt nghiệp sẽ tập trung vào các nhiệm vụ trọng tâm sau:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Nâng cao kiểm thử và đảm bảo chất lượng:} Mở rộng bộ unit test và integration test, tiến hành load test cho các API quan trọng (luồng phê duyệt, đấu thầu) nhằm đánh giá hiệu năng thực tế và đảm bảo các yêu cầu phi chức năng về thời gian phản hồi.
+
+    \item \textbf{Triển khai và cấu hình production:} Deploy hệ thống lên môi trường cloud (VPS hoặc PaaS) với HTTPS, reverse proxy (Nginx), cấu hình firewall và monitoring. Xây dựng CI/CD pipeline tự động hóa việc kiểm thử và triển khai.
+
+    \item \textbf{Bổ sung báo cáo và phân tích:} Xây dựng module báo cáo tổng hợp: biểu đồ ngân sách theo thời gian, lịch sử đấu thầu theo nhà cung cấp, tỷ lệ phê duyệt/từ chối, báo cáo tài sản theo phòng ban. Đây là yêu cầu thực tế quan trọng đối với ban lãnh đạo nhà trường.
+
+\end{enumerate}
+
+% =====================================================================
+\section{Kết luận chung}
+
+Đồ án Chuyên ngành đã đặt nền móng quan trọng cho việc phát triển hệ thống UNIASSET --- một nền tảng số hóa toàn diện quy trình mua sắm, đấu thầu và quản lý tài sản cho môi trường đại học. Với cách tiếp cận khoa học và bài bản, từ phân tích bài toán thực tế đến hiện thực hệ thống hoàn chỉnh, nhóm tin rằng UNIASSET có đủ nền tảng kỹ thuật và nghiệp vụ để tiếp tục phát triển thành sản phẩm đáp ứng yêu cầu thực tiễn trong giai đoạn Đồ án Tốt nghiệp.
+
+Hệ thống không chỉ đáp ứng các tiêu chuẩn học thuật của chương trình đào tạo mà còn thể hiện tính ứng dụng thực tế cao: luồng đấu thầu tuân thủ Luật Đấu thầu 2023, cơ chế phê duyệt đa cấp phản ánh đúng quy trình kiểm soát nội bộ, và kiến trúc Modular Monolith đảm bảo khả năng mở rộng lâu dài.
+
+Nhóm nhận thức rằng đồ án vẫn còn những điểm cần hoàn thiện, đặc biệt ở phần quản lý tài sản và kiểm thử hiệu năng. Tuy nhiên, đây cũng chính là nguồn động lực để nhóm tiếp tục nghiên cứu và phát triển trong giai đoạn tiếp theo.

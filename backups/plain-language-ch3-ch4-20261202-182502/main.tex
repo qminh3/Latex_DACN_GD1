@@ -1,0 +1,302 @@
+% !TeX program = xelatex
+% !TeX TXS-program:bibliography = txs:///biber
+\documentclass[10pt,a4paper]{report}
+\usepackage{indentfirst}
+% ===== FONT & LANGUAGE (XeLaTeX) =====
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+\setmainfont{Times New Roman}[
+  Scale=1.0,
+  Ligatures=TeX
+]
+\setlength{\parindent}{1.5em}   % thụt đầu dòng
+\setlength{\parskip}{6pt}       % khoảng cách giữa đoạn
+             % giãn dòng (rất quan trọng)
+
+\usepackage{minted}
+\usepackage{fvextra}
+\usepackage{array, booktabs, longtable, makecell}
+\usepackage{enumitem}
+
+
+\usepackage{amsmath, amssymb, textcomp}
+
+% ===== PAGE LAYOUT & FORMATTING =====
+\usepackage{fancyhdr, graphicx, hyperref, indentfirst, setspace, tabularx, hyphenat, multirow}
+\usepackage{longtable, hhline, array, booktabs, multicol, siunitx}
+\usepackage[table]{xcolor}
+\usepackage{caption, float}
+\usepackage{placeins}
+\usepackage[most]{tcolorbox}
+\usepackage{mdframed}
+\usepackage{fontawesome}
+\usepackage{ulem}
+\usepackage[a4paper, left=3.5cm, right=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{breaklinks=true}
+
+% ===== TIKZ & GRAPHICS =====
+\usepackage{tikz}
+\usetikzlibrary{patterns, calc, angles}
+
+% ===== BIBLIOGRAPHY =====
+\usepackage[backend=biber, style=numeric, sorting=none, language=english]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\usepackage{csquotes}
+\addbibresource{references.bib}
+
+
+% ===== ĐỊNH DẠNG CHAPTER =====
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\centering\Large}
+{CHƯƠNG \thechapter}
+{0pt}
+{\MakeUppercase}
+
+\titlespacing*{\chapter}
+{0pt}
+{-10pt}
+{15pt}
+
+% ===== PAGE SETUP =====
+\allowdisplaybreaks
+\hypersetup{
+	urlcolor=blue,
+	linkcolor=black,
+	citecolor=red,
+	colorlinks=true
+}
+\numberwithin{equation}{section}
+\renewcommand{\arraystretch}{1.2}
+
+% ===== FONT SIZE CUSTOMIZATION =====
+\makeatletter
+\renewcommand\Huge{\@setfontsize\Huge{22pt}{18}}
+\makeatother
+
+% ===== MỤC LỤC =====
+\usepackage{tocloft}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries}
+\setlength{\cftaftertoctitleskip}{12pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforechapskip}{5pt}
+\renewcommand{\cftsecpagefont}{\bfseries}
+
+% ===== TÀI LIỆU THAM KHẢO =====
+\AtBeginDocument{\renewcommand*\bibname{Tài liệu tham khảo}}
+% Giữ tiêu đề tài liệu có thể xuống dòng khi ulem đang được nạp.
+\AtBeginBibliography{\normalem\raggedright\setlength{\emergencystretch}{2em}}
+
+% ===== HEADER & FOOTER =====
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{
+	\begin{tabular}{rl}
+		\begin{picture}(25,15)(0,0)
+			\put(0,-8){\includegraphics[width=8mm, height=8mm]{Images/hcmut.png}}
+		\end{picture}
+		\begin{tabular}{l}
+			\textbf{Trường Đại học Bách khoa - ĐHQG-HCM} \\
+			\textbf{Khoa Khoa học và Kỹ thuật Máy tính}
+		\end{tabular}
+	\end{tabular}
+}
+\fancyhead[R]{}
+\fancyfoot{}
+
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+
+\fancypagestyle{plain}{
+	\fancyhead{}
+	\fancyhead[L]{%
+		\begin{tabular}{@{} l @{\hspace{6pt}} l @{}}
+			\raisebox{-0.45\height}{%
+				\includegraphics[width=11mm]{Images/hcmut.png}
+			}
+			&
+			\begin{tabular}{l}
+				\textbf{Trường Đại học Bách khoa - ĐHQG-HCM}\\
+				\textbf{Khoa Khoa học và Kỹ thuật Máy tính}
+			\end{tabular}
+		\end{tabular}
+	}
+	\fancyhead[R]{}
+	\fancyfoot{}
+
+\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0.4pt}
+	\renewcommand{\footrulewidth}{0.4pt}
+}
+
+
+
+\newenvironment{code}[1]
+{\VerbatimEnvironment
+	\begin{mdframed}[leftline=false, rightline=false, backgroundcolor=magenta!10, nobreak=false]
+		\begin{minted}[linenos=true, breaklines, breaksymbolleft=, obeytabs=true, tabsize=2]{#1}
+		}
+		{
+		\end{minted}
+	\end{mdframed}
+}
+
+% ===== BẮT ĐẦU DOCUMENT =====
+\begin{document}
+	
+	% ===== TRANG BÌA =====
+	\begin{titlepage}
+		\rmfamily
+		
+		\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+			\draw[black!70!black,line width=4pt]
+			([xshift=-1.5cm,yshift=-2cm]current page.north east) --
+			([xshift=1.5cm,yshift=-2cm]current page.north west) --
+			([xshift=1.5cm,yshift=2cm]current page.south west) --
+			([xshift=-1.5cm,yshift=2cm]current page.south east) -- cycle;
+		\end{tikzpicture}
+		
+		\vspace{-1.5cm}
+		\begin{center}
+			\textbf{\fontsize{15pt}{18pt}\selectfont ĐẠI HỌC QUỐC GIA TP.HCM} \\
+			\textbf{\fontsize{15pt}{18pt}\selectfont TRƯỜNG ĐẠI HỌC BÁCH KHOA} \\
+			\textbf{\fontsize{15pt}{18pt}\selectfont KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+		\end{center}
+		
+		\vspace{0.3cm}
+		
+		\begin{figure}[h!]
+			\begin{center}
+				\includegraphics[width=8cm]{Images/hcmut.png}
+			\end{center}
+		\end{figure}
+		
+		\vspace{-1cm}
+		\begin{center}
+			\begin{tabular}{c}
+				\multicolumn{1}{c}{\textbf{\fontsize{15pt}{18pt}\selectfont BÁO CÁO}}\\
+				\textbf{\fontsize{15pt}{18pt}\selectfont ĐỒ ÁN TỐT NGHIỆP}
+			\end{tabular}
+		\end{center}
+		
+		\vspace{0.3cm}
+	\begin{center}
+		{\fontsize{18pt}{22pt}\selectfont \bfseries UNIASSET -- HỆ THỐNG QUẢN LÝ TÀI SẢN}\\[0.3cm]
+		{\fontsize{18pt}{22pt}\selectfont \bfseries VÀ MUA SẮM TÍCH HỢP CHO TRƯỜNG ĐẠI HỌC}
+	\end{center}
+		
+		\vspace{0.5cm}
+		\begin{center}
+			\fontsize{15pt}{18pt}\selectfont Ngành: KHOA HỌC MÁY TÍNH
+		\end{center}
+		
+		\vspace{0.5cm}
+		
+		\begin{center}
+			\hspace{2.5cm}
+			\begin{tabular}{@{} l @{\hspace{6pt}} c @{\hspace{10pt}} p{9.5cm} @{}}
+				\fontsize{13pt}{16pt}\selectfont \textbf{GVHD} & : &
+				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
+					\fontsize{13pt}{16pt}\selectfont \textbf{GVPB} & : &
+				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
+				\multicolumn{3}{c}{\textbf{\large ————o0o————}}\\[8pt]
+				
+				\fontsize{13pt}{16pt}\selectfont \textbf{SVTH1} & : &
+				\fontsize{13pt}{16pt}\selectfont Chắng Quang Minh -- 2212019 \\[6pt]
+				
+				\fontsize{13pt}{16pt}\selectfont \textbf{SVTH2} & : &
+				\fontsize{13pt}{16pt}\selectfont Lê Nguyễn Tường Linh -- 2211850 \\[6pt]
+				
+				\fontsize{13pt}{16pt}\selectfont \textbf{SVTH3} & : &
+				\fontsize{13pt}{16pt}\selectfont Hoàng Minh Hiếu -- 2210986 \\
+			\end{tabular}
+		\end{center}
+		
+		\vfill
+		\begin{center}
+			{\fontsize{15pt}{18pt}\selectfont TP. HỒ CHÍ MINH, THÁNG 12/2026}
+		\end{center}
+		\vspace{1cm}
+	\end{titlepage}
+	
+	
+	\cleardoublepage
+	\pagenumbering{roman}
+	
+	% ===== CÁC TRANG PHỤ =====
+
+	\newpage
+	\input{Components/loi_cam_doan}
+	\newpage
+	\input{Components/Lời cảm ơn}
+	\newpage
+
+	\cleardoublepage
+	\input{Components/Tóm tắt}
+	\newpage
+	
+	
+	% ===== MỤC LỤC & DANH SÁCH =====
+	\setcounter{tocdepth}{2}
+	\tableofcontents
+	\newpage
+	\listoffigures
+	\newpage
+	\listoftables
+	\newpage
+	
+	% ===== NỘI DUNG CHÍNH =====
+	\cleardoublepage
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+	\input{Components/main/Phần mở đầu}
+	\newpage
+	\input{Components/main/co_so_ly_thuyet}
+	%\input{Components/main/Phân tích tổng quan}
+	\input{Components/main/chuong_3}
+	\input{Components/main/chuong_4}
+	\input{Components/main/chuong_5}
+	\input{Components/main/chuong_6}
+	\input{Components/main/chuong_7}
+	\input{Components/main/chuong_8}
+%	\input{Components/main/thiết kế hệ thống}
+	%\input{Components/main/hiện thực hệ thống.tex}
+	%\input{Components/main/Kế hoạc dự án}
+	%\input{Components/main/Ketluan.tex}
+	
+	% ===== TÀI LIỆU THAM KHẢO =====
+	\cleardoublepage
+	% Chỉ in tài liệu thực sự được trích dẫn trong báo cáo.
+	\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+
+	% ===== PHỤ LỤC =====
+	\cleardoublepage
+	\appendix
+	\part*{PHỤ LỤC\addcontentsline{toc}{part}{PHỤ LỤC}}
+	% Chỉ đổi nhãn chương trong mục lục kể từ phần phụ lục.
+	\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Phụ lục~}}
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{5.5em}}
+	\titleformat{\chapter}[display]
+	{\normalfont\bfseries\centering\Large}
+	{PHỤ LỤC \thechapter}
+	{0pt}
+	{\MakeUppercase}
+	\captionsetup{list=no}
+	\input{appendices/Danh_muc_viet_tat}
+	\input{appendices/SWOT}
+	\input{appendices/nguon_doi_chieu}
+	\input{appendices/doi_chieu_so_do}
+	\input{appendices/dac_ta_usecase}
+	
+\end{document}
