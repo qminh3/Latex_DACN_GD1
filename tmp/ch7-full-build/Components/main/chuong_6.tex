@@ -1,0 +1,181 @@
+\chapter{Triển khai và vận hành hệ thống}
+\label{chap:trien-khai}
+
+Sau khi hoàn thiện quá trình hiện thực mã nguồn ở Chương 5, hệ thống UNIASSET được đóng gói và triển khai trực tuyến tại tên miền \href{https://uniasset.info.vn/}{\nolinkurl{uniasset.info.vn}} để cán bộ nhà trường và nhà cung cấp có thể sử dụng ứng dụng qua trình duyệt.  Chương này trình bày cấu trúc hạ tầng triển khai, quy trình phát hành phiên bản mới lên máy chủ, cũng như các vấn đề phát sinh và cách khắc phục trong quá trình vận hành. Do đây là môi trường phục vụ trình diễn và nghiệm thu, toàn bộ thư điện tử nghiệp vụ được điều hướng về hộp thư thử nghiệm Mailpit thay vì gửi ra địa chỉ email thực tế.
+
+
+
+\section{Hạ tầng và sơ đồ triển khai}
+
+Hệ thống triển khai frontend, backend và PostgreSQL trên cùng một máy chủ ảo (VPS). Nginx, backend và Redis được quản lý bằng Docker Compose trên VPS này. Backend kết nối với PostgreSQL để lưu dữ liệu nghiệp vụ. Trên máy chủ dịch vụ phụ trợ, MinIO và Mailpit chạy trong hai container Docker riêng. Hình~\ref{fig:ch6-deployment} minh họa các thành phần của hệ thống.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{Images/trienkhai.png}
+	\caption{Sơ đồ minh họa các thành phần triển khai UNIASSET}
+	\label{fig:ch6-deployment}
+\end{figure}
+
+Khi người dùng mở tên miền chính, Nginx trả các tệp HTML, JavaScript và CSS từ bản build frontend. Khi người dùng đăng nhập hoặc tra cứu tài sản, giao diện gửi yêu cầu đến \nolinkurl{api.uniasset.info.vn}. Nginx chuyển yêu cầu tới Express qua địa chỉ nội bộ \nolinkurl{be:4000}. Backend đọc hoặc ghi dữ liệu nghiệp vụ trong PostgreSQL và sử dụng Redis cho khóa phân tán cùng kênh phân phối sự kiện của Socket.IO. Redis và PostgreSQL được backend truy cập độc lập.
+
+\begin{table}[H]\centering\small
+	\caption{Cấu hình máy chủ ứng dụng và phần mềm triển khai}
+	\label{tab:ch6-host}
+	\begin{tabularx}{\linewidth}{@{}p{3.6cm}X@{}}\toprule
+		\textbf{Hạng mục} & \textbf{Cấu hình ghi nhận} \\ \midrule
+		Hạ tầng & VPS của ThueCloud.vn, khoảng 1 GB RAM và 4 GB bộ nhớ hoán đổi (swap). \\
+		Hệ điều hành & Ubuntu 24.04.5 LTS, nhân Linux 6.8.0-151 theo báo cáo triển khai. \\
+		Môi trường container & Docker 29.1.3 và Docker Compose 2.40.3. Ba dịch vụ ứng dụng có chính sách khởi động lại \texttt{unless-stopped}. \\
+		Giao diện và proxy & React và Vite tạo thư mục \texttt{dist}. Nginx 1.27 phục vụ thư mục này với quyền chỉ đọc và chuyển tiếp yêu cầu đến backend. \\
+		Xử lý nghiệp vụ & Node.js 22 chạy mã Express đã biên dịch bằng lệnh \texttt{node build/main.js}. Container backend được giới hạn bộ nhớ ở mức \texttt{450m}. \\
+		Redis & Redis 7 lưu dữ liệu trên volume riêng. Backend kết nối bằng tên dịch vụ \texttt{redis} trong mạng Compose. \\
+		\bottomrule\end{tabularx}\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+\setlength{\parindent}{1.5em}
+Trong cấu hình Compose, Nginx đọc trực tiếp thư mục bản build của frontend. Container backend nạp cấu hình riêng, chạy mã đã biên dịch và kết nối với Redis qua tên dịch vụ. Đoạn trích dưới đây thể hiện các thiết lập liên quan trong hai dịch vụ.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+services:
+  be:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./qttb-be:/app
+    env_file:
+      - ./qttb-be/.env
+    environment:
+      - PORT=4000
+    command: node build/main.js
+    mem_limit: 450m
+    depends_on:
+      - redis
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./qttb-fe/dist:/usr/share/nginx/html:ro
+\end{Verbatim}
+\end{minipage}
+
+\section{Tên miền, HTTPS và truy cập dịch vụ}
+
+Các bản ghi DNS loại A được chia thành hai nhóm theo máy chủ đích như Bảng~\ref{tab:ch6-domains}. Cách bố trí này cho phép cập nhật ứng dụng mà vẫn giữ nguyên địa chỉ truy cập tệp và hộp thư nghiệm thu.
+
+\begin{table}[htbp]\centering\small
+	\caption{Tên miền và chức năng tương ứng}
+	\label{tab:ch6-domains}
+	\begin{tabularx}{\linewidth}{@{}p{4.4cm}p{3.1cm}X@{}}\toprule
+		\textbf{Tên miền} & \textbf{Máy chủ đích} & \textbf{Chức năng} \\ \midrule
+		\nolinkurl{uniasset.info.vn} & VPS ứng dụng & Phục vụ giao diện nội bộ và cổng nhà cung cấp. \\
+		\nolinkurl{www.uniasset.info.vn} & VPS ứng dụng & Chuyển hướng về tên miền chính. \\
+		\nolinkurl{api.uniasset.info.vn} & VPS ứng dụng & Nhận yêu cầu API và chuyển tiếp kết nối Socket.IO. \\
+		\nolinkurl{s3.uniasset.info.vn} & Máy chủ phụ trợ & Cung cấp giao diện S3 cho việc tải lên và tải xuống tệp. \\
+		\nolinkurl{mail.uniasset.info.vn} & Máy chủ phụ trợ & Hiển thị thư thử nghiệm qua giao diện có xác thực. \\
+		\bottomrule\end{tabularx}\end{table}
+
+\subsection{Định tuyến giao diện và API}
+Đối với frontend, Nginx tìm tệp theo đường dẫn được yêu cầu. Nếu đường dẫn thuộc một trang do React quản lý, chẳng hạn trang chi tiết hợp đồng, Nginx trả về \texttt{index.html} để trình duyệt mở đúng màn hình ngay cả khi người dùng tải lại trang. Đối với tên miền API, Nginx chuyển nguyên đường dẫn sang backend, giới hạn kích thước thân yêu cầu ở mức 20 MB và chuyển tiếp các thông tin về máy chủ, địa chỉ nguồn, giao thức. Hai tiêu đề \texttt{Upgrade} và \texttt{Connection} cho phép thiết lập kết nối WebSocket qua proxy.
+
+Frontend và API sử dụng hai tên miền con. Backend cho phép yêu cầu từ nguồn \nolinkurl{https://uniasset.info.vn} kèm thông tin xác thực theo cấu hình CORS. Cookie xác thực sử dụng thuộc tính \texttt{Secure} và phạm vi đường dẫn \texttt{/api}.
+
+\subsection{Chứng chỉ và giới hạn truy cập}
+Theo báo cáo triển khai, nhóm sử dụng chứng chỉ Let's Encrypt cho nhiều tên miền (SAN). Certbot chạy trong container, xác minh quyền kiểm soát tên miền qua thư mục webroot. Cổng 80 phục vụ yêu cầu xác minh và chuyển các lượt truy cập thông thường sang HTTPS bằng mã 301. Với chứng chỉ có thời hạn 90 ngày được mô tả trong báo cáo, nhóm cấu hình tác vụ hằng tuần để kiểm tra gia hạn và nạp lại Nginx. Các phản hồi từ backend có các tiêu đề \texttt{Strict-Transport-Security}, \texttt{X-Frame-Options} và \texttt{X-Content-Type-Options}.
+
+Tường lửa của VPS ứng dụng cho phép SSH và lưu lượng web qua các cổng 22, 80 và 443. Trong đoạn cấu hình Compose được trình bày, Nginx công bố cổng web. Backend sử dụng cấu hình kết nối riêng để truy cập PostgreSQL trên cùng VPS. Các thông tin truy cập cơ sở dữ liệu, kho tệp và SMTP được lưu trong cấu hình riêng trên máy chủ. Các biến có tiền tố \texttt{VITE\_} chỉ chứa thông tin có thể công khai vì giá trị của chúng được đưa vào gói JavaScript gửi đến trình duyệt.
+
+\section{Lưu trữ tệp và tiếp nhận thư nghiệm thu}
+
+\subsection{Tệp đính kèm trên MinIO}
+MinIO lưu chứng từ và hình ảnh của hệ thống trong bucket riêng tư. Backend sử dụng tài khoản có quyền trên bucket của ứng dụng. Khi người dùng cần truy cập tệp, ứng dụng có thể cấp đường dẫn ký sẵn với thời hạn sử dụng. Container MinIO gắn thư mục dữ liệu vào Docker volume để giữ tệp khi tạo lại container.
+
+Nginx của máy chủ phụ trợ nhận HTTPS tại tên miền S3, giữ nguyên tiêu đề \texttt{Host} và chuyển tiếp đến cổng 9000. Giá trị này tham gia quá trình kiểm tra chữ ký của yêu cầu S3. Giao diện quản trị MinIO ở cổng 9001 chỉ dành cho truy cập nội bộ hoặc qua đường hầm SSH.
+
+\subsection{Kiểm tra thư bằng Mailpit}
+Khi người dùng yêu cầu đặt lại mật khẩu hoặc khi quy trình phê duyệt phát sinh thông báo, backend gửi thư qua SMTP đến cổng 1025 của Mailpit. Thư được giữ trong hộp thư nghiệm thu để nhóm kiểm tra người nhận, tiêu đề và nội dung. Tường lửa của máy chủ phụ trợ chỉ cho phép VPS ứng dụng kết nối đến cổng SMTP này.
+
+Container Mailpit cung cấp giao diện web ở cổng 8025. Nginx chuyển tiếp yêu cầu đến giao diện này và yêu cầu xác thực khi truy cập qua tên miền. Việc thư xuất hiện tại đây xác nhận ứng dụng đã gửi thư đến Mailpit. Khả năng phát thư tới hộp thư bên ngoài cần được kiểm tra khi chuyển sang dịch vụ SMTP chính thức.
+
+\section{Đóng gói và phát hành phiên bản}
+
+Máy chủ ảo (VPS) có khoảng 1 GB RAM. Khi thử build frontend trực tiếp trên VPS, quá trình này dừng vì thiếu bộ nhớ. Nhóm chuyển công việc đó sang máy tính dùng để lập trình và kiểm tra ứng dụng. Sau khi chuẩn bị xong, nhóm chuyển các tệp cần thiết lên VPS để cập nhật hệ thống đang chạy. Hình~\ref{fig:ch6-release} trình bày quy trình này.
+
+\begin{figure}[htbp]\centering
+	\begin{tikzpicture}[font=\small,b/.style={draw,rounded corners,align=center,text width=10.4cm,minimum height=.66cm}]
+		\node[b] (a) at (0,0) {Chọn phiên bản và đặt địa chỉ API của hệ thống};
+		\node[b] (b) at (0,-1.05) {Build frontend và backend trên máy tính của nhóm};
+		\node[b] (c) at (0,-2.1) {Nén và chuyển các tệp lên VPS};
+		\node[b] (d) at (0,-3.15) {Cập nhật giao diện và khởi động lại dịch vụ đã thay đổi};
+		\node[b] (e) at (0,-4.2) {Kiểm tra đăng nhập, tệp đính kèm và thư thử nghiệm};
+		\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+	\end{tikzpicture}
+	\caption{Quy trình đưa phiên bản mới lên máy chủ}
+	\label{fig:ch6-release}
+\end{figure}
+
+\begin{enumerate}
+	\item \textbf{Chuẩn bị cấu hình.} Chọn phiên bản giao diện và dịch vụ xử lý nghiệp vụ tương thích. Đặt địa chỉ API đang triển khai trong tệp \texttt{.env.production} để giao diện gửi yêu cầu đến đúng máy chủ.
+	\item \textbf{Build.} Đây là bước tạo các tệp dùng để chạy ứng dụng từ mã nguồn. Trên máy tính của nhóm, dùng \texttt{npm run build} để tạo các tệp giao diện trong thư mục \texttt{dist}. Kiểm tra địa chỉ API trong gói đã tạo, vì Vite đưa giá trị này vào các tệp ngay khi đóng gói. Đối với backend, nhóm biên dịch mã TypeScript thành JavaScript, sửa đường dẫn nhập mô-đun bằng \texttt{tsc-alias} và lưu kết quả trong thư mục \texttt{build}.
+	\item \textbf{Cập nhật trên VPS.} Nén các tệp, gửi lên VPS qua SCP (công cụ sao chép tệp qua SSH) và giải nén vào thư mục của ứng dụng. Nginx đọc các tệp giao diện mới trực tiếp từ \texttt{dist}. Khi cập nhật backend, nhóm cài thêm thư viện nếu danh sách phụ thuộc thay đổi, sau đó khởi động lại container bằng lệnh \texttt{docker compose restart be}.
+	\item \textbf{Kiểm tra phiên bản mới.} Xem trạng thái container và nhật ký kết nối. Thử đăng nhập, tải tệp và gửi thư nghiệm thu theo Bảng~\ref{tab:ch6-checks}.
+\end{enumerate}
+
+Nhóm chạy tệp lệnh PowerShell \texttt{deploy.ps1} trên máy tính dùng để đóng gói. Các chế độ \texttt{fe}, \texttt{be} và \texttt{all} lần lượt cập nhật giao diện, backend hoặc cả hai. Tùy chọn \texttt{-Install} dùng để cài lại thư viện. Tệp lệnh dừng nếu bước build thất bại hoặc gói giao diện vẫn trỏ đến địa chỉ dùng khi lập trình.
+
+Kho mã cũng có cấu hình kiểm tra phiên bản bằng GitLab CI. Khi chạy tác vụ kiểm tra, người thực hiện cung cấp gói mã nguồn, checksum để xác minh tính toàn vẹn của gói và tệp cấu hình môi trường. GitLab CI lưu kết quả để nhóm biết gói nào đã được kiểm tra. Nhóm thực hiện việc đưa ứng dụng lên VPS bằng tệp lệnh PowerShell.
+
+Nếu phiên bản mới cần \textit{migration} để cập nhật cấu trúc cơ sở dữ liệu, nhóm sao lưu dữ liệu và thử chạy migration trên bản sao trước khi áp dụng lên hệ thống. Sau khi thử, nhóm kiểm tra ứng dụng có đọc được hồ sơ đã lưu hay không. Khi cần \textit{rollback} ứng dụng, nhóm đưa hệ thống về phiên bản trước bằng bản build đã lưu và kiểm tra khả năng tương thích với cơ sở dữ liệu hiện tại. Khôi phục dữ liệu cần được cân nhắc riêng vì bản sao lưu có thể thiếu các hồ sơ phát sinh sau thời điểm sao lưu.
+
+\section{Kiểm tra sau triển khai và xử lý sự cố}
+
+Bảng~\ref{tab:ch6-checks} nêu cách kiểm tra và dấu hiệu cần quan sát. Đây là các tiêu chí nghiệm thu môi trường. Kết quả chạy các bộ kiểm thử phần mềm được trình bày riêng ở Chương~\ref{chap:kiem-thu}.
+
+\begin{table}[htbp]\centering\small
+	\caption{Các phép kiểm tra sau khi phát hành}
+	\label{tab:ch6-checks}
+	\begin{tabularx}{\linewidth}{@{}p{2.5cm}XX@{}}\toprule
+		\textbf{Đối tượng} & \textbf{Cách kiểm tra} & \textbf{Kết quả mong đợi} \\ \midrule
+		Container & Xem \texttt{docker compose ps}. & Nginx, backend và Redis đều đang chạy. \\
+		Kết nối nền & Xem nhật ký khởi động backend. & Backend lắng nghe cổng 4000 và kết nối được PostgreSQL, Redis. \\
+		Giao diện & Mở tên miền chính bằng HTTPS. & Chứng chỉ hợp lệ và trang đăng nhập hiển thị. \\
+		API & Đăng nhập bằng tài khoản thử, xem yêu cầu mạng của trình duyệt. & Yêu cầu tới đúng tên miền API và hoàn thành mà không gặp lỗi CORS. \\
+		Khởi động lại & Kiểm tra sau lần khởi động lại máy chủ có kế hoạch. & Các container tự hoạt động trở lại. \\
+		Chứng chỉ & Chạy \texttt{certbot renew --dry-run}. & Hoàn thành lần mô phỏng gia hạn. \\
+		Kho tệp & Tải lên một tệp thử, tải xuống khi liên kết còn hạn và thử lại sau khi hết hạn. & Nội dung tải xuống đúng và liên kết hết hạn bị từ chối. \\
+		Thư nghiệm thu & Kích hoạt một nghiệp vụ gửi thư bằng tài khoản thử. & Thư xuất hiện trong Mailpit với đúng người nhận và nội dung. \\
+		\bottomrule\end{tabularx}\end{table}
+
+Các sự cố trong Bảng~\ref{tab:ch6-incidents} đã được nhóm ghi nhận khi đưa ứng dụng lên VPS. Một số lỗi chỉ xuất hiện khi chạy ứng dụng trong container trên VPS.
+
+\begin{table}[htbp]\centering\small
+	\caption{Sự cố triển khai, nguyên nhân và cách nhóm xử lý}
+	\label{tab:ch6-incidents}
+	\begin{tabularx}{\linewidth}{@{}p{3.5cm}XX@{}}\toprule
+		\textbf{Biểu hiện} & \textbf{Nguyên nhân} & \textbf{Cách xử lý} \\ \midrule
+		Build frontend bị thiếu bộ nhớ & Tài nguyên VPS không đủ cho bước biên dịch. & Build trên máy tính của nhóm rồi đưa thư mục \texttt{dist} lên VPS. \\
+		Giao diện gọi API cục bộ & Địa chỉ phát triển được đóng vào gói Vite. & Sửa \texttt{VITE\_APP\_URL} trong cấu hình phát hành, build lại và kiểm tra gói. \\
+		TypeScript báo thiếu \texttt{./models} & Máy tính thực hiện bước build còn thiếu các mô hình được sinh tự động. & Biên dịch ở môi trường đã có mô hình rồi chuyển bản build. \\
+		Cài thư viện gặp lỗi 404 & Môi trường chạy không lấy được gói riêng dùng để sinh mô hình. & Tách gói sinh mã khỏi danh sách phụ thuộc cài trên máy chủ. \\
+		Backend báo thiếu Express & Thư viện chạy ứng dụng chưa được cài. & Cài phụ thuộc trong container Node.js 22. \\
+		Nginx không tìm thấy \texttt{be} & Backend dừng do lỗi khi khởi động. & Khắc phục backend, sau đó khởi động lại các dịch vụ. \\
+		Backend bị từ chối kết nối Redis & Cấu hình dùng địa chỉ loopback hoặc IP ngoài container. & Đặt \texttt{REDIS\_HOST} bằng tên dịch vụ \texttt{redis}. \\
+		Trang trắng, tệp tĩnh trả 403 & Tiến trình Nginx thiếu quyền đọc thư mục đã chuyển qua SCP. & Giải nén gói và cấp quyền đọc tệp, quyền đi qua thư mục cho Nginx. \\
+		Backend không kết nối PostgreSQL & Trong cấu hình trước đây, máy chủ cơ sở dữ liệu riêng chưa cho phép địa chỉ của VPS mới. & Nhóm cập nhật danh sách địa chỉ được phép kết nối trong cấu hình đó. \\
+		\bottomrule\end{tabularx}\end{table}
+
+\FloatBarrier
+\section{Vận hành và giới hạn của môi trường}
+
+VPS ứng dụng hiện chạy trên một nút. Nếu nút này dừng, cả giao diện và API đều bị gián đoạn. Cấu hình tự khởi động lại hỗ trợ phục hồi tiến trình sau sự cố. Để đánh giá khả năng phục vụ khi số người dùng tăng, nhóm còn cần theo dõi bộ nhớ, dung lượng đĩa, lỗi yêu cầu và thực hiện kiểm thử tải.
+
+Sao lưu cần bao gồm cả PostgreSQL và các tệp trên MinIO. Trong một lần diễn tập phục hồi, có thể chọn một hợp đồng, lần theo đơn hàng, phiếu nhập và tài sản, sau đó mở tệp đính kèm tương ứng. Cách kiểm tra này giúp phát hiện trường hợp bản ghi đã phục hồi nhưng chứng từ liên kết bị thiếu. Báo cáo triển khai xác định sao lưu định kỳ, diễn tập khôi phục, theo dõi hạn chứng chỉ, cảnh báo dịch vụ và xoay vòng nhật ký Docker là các công việc cần hoàn thiện.
+
+Khi đưa hệ thống vào sử dụng chính thức, nhóm đề xuất bố trí môi trường thử nghiệm trước phát hành (staging), tự động hóa các bước kiểm tra và đóng gói qua CI/CD, đồng thời thay Mailpit bằng dịch vụ SMTP phát thư thực tế. Các biện pháp quản trị được đề xuất gồm sử dụng tài khoản triển khai riêng, xác thực SSH bằng khóa, tắt đăng nhập root bằng mật khẩu, định kỳ thay thông tin truy cập và hạn chế các lần đăng nhập SSH thất bại.
+
+\section*{Tiểu kết Chương 6}
+\phantomsection
+\addcontentsline{toc}{section}{Tiểu kết Chương 6}
+UNIASSET được đưa từ môi trường phát triển lên tên miền HTTPS bằng cách biên dịch, đóng gói trên máy tính của nhóm và cập nhật các dịch vụ Docker trên VPS. Nginx phục vụ giao diện và chuyển tiếp yêu cầu nghiệp vụ đến Express. Dữ liệu tài sản được lưu trong PostgreSQL, tệp chứng từ được lưu trên MinIO và thư nghiệm thu được theo dõi bằng Mailpit. Chương~\ref{chap:kiem-thu} trình bày các kịch bản kiểm thử và kết quả quan sát đối với những chức năng đã hiện thực.
+

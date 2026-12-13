@@ -1,0 +1,263 @@
+\section{Sơ đồ và đặc tả use case}
+\label{sec:ch4-usecases}
+
+\subsection{Mục đích của sơ đồ}
+\label{subsec:ch4-uc-muc-dich}
+Sơ đồ use case mô tả các tác nhân tương tác với hệ thống và những chức năng mà mỗi tác nhân được phép thực hiện. Trong UNIASSET, các tác nhân chính gồm nhân viên đơn vị, cán bộ QLTS, người thẩm định thuộc bộ phận Tài chính, Ban Giám hiệu (BGH), quản trị viên và người dùng nhà cung cấp. Bên cạnh đó, một số vai trò cụ thể hơn như trưởng đơn vị, cán bộ kho, đại diện nhà cung cấp và nhân viên nhà cung cấp được nêu tại từng nhóm chức năng liên quan. Quyền thao tác của mỗi tác nhân được xác định theo trách nhiệm và phạm vi công việc được giao.
+
+Sơ đồ tổng quan biểu diễn các nhóm chức năng và mối liên hệ giữa các nhóm này với người sử dụng. Các sơ đồ chi tiết tiếp tục phân tích từng nhóm, bao gồm: quản lý nhà cung cấp, ngân sách và kế hoạch mua sắm, đấu thầu, hợp đồng, kho và tài sản, đánh giá tình trạng tài sản, quản trị và thông báo.
+
+Các sơ đồ sử dụng ký pháp UML. Quan hệ \textit{include} thể hiện hành vi được bao gồm trong use case chính, còn \textit{extend} thể hiện hành vi bổ sung khi thỏa điều kiện của điểm mở rộng \cite{omg-uml-251}.
+
+Đặc tả chi tiết từng use case, gồm tác nhân thực hiện, điều kiện, các bước xử lý, kết quả và tình huống ngoại lệ, được trình bày tại Phụ lục~\ref{app:usecase-specifications}. Bảng~\ref{tab:c3-scenario-summary} thuộc Chương~\ref{chap:phan-tich-yeu-cau} tóm tắt các kịch bản chính (KB-01 đến KB-08), làm cơ sở đối chiếu giữa các chức năng với công việc thực tế.
+
+\subsection{Sơ đồ use case tổng quan}
+Hình~\ref{fig:ch4-uc-overview} thể hiện ranh giới của hệ thống cùng hai nhóm người dùng chính là cán bộ nội bộ và nhà cung cấp. Cán bộ QLTS đóng vai trò kết nối chuỗi nghiệp vụ từ danh mục, kế hoạch, đấu thầu đến tiếp nhận và quản lý tài sản. Bộ phận Tài chính và BGH tham gia ra quyết định theo tuyến duyệt tương ứng. SMTP và S3/MinIO là các tác nhân hệ thống, hỗ trợ gửi thông báo và lưu trữ tệp, không tham gia quyết định đối với hồ sơ nghiệp vụ.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.79\textheight,keepaspectratio]{Images/Usecase_DATN/Usecase_tongquat.png}
+	\caption{Sơ đồ use case tổng quan của hệ thống UNIASSET}
+	\label{fig:ch4-uc-overview}
+\end{figure}
+
+Các chức năng dùng chung gồm đăng nhập, quản trị quyền, gửi thông báo và lưu trữ chứng từ được bố trí ở phần đầu của hình. Những chức năng này hỗ trợ các nhóm nghiệp vụ nhưng vẫn bảo đảm ranh giới dữ liệu: nhà cung cấp chỉ truy cập hồ sơ thuộc công ty của mình, nhân viên nội bộ chỉ thao tác trong đơn vị và phạm vi được giao. Xét từ góc độ người dùng, các nhóm chức năng hình thành một chuỗi liên tục: nhu cầu mua sắm được duyệt, lập kế hoạch, lựa chọn nhà cung cấp, ký hợp đồng, phát hành đơn đặt hàng (PO), nhập kho và đưa tài sản vào sử dụng.
+
+\subsection{Các chức năng dùng chung}
+Các chức năng dùng chung được biểu diễn trong khung riêng của Hình~\ref{fig:ch4-uc-overview}. Chức năng đăng nhập xác định người dùng và phạm vi dữ liệu được truy cập; chức năng quản trị tài khoản xác định quyền thao tác; chức năng thông báo và lưu trữ chứng từ hỗ trợ quá trình ra quyết định nghiệp vụ. Đối với các hành vi do hệ thống tự thực hiện, chẳng hạn gửi email, bảng đặc tả vẫn ghi nhận tác nhân kích hoạt nghiệp vụ và dịch vụ bên ngoài tham gia nhằm phân định rõ trách nhiệm.
+
+Hình~\ref{fig:ch4-uc-dashboard} bổ sung góc nhìn tổng quan về hệ thống. Sau khi đăng nhập, nhân viên xem số liệu tóm tắt, biểu đồ và các đơn gần đây, từ đó truy cập phân hệ cần xử lý; quyền truy cập tiếp tục được kiểm tra tại trang đích.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.29\textheight,keepaspectratio]{Images/usecase/usecase-quan-ly-tai-san.png}
+	\caption{Use case xem tổng quan và báo cáo}
+	\label{fig:ch4-uc-dashboard}
+\end{figure}
+
+Đặc tả từ UC-C-01 đến UC-C-09 được trình bày tại Mục~\ref{sec:app-uc-common} của phụ lục. Các sơ đồ về quản trị và thông báo email được trình bày ở phần cuối mục này.
+
+\subsection{Quản lý hàng hóa}
+Hình~\ref{fig:ch4-uc-catalog} mô tả các chức năng tra cứu và quản lý danh mục hàng hóa. Người dùng nội bộ tra cứu mặt hàng theo tên hoặc theo các tiêu chí khác và xem thông tin chi tiết. Cán bộ quản lý danh mục thực hiện tạo mới và cập nhật mặt hàng, tổ chức loại và nhóm hàng, đồng thời ngừng sử dụng các danh mục không còn phù hợp. Mỗi mặt hàng đại diện cho một chủng loại sản phẩm; số lượng thiết bị thực tế được quản lý trong hồ sơ tài sản cá biệt, tức từng thiết bị có mã định danh riêng và không thay đổi trong suốt vòng đời.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.58\textheight,keepaspectratio]{Images/Usecase_DATN/Module_1.png}
+	\caption{Use case quản lý hàng hóa}
+	\label{fig:ch4-uc-catalog}
+\end{figure}
+
+Chức năng lọc và tìm kiếm là hành vi bổ sung (quan hệ \textit{extend}), được thực hiện khi người dùng cần thu hẹp danh mục. Khi ghi nhận dữ liệu mặt hàng, hệ thống kiểm tra các trường bắt buộc và tính hợp lệ của danh mục liên kết. Đối với loại hoặc nhóm hàng đã được sử dụng trong hồ sơ, việc ngừng sử dụng phải bảo toàn khả năng truy xuất dữ liệu lịch sử. Ví dụ, khi ngừng sử dụng một nhóm máy tính, tên mặt hàng trên các hợp đồng và phiếu nhập đã xác nhận vẫn được giữ nguyên.
+
+\begin{table}[H]\centering\small
+	\caption{Mục tiêu, kiểm soát thiết kế và kết quả của nhóm hàng hóa}
+	\label{tab:ch4-uc-catalog-summary}
+	\begin{tabularx}{\textwidth}{|p{3.1cm}|X|X|}\hline
+		\textbf{Mục tiêu} & \textbf{Kiểm soát thiết kế} & \textbf{Kết quả} \\ \hline
+		Tra cứu và xem chi tiết & Bộ lọc hợp lệ; dữ liệu hiển thị theo quyền đọc. & Danh sách và thông tin mặt hàng phục vụ việc lập nhu cầu. \\ \hline
+		Quản lý mặt hàng & Kiểm tra thông tin, nhóm/loại hàng và quyền ghi. & Danh mục thống nhất, được sử dụng xuyên suốt quá trình mua sắm và quản lý tài sản. \\ \hline
+		Ngừng sử dụng danh mục & Xem xét trạng thái và dữ liệu đã được tham chiếu. & Không cho phép chọn trong hồ sơ mới; vẫn truy xuất được hồ sơ cũ. \\ \hline
+	\end{tabularx}
+\end{table}
+
+Đặc tả từ UC-M1-01 đến UC-M1-07 được trình bày tại Mục~\ref{sec:app-uc-catalog} của phụ lục.
+
+\subsection{Quản lý nhà cung cấp}
+Hình~\ref{fig:ch4-uc-supplier} mô tả công việc quản lý nhà cung cấp trên cổng nội bộ. Cán bộ phụ trách xem xét tài khoản, cập nhật trạng thái công ty, duyệt nhóm hàng và ghi nhận kết quả đánh giá; việc đăng ký tài khoản và đăng ký nhóm hàng là hai nghiệp vụ độc lập. Các chức năng do nhà cung cấp tự thực hiện được trình bày tại Hình~\ref{fig:ch4-uc-portal}.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Images/usecase/usecase-quan-ly-tai-san-ncc.png}
+	\caption{Use case quản lý nhà cung cấp ở cổng nội bộ}
+	\label{fig:ch4-uc-supplier}
+\end{figure}
+
+Đại diện nhà cung cấp và nhân viên nhà cung cấp cùng sử dụng các chức năng chung của tài khoản đã được duyệt; đại diện nhà cung cấp có thêm quyền cập nhật hồ sơ công ty và quản lý nhân viên. Nhiều tài khoản thuộc cùng một công ty vẫn được xem là một nhà cung cấp: các tài khoản dùng chung thông tin công ty, và mỗi thao tác đều được ghi nhận kèm người thực hiện. Khi duyệt đơn đăng ký nhóm hàng, hệ thống cấp cho công ty đúng các nhóm hàng được phê duyệt; nghiệp vụ này độc lập với việc duyệt một tài khoản đăng nhập mới.
+
+Đánh giá nhà cung cấp ghi nhận phản hồi về chất lượng, giá, tiến độ giao hàng và dịch vụ. Điểm trung bình được diễn giải kèm số lượt đánh giá; nhà cung cấp chưa có đánh giá hiển thị trạng thái \textit{Chưa xếp loại}. Việc xếp loại tuân theo thang điểm của hệ thống: từ 8 điểm trở lên là Tốt, từ 6 đến dưới 8 điểm là Đạt, dưới 6 điểm là Cần cải thiện. Kết quả xếp loại mang tính tham khảo và không thay thế quyết định lựa chọn nhà cung cấp trong hồ sơ thầu.
+
+Đặc tả từ UC-M2-01 đến UC-M2-11 được trình bày tại Mục~\ref{sec:app-uc-supplier} của phụ lục.
+
+\subsection{Quản lý kế hoạch mua sắm}
+Hình~\ref{fig:ch4-uc-planning} thể hiện quá trình lập nhu cầu mua sắm và tổng hợp kế hoạch; nội dung ngân sách đơn vị được trình bày riêng tại Hình~\ref{fig:ch4-uc-budget}. Đơn vị sử dụng lập nhu cầu; người có thẩm quyền xét duyệt nhu cầu; cán bộ QLTS lựa chọn các nhu cầu đã được duyệt để hình thành kế hoạch. Đối với kế hoạch, bộ phận Tài chính thực hiện thẩm định và BGH phê duyệt cuối cùng. Quyền duyệt ngân sách hoặc duyệt nhu cầu không đương nhiên bao hàm quyền duyệt kế hoạch ở cấp tương ứng.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Images/usecase/usecase-quan-ly-tai-san-mua-sam.png}
+	\caption{Use case nhu cầu và kế hoạch mua sắm}
+	\label{fig:ch4-uc-planning}
+\end{figure}
+
+Việc lựa chọn nhu cầu đã duyệt là bước bắt buộc (quan hệ \textit{include}) khi tổng hợp kế hoạch. Trường hợp thẩm định phát hiện hồ sơ thiếu thông tin, người xử lý trả hồ sơ để bổ sung; hồ sơ sau khi hoàn thiện được trình lại theo trạng thái cho phép. Lịch sử xử lý phải ghi nhận người tạo, người chuyển bước, người trả lại và căn cứ của từng quyết định. Kịch bản KB-01 tại Chương~\ref{chap:phan-tich-yeu-cau} minh họa luồng xử lý này; phần thiết kế tập trung làm rõ thẩm quyền ở từng bước và mối quan hệ giữa kế hoạch với các nhu cầu được tổng hợp.
+
+Ví dụ, hai khoa cùng đề xuất một loại máy tính nhưng khác đơn vị nhận và số lượng. Khi tổng hợp, hệ thống có thể hiển thị theo mặt hàng chung, đồng thời vẫn lưu liên kết tới từng nhu cầu và đơn vị đề xuất để phục vụ việc phân bổ về sau, thay vì chỉ lưu tổng số lượng.
+
+Đặc tả từ UC-M3-01 đến UC-M3-11 được trình bày tại Mục~\ref{sec:app-uc-planning} của phụ lục.
+
+\subsection{Theo dõi ngân sách}
+Hình~\ref{fig:ch4-uc-budget} biểu diễn các chức năng khai báo ngân sách theo năm và theo đơn vị, xem phân bổ và lịch sử thay đổi. Các chức năng này liên quan đến UC-M3-01, UC-M3-02 và UC-M3-11, phục vụ việc lập và xét duyệt kế hoạch mua sắm. Về phạm vi, đề tài đặc tả ngân sách và việc theo dõi các khoản trả theo hợp đồng ký ngoài hệ thống; nghiệp vụ hạch toán kế toán không thuộc phạm vi nghiên cứu (xem Mục~\ref{subsec:ch4-uc-muc-dich}).
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.54\textheight,keepaspectratio]{Images/usecase/ngan-sach.png}
+	\caption{Use case ngân sách theo năm và đơn vị}
+	\label{fig:ch4-uc-budget}
+\end{figure}
+
+\subsection{Quản lý đấu thầu}
+Hình~\ref{fig:ch4-uc-tender} mô tả công việc đấu thầu của cán bộ nội bộ, từ khâu chuẩn bị gói thầu và hồ sơ mời thầu đến khi ra quyết định kết quả; việc nộp và theo dõi hồ sơ của nhà cung cấp được trình bày tại Hình~\ref{fig:ch4-uc-portal}. Cán bộ QLTS quản lý gói thầu, công bố thông báo, sơ tuyển và so sánh các hồ sơ hợp lệ. Đại diện hoặc nhân viên nhà cung cấp tra cứu thông báo, soạn, nộp và rút hồ sơ theo điều kiện cho phép. Bộ phận Tài chính thẩm định phương án do cán bộ QLTS trình; BGH phê duyệt kết quả cuối cùng.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.71\textheight,keepaspectratio]{Images/usecase/dau-thau.png}
+	\caption{Use case quản lý đấu thầu và lựa chọn nhà cung cấp}
+	\label{fig:ch4-uc-tender}
+\end{figure}
+
+Khi nộp hồ sơ, máy chủ kiểm tra tính hợp lệ của dữ liệu và thời hạn nộp. Trường hợp người dùng mở màn hình trước hạn nhưng gửi hồ sơ sau hạn, hệ thống vẫn kiểm tra thời hạn tại thời điểm xử lý yêu cầu. Sau khi hồ sơ bị khóa để xử lý kết quả, nhà cung cấp không thể sửa, rút hoặc nộp lại. Tài liệu trong hồ sơ thầu chỉ được truy cập theo quyền và theo giai đoạn của gói thầu.
+
+Phê duyệt kết quả cuối cùng bao gồm việc tạo hợp đồng nháp cho nhà cung cấp được lựa chọn. Bảng so sánh chỉ mang tính hỗ trợ ra quyết định, không tự động trao thầu cho hồ sơ có giá thấp nhất hoặc điểm cao nhất. Một quyết định hợp lệ phải thực hiện đúng bước duyệt, do người có thẩm quyền ban hành và dựa trên dữ liệu căn cứ còn hiệu lực; nếu hồ sơ hoặc giá thay đổi sau khi lập phương án, hệ thống phải phát hiện trước khi chốt kết quả.
+
+\begin{table}[H]\centering\small
+	\caption{Các điểm kiểm soát trong thiết kế đấu thầu}
+	\label{tab:ch4-uc-tender-control}
+	\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+		\textbf{Giai đoạn} & \textbf{Điểm kiểm soát} \\ \hline
+		Chuẩn bị và công bố & Gói thầu có đầy đủ mặt hàng, thông tin mời thầu và thời gian nhận hồ sơ hợp lệ; việc công bố tuân theo quyền. \\ \hline
+		Nhà cung cấp nộp hồ sơ & Tài khoản và công ty đủ điều kiện; nội dung và tài liệu đáp ứng yêu cầu; hồ sơ nộp trong thời hạn. \\ \hline
+		So sánh và lập phương án & Chỉ sử dụng hồ sơ đủ điều kiện; lưu căn cứ lựa chọn và phiên bản dữ liệu tại thời điểm trình. \\ \hline
+		Thẩm định và phê duyệt & Đúng tuyến duyệt Tài chính, sau đó BGH; phân biệt người chuẩn bị và người quyết định. \\ \hline
+		Hình thành hợp đồng & Quyết định và hợp đồng nháp nhất quán; yêu cầu lặp lại không sinh thêm hợp đồng. \\ \hline
+	\end{tabularx}
+\end{table}
+
+Nhãn \textit{người có quyền duyệt} trên hình được hiểu theo tuyến duyệt nêu trên: bộ phận Tài chính thẩm định, BGH quyết định cuối cùng. Việc thu hồi kết quả, nếu được phép, là một tình huống riêng và không phải bước bắt buộc trong mỗi lần duyệt. Đặc tả từ UC-M4-01 đến UC-M4-12 được trình bày tại Mục~\ref{sec:app-uc-tender} của phụ lục.
+
+\subsection{Quản lý hợp đồng và đơn đặt hàng}
+Hình~\ref{fig:ch4-uc-contract} tiếp nối đầu ra của quá trình đấu thầu. Cán bộ có thẩm quyền hoàn thiện ngày ký, thời hạn, bảng hàng và các thông tin hợp đồng theo bản thỏa thuận ký ngoài hệ thống. Đối với hợp đồng hình thành từ kết quả đấu thầu, khi ghi nhận đã ký, hệ thống chuẩn bị sẵn PO nháp; việc phát hành PO là thao tác riêng, được thực hiện sau khi kiểm tra. Nhà cung cấp tra cứu hợp đồng của mình, phản hồi PO và thông báo đợt giao hàng theo luồng được phép.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.71\textheight,keepaspectratio]{Images/usecase/hop-dong.png}
+	\caption{Use case hợp đồng, đơn đặt hàng và theo dõi khoản trả}
+	\label{fig:ch4-uc-contract}
+\end{figure}
+
+Hợp đồng, PO và phiếu nhập đảm nhiệm các vai trò khác nhau: hợp đồng xác định phạm vi và nội dung thỏa thuận; PO xác định lượng hàng gọi theo từng nguồn; phiếu nhập chính thức xác nhận lượng hàng đủ điều kiện để trở thành tài sản trong kho. Một dòng PO có thể đặt nhiều thiết bị cùng loại; hệ thống chỉ tạo tài sản cho từng thiết bị tại thời điểm nhập kho chính thức, không tạo khi lập PO.
+
+Hệ thống theo dõi song song hai nội dung là tiến độ giao nhận và các khoản đã trả. Nhà trường ghi nhận khoản thanh toán thực hiện ngoài hệ thống dựa trên ngày thanh toán, số tiền và chứng từ; thao tác này không phát sinh giao dịch chuyển tiền ngân hàng. Nhập kho dựa trên phần hàng nghiệm thu đạt. Đối với mốc thanh toán cuối, phiên bản hiện tại kiểm tra điều kiện hoàn tất bàn giao trước khi lưu khoản thực trả (Mục~\ref{subsec:c5-paper-payments}).
+
+Khi đối chiếu tiến độ, PO kết thúc theo một trong hai nhánh. Nhánh đủ hàng yêu cầu lượng hàng nhập đáp ứng số lượng đặt và các điều kiện liên quan. Nhánh đóng thiếu, tức kết thúc PO khi số lượng nhận chưa đủ số lượng đặt, chỉ áp dụng khi có thỏa thuận, có căn cứ và không còn vấn đề tồn đọng. Đóng thiếu là hành vi bổ sung (quan hệ \textit{extend}) khi xử lý phần còn lại, không bắt buộc đối với mọi PO; lượng đặt ban đầu và lượng thực nhập luôn được lưu giữ để đối chiếu.
+
+Về thanh toán, phạm vi đề tài gồm lịch đến hạn, chứng từ và xác nhận khoản đã trả; việc hạch toán và đối trừ tạm ứng không thuộc phạm vi nghiên cứu. Chức năng cấp phát được trình bày ở nhóm kho và tài sản. Đặc tả từ UC-M5-01 đến UC-M5-12 được trình bày tại Mục~\ref{sec:app-uc-contract} của phụ lục.
+
+\subsection{Cấp phát tài sản theo nhu cầu}
+Hình~\ref{fig:ch4-uc-allocation} bổ sung góc nhìn từ PO đến khâu tiếp nhận hàng và cấp phát. Nhân viên đơn vị gửi nhu cầu; trưởng đơn vị xác nhận theo quyền; cán bộ kho phân bổ tài sản và lập phiếu giao nhận; người nhận xác nhận kết quả thực tế. Các chức năng này liên quan đến UC-M5-04, UC-M5-05 và từ UC-M6-05 đến UC-M6-12.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{Images/usecase/kho.png}
+	\caption{Use case cấp phát tài sản theo nhu cầu}
+	\label{fig:ch4-uc-allocation}
+\end{figure}
+
+Sơ đồ kho là góc nhìn tổng hợp. Đối với hàng mua theo hợp đồng, phiếu nhập chính thức chỉ sử dụng phần đã nghiệm thu đạt còn lại. Các bước lưu kho tạm và nghiệm thu được làm rõ ở hình tiếp theo.
+
+\subsection{Tiếp nhận, nghiệm thu và nhập kho}
+Hình~\ref{fig:ch4-uc-stock} mô tả khâu tiếp nhận thuộc nhóm kho và tài sản. Cán bộ kho ghi nhận số lượng thực nhận và nơi lưu kho tạm. Người có thẩm quyền phân công nghiệm thu; người được phân công, với điều kiện phân công còn hiệu lực, lập và xác nhận kết quả đạt hoặc không đạt. Cán bộ kho sử dụng phần đạt còn lại để lập phiếu nhập chính thức.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.58\textheight,keepaspectratio]{Images/Usecase_DATN/Module_6.png}
+	\caption{Use case lưu kho tạm, nghiệm thu và nhập kho chính thức}
+	\label{fig:ch4-uc-stock}
+\end{figure}
+
+Việc lưu kho tạm chưa đồng nghĩa thiết bị được chấp nhận đưa vào sử dụng. Hàng không đạt được ghi nhận và xử lý bằng hồ sơ riêng. Khi xác nhận nhập phần đạt, hệ thống tạo tài sản cá biệt và lưu liên kết tới phiếu nhập và hợp đồng nguồn. Số tài sản được tạo căn cứ vào lượng thực nhập chính thức, không dựa vào số dòng mặt hàng hay việc có số serial.
+
+Ví dụ, PO đặt 10 máy, đợt giao hàng có 6 máy, trong đó 5 máy đạt và 1 máy lỗi. Sau khi xác nhận nhập 5 máy đạt, hệ thống tạo 5 tài sản; 4 máy chưa giao và 1 máy lỗi được theo dõi tại nguồn tương ứng. Trường hợp yêu cầu xác nhận được gửi lại, hệ thống không tạo thêm 5 tài sản. Tình huống này liên kết sơ đồ với KB-05 và các điều kiện về số lượng tại Chương~\ref{chap:phan-tich-yeu-cau}.
+
+Đặc tả từ UC-M6-01 đến UC-M6-08 được trình bày tại Mục~\ref{sec:app-uc-receiving} của phụ lục.
+
+\subsection{Cấp phát, điều chuyển và theo dõi sử dụng tài sản}
+Hình~\ref{fig:ch4-uc-lifecycle} mô tả các chức năng tra cứu, luân chuyển và sửa chữa tài sản sau khi nhập kho; việc cấp phát và xác nhận nhận tài sản được trình bày tại Hình~\ref{fig:ch4-uc-allocation}. Người dùng hoặc đơn vị được giao lập yêu cầu cấp phát, tham gia kiểm nhận và báo hỏng. Người có thẩm quyền xem xét yêu cầu; cán bộ QLTS hoặc người được phân công thực hiện giao, thu hồi và điều chuyển theo đúng bước. Quyền sửa chữa và quyền đánh giá tình trạng được cấp riêng, không suy ra từ quyền xem thiết bị.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{Images/usecase/QLTS.png}
+	\caption{Use case tra cứu, luân chuyển và sửa chữa tài sản}
+	\label{fig:ch4-uc-lifecycle}
+\end{figure}
+
+Mỗi tài sản có một mã định danh ổn định trong toàn bộ vòng đời. Khi chuyển phòng hoặc thu hồi, hệ thống cập nhật đơn vị hoặc người đang giữ, vị trí và trạng thái, không tạo thiết bị mới thay thế thiết bị cũ. Trường hợp bên nhận từ chối một phần, hệ thống ghi nhận rõ tài sản được nhận, tài sản bị từ chối và lý do, thay vì ghi toàn bộ phiếu là đã bàn giao thành công.
+
+Thông tin sửa chữa và đánh giá được gắn với từng thiết bị, cho phép tra cứu lịch sử hỏng hóc và bảo trì. Dữ liệu về tình trạng, khả năng sử dụng và khuyến nghị xử lý hỗ trợ người quản lý quyết định tiếp tục sử dụng, sửa chữa hoặc xem xét xử lý theo quy định. Sơ đồ này là góc nhìn chi tiết của nhóm kho và tài sản trong sơ đồ tổng quan.
+
+Đặc tả từ UC-M6-09 đến UC-M6-18 được trình bày tại Mục~\ref{sec:app-uc-lifecycle} của phụ lục.
+
+\subsection{Đánh giá tình trạng tài sản}
+Hình~\ref{fig:ch4-uc-inventory} bổ sung các chức năng lập đợt, chọn thiết bị và tiêu chí, ghi nhận kết quả theo từng tài sản và tổng hợp kết quả. Trong mã nguồn được đối chiếu, nhóm chức năng này gồm mẫu tiêu chí, yêu cầu đánh giá và kết quả đánh giá theo tài sản. Báo cáo sử dụng thuật ngữ \textit{kiểm kê} theo nghĩa rà soát danh sách và tình trạng thiết bị; việc đối chiếu chênh lệch với sổ kế toán không thuộc phạm vi nghiên cứu.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.52\textheight,keepaspectratio]{Images/usecase/KK-DG.png}
+	\caption{Use case đánh giá tình trạng tài sản theo đợt}
+	\label{fig:ch4-uc-inventory}
+\end{figure}
+
+Người phụ trách xác định tên đợt, thời gian và các tài sản cần đánh giá. Người được cấp quyền ghi nhận tình trạng, điểm theo từng tiêu chí và minh chứng. Kết quả được tổng hợp để xem xét và duyệt đợt theo trạng thái. Đặc tả từ UC-M7-01 đến UC-M7-04 tại Mục~\ref{sec:app-uc-inventory} bổ sung góc nhìn theo đợt; UC-M6-18 tiếp tục mô tả việc đánh giá từng tài sản.
+
+\subsection{Quản trị đơn vị, người dùng và cấu hình}
+Hình~\ref{fig:ch4-uc-admin} bổ sung các công việc quản trị đơn vị, vị trí, tài khoản và cấu hình hiện có trên hệ thống. Quyền quản trị cấu hình không bao hàm quyền duyệt hồ sơ hoặc phân công nghiệm thu.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.49\textheight,keepaspectratio]{Images/usecase/QLPB-NV.png}
+	\caption{Use case quản trị đơn vị, người dùng và cấu hình}
+	\label{fig:ch4-uc-admin}
+\end{figure}
+
+Chức năng quản lý tài khoản và gán quyền được đặc tả tại UC-C-02; quản lý vị trí và kho được đặc tả tại UC-M6-01. UC-C-07 và UC-C-08 bổ sung phần đơn vị và cấu hình. Các quan hệ trên hình chỉ nhằm nhóm các chức năng; mỗi thao tác chỉnh sửa đơn vị, quyền hoặc email là một thao tác độc lập.
+
+\subsection{Thông báo email}
+Hình~\ref{fig:ch4-uc-email} mô tả hai công việc là xem lịch sử gửi và soạn thông báo. Người được cấp quyền chọn người nhận, nhập nội dung, gửi và xem kết quả gửi. Trạng thái \textit{đã gửi} chỉ cho biết dịch vụ thư đã tiếp nhận yêu cầu gửi, không phản ánh việc người nhận đã đọc thư.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.40\textheight,keepaspectratio]{Images/usecase/TB_EMAIL.png}
+	\caption{Use case soạn thông báo và tra cứu email}
+	\label{fig:ch4-uc-email}
+\end{figure}
+
+UC-C-03 mô tả thông báo tự động phát sinh từ sự kiện nghiệp vụ; UC-C-06 mô tả việc gửi chủ động; UC-C-09 mô tả việc tra cứu lịch sử gửi. Đối với thông báo tự động, email được gửi sau khi giao dịch nghiệp vụ hoàn tất; lỗi SMTP được theo dõi riêng và không ảnh hưởng đến kết quả xử lý hồ sơ.
+
+\subsection{Cổng nhà cung cấp}
+Hình~\ref{fig:ch4-uc-portal} tập hợp các chức năng dành cho nhà cung cấp, gồm: hồ sơ công ty, đăng ký nhóm hàng, xem thông báo, nộp và theo dõi hồ sơ dự thầu, xem hợp đồng, PO, giao nhận và khoản trả. Đây là góc nhìn theo người dùng; các đặc tả tương ứng thuộc các nhóm chức năng nghiệp vụ đã nêu.
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{Images/usecase/NCC.png}
+	\caption{Use case cổng nhà cung cấp}
+	\label{fig:ch4-uc-portal}
+\end{figure}
+
+Nhân viên nhà cung cấp nộp, rút hồ sơ và xác nhận PO theo trạng thái cho phép. Đại diện nhà cung cấp có thêm quyền quản lý hồ sơ công ty và thành viên, đồng thời kế thừa các chức năng của nhân viên (quan hệ khái quát hóa trên hình). Cả hai loại tài khoản chỉ làm việc trong phạm vi công ty của mình; quyền cụ thể được xác định theo đặc tả và cấu hình hệ thống.
+
+\begin{table}[H]\centering\small
+	\caption{Đối chiếu chức năng cổng nhà cung cấp với đặc tả}
+	\label{tab:ch4-uc-portal-mapping}
+	\begin{tabularx}{\textwidth}{|p{5.8cm}|X|}\hline
+		\textbf{Nhóm chức năng trên hình} & \textbf{Đặc tả liên quan} \\ \hline
+		Hồ sơ công ty, ngành hàng, thành viên và điểm tín nhiệm & UC-M2-03, UC-M2-05, UC-M2-07, UC-M2-09, UC-M2-11. \\ \hline
+		Thông báo, soạn, nộp, rút và theo dõi hồ sơ thầu & UC-M4-02, UC-M4-04, UC-M4-06, UC-M4-10. \\ \hline
+		Hợp đồng, đơn hàng, giao nhận và khoản trả & UC-M5-02, UC-M5-06, UC-M5-08. \\ \hline
+		Phiên và chứng từ & UC-C-01, UC-C-04; quyền tài khoản được kiểm tra trong từng thao tác. \\ \hline
+	\end{tabularx}
+\end{table}
+
+\subsection{Liên kết sơ đồ với các kịch bản ở Chương~\ref{chap:phan-tich-yeu-cau}}
+\label{subsec:ch4-uc-trace}
+Một kịch bản nghiệp vụ có thể liên quan đến nhiều use case. Ví dụ, KB-03 trong bảng tóm tắt tại Chương~\ref{chap:phan-tich-yeu-cau} có kết quả là quyết định lựa chọn và hợp đồng nháp; các chức năng lập phương án, thẩm định, phê duyệt và tạo hợp đồng được đặc tả riêng tại UC-M4-07, UC-M4-09, UC-M4-11 và UC-M4-12 của phụ lục. Bảng~\ref{tab:ch4-uc-trace} đối chiếu các kịch bản với sơ đồ của từng nhóm chức năng.
+
+\begin{table}[H]\centering\small
+	\caption{Liên kết sơ đồ theo chức năng với KB-01 đến KB-08}
+	\label{tab:ch4-uc-trace}
+	\begin{tabularx}{\textwidth}{|p{1.35cm}|p{4cm}|X|}\hline
+		\textbf{Kịch bản} & \textbf{Sơ đồ liên quan} & \textbf{Nội dung được làm rõ} \\ \hline
+		KB-01 & Hình~\ref{fig:ch4-uc-planning} & Tổng hợp nhu cầu, trình, thẩm định, phê duyệt và trả lại kế hoạch. \\ \hline
+		KB-02 & Hình~\ref{fig:ch4-uc-portal} & Nhà cung cấp soạn, nộp, rút hồ sơ theo thời hạn và điều kiện. \\ \hline
+		KB-03 & Hình~\ref{fig:ch4-uc-tender} & Lập phương án, thẩm định, phê duyệt kết quả và tạo hợp đồng nháp. \\ \hline
+		KB-04 & Hình~\ref{fig:ch4-uc-contract} & Hoàn thiện hợp đồng, ghi nhận ký, tạo PO nháp và phát hành. \\ \hline
+		KB-05 & Hình~\ref{fig:ch4-uc-stock} & Thực nhận, lưu kho tạm, nghiệm thu và nhập phần đạt. \\ \hline
+		KB-06 & Hình~\ref{fig:ch4-uc-contract} & Đối chiếu tiến độ, hoàn tất đủ hàng hoặc đóng thiếu theo thỏa thuận. \\ \hline
+		KB-07 & Hình~\ref{fig:ch4-uc-contract} & Ghi nhận và tra cứu khoản trả theo hợp đồng giấy. Mốc cuối kiểm tra điều kiện hoàn tất bàn giao. \\ \hline
+		KB-08 & Hình~\ref{fig:ch4-uc-allocation} và \ref{fig:ch4-uc-lifecycle} & Cấp phát, giao nhận, thu hồi và tra cứu lịch sử tài sản. \\ \hline
+	\end{tabularx}
+\end{table}
+
+Chương~\ref{chap:phan-tich-yeu-cau} trình bày công việc và yêu cầu của người dùng; các sơ đồ trong mục này thể hiện tác nhân tham gia và chức năng mà họ sử dụng; phụ lục mô tả chi tiết từng use case. Các sơ đồ quy trình và sơ đồ tuần tự ở phần sau làm rõ cách các thành phần phối hợp để thực hiện những chức năng đó.

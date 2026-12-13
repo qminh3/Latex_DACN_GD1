@@ -1,0 +1,19 @@
+--- Components/main/chuong_4.tex (before)
++++ Components/main/chuong_4.tex (after)
+@@ -247,10 +247,12 @@
+ 
+ \input{Components/main/chuong_4_data_dictionary}
+ 
+-\subsection{Theo dõi thanh toán và định giá nhập}
+-Lịch thanh toán lưu mốc, số tiền, hạn và tình trạng. Khoản thực trả có loại tạm ứng/thanh toán; khoản chưa trả không làm tăng tổng đã trả. Việc trả một phần giữ phần còn lại và khóa chống lặp. Giá trị hàng nhập lấy từ số lượng chính thức cùng căn cứ giá/thuế, bảo toàn tổng khi phân bổ nhiều đợt.
+-
+-Hai chỉ số nợ theo hàng nhập và tạm ứng còn dư được tính theo công thức ở Mục~\ref{subsec:c3-hai-truc}. Thiếu căn cứ định giá phải được hiển thị là chưa đủ dữ liệu thay vì ngầm coi giá trị bằng không. Việc đã kết thúc bàn giao không tự chuyển khoản tiền chưa trả thành đã trả.
++\subsection{Theo dõi thanh toán theo hợp đồng giấy}
++Theo Mục~\ref{subsec:c3-hai-truc}, lịch thanh toán lưu nội dung, số tiền, ngày đến hạn và trạng thái của từng mốc trong hợp đồng giấy. Khoản đã trả lưu ngày thực trả và chứng từ; tổng đã trả chỉ tính những khoản ghi nhận còn hiệu lực. Khi trả một phần, hệ thống giữ rõ phần chưa trả và nhận diện yêu cầu gửi lại để tránh ghi trùng.
++
++Ngày đến hạn và ngày thực trả là căn cứ xác định tiến độ thanh toán. Phần giá trị hợp đồng chưa trả được tính từ giá trị hợp đồng và tổng khoản đã trả, không lấy giá trị hàng nhập làm căn cứ xác định khoản đến hạn. Kết thúc bàn giao không tự chuyển mốc chưa trả thành đã trả.
++
++Giá trị nhập kho được xác định riêng từ số lượng nhập chính thức và căn cứ giá, thuế. Phân bổ qua nhiều đợt phải giữ đúng tổng giá trị của phần hàng tương ứng; thiếu căn cứ định giá được hiển thị là chưa đủ dữ liệu. Quy tắc này phục vụ hồ sơ hàng nhập, tách khỏi lịch thanh toán.
+ 
+ \section{Thiết kế giao dịch và xử lý lỗi}
+ \subsection{Thứ tự khóa và kiểm tra lại}

@@ -1,0 +1,26 @@
+--- Components/main/chuong_4_usecases.tex (before)
++++ Components/main/chuong_4_usecases.tex (after)
+@@ -1,14 +1,14 @@
+-\section{Mô hình hóa các trường hợp sử dụng}
++\section{Sơ đồ use case của hệ thống}
+ \label{sec:ch4-usecases}
+ 
+-\subsection{Mục tiêu và cách đọc mô hình}
+-Mô hình use case mô tả những mục tiêu mà người dùng muốn thực hiện với UNIASSET. Tác nhân được xác định theo trách nhiệm trong công việc, chẳng hạn người lập nhu cầu, cán bộ QLTS, người thẩm định Tài chính, Ban Giám hiệu và người dùng doanh nghiệp. Một người có thể đảm nhiệm nhiều trách nhiệm nếu được cấp quyền phù hợp; ngược lại, quyền quản trị kỹ thuật không tự thay thế quyền quyết định trong nghiệp vụ.
+-
+-Bộ hình cập nhật gồm một sơ đồ tổng quan và 14 sơ đồ theo chức năng. Trong đó, 12 hình mới được lấy từ thư mục \path{Images/usecase}; ba hình được giữ từ bộ trước là tổng quan, danh mục hàng hóa và tiếp nhận--nghiệm thu--nhập kho. Các hình mới tách rõ góc nhìn nội bộ và cổng nhà cung cấp, đồng thời bổ sung tổng quan số liệu, ngân sách, kiểm kê, quản trị và email. Các khác biệt về phạm vi và ký pháp được đối chiếu tại Phụ lục~\ref{app:diagram-review}.
+-
+-Theo ký pháp UML, đường liên kết thể hiện tác nhân tham gia một mục tiêu; quan hệ \textit{include} chỉ hành vi được bao gồm bắt buộc, còn \textit{extend} biểu diễn hành vi bổ sung theo điều kiện \cite{omg-uml-251}. Các quan hệ này không mô tả thứ tự thời gian của toàn bộ quy trình. Ví dụ, doanh nghiệp nộp hồ sơ và cán bộ đánh giá hồ sơ là hai mục tiêu của hai nhóm người dùng, dù nghiệp vụ nộp phải diễn ra trước đánh giá.
+-
+-Mỗi use case được mô tả bằng tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Toàn bộ 84 bảng đặc tả nằm tại Phụ lục~\ref{app:usecase-specifications}, gồm 9 chức năng dùng chung, 71 chức năng đã đặc tả trong các nhóm UC-M1--UC-M6 và 4 chức năng bổ sung của nhóm kiểm kê--đánh giá UC-M7. Các mã cũ được giữ nguyên; một mục tiêu tổng hợp trên hình có thể được làm rõ bằng nhiều bảng đặc tả. Phần tiếp nhận và phần sử dụng tài sản cùng thuộc UC-M6. Bảng~\ref{tab:c3-scenario-summary} tại Mục~\ref{sec:c3-use-cases} tóm tắt tám kịch bản UC-01--UC-08 theo tác nhân và kết quả đầu ra. Các kịch bản kết nối nhiều chức năng, còn phụ lục đặc tả riêng từng use case.
++\subsection{Mục đích của sơ đồ}
++Sơ đồ use case thể hiện ai sử dụng hệ thống và những chức năng họ thực hiện. Trong UNIASSET, các tác nhân chính gồm nhân viên đơn vị, cán bộ QLTS, người thẩm định Tài chính, Ban Giám hiệu, quản trị viên và người dùng nhà cung cấp. Quyền thao tác được xác định theo trách nhiệm và phạm vi công việc của từng người.
++
++Sơ đồ tổng quan trình bày các nhóm chức năng và mối liên hệ với người sử dụng. Các sơ đồ chi tiết làm rõ từng nhóm như quản lý nhà cung cấp, ngân sách và kế hoạch mua sắm, đấu thầu, hợp đồng, kho và tài sản, kiểm kê, quản trị và thông báo.
++
++Trong sơ đồ, đường nối cho biết tác nhân tham gia chức năng nào. Quan hệ \textit{include} thể hiện hành vi được thực hiện như một phần bắt buộc của use case; quan hệ \textit{extend} thể hiện hành vi bổ sung khi có điều kiện phù hợp \cite{omg-uml-251}. Trình tự các bước công việc được mô tả riêng trong phần quy trình nghiệp vụ.
++
++Đặc tả chi tiết từng use case được trình bày tại Phụ lục~\ref{app:usecase-specifications}, gồm người thực hiện, điều kiện, các bước xử lý, kết quả và tình huống ngoại lệ. Bảng~\ref{tab:c3-scenario-summary} ở Chương 3 tóm tắt các kịch bản chính để liên kết những chức năng này với công việc thực tế.
+ 
+ \subsection{Sơ đồ use case tổng quan}
+ Hình~\ref{fig:ch4-uc-overview} thể hiện ranh giới hệ thống với hai nhóm sử dụng chính: cán bộ nội bộ và doanh nghiệp cung cấp hàng hóa. Cán bộ QLTS kết nối các bước từ danh mục, kế hoạch, đấu thầu đến tiếp nhận và quản lý tài sản. Tài chính và Ban Giám hiệu tham gia các quyết định theo tuyến duyệt tương ứng. SMTP và S3/MinIO là tác nhân hệ thống hỗ trợ thông báo và lưu trữ tệp, không phải người quyết định hồ sơ.

@@ -1,0 +1,31 @@
+{
+  "pages": 164,
+  "question_marks": [],
+  "changed_sources": [
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\chuong_4_usecases.tex"
+  ],
+  "source_snapshot_mismatch": [],
+  "headings_pages": {
+    "Mô hình hệ thống đề xuất": [
+      55
+    ],
+    "Kiến trúc tổng thể": [
+      55
+    ],
+    "Phân chia các nhóm chức năng": [
+      56
+    ],
+    "Các bước xử lý một yêu cầu": [
+      57
+    ],
+    "Mục đích của sơ đồ": [
+      57
+    ]
+  },
+  "review_pages": [
+    55,
+    56,
+    57
+  ]
+}

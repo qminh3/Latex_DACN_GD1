@@ -1,0 +1,11 @@
+--- Components/main/usecase_specs/contract.tex (before)
++++ Components/main/usecase_specs/contract.tex (after)
+@@ -113,7 +113,7 @@
+ Tác nhân & Cán bộ QLTS được phép ghi nhận thanh toán theo giấy. \\ \hline
+ Kích hoạt & Chọn ghi nhận khoản đã trả hoặc thanh toán một mốc. \\ \hline
+ Tiền điều kiện & Hợp đồng theo dõi theo giấy đã ký/đang thực hiện/đã bàn giao; có căn cứ chuyển tiền thực tế và phần giá trị có thể ghi nhận. \\ \hline
+-Luồng chính & \textbf{1.} Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu. \newline \textbf{2.} Hệ thống đối chiếu phần còn lại và yêu cầu chống lặp. \newline \textbf{3.} Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử. \\ \hline
++Luồng chính & \textbf{1.} Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu. \newline \textbf{2.} Hệ thống kiểm tra phần tiền còn lại của mốc theo hợp đồng giấy và nhận diện yêu cầu chống lặp. \newline \textbf{3.} Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử. \\ \hline
+ Luồng thay thế & Trả một phần mốc; điều chỉnh/hủy ghi nhận theo quyền, có lý do và giữ dấu vết. \\ \hline
+ Ngoại lệ & Số tiền sai/vượt phần được phép, thiếu căn cứ hoặc dùng lại mã yêu cầu với dữ liệu khác: không ghi thêm. \\ \hline
+ Hậu điều kiện & Tổng thực trả được tính đúng một lần; số lượng giao nhận không thay đổi và hệ thống không chuyển tiền ngân hàng. \\ \hline

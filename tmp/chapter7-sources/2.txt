@@ -1,0 +1,82 @@
+KIỂM THỬ END-TO-END KHU VỰC QUẢN LÍ TÀI SẢN BẰNG PLAYWRIGHT
+Báo cáo kiểm thử – thực hiện ngày 13/12/2026
+Báo cáo trình bày kết quả kiểm thử end-to-end (E2E) cho khu vực Quản lí tài sản của hệ thống QTTB, chạy trên trình duyệt Chrome thật với frontend Vite và backend qttb-be đang hoạt động, kết nối PostgreSQL và Redis. Bộ test gồm 10 kịch bản: 2 kiểm tra công khai (chặn truy cập và trang đăng nhập) và 8 kiểm tra sau khi đăng nhập bằng tài khoản quản trị. Kết quả lần chạy này: 10/10 test đạt, 0 thất bại, 0 bỏ qua; tổng thời gian 36.5 giây với 2 tiến trình chạy song song. Phạm vi chỉ gồm Quản lí tài sản; chức năng nhà cung cấp không thuộc báo cáo này.
+6.x.1 Mục tiêu và phạm vi
+Mục tiêu là xác nhận người dùng cuối có thể đăng nhập và sử dụng đúng các màn hình quản lí tài sản, đồng thời các URL cũ vẫn chuyển hướng đúng sau khi hệ thống đổi cấu trúc điều hướng. Khác với kiểm thử unit/component, mỗi kịch bản E2E mở trình duyệt thật, gọi API thật và kiểm tra nội dung hiển thị nên xác nhận được sự phối hợp giữa frontend, backend và cơ sở dữ liệu.
+Do cơ sở dữ liệu đang dùng chung, bộ test chỉ thực hiện đọc, điều hướng và kiểm tra giao diện; không tạo, sửa hay xóa phiếu thật. Các luồng ghi dữ liệu (lập phiếu, gửi duyệt) đã được kiểm thử ở mức component và integration trong báo cáo Vitest riêng.
+Bảng 6.x.1: Phạm vi chức năng được kiểm thử E2E
+[BẢNG]
+Nhóm chức năng | Màn hình / URL | Nội dung kiểm chứng
+Đăng nhập & phân quyền | /login, /user/asset-location | Chặn truy cập khi chưa đăng nhập; form đăng nhập nội bộ và bộ chọn tài khoản demo.
+Tra cứu tài sản | /user/asset-location, /user/asset-search | Menu điều hướng, cây tra cứu, ô tìm kiếm, chuyển hướng URL cũ.
+Phiếu luân chuyển | /user/item-transfer?view=internal | Tiêu đề trang, bảng danh sách với cột Mã phiếu và Trạng thái.
+Cấp phát tài sản | /user/asset-allocation | Chuyển hướng sang chế độ allocation; tiêu đề và ô tìm kiếm phiếu.
+Thu hồi tài sản | /user/asset-recall | Chuyển hướng sang chế độ recall; tiêu đề trang.
+Phiếu sửa chữa | /user/item-repair-request | Danh sách phiếu và nút Đề xuất sửa chữa.
+Cài đặt pipeline | /user/config/asset-movement | Trang cấu hình dành cho admin; mục Phòng ban quản lý vật tư.
+6.x.2 Công cụ và môi trường
+Bộ test đặt trong thư mục hcmussh-qttb-fe/e2e, cấu hình tại playwright.config.ts. Playwright tự khởi động Vite dev server nếu cổng 3000 chưa có tiến trình; backend phải được chạy riêng vì cần PostgreSQL và Redis.
+Bảng 6.x.2: Công cụ và môi trường kiểm thử E2E
+[BẢNG]
+Thành phần | Công cụ / cấu hình | Vai trò
+Trình chạy test | Playwright 1.66.0 | Điều khiển trình duyệt, chạy 10 kịch bản, xuất báo cáo.
+Trình duyệt | Chrome (bản Playwright cài sẵn) | Môi trường chạy thật, viewport 1440×900.
+Nền tảng | Node.js 22.22.2, Vite 7.3.1 | Biên dịch frontend và chạy dev server cổng 3000.
+Backend | qttb-be tại http://127.0.0.1:7021 | Xử lý đăng nhập và API tài sản.
+Cơ sở dữ liệu | PostgreSQL và Redis theo cấu hình qttb-be | Lưu người dùng, phiếu và phiên đăng nhập.
+Tài khoản test | admin@hcmussh.edu.vn | Tài khoản quản trị dùng cho 8 kịch bản sau đăng nhập.
+Lệnh chạy | npm run test:e2e | Chạy từ thư mục hcmussh-qttb-fe; tự bật frontend nếu cần.
+Báo cáo | playwright-report/index.html, junit.xml, report.json | Xem kết quả, nộp kèm hoặc tích hợp CI.
+6.x.3 Kỹ thuật thiết kế test case
+Bảng 6.x.3: Kỹ thuật áp dụng cho bộ test E2E
+[BẢNG]
+Kỹ thuật | Cách áp dụng | Ví dụ
+Kiểm thử đầu-cuối thật | Không mock API; trình duyệt gọi backend và cơ sở dữ liệu thật. | Đăng nhập bằng form, mở danh sách phiếu luân chuyển.
+Định vị theo vai trò và nhãn | Dùng getByRole, getByPlaceholder, getByText thay cho CSS/XPath. | getByRole('columnheader', { name: 'Mã phiếu' }).
+Kiểm tra điều hướng | Đối chiếu URL sau chuyển hướng và tiêu đề trang. | Mở /user/asset-recall phải có tiêu đề Thu hồi tài sản.
+Cô lập trạng thái | Mỗi kịch bản có phiên trình duyệt riêng; đăng nhập lại trong beforeEach. | Token lưu trong localStorage sau khi đăng nhập.
+Tự bỏ qua khi thiếu backend | Fixture dò /api/auth/me; nếu không kết nối được thì skip kèm hướng dẫn. | Tránh báo lỗi sai khi backend chưa chạy.
+Chẩn đoán khi lỗi | Chụp ảnh khi thất bại, ghi trace ở lần chạy lại, quay video khi lỗi. | playwright-report và test-results.
+6.x.4 Test case chi tiết
+Kí hiệu TC-E2E-01 đến TC-E2E-02 là nhóm công khai, không cần đăng nhập; TC-E2E-03 đến TC-E2E-10 chạy sau khi đăng nhập bằng tài khoản quản trị.
+Bảng 6.x.4: Danh sách test case E2E khu vực Quản lí tài sản
+[BẢNG]
+Mã TC | Chức năng / yêu cầu | Điều kiện tiên quyết | Bước thực hiện / dữ liệu vào | Kết quả mong đợi | Kết quả thực tế | Trạng thái
+TC-E2E-01 | Chặn truy cập khu vực tài sản khi chưa đăng nhập. | Chưa có token. | Mở /user/asset-location. | Chuyển về /login kèm redirect=/user/asset-location; form đăng nhập hiển thị. | Đúng URL và form hiển thị. | Passed
+TC-E2E-02 | Trang đăng nhập nội bộ và bộ chọn tài khoản demo. | Mở /login. | Kiểm tra placeholder Email nội bộ, Mật khẩu; mở Chọn tài khoản. | Đủ trường, nút Đăng nhập và danh sách có Quản trị hệ thống. | Hiển thị đầy đủ. | Passed
+TC-E2E-03 | Mở Tra cứu tài sản từ menu điều hướng. | Đã đăng nhập admin. | Mở Quản lí tài sản → Tra cứu tài sản. | URL /user/asset-location; tiêu đề Tra cứu tài sản. | Điều hướng và tiêu đề đúng. | Passed
+TC-E2E-04 | Tra cứu tài sản hiển thị cây và ô tìm kiếm. | Đã đăng nhập. | Mở /user/asset-location. | Có Cây tra cứu và placeholder tìm theo mã tài sản, tên, model, phòng. | Hiển thị đúng. | Passed
+TC-E2E-05 | URL cũ /user/asset-search chuyển hướng. | Đã đăng nhập. | Mở /user/asset-search. | Chuyển sang /user/asset-location; tiêu đề Tra cứu tài sản. | Chuyển hướng đúng. | Passed
+TC-E2E-06 | Danh sách Phiếu luân chuyển tài sản. | Đã đăng nhập. | Mở /user/item-transfer?view=internal. | Tiêu đề Phiếu luân chuyển tài sản; cột Mã phiếu và Trạng thái. | Bảng hiển thị đúng. | Passed
+TC-E2E-07 | Danh sách Phiếu sửa chữa tài sản. | Đã đăng nhập. | Mở /user/item-repair-request. | Có Danh sách phiếu sửa chữa và nút Đề xuất sửa chữa. | Hiển thị đúng. | Passed
+TC-E2E-08 | Cấp phát tài sản từ URL cũ. | Đã đăng nhập. | Mở /user/asset-allocation. | Chuyển sang chế độ allocation; tiêu đề Cấp phát tài sản; ô tìm mã phiếu. | Chuyển hướng và tiêu đề đúng. | Passed
+TC-E2E-09 | Thu hồi tài sản từ URL cũ. | Đã đăng nhập. | Mở /user/asset-recall. | Chuyển sang chế độ recall; tiêu đề Thu hồi tài sản. | Chuyển hướng và tiêu đề đúng. | Passed
+TC-E2E-10 | Cài đặt pipeline vận hành tài sản. | Đăng nhập admin. | Mở /user/config/asset-movement. | Tiêu đề Cài đặt pipeline vận hành tài sản; mục Phòng ban quản lý vật tư. | Hiển thị đúng. | Passed
+6.x.5 Kết quả thực thi
+Lệnh npm run test:e2e chạy 10 kịch bản trên Chromium với 2 worker, hoàn tất trong 36.5 giây. Toàn bộ 10 test đạt; không có test thất bại, không có test không ổn định (flaky). Kết quả được lưu tự động vào thư mục playwright-report dưới dạng HTML, JUnit XML và JSON; ảnh chụp từng màn hình nằm trong playwright-report/screenshots.
+Bảng 6.x.5: Kết quả Playwright theo file test
+[BẢNG]
+File test | Số test | Kết quả | Thời gian test (giây)
+asset-management.public.e2e.ts | 2 | 2 Passed | 9.2
+asset-management.auth.e2e.ts | 8 | 8 Passed | 32.7
+Tổng cộng | 10 | 10 Passed | 36.5 (tường)
+6.x.6 Ảnh minh chứng
+Các ảnh dưới đây được chụp tự động bởi Playwright khi chạy bộ test trên môi trường thật.
+Hình 6.x.1: Trang đăng nhập nội bộ với bộ chọn tài khoản demo
+Hình 6.x.2: Menu Quản lí tài sản sau khi đăng nhập
+Hình 6.x.3: Màn hình Tra cứu tài sản
+Hình 6.x.4: Danh sách Phiếu luân chuyển tài sản
+Hình 6.x.5: Danh sách Phiếu sửa chữa tài sản
+Hình 6.x.6: Màn hình Cấp phát tài sản
+Hình 6.x.7: Màn hình Thu hồi tài sản
+Hình 6.x.8: Cài đặt pipeline vận hành tài sản
+6.x.7 Kết luận và giới hạn
+Không phát hiện lỗi chức năng trong lượt kiểm thử này. Các màn hình quản lí tài sản hiển thị đúng tiêu đề, đúng thành phần chính; các URL cũ (/user/asset-search, /user/asset-allocation, /user/asset-recall) chuyển hướng chính xác sang cấu trúc mới; tài khoản quản trị truy cập được trang cài đặt pipeline.
+Giới hạn: bộ test chỉ chạy trên Chrome, chưa phủ Firefox và WebKit; phụ thuộc backend, PostgreSQL và Redis nên nếu backend chưa chạy thì 8 kịch bản sau đăng nhập tự động bị bỏ qua. Bộ test dừng ở mức đọc và điều hướng, chưa tạo dữ liệu thật để tránh ảnh hưởng cơ sở dữ liệu dùng chung. Chưa đo độ phủ theo dòng/nhánh vì Playwright không cung cấp coverage mã nguồn; kiểm thử E2E bổ sung cho unit test chứ không thay thế.
+Hướng mở rộng: bổ sung Firefox/WebKit và viewport di động; tạo cơ sở dữ liệu seed riêng cho kiểm thử để có thể kiểm thử luồng lập phiếu, gửi duyệt và thu hồi end-to-end; tích hợp JUnit XML vào pipeline CI để chặn hồi quy.
+6.x.8 Lệnh chạy và tệp báo cáo
+cd C:\Users\ADMIN\DATN\qttb-be   → npm run dev   (bật backend, cần PostgreSQL và Redis)
+cd C:\Users\ADMIN\DATN\hcmussh-qttb-fe   → npm run test:e2e   (chạy 10 test E2E)
+npm run test:e2e:report   (mở báo cáo HTML)
+npm run test:e2e:headed   (xem trình duyệt chạy thật)
+npm run test:e2e:install  (cài Chromium cho Playwright, chỉ cần một lần)

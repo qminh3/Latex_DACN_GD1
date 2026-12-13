@@ -1,0 +1,85 @@
+\chapter{Triển khai và vận hành hệ thống}
+\label{chap:trien-khai}
+
+\section{Mục tiêu và phạm vi môi trường}
+Triển khai cần đồng bộ mã nguồn, migration, cấu hình và dịch vụ hỗ trợ. Chương này mô tả quy trình có thể áp dụng cho môi trường thử nghiệm và server của dự án, không công bố mật khẩu, khóa hay địa chỉ hạ tầng riêng. Việc biên soạn báo cáo không tự thực hiện migration, seed hoặc thay đổi database vận hành.
+
+Môi trường đối chiếu mã nguồn và kiểm thử chọn lọc ngày 01/12/2026 là máy Windows với Node.js 24.11.1. PostgreSQL, Redis, lưu trữ và SMTP cần được xác nhận riêng khi thực hiện kiểm thử tích hợp hoặc đưa vào vận hành. Không suy ra phiên bản PostgreSQL đang chạy từ phiên bản tài liệu kỹ thuật được trích dẫn.
+
+\section{Các thành phần triển khai}
+\begin{table}[H]
+\centering\small\caption{Thành phần và điều kiện hoạt động}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Điều kiện cần kiểm tra} \\ \hline
+Frontend & Build đúng phiên bản, cấu hình API đúng môi trường, phục vụ route ứng dụng khi truy cập trực tiếp. \\ \hline
+Backend & Cài dependency theo lockfile, kiểm tra kiểu/build, cấu hình phiên, quyền và kết nối. \\ \hline
+PostgreSQL & Có bản sao lưu, migration theo thứ tự và schema phù hợp mã; quyền tài khoản vận hành theo nhu cầu. \\ \hline
+Redis & Kết nối hợp lệ, namespace và thời hạn phiên phù hợp; kiểm tra thu hồi/làm mới. \\ \hline
+S3/MinIO & Endpoint từ backend truy cập được, bucket và quyền tệp riêng phù hợp; thử tải lên và tải xuống. \\ \hline
+SMTP và worker & Có cấu hình gửi, worker thực sự chạy, quan sát claim/kết quả và thử bằng địa chỉ nhận thử. \\ \hline
+HTTPS và lớp phục vụ & Chứng chỉ, proxy, cookie, origin và giới hạn tải lên thống nhất giữa các thành phần. \\ \hline
+\end{tabularx}
+\end{table}
+
+Frontend có thể phục vụ dưới dạng tệp tĩnh; backend chạy như tiến trình được giám sát. Lớp reverse proxy chuyển các yêu cầu API đến backend và hỗ trợ HTTPS. Database cùng các dịch vụ riêng không được mở cho trình duyệt truy cập bằng thông tin bí mật của ứng dụng.
+
+\section{Quản lý cấu hình}
+Cấu hình được tách khỏi mã nguồn theo môi trường. Các nhóm chính gồm kết nối \texttt{PG\_*}, Redis, khóa phiên/xác thực, URL frontend/backend, lưu trữ và email. Tên biến cùng giá trị mặc định phải được đối chiếu với cấu hình ứng dụng và tài liệu của phiên bản triển khai, không sao chép một tệp local sang server mà chưa kiểm tra đích.
+
+Khóa bí mật và tài khoản thử không đưa vào báo cáo hoặc kho mã công khai. Với môi trường có nhiều hostname, cần thống nhất cookie, nguồn gửi và cách gọi API; cấu hình sai có thể gây mất cookie refresh hoặc vòng lặp đăng nhập dù mật khẩu đúng. Endpoint lưu trữ loopback trên máy phát triển không đại diện cho dịch vụ mà backend trên server có thể truy cập.
+
+\section{Quy trình phát hành giữ dữ liệu}
+\subsection{Chuẩn bị bản phát hành}
+Mỗi lần phát hành xác định phiên bản BE, FE, danh sách migration và các dịch vụ cần thay đổi. Cài đặt theo lockfile để giảm khác biệt dependency; không lấy một kết quả kiểm tra lịch sử làm chứng nhận cho mã mới. Các cấu trúc dữ liệu động và model sinh phải được kiểm tra trước đóng gói.
+
+\subsection{Sao lưu và diễn tập}
+Trước nâng cấp cần sao lưu database cùng các tệp liên quan hoặc có chính sách lưu trữ đối tượng phù hợp. Một tệp dump tồn tại chưa chứng minh phục hồi được; cần thử restore vào database riêng và đối chiếu dữ liệu trọng tâm. Với server đang có dữ liệu, không dùng dump local có lệnh xóa/tạo lại toàn bộ database để thay cho migration.
+
+Diễn tập migration trên bản sao của dữ liệu đích giúp phát hiện bản ghi cũ không đáp ứng ràng buộc mới. Trùng mã, thiếu nguồn và sai trạng thái phải được báo để đối soát, không tự xóa hoặc sửa dữ liệu nhằm làm migration chạy qua. Các thao tác cleanup cần được xem xét theo dependency, truy cập thực tế và dữ liệu còn phải lưu, không dựa đơn thuần vào tên bảng hoặc tên hàm.
+
+\subsection{Nâng cấp và xác minh}
+\begin{enumerate}
+    \item Xác định đúng môi trường, tạo bản sao lưu và hoàn thành diễn tập phục hồi/nâng cấp.
+    \item Chuẩn bị mã và cấu hình tương thích; hạn chế thao tác ghi trong thời gian nâng cấp theo kế hoạch vận hành.
+    \item Chạy đúng bộ migration cần thiết theo manifest của phiên bản, dừng khi lỗi và kiểm tra trạng thái giao dịch.
+    \item Triển khai BE/FE tương ứng; chỉ sinh lại model khi quy trình phát triển yêu cầu, có so sánh mã tùy chỉnh.
+    \item Kiểm tra kết nối, đăng nhập/refresh, quyền, một luồng tra cứu và các thao tác nghiệm thu/nhập trên dữ liệu thử phù hợp.
+    \item Kiểm tra riêng lưu trữ và email thật; theo dõi lỗi, outbox, giao dịch tranh chấp và các chỉ số dữ liệu sau phát hành.
+\end{enumerate}
+
+GET chỉ tra cứu không nên tạo PO, phiếu hoặc khoản trả trong kiểm tra sau triển khai. Bộ dữ liệu demo phải nhận diện rõ và tách khỏi dữ liệu thật. Kiểm tra có ghi cần được chuẩn bị sao cho không gửi nhầm email, không tạo tài sản hoặc chứng từ tài chính giả trong vận hành.
+
+\section{Pipeline kiểm tra và phát hành}
+Repo backend có pipeline theo checkpoint và công cụ phát hành. Pipeline kiểm tra môi trường, kiểu dữ liệu, quy tắc mã, kiểm thử, tuần tự hóa và build. Các bước đối chiếu schema hoặc sinh model được lựa chọn riêng. Một số bước cần database tạm và dịch vụ ngoài; vì vậy phải biết rõ cấu hình đích trước khi chạy.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,b/.style={draw,rounded corners,align=center,text width=9.2cm,minimum height=.7cm}]
+\node[b] (a) at (0,0) {Xác định phiên bản, môi trường và dependency};
+\node[b] (b) at (0,-1.2) {Typecheck $\rightarrow$ Lint $\rightarrow$ Kiểm thử được chọn};
+\node[b] (c) at (0,-2.4) {Build và kiểm tra schema/model khi áp dụng};
+\node[b] (d) at (0,-3.6) {Đóng gói, checksum và báo cáo kiểm tra};
+\node[b] (e) at (0,-4.8) {Sao lưu, diễn tập $\rightarrow$ Triển khai $\rightarrow$ Xác minh};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Các cổng kiểm tra và triển khai theo phiên bản}
+\label{fig:ch6-release}
+\end{figure}
+
+File GitLab CI có một job kiểm chứng chạy thủ công khi đủ các biến đầu vào về gói nguồn, checksum và tệp môi trường. Job dùng runner chuyên dụng, giới hạn truy cập database bằng nhóm tài nguyên và lưu báo cáo phát hành. Điều này mô tả cấu hình trong repo; không có nghĩa mọi commit tự được kiểm thử hoặc job trên GitLab đã chạy thành công.
+
+Kết quả backend không thay thế kiểm tra frontend. Kiểm thử giao diện bằng render/mock không thay thế thao tác trình duyệt; kiểm thử PostgreSQL tạm không chứng minh schema server đã nâng cấp. Các lớp minh chứng phải được ghi riêng để người đọc biết phạm vi bảo đảm của mỗi lần chạy.
+
+\section{Vận hành, sao lưu và xử lý sự cố}
+\subsection{Các dấu hiệu cần theo dõi}
+Nhóm vận hành cần theo dõi lỗi kết nối, số sự kiện email chưa xử lý, lỗi tải tệp, tỷ lệ request thất bại và thời gian giao dịch chờ khóa. Cảnh báo quá hạn giao và thanh toán được phân biệt với lỗi kỹ thuật. Nhật ký kỹ thuật cần che thông tin nhạy cảm và có thời hạn lưu phù hợp.
+
+Mất Redis có thể ảnh hưởng phiên; thiếu cấu hình storage gây lỗi tệp; SMTP lỗi gây gửi thất bại dù nghiệp vụ đã lưu. Khi điều tra, cần xác định lớp lỗi và trạng thái commit trước khi yêu cầu người dùng lặp lại một thao tác có ghi. Không dùng việc tạo lại dữ liệu thủ công để bù một phản hồi client bị mất.
+
+\subsection{Phục hồi và quay lui}
+Rollback mã nguồn chỉ an toàn khi phiên bản cũ đọc được schema và dữ liệu hiện tại. Database đã có dữ liệu mới không nên được khôi phục đè từ bản sao cũ chỉ để quay lui một chức năng, vì có thể làm mất nghiệp vụ phát sinh. Phương án cần căn cứ mức tương thích, thời điểm sao lưu và khả năng đối chiếu thay đổi; ưu tiên khắc phục có kiểm soát và bảo toàn lịch sử.
+
+Kế hoạch sao lưu phải bao gồm dữ liệu quan hệ và tệp chứng từ. Khi phục hồi, kiểm tra lại liên kết hợp đồng--PO--phiếu nhập--tài sản và metadata tệp. Khả năng phục hồi chỉ được kết luận sau diễn tập có ghi nhận, không từ việc nút backup trên công cụ quản trị đã báo thành công.
+
+\section*{Tiểu kết chương 6}
+\addcontentsline{toc}{section}{Tiểu kết chương 6}
+Triển khai được xem là một quy trình kiểm soát phiên bản và bảo toàn dữ liệu. Pipeline hỗ trợ kiểm chứng và đóng gói, trong khi sao lưu, diễn tập, cấu hình dịch vụ và xác minh sau nâng cấp vẫn là các công việc cần thực hiện riêng. Chương tiếp theo trình bày chính xác những kiểm tra đã có minh chứng và những kiểm tra chưa được thực hiện trong lần hoàn thiện báo cáo.

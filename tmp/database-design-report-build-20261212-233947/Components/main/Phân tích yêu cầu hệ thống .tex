@@ -1,0 +1,204 @@
+\newpage
+\section{Phân tích yêu cầu hệ thống }
+\subsection{ Yêu cầu chức năng (Functional Requirements)}
+Hệ thống “Quản lý và tìm kiếm trạm sạc xe điện” được thiết kế để phục vụ ba nhóm người dùng chính: Người dùng phổ thông, Doanh nghiệp sở hữu trạm sạc, và Quản trị viên hệ thống (Admin).
+\begin{itemize}
+   
+\item{\textbf{Tìm kiếm và hiển thị trạm sạc}}
+
+\textbf{\textit{Người dùng: }}
+\begin{itemize}
+    \item Tìm kiếm trạm sạc: Người dùng có thể tìm kiếm các trạm sạc gần vị trí hiện tại hoặc tại khu vực cụ thể, thông qua bản đồ hoặc thanh tìm kiếm.
+    \item Lọc trạm sạc: Người dùng có thể lọc trạm theo loại đầu sạc (CCS, Type 2,…), công suất sạc, nhà cung cấp hoặc trạng thái hoạt động.
+    \item Hiển thị bản đồ trạm sạc: Hệ thống hiển thị các trạm sạc trên bản đồ tương tác (Google Maps hoặc OpenStreetMap) kèm thông tin cơ bản như tên, địa chỉ, số cổng sạc trống.
+    \item Xem chi tiết trạm sạc: Khi nhấn vào biểu tượng trạm, người dùng xem được thông tin đầy đủ (địa chỉ, loại đầu sạc, giá điện, thời gian hoạt động, đánh giá,…).
+    \item Dẫn đường đến trạm: Người dùng có thể nhận hướng dẫn đường đi từ vị trí hiện tại đến trạm sạc gần nhất hoặc được chọn.
+
+\end{itemize}
+\textbf{\textit{Quản trị viên:}}
+
+\begin{itemize}
+    \item Quản lý dữ liệu trạm: Quản trị viên kiểm tra, xác minh thông tin và cập nhập trạm sạc hiển trị trên bảng đồ
+    \item Đồng bộ dữ liệu bảng đồ : Cập nhập dữ liệu về vị trí, biểu tượng và trạng thái trạm sạc theo thời gian thực ( realtime ).
+    \item Theo dõi lưu lượng người sử dụng hệ thống : Ghi nhận số lượt truy cập và tìm kiếm trạm để phân tích hành vi người dùng.
+\end{itemize}
+
+\item{\textbf{Quản lý trạm sạc ( Dành cho doanh nghiệp )}}
+
+\textbf{\textit{Doanh Nghiệp:}}
+\begin{itemize}
+    \item Thêm trạm sạc: Doanh nghiệp có thể đăng ký thêm trạm sjac lên hệ thống bằng cách nhập thông tin chi viết về trạm ( tọa độ, địa chỉ, công suất, loại đầu sạc, giá, thời gian hoạt động của trạm,.. )
+    \item Cập nhập trạng thái trạm : Cho phép doanh nghiệp thay đổi trạng thái hoạt động của trạm bao gồm ( hoạt động, bảo trì, tạm dừng, full slot )
+    \item Quản lý lịch sử hoạt động : Theo dõi lịch sử các phiên sạc, lượng điện tiêu thụ và thời gian bảo trì của từng trạm.
+    \item Xem báo cáo thống kê : Xem biểu đồ và số liệu tổng hợp về số lượt sạc, doanh thu, khung giờ cao điểm.
+    \item Quản lý phản hồi người dùng: Xem các đánh giá, phản hồi của khách hàng và phản hồi lại nếu cần.
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Phê duyệt trạm mới: Kiểm duyệt và xác nhận trạm mới trước khi được hiển thị công khai.
+    \item Giám sát hoạt động doanh nghiệp: Theo dõi các trạm thuộc các doanh nghiệp khác nhau, phát hiện trạm vi phạm hoặc  thông tin hiện thị không đúng với đăng ký.
+    \item Cập nhật và xóa dữ liệu trạm: Xử lý các trường hợp dữ liệu không hợp lệ hoặc trạm đã ngừng hoạt động.
+\end{itemize}
+
+\item{\textbf{Quản lý người dùng}}
+
+\textbf{\textit{Người dùng:}}
+\begin{itemize}
+    \item Quản lý bảo mật: Cập nhật mật khẩu, đăng xuất khỏi thiết bị khác, hoặc xóa tài khoản.
+    \item Xem lịch sử sử dụng: Người dùng có thể xem lịch sử các phiên sạc đã thực hiện, bao gồm thời gian, địa điểm, và chi phí.
+    \item Cập nhật thông tin cá nhân: Thay đổi thông tin cá nhân như họ tên, hình đại diện, loại xe, hoặc mật khẩu.
+    \item Đăng ký và đăng nhập: Người dùng tạo tài khoản mới hoặc đăng nhập bằng email/SĐT.
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Quản lý tài khoản người dùng: Thêm, khóa hoặc xóa tài khoản vi phạm.
+    \item Phân quyền người dùng: Quản lý quyền truy cập cho các loại tài khoản khác nhau (User, Business, Admin).
+    \item Theo dõi hoạt động đăng nhập: Ghi nhận và giám sát nhật ký truy cập để phát hiện bất thường.
+\end{itemize}
+
+\item{\textbf{Đánh giá và phản hồi trạm sạc}}
+
+\textbf{\textit{Người dùng:}}
+\begin{itemize}
+    \item Đánh giá trạm: Sau khi sử dụng, người dùng có thể chấm điểm trạm sạc theo thang 5 sao.
+    \item Viết phản hồi: Người dùng nhập nội dung đánh giá (về tốc độ sạc, thái độ phục vụ, mức độ an toàn,…).
+    \item Xem đánh giá khác: Có thể đọc nhận xét của các người dùng khác để tham khảo trước khi sử dụng trạm.
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Kiểm duyệt đánh giá: Xem xét và loại bỏ các phản hồi sai lệch, spam hoặc không phù hợp.
+    \item Thống kê đánh giá: Phân tích điểm đánh giá trung bình theo doanh nghiệp hoặc khu vực để báo cáo hiệu quả hoạt động.
+\end{itemize}
+
+\item{\textbf{Đề xuất vị trí trạm mới}}
+
+\textbf{\textit{Người dùng:}}
+\begin{itemize}
+    \item Gửi đề xuất vị trí: Người dùng nhập tọa độ, mô tả khu vực và lý do đề xuất (khu vực thiếu trạm, mật độ xe cao,…).
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Phân tích khu vực tiềm năng: Sử dụng dữ liệu thống kê và bản đồ nhiệt để xác định vị trí có nhu cầu cao, hỗ trợ doanh nghiệp mở rộng.
+\end{itemize}
+
+\item{\textbf{Quản lý dữ liệu và lịch sử sạc}}
+
+\textbf{\textit{Người dùng:}}
+\begin{itemize}
+    \item Xem lịch sử: Người dùng có thể theo dõi danh sách các phiên sạc đã thực hiện, bao gồm ngày giờ, công suất và chi phí.
+\end{itemize}
+
+\textbf{\textit{Doanh nghiệp:}}
+\begin{itemize}
+    \item Thống kê hiệu suất trạm: Xem tổng số lượt sạc, thời gian trung bình mỗi phiên và mức sử dụng công suất.
+    \item Phân tích theo thời gian: Lọc dữ liệu theo ngày, tháng, quý để phục vụ phân tích kinh doanh.
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Giám sát toàn hệ thống: Theo dõi dữ liệu sử dụng của tất cả trạm, phát hiện trạm hoạt động bất thường.
+    \item Tối ưu phân bố: Phân tích xu hướng sử dụng để đề xuất vị trí mở rộng hoặc nâng cấp trạm.
+\end{itemize}
+
+
+
+\item{\textbf{Quản lý hệ thống và báo cáo (Admin)}}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Quản lý toàn bộ dữ liệu: Giám sát hoạt động của tất cả người dùng, doanh nghiệp và trạm sạc.
+    \item Phân tích dữ liệu tổng hợp: Tạo báo cáo theo vùng, loại xe, thời gian cao điểm hoặc doanh thu tổng.
+    \item Cấu hình hệ thống: Quản lý các thông số hoạt động, lịch backup dữ liệu và phân quyền truy cập.
+    \item Theo dõi log hệ thống: Ghi nhận hoạt động của API, request và xử lý lỗi.
+\end{itemize}
+
+
+
+\item{\textbf{Tích hợp và thông báo}}
+
+\textbf{\textit{Người dùng:}}
+\begin{itemize}
+    \item Nhận thông báo: Nhận thông báo về trạng thái trạm, khuyến mãi hoặc bảo trì qua email hoặc SMS.
+    \item Đăng ký thông báo: Người dùng có thể chọn nhận thông báo qua email hoặc trong ứng dụng.
+\end{itemize}
+
+\textbf{\textit{Quản trị viên:}}
+\begin{itemize}
+    \item Quản lý nội dung thông báo: Gửi, chỉnh sửa và lên lịch các thông báo toàn hệ thống.
+\end{itemize}
+\end{itemize}
+
+\subsection{Yêu cầu phi chức năng}
+Bên cạnh các yêu cầu chức năng, hệ thống “Quản lý và tìm kiếm trạm sạc xe điện” cần đáp ứng các yêu cầu phi chức năng nhằm đảm bảo tính ổn định, hiệu năng, bảo mật và khả năng mở rộng trong môi trường vận hành thực tế. Các yêu cầu này giúp hệ thống đạt chất lượng cao, dễ bảo trì và đáp ứng được nhu cầu sử dụng của nhiều đối tượng người dùng khác nhau.\\
+\begin{itemize}
+\item{\textbf{Hiệu năng (Performance)}}
+
+\begin{itemize}
+    \item Thời gian phản hồi: Các thao tác như tìm kiếm trạm sạc, tải bản đồ hoặc truy xuất thông tin phải phản hồi dưới 10 giây.
+    \item Cập nhật thời gian thực: Trạng thái trạm sạc được cập nhật liên tục với độ trễ tối đa 10 giây.
+    \item Tối ưu truy vấn: Các truy vấn SQL và API được tối ưu để giảm tải và hạn chế đọc/ghi không cần thiết.
+    \item Hiệu suất xử lý: Hệ thống phục vụ đồng thời tối thiểu 100 người dùng mà không gây nghẽn hoặc trễ đáng kể.
+\end{itemize}
+
+
+
+\item{\textbf{Tính sẵn sàng và tin cậy (Availability \& Reliability)}}
+
+\begin{itemize}
+    \item Thời gian hoạt động (Uptime): Hệ thống duy trì độ sẵn sàng tối thiểu 90%.
+    \item Sao lưu và phục hồi: Dữ liệu PostgreSQL được sao lưu tự động hàng ngày và có khả năng khôi phục nhanh khi sự cố xảy ra.
+\end{itemize}
+
+
+
+\item{\textbf{Bảo mật (Security)}}
+
+\begin{itemize}
+    \item Xác thực người dùng: Mọi truy cập thông qua đăng nhập, JWT Token hoặc OAuth 2.0.
+    \item Phân quyền truy cập: Ba nhóm quyền rõ ràng gồm người dùng, doanh nghiệp và quản trị viên.
+    \item Mã hóa dữ liệu: Mật khẩu sử dụng bcrypt, dữ liệu nhạy cảm được bảo vệ bằng SSL/TLS khi truyền tải.
+    \item Nhật ký truy cập: Ghi lại các hành động quan trọng như đăng nhập, chỉnh sửa dữ liệu, thêm/xóa trạm sạc.
+\end{itemize}
+
+
+
+\item{\textbf{Khả năng mở rộng (Scalability)}}
+
+\begin{itemize}
+    \item Tách biệt tầng: Frontend (Next.js) và backend (Spring Boot) triển khai độc lập, cho phép mở rộng riêng từng phần.
+\end{itemize}
+
+
+
+\item{\textbf{Khả năng bảo trì và phát triển (Maintainability \& Extensibility)}}
+
+\begin{itemize}
+    \item Cấu trúc mã nguồn rõ ràng: Tổ chức theo mô hình MVC, tách biệt controller, service và repository.
+    \item Quản lý phiên bản: Dự án lưu trữ trên GitHub với phân nhánh dành cho phát triển, kiểm thử và triển khai.
+    \item Dễ dàng nâng cấp: Có thể mở rộng module hoặc thêm tính năng mới mà không ảnh hưởng hoạt động hiện tại.
+\end{itemize}
+
+
+
+\item{\textbf{Tính thân thiện với người dùng (Usability)}}
+
+\begin{itemize}
+    \item Giao diện trực quan: Theo chuẩn UX/UI hiện đại, màu sắc nhẹ, nút chức năng rõ ràng.
+    \item Tích hợp bản đồ tương tác: Cho phép kéo, thu phóng và chọn trạm trực tiếp trên bản đồ.
+    \item Ngôn ngữ hiển thị: Hỗ trợ tiếng Việt và có thể mở rộng đa ngôn ngữ.
+\end{itemize}
+
+
+
+\item{\textbf{Tính tương thích (Compatibility)}}
+
+\begin{itemize}
+    \item Trình duyệt: Hoạt động ổn định trên Chrome, Firefox, Edge và Safari.
+    \item Hệ điều hành: Chạy tốt trên Windows, macOS và Linux.
+    \item Chuẩn API: Backend tuân thủ RESTful, hỗ trợ JSON và tương thích với ứng dụng di động hoặc dịch vụ bên thứ ba.
+\end{itemize}
+\end{itemize}

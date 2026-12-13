@@ -1,0 +1,28 @@
+{
+  "pdfPages": 161,
+  "summaryTablePages": [
+    51
+  ],
+  "locations": {
+    "Tóm tắt các kịch bản nghiệp vụ tiêu biểu": [
+      51
+    ],
+    "UC-03 trong bảng tóm tắt": [
+      75
+    ],
+    "Bảng E.1: Đặc tả UC-C-01": [
+      121
+    ],
+    "Các mã UC-C-01": [
+      121
+    ],
+    "Tám kịch bản UC-01": [
+      121
+    ]
+  },
+  "typesettingIssues": [],
+  "pdfSha256": "c946efca244768cc22716d636f0c34ffcc14897f80b9e57961406edd43744a77",
+  "functionalRequirements": 47,
+  "detailedUsecaseSpecifications": 84,
+  "imagesChanged": false
+}

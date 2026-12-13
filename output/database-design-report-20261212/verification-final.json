@@ -1,0 +1,40 @@
+{
+  "pages": 164,
+  "database_section": "4.8",
+  "section_pdf_pages": [
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "erd_pdf_page": 80,
+  "erd_rotation": 270,
+  "erd_links": [
+    "https://drive.google.com/file/d/1EYMwHiJX64vIpvHhDxKvVNqpYD4T_Qev/view"
+  ],
+  "active_source_count": 36,
+  "missing_labels": [],
+  "unresolved_pdf_refs": [],
+  "changed_sources": [
+    "Components\\main\\chuong_4_database_design.tex",
+    "Components\\main\\chuong_4_data_dictionary.tex"
+  ],
+  "source_snapshot_mismatch": [],
+  "selected_attributes": 195,
+  "verified_models": 28,
+  "log_warnings": [],
+  "published_pdf": "E:\\BCDATN\\main.pdf",
+  "published_pdf_sha256": "d94ad29cf39f898fcaac72f47311518c3b05c8f3749b4880b7378ac64874424e",
+  "other_pages_portrait": true
+}

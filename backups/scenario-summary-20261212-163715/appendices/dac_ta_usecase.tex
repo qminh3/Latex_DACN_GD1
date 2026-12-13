@@ -1,0 +1,53 @@
+\chapter{Đặc tả chi tiết các trường hợp sử dụng}
+\label{app:usecase-specifications}
+
+Phụ lục này tập hợp 84 đặc tả chi tiết cho các chức năng dùng chung và các mục tiêu trên bộ sơ đồ use case ở Mục~\ref{sec:ch4-usecases}. Mỗi bảng mô tả tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Mã use case được giữ nguyên để đối chiếu với các liên hệ giữa chức năng và với bảng truy vết trong báo cáo.
+
+Các mã UC-C-01--UC-C-09 dành cho chức năng dùng chung, tổng quan, quản trị và email. UC-M7-01--UC-M7-04 bổ sung việc tổ chức đợt rà soát, đánh giá tài sản. Các mã UC-M1 đến UC-M6 thuộc sáu nhóm chức năng chính; tiếp nhận và sử dụng tài sản là hai phần của nhóm kho--tài sản. Tám kịch bản UC-01--UC-08 tại Mục~\ref{sec:c3-use-cases} minh họa quy trình đi qua nhiều chức năng. Các bảng trong phụ lục đặc tả riêng từng use case tham gia các quy trình đó.
+
+\section{Chức năng dùng chung}
+\label{sec:app-uc-common}
+Liên quan khung chức năng chung trong Hình~\ref{fig:ch4-uc-overview}; gồm 9 use case về phiên, quản trị quyền, thông báo, chứng từ, tổng quan và cấu hình. Các hình bổ sung là Hình~\ref{fig:ch4-uc-dashboard}, \ref{fig:ch4-uc-admin} và \ref{fig:ch4-uc-email}.
+\input{Components/main/usecase_specs/common}
+\input{Components/main/usecase_specs/common_supplement}
+
+\section{Quản lý hàng hóa}
+\label{sec:app-uc-catalog}
+Liên quan Hình~\ref{fig:ch4-uc-catalog}; gồm 7 use case về tra cứu, mặt hàng, loại và nhóm hàng.
+\input{Components/main/usecase_specs/catalog}
+
+\section{Quản lý nhà cung cấp}
+\label{sec:app-uc-supplier}
+Liên quan Hình~\ref{fig:ch4-uc-supplier} và \ref{fig:ch4-uc-portal}; gồm 11 use case về tài khoản doanh nghiệp, hồ sơ công ty, nhóm hàng và đánh giá nhà cung cấp.
+\input{Components/main/usecase_specs/supplier}
+
+\section{Ngân sách, nhu cầu và kế hoạch mua sắm}
+\label{sec:app-uc-planning}
+Liên quan Hình~\ref{fig:ch4-uc-planning} và \ref{fig:ch4-uc-budget}; gồm 11 use case, trong đó quyền xét ngân sách và nhu cầu được phân biệt với tuyến duyệt kế hoạch.
+\input{Components/main/usecase_specs/planning}
+
+\section{Quản lý đấu thầu}
+\label{sec:app-uc-tender}
+Liên quan Hình~\ref{fig:ch4-uc-tender} và \ref{fig:ch4-uc-portal}; gồm 12 use case từ chuẩn bị gói thầu, nộp hồ sơ đến phê duyệt kết quả và tạo hợp đồng nháp.
+\input{Components/main/usecase_specs/tender}
+
+\section{Hợp đồng và phiếu gọi hàng}
+\label{sec:app-uc-contract}
+Liên quan Hình~\ref{fig:ch4-uc-contract}; gồm 12 use case về hợp đồng, PO, tiến độ và ghi nhận khoản trả theo giấy.
+\input{Components/main/usecase_specs/contract}
+
+\section{Tiếp nhận, nghiệm thu và nhập kho}
+\label{sec:app-uc-receiving}
+Liên quan Hình~\ref{fig:ch4-uc-stock}; gồm 8 use case về vị trí, phân công, lưu kho tạm, nghiệm thu và hình thành tài sản từ phần đạt.
+\input{Components/main/usecase_specs/receiving}
+
+\section{Cấp phát, điều chuyển và sử dụng tài sản}
+\label{sec:app-uc-lifecycle}
+Liên quan Hình~\ref{fig:ch4-uc-lifecycle} và \ref{fig:ch4-uc-allocation}; gồm 10 use case về cấp phát, giao nhận, thu hồi, điều chuyển, sửa chữa, lịch sử và đánh giá tài sản.
+\input{Components/main/usecase_specs/lifecycle}
+
+
+\section{Tổ chức đợt kiểm kê và đánh giá tài sản}
+\label{sec:app-uc-inventory}
+Liên quan Hình~\ref{fig:ch4-uc-inventory}; gồm 4 đặc tả bổ sung về mẫu tiêu chí, yêu cầu, kết quả và duyệt đợt. Phạm vi là rà soát và đánh giá tình trạng thiết bị qua các chức năng hiện có, không mở rộng thành đối chiếu và điều chỉnh sổ kế toán. UC-M6-18 tiếp tục đặc tả việc đánh giá từng tài sản.
+\input{Components/main/usecase_specs/inventory}

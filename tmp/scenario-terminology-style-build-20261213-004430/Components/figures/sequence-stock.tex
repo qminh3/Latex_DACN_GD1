@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \x/\name in {0/Cán bộ,3.8/API và quyền,7.6/Dịch vụ nghiệp vụ,11.4/PostgreSQL}{
+ \node[draw,align=center,text width=3.0cm,minimum height=.8cm] at (\x,0) {\name};
+ \draw[dashed] (\x,-.5)--(\x,-8.1);
+}
+\draw[->] (0,-1.2)--node[above]{Xác nhận phần đạt}(3.8,-1.2);
+\draw[->] (3.8,-2)--node[above]{Danh tính và đầu vào}(7.6,-2);
+\draw[->] (7.6,-2.8)--node[above,align=center,text width=3.4cm]{Bắt đầu; khóa theo thứ tự}(11.4,-2.8);
+\draw[->] (7.6,-3.6)--node[above,align=center,text width=3.4cm]{Kiểm tra quyền và lượng còn}(11.4,-3.6);
+\draw[->] (7.6,-4.4)--node[above,align=center,text width=3.4cm]{Lưu phiếu, tài sản và nguồn}(11.4,-4.4);
+\draw[->] (7.6,-5.2)--node[above,align=center,text width=3.4cm]{Commit / rollback toàn bộ}(11.4,-5.2);
+\draw[->,dashed] (11.4,-6.1)--node[above]{Kết quả đã ghi nhận}(7.6,-6.1);
+\draw[->,dashed] (7.6,-6.9)--node[above]{Phiếu và tiến độ mới}(3.8,-6.9);
+\draw[->,dashed] (3.8,-7.7)--node[above,align=center,text width=3.4cm]{Hiển thị; chống gửi lặp}(0,-7.7);
+\end{tikzpicture}

@@ -1,0 +1,184 @@
+{
+  "roots": {
+    "BE": "D:\\DATN\\qttb-be",
+    "FE": "D:\\DATN\\hcmussh-qttb-fe"
+  },
+  "source_hashes": {
+    "BE": {
+      "package.json": "9b7f5dd73c7f363113a15a442e9c0768a92183b97cd5fed72805fdda3751bb3b",
+      "main.ts": "65205f9284b8611eb10e511308920460f7cd88158c2b587443f9e027de76d5b7",
+      "config/app/application.ts": "152fa96007b826172b7b16276611630ed1b49e148f8312414a518ca874f83e63",
+      "config/app/core.ts": "7ec49372c839520a823be2c87a2a1e86a4da7ca82c9de743fe391881ddb80bc6",
+      "config/lib/session.ts": "b4ce6be5e93c8bbad2ccfca3248842719a820017b03b0127c50bc38a2f044425",
+      "config/lib/auth-refresh.ts": "b57b259c1741932df33083de10a637d50a7e15748a03eefbba9ee0a828891b3e",
+      "config/lib/errors.ts": "5f8e10a6c04719c2c014b54d0abc8d1471ab7f27242bd195032cc43e9629c18d",
+      "config/lib/contract-execution.ts": "974f63222e6c0ec3c9fe95d68fa72752e29be2d6f4bafd566a06fc9f9e623fcc",
+      "config/lib/contract-execution-models.ts": "c721599998ed50b7e3fec570cb7f9232210b59ffaef179987e87c4a3c1a95bf4",
+      "config/lib/contract-execution-locks.ts": "e01d23ed39922dc4eabb3d8d6fe3b29bab7712c66acf48065eb74f9714a39345",
+      "config/lib/contract-execution-stock-release.ts": "a1d0780b158f0b21080789b09064474cfc9e16a2b8d00b1de178194dbf1cf394",
+      "scripts/regen.js": "4b0c1c1de55a6e76ff0e25116b693529fc17bea6307c0bac31edcbb3d8f3a8d7",
+      "modules/_default/auth/controller/auth.ts": "7114d1a7266e71904f29db91e4667c4ad16779139ded0652220d489dff648f9c",
+      "modules/md_contract/contract/controller/contract.ts": "3ff5acd1bdc5935051bdf74561edd649a37e303df23501f1541d5c8a1d85e995",
+      "modules/md_contract/contract/controller/execution_stock_release.ts": "a3d541d980c0cc0478c6711870abd0940483b244a31110ec518047038d80f6f7",
+      "modules/md_contract/contract/controller/execution_delivery.ts": "f305c5cca2bf99240115bf20b95fd153b2acd1360026b84673aaeefde3425ea2",
+      "modules/md_contract/contract/model/contracts.model.ts": "244eb01aeb3ab10b5161d46aff7070111bab1aec7fb82484548bab9d2e642709"
+    },
+    "FE": {
+      "package.json": "b91c4eef171eaa3d3b3d97abec373ee37801785c2006e6d59dbf18b12358a387",
+      "vite.config.ts": "671654d9545165a19a8405b14ac561c5b3501c07b9d4c1fea70356f3c4ed4fad",
+      "src/main.tsx": "80c9f4fecae7a6e9f0faeb9319d20b48dd947408359d41012ed2eaa4f06ec1f6",
+      "src/routes/__root.tsx": "50e2a98ce30022b61e2004336817afa217ceb42b490165e22cf730a85e8d56b2",
+      "src/routes/user/route.tsx": "3e61fe4eceebcebf2705c221270cc64404a907e38ec3ad1862108c083bbd5fc2",
+      "src/routes/user/supplier-portal/contracts.tsx": "91761096768795c46ebacf9d5d05e76814d90b08fac40ca481add9c8a646506a",
+      "src/integrations/tanstack-query/root-provider.tsx": "3bad49d95044e2adf9824c28ba76e0f3e05a33e905f4a47b34251071f2db3877",
+      "src/context/auth.tsx": "2b6172426a6683fd92ce357b54f6e8d582756d2186d036cdfb088dce85c807a1",
+      "src/lib/axios-instance.tsx": "1ccab0fd111b69328347babef57eeb5c343f45bd7cd5883e46e0fb59fa680b3b",
+      "src/helper/account-access.ts": "f7305b600b57cea2c39ac0dc9ee4337972b149afc09efff546c8f32db0e0d098",
+      "src/modules/md-contract/hooks/use-contract.ts": "96145ef97548e63a73a28998167d70a5c9b66f41a230ed3fd86bf523d1441033",
+      "src/modules/md-contract/execution/use-deliveries.ts": "e5df5a01b0aab247a87a2a96a0c2a052b399a31518758962d789f832d830eff2",
+      "src/modules/md-contract/execution/use-stock-release.ts": "ad9641c068dd462d519d37b6e0e3433df724c4f1c155742d7e30c44fe2dff667",
+      "src/modules/md-contract/execution/receiving-pipeline.tsx": "2ac76fccefa248a4e3dc52f5b06a6d94db9e12454dac67fc954b9f03956c83da",
+      "src/modules/md-contract/execution/stock-release-panel.tsx": "38382427de91ea13bfca391e02e832f7a66db86547ca951e4bbc628fd2841ca6",
+      "src/modules/md-contract/execution/operation-evidence.tsx": "9aee7e2563de5dafba6d0a5747c8a34199061270e35b916e7128230c97cb804d",
+      "src/modules/supplier-portal/portal-client.ts": "cdabe89b44c83a555769c1077b88b61bd5ad01d87e6a251382bf9aac1e8fb28d",
+      "src/modules/supplier-portal/hooks/use-supplier-tenders.ts": "9c7bb0aa01604601ee823b94a5d13b12d7d276fcaebf230227a32b0afe3d02cf"
+    }
+  },
+  "claims": [
+    {
+      "claim": "API registration",
+      "repo": "BE",
+      "file": "config/app/application.ts",
+      "tokens": [
+        "serializerMiddleware",
+        "permissionMiddleware",
+        "handlerMiddleware"
+      ]
+    },
+    {
+      "claim": "API response",
+      "repo": "BE",
+      "file": "config/app/core.ts",
+      "tokens": [
+        "status: 200",
+        "message:",
+        "data: body"
+      ]
+    },
+    {
+      "claim": "Application errors",
+      "repo": "BE",
+      "file": "config/lib/errors.ts",
+      "tokens": [
+        "httpStatus = 200",
+        "ValidationError",
+        "ForbiddenError"
+      ]
+    },
+    {
+      "claim": "Stock transaction",
+      "repo": "BE",
+      "file": "config/lib/contract-execution-stock-release.ts",
+      "tokens": [
+        "executionTransaction",
+        "requestHash",
+        "changed: false",
+        "contract_stock_release_assets"
+      ]
+    },
+    {
+      "claim": "Lock ordering",
+      "repo": "BE",
+      "file": "config/lib/contract-execution-locks.ts",
+      "tokens": [
+        "READ_COMMITTED",
+        "40P01",
+        "40001",
+        "ORDER BY"
+      ]
+    },
+    {
+      "claim": "Route initialization",
+      "repo": "FE",
+      "file": "src/main.tsx",
+      "tokens": [
+        "createRouter",
+        "RouterProvider",
+        "AuthProvider"
+      ]
+    },
+    {
+      "claim": "Query provider",
+      "repo": "FE",
+      "file": "src/integrations/tanstack-query/root-provider.tsx",
+      "tokens": [
+        "401, 403",
+        "failureCount < 3"
+      ]
+    },
+    {
+      "claim": "Axios response",
+      "repo": "FE",
+      "file": "src/lib/axios-instance.tsx",
+      "tokens": [
+        "body.status >= 400",
+        "return response.data",
+        "refreshPromise"
+      ]
+    },
+    {
+      "claim": "UI scope",
+      "repo": "FE",
+      "file": "src/modules/md-contract/execution/use-stock-release.ts",
+      "tokens": [
+        "user?.companyId",
+        "invalidateQueries",
+        "enabled:"
+      ]
+    },
+    {
+      "claim": "Receiving stages",
+      "repo": "FE",
+      "file": "src/modules/md-contract/execution/receiving-pipeline.tsx",
+      "tokens": [
+        "Tiếp nhận",
+        "Nghiệm thu",
+        "Nhập kho"
+      ]
+    },
+    {
+      "claim": "Evidence upload",
+      "repo": "FE",
+      "file": "src/modules/md-contract/execution/operation-evidence.tsx",
+      "tokens": [
+        "FormData",
+        "files.length",
+        "10485760"
+      ]
+    }
+  ],
+  "snippets_verified": 3,
+  "reference_reports": {
+    "EvoTicket": {
+      "file": "E:/Báo cáo mẫu đồ án/HK252_391_DATN_Finish_2212561_2212571_2212629.pdf",
+      "pdf_pages": [
+        111,
+        112,
+        113,
+        118,
+        125,
+        126,
+        127
+      ]
+    },
+    "BK Beauty": {
+      "file": "E:/Báo cáo mẫu đồ án/HK252_TT.MDT_LVTN_DATN_Finish_2212564_2212741.pdf",
+      "pdf_pages": [
+        97,
+        98,
+        99,
+        104
+      ]
+    }
+  }
+}

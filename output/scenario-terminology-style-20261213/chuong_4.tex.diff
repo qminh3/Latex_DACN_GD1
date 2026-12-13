@@ -1,0 +1,115 @@
+--- before
++++ after
+@@ -288,47 +288,75 @@
+ \input{Components/main/chuong_4_database_design}
+ 
+ \section{Thiết kế giao dịch và xử lý lỗi}
+-\subsection{Thứ tự khóa và kiểm tra lại}
+-Trong các nghiệp vụ hợp đồng, danh sách nhóm bảng được khóa theo thứ tự nhất quán; ID trong cùng nhóm được chuẩn hóa, loại trùng và sắp tăng dần. Cách này giảm tranh chấp chéo và làm điều kiện kiểm tra dựa trên dữ liệu đã được khóa. Những thay đổi về quyền trong thời gian chờ tài nguyên phải được xem xét theo cơ chế kiểm tra quyền hiện hành của thao tác, không chỉ dựa vào thông tin từ lúc mở trang.
+-
+-Mã \path{contract-execution-locks.ts} sử dụng Read Committed và thử lại giới hạn khi gặp mã lỗi deadlock hoặc serialization của PostgreSQL. Vòng thử lại chỉ thực hiện phần database. Lưu tệp hoặc gửi thông báo là tác dụng ngoài hệ thống nên cần bố trí và bù trừ riêng, không gọi lại tự do trong vòng lặp này.
+-
+-\subsection{Phiên bản và chống lặp}
+-Revision kiểm soát việc người dùng thao tác trên phiên bản đang có hiệu lực; khóa yêu cầu và dấu vân tay nội dung nhận biết gửi lại cùng hành động. Hai cơ chế có mục đích khác nhau. Kết hợp chúng với ràng buộc duy nhất giúp ngăn việc một thao tác duyệt, ghi tiền hoặc nhập hàng được nhân đôi khi client thử lại.
+-
+-Lỗi dữ liệu phải trả thông tin đủ để người dùng hiểu phần cần sửa; lỗi xung đột hướng dẫn tải lại hoặc thử lại đúng điều kiện. Nhật ký kỹ thuật phục vụ chẩn đoán, còn lịch sử nghiệp vụ phải thể hiện quyết định và chứng từ. Không để thông tin bí mật, token hoặc toàn bộ tham số nhạy cảm xuất hiện trong báo cáo minh chứng.
+-
+-\section{Thiết kế phiên, tệp và thông báo}
+-\subsection{Làm mới phiên}
+-Refresh token được lưu ở cookie theo chính sách HTTP; phía Redis giữ dữ liệu băm và vòng đời của họ phiên. Backend kiểm tra lại danh tính, trạng thái và dấu hiệu thay đổi thông tin xác thực trước khi cấp phiên mới. Client dùng một tác vụ refresh chung khi nhiều request cùng báo hết hạn, thử lại có giới hạn và bỏ phản hồi đã lỗi thời sau đăng xuất hoặc đăng nhập tài khoản khác.
+-
+-\subsection{Tệp nghiệp vụ}
+-Tệp được lưu trên dịch vụ đối tượng; database lưu metadata và liên kết tới hợp đồng/nghiệp vụ tương ứng. Tải lên cần kiểm tra loại, kích thước và quyền theo loại tài liệu. Truy cập tệp riêng được kiểm tra lại trước khi cấp đường dẫn phù hợp. Khi lưu nghiệp vụ thất bại, đối tượng mới tải lên phải được xử lý bù trừ theo cơ chế triển khai, không để một bản ghi được báo thành công nhưng thiếu chứng từ bắt buộc.
+-
+-\subsection{Outbox và worker}
+-Giao dịch nghiệp vụ ghi sự kiện vào outbox cùng dữ liệu quyết định. Worker claim sự kiện theo cơ chế có khóa, gửi qua dịch vụ email và lưu kết quả. Không lấy sự tồn tại của hàm SQL làm bằng chứng SMTP đã được cấu hình hoặc có tiến trình đang chạy. Trạng thái gửi thất bại và tình huống chưa rõ kết quả cần được theo dõi để xử lý, tránh hứa bảo đảm gửi đúng một lần trên mọi lỗi mạng.
++
++\subsection{Thứ tự khóa và kiểm tra điều kiện xử lý}
++
++Các nghiệp vụ liên quan đến nhiều bảng sử dụng thứ tự khóa thống nhất để hạn chế xung đột giữa những yêu cầu đồng thời. Trong cùng một nhóm bản ghi, danh sách mã định danh được loại bỏ phần tử trùng và sắp xếp tăng dần trước khi khóa. Sau khi khóa các bản ghi, hệ thống kiểm tra lại trạng thái hồ sơ, số lượng còn lại và thẩm quyền của người thực hiện để bảo đảm quyết định dựa trên dữ liệu còn hiệu lực.
++
++Giao dịch sử dụng mức cô lập Read Committed, cho phép đọc dữ liệu đã được xác nhận. Khi PostgreSQL phát hiện khóa chéo giữa các giao dịch hoặc xung đột buộc phải thực hiện lại, hệ thống hủy lần xử lý hiện tại và thử lại trong số lần giới hạn. Việc thử lại áp dụng cho các thao tác cơ sở dữ liệu; lưu tệp và gửi thông báo được phối hợp riêng để kiểm soát khả năng phát sinh trùng lặp.
++
++\subsection{Kiểm soát phiên bản và ngăn ghi nhận trùng}
++
++Mã phiên bản của hồ sơ được sử dụng để phát hiện trường hợp người dùng thao tác trên dữ liệu đã thay đổi. Khi phiên bản gửi lên không còn phù hợp, hệ thống từ chối cập nhật và yêu cầu tải lại thông tin trước khi tiếp tục.
++
++Mã nhận diện yêu cầu kết hợp với giá trị băm của nội dung giúp phân biệt một thao tác mới với yêu cầu được gửi lại. Giá trị băm là mã được tính từ nội dung yêu cầu để phục vụ đối chiếu. Khi nhận lại cùng một yêu cầu đã được xử lý, hệ thống sử dụng kết quả đã ghi nhận thay vì tạo thêm giao dịch. Kết hợp với ràng buộc duy nhất tại cơ sở dữ liệu, cơ chế này hạn chế việc ghi trùng quyết định phê duyệt, khoản thanh toán hoặc phiếu nhập kho.
++
++Thông báo lỗi được phân loại theo nguyên nhân. Lỗi dữ liệu đầu vào cần chỉ rõ thông tin cần bổ sung hoặc điều chỉnh; lỗi xung đột cần hướng dẫn người dùng tải lại dữ liệu hoặc thực hiện lại thao tác. Nhật ký kỹ thuật hỗ trợ xác định nguyên nhân, còn lịch sử nghiệp vụ lưu quyết định, người thực hiện và chứng từ liên quan. Những thông tin xác thực và tham số nhạy cảm phải được loại bỏ hoặc che khi sử dụng làm minh chứng.
++
++\section{Thiết kế phiên đăng nhập, lưu trữ tệp và thông báo}
++
++\subsection{Làm mới phiên đăng nhập}
++
++Hệ thống sử dụng mã làm mới phiên (refresh token) để duy trì đăng nhập khi mã truy cập hết hạn. Mã làm mới được lưu trong cookie, còn Redis quản lý thông tin băm, thời hạn và nhóm mã thuộc cùng một phiên đăng nhập. Trước khi cấp mã mới, máy chủ kiểm tra danh tính, trạng thái tài khoản và những thay đổi liên quan đến thông tin xác thực.
++
++Khi nhiều yêu cầu cùng gặp lỗi hết hạn, phía giao diện sử dụng chung một lần làm mới phiên, sau đó gửi lại các yêu cầu trong giới hạn cho phép. Phản hồi của phiên cũ được bỏ qua sau khi người dùng đăng xuất hoặc chuyển sang tài khoản khác, nhằm bảo đảm thông tin đăng nhập hiện tại được sử dụng nhất quán.
++
++\subsection{Lưu trữ và truy cập tài liệu nghiệp vụ}
++
++Nội dung tệp được lưu trên dịch vụ lưu trữ đối tượng; cơ sở dữ liệu lưu tên tệp, loại tài liệu và liên kết với hồ sơ nghiệp vụ. Khi tải lên, hệ thống kiểm tra định dạng, dung lượng và quyền thực hiện. Khi tải xuống, quyền truy cập hồ sơ được kiểm tra trước khi cung cấp đường dẫn đến tài liệu.
++
++Việc lưu tệp được phối hợp với thao tác ghi hồ sơ. Nếu ghi nhận nghiệp vụ thất bại, tệp mới tải lên cần được xử lý theo cơ chế thu hồi hoặc dọn dẹp phù hợp. Hồ sơ chỉ được xác nhận thành công khi đáp ứng đầy đủ yêu cầu về chứng từ của thao tác.
++
++\subsection{Hàng đợi và tiến trình gửi thông báo}
++
++Yêu cầu gửi thông báo được lưu vào hàng đợi trong cùng giao dịch với quyết định nghiệp vụ. Sau khi giao dịch hoàn tất, tiến trình gửi thông báo nhận sự kiện, thực hiện gửi email và cập nhật kết quả. Cơ chế khóa khi nhận sự kiện hỗ trợ phối hợp giữa nhiều tiến trình cùng xử lý hàng đợi.
++
++Trạng thái gửi được theo dõi riêng với trạng thái hồ sơ nghiệp vụ. Khi gửi thất bại hoặc mất kết nối khiến kết quả chưa được xác định, hệ thống cần lưu thông tin để kiểm tra và xử lý tiếp. Khả năng gửi email thực tế được xác nhận qua kiểm thử với dịch vụ SMTP và tiến trình đang hoạt động.
+ 
+ \section{Thiết kế giao diện}
+ \label{sec:ch4-giao-dien}
++
+ \subsection{Cấu trúc trang hợp đồng}
+-Trang hợp đồng cung cấp mã, doanh nghiệp, trạng thái, nguồn và các thao tác theo quyền. Thông tin, phạm vi cung cấp, đơn hàng, thanh toán và chứng từ được nhóm rõ. Hai trục theo dõi có dữ liệu độc lập như minh họa ở Hình~\ref{fig:ch4-contract-screen}. Đây là sơ đồ bố cục nội dung, không phải ảnh chụp giao diện vận hành.
+-
+-\begin{figure}[H]\centering
+-\resizebox{\textwidth}{!}{\input{Components/figures/screen-contract}}
+-\caption{Minh họa bố cục thông tin hợp đồng theo hai trục}
+-\label{fig:ch4-contract-screen}
+-\end{figure}
+-
+-\subsection{Trang PO và chuỗi tiếp nhận}
+-Người dùng mở từng đợt để thấy số lượng thực nhận, nghiệm thu và nhập chính thức trên cùng ngữ cảnh. Mỗi khối nêu phần còn lại và thao tác có thể thực hiện; thông tin vận chuyển tùy chọn được thu gọn khi không cần. Các nút không được hiển thị như đã có quyền chỉ vì client suy đoán từ vai trò; server tiếp tục kiểm tra quyết định thực tế.
+-
+-Khi thiếu căn cứ, màn hình phải dùng nhãn dễ hiểu như số biên bản hoặc chứng từ, giải thích cần bổ sung ở bước nào. Trạng thái chưa có dữ liệu, dịch vụ không sẵn sàng và thiếu quyền phải được phân biệt. Nút hoàn tất cần chỉ rõ điều kiện còn thiếu; đóng thiếu là hành động riêng có xác nhận và bằng chứng.
+-
+-\section{Đánh đổi và giới hạn thiết kế}
+-Một backend và một lược đồ dùng chung đơn giản hóa giao dịch liên thông nhưng tăng nhu cầu quản lý phụ thuộc. ORM kết hợp hàm SQL tận dụng mã hiện hữu, đổi lại cần thống nhất nơi kiểm tra quyền và cách chuyển lỗi. Lưu nguồn và lịch sử giúp đối soát nhưng làm tăng số cấu trúc cần bảo trì; chỉ bổ sung khi có đối tượng hoặc ràng buộc cần lưu, không tạo bảng riêng cho mọi nhãn hoặc chỉ số có thể tính.
+-
+-Thiết kế tập trung vào quản lý thiết bị và mua sắm nội bộ. Các endpoint kế toán chuyên sâu đã ngừng sử dụng không được mô tả như chức năng đang hoạt động. Tính đúng đắn của từng nhánh vẫn cần được kết luận từ kiểm thử phù hợp; sơ đồ và mô tả thiết kế không thay cho phép thử trên database hoặc trình duyệt.
++
++Trang hợp đồng cung cấp thông tin định danh, nhà cung cấp, trạng thái, hồ sơ nguồn và các thao tác theo quyền của người sử dụng. Nội dung được tổ chức thành các nhóm gồm thông tin hợp đồng, phạm vi cung cấp, đơn đặt hàng, thanh toán và chứng từ. Tiến độ bàn giao và thanh toán được trình bày riêng để người dùng theo dõi trách nhiệm thực hiện của mỗi bên.
++
++Hình~\ref{fig:ch4-contract-screen} minh họa cách bố trí thông tin trên trang hợp đồng ở mức thiết kế giao diện.
++
++\begin{figure}[H]
++    \centering
++    \resizebox{\textwidth}{!}{\input{Components/figures/screen-contract}}
++    \caption{Minh họa bố cục thông tin hợp đồng theo tiến độ bàn giao và thanh toán}
++    \label{fig:ch4-contract-screen}
++\end{figure}
++
++\subsection{Trang đơn đặt hàng và quy trình tiếp nhận}
++
++Trang đơn đặt hàng tổ chức thông tin theo từng đợt giao. Trong cùng một màn hình, người dùng có thể theo dõi số lượng thực nhận, kết quả nghiệm thu, số lượng đã nhập kho chính thức và phần còn phải xử lý. Mỗi nhóm thông tin hiển thị thao tác tiếp theo phù hợp với trạng thái hồ sơ. Các thông tin vận chuyển không bắt buộc được thu gọn để giảm số trường cần nhập khi bàn giao trực tiếp tại trường.
++
++Thao tác trên giao diện được hiển thị theo quyền và điều kiện do máy chủ xác định. Các trường chứng từ sử dụng nhãn rõ nghĩa, chẳng hạn số biên bản hoặc tài liệu thỏa thuận. Màn hình phân biệt trường hợp chưa có dữ liệu, thiếu quyền và dịch vụ không sẵn sàng để người dùng nhận biết nguyên nhân.
++
++Trước khi hoàn tất đơn đặt hàng, giao diện hiển thị những điều kiện chưa đáp ứng. Đóng đơn thiếu hàng được bố trí thành thao tác riêng, yêu cầu xác nhận cùng lý do và chứng từ thỏa thuận.
++
++\section{Lựa chọn thiết kế và giới hạn áp dụng}
++
++Việc tổ chức các mô-đun trong cùng một ứng dụng và sử dụng cơ sở dữ liệu chung tạo thuận lợi cho những giao dịch liên quan đến nhiều nghiệp vụ. Cách tổ chức này đòi hỏi quản lý rõ trách nhiệm và sự phụ thuộc giữa các mô-đun. Kết hợp ORM với hàm SQL cho phép sử dụng cấu trúc hiện có, đồng thời cần thống nhất vị trí kiểm tra quyền và cách xử lý lỗi.
++
++Dữ liệu nguồn và lịch sử được lưu để phục vụ tra cứu, đối chiếu. Bảng dữ liệu riêng được sử dụng khi có đối tượng hoặc quan hệ cần quản lý; những nhãn tiến độ và chỉ số tổng hợp có thể được tính từ dữ liệu hiện có.
++
++Thiết kế tập trung vào quản lý thiết bị và các hồ sơ mua sắm nội bộ. Các chức năng kế toán chuyên sâu đã ngừng sử dụng được phân biệt với phần theo dõi thanh toán theo hợp đồng giấy. Mức độ đáp ứng của từng chức năng được đánh giá bằng kết quả kiểm thử tại Chương~\ref{chap:kiem-thu}.
+ 
+ \section*{Tiểu kết chương 4}
+ \addcontentsline{toc}{section}{Tiểu kết chương 4}
+-Chương này đã xác định kiến trúc, phân quyền, dữ liệu và giao dịch cho các yêu cầu trọng tâm. Tuyến phê duyệt hai cấp, nguồn bảng hàng, chuỗi tiếp nhận và hai trục bàn giao--thanh toán được thể hiện rõ. Các sơ đồ kết nối với yêu cầu ở Chương 3 và tạo cơ sở giải thích mã nguồn, môi trường triển khai cùng kết quả kiểm thử trong ba chương tiếp theo.
++
++Chương này đã trình bày kiến trúc, phân quyền, mô hình dữ liệu và cách xử lý các giao dịch trọng tâm của UNIASSET. Thiết kế làm rõ tuyến phê duyệt hai cấp, dữ liệu hàng hóa và giá hợp đồng, quy trình tiếp nhận tài sản và việc theo dõi bàn giao độc lập với thanh toán. Những nội dung này là cơ sở cho phần hiện thực, triển khai và kiểm thử ở các chương tiếp theo.
++

@@ -1,0 +1,19 @@
+{
+  "erdEntities": 29,
+  "dataGroups": 8,
+  "dictionaryTables": 29,
+  "selectedAttributes": 195,
+  "verifiedGeneratedModels": 28,
+  "inspectionTableRuntimeStatus": "not verified; conditional cleanup and controller references both present",
+  "primaryERD": "Images/diagram/ERD_HT.png",
+  "sourceImageChanged": false,
+  "applicationChanged": false,
+  "databaseChanged": false,
+  "changedSources": [
+    "main.tex",
+    "Components/main/chuong_4.tex",
+    "Components/main/chuong_4_database_design.tex",
+    "Components/main/chuong_4_data_dictionary.tex",
+    "appendices/doi_chieu_so_do.tex"
+  ]
+}

@@ -1,0 +1,82 @@
+--- Components/main/chuong_4.tex (before)
++++ Components/main/chuong_4.tex (after)
+@@ -208,78 +208,7 @@
+ \label{fig:ch4-flow-transfer}
+ \end{figure}
+ 
+-\section{Thiết kế dữ liệu và liên kết nguồn}
+-\label{sec:ch4-csdl}
+-\subsection{Mô hình khái niệm}
+-Mô hình dữ liệu được trình bày theo hai mức. Mức khái niệm nhận diện các đối tượng và mối liên hệ trong bài toán; mức quan hệ giải thích cách tổ chức thành bảng và khóa. Các ảnh ERD do nhóm xây dựng được giữ nguyên, còn phần diễn giải và từ điển dữ liệu sử dụng tên bảng trong mã nguồn hiện tại. Cách trình bày này giúp phân biệt tên đối tượng nghiệp vụ với tên vật lý của bảng.
+-
+-Hình~\ref{fig:ch4-erd-chen} thể hiện mô hình thực thể--liên kết tổng thể của nhóm. Các đối tượng trung tâm gồm người dùng, đơn vị, hàng hóa, nhà cung cấp, nhu cầu mua sắm, gói thầu, hợp đồng, đơn hàng và tài sản. Khi đọc sơ đồ, cần lần theo chuỗi nguồn từ hồ sơ mua sắm đến hàng nhập và thiết bị cụ thể, thay vì xem mỗi thực thể như một danh sách độc lập.
+-
+-\begin{figure}[H]\centering
+-\includegraphics[width=\textwidth,height=.80\textheight,keepaspectratio]{Images/doantotnghiep-ERD.drawio.png}
+-\caption{Sơ đồ thực thể--liên kết tổng thể của UNIASSET}
+-\label{fig:ch4-erd-chen}
+-\end{figure}
+-
+-\subsection{Quan hệ vật lý trọng tâm}
+-Hình~\ref{fig:ch4-erd-module-source} trình bày bản thiết kế bảng theo các vùng nghiệp vụ: người dùng, nhà cung cấp, kế hoạch, mua sắm, danh mục tài sản, bàn giao và vị trí/kho. Sơ đồ tổng thể phục vụ nhận diện các nhóm liên kết; các bảng ở Mục~\ref{subsec:ch4-data-dictionary} giải thích rõ hơn các thuộc tính trọng tâm. Một số tên trong bản thiết kế khác tên bảng được sử dụng trong model, do đó Bảng~\ref{tab:ch4-erd-naming} cung cấp đối chiếu trước khi đi sâu vào dữ liệu.
+-
+-\begin{figure}[H]\centering
+-\includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{Images/erd_physical_modules-.png}
+-\caption{Bản thiết kế dữ liệu theo các nhóm chức năng}
+-\label{fig:ch4-erd-module-source}
+-\end{figure}
+-
+-\begin{table}[H]\centering\small
+-\caption{Đối chiếu tên nghiệp vụ và tên bảng được sử dụng trong hiện thực}
+-\label{tab:ch4-erd-naming}
+-\begin{tabularx}{\textwidth}{|p{3.4cm}|X|}\hline
+-\textbf{Đối tượng nghiệp vụ} & \textbf{Cách lưu trữ và diễn giải} \\ \hline
+-Doanh nghiệp, tài khoản NCC & \texttt{companies} lưu pháp nhân; \texttt{suppliers} lưu tài khoản gắn với công ty. Một công ty có thể có nhiều tài khoản. \\ \hline
+-Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}; \path{procurement_plans} và các dòng kế hoạch. \\ \hline
+-Gói thầu và hồ sơ tham gia & \texttt{biddings}, \path{bidding_notices}, \path{bidding_participants}; thông tin báo giá và tài liệu được liên kết theo nguồn. \\ \hline
+-Phiếu gọi hàng & \texttt{orders} lưu đầu phiếu; \path{contract_execution_order_items} lưu dòng theo bảng hàng hợp đồng. \\ \hline
+-Thiết bị cá biệt & \texttt{items} lưu từng thiết bị có mã định danh; không đồng nhất với \texttt{products} là danh mục mặt hàng. \\ \hline
+-Nhận hàng và nhập kho & Đợt giao, lưu kho tạm, nghiệm thu, lần nhập chính thức và phiếu nhập là các đối tượng có trách nhiệm riêng. \\ \hline
+-\end{tabularx}
+-\end{table}
+-
+-Hình~\ref{fig:ch4-erd-overview} rút gọn nhóm hợp đồng và tiếp nhận theo các bảng hiện có. Đường liền thể hiện quan hệ khóa ngoại ở mức được nêu; đường đứt thể hiện liên kết qua bảng dòng hoặc bảng ánh xạ được lược bớt. Cardinality chỉ mô tả cấu trúc dữ liệu, còn điều kiện trạng thái và phạm vi được kiểm tra thêm ở nghiệp vụ.
+-
+-\begin{figure}[H]\centering
+-\resizebox{\textwidth}{!}{\input{Components/figures/erd-receiving}}
+-\caption{Quan hệ vật lý rút gọn của hợp đồng, PO và tiếp nhận}
+-\label{fig:ch4-erd-overview}
+-\end{figure}
+-
+-Trong hình, (*) liên kết qua dòng nghiệm thu đạt; (**) liên kết qua dòng phiếu nhập và bảng ánh xạ nguồn. Một đợt giao có tối đa một hồ sơ lưu kho tạm theo ràng buộc duy nhất của \path{warehouse_custody_records.batch_id}. Hồ sơ nghiệm thu có bảng dòng riêng; nhập chính thức sử dụng các dòng đạt và ánh xạ chúng đến dòng phiếu nhập, tài sản cùng giao dịch nhập. Vì vậy, sự tồn tại của bảng \path{contract_execution_order_items} mới là căn cứ mô tả dòng PO; không được kết luận thiếu chức năng chỉ vì không có một bảng tên \path{purchase_order_lines}.
+-
+-\subsection{Các nhóm bảng và ý nghĩa}
+-\begin{table}[H]
+-\centering\small\caption{Ánh xạ nhóm dữ liệu và trách nhiệm}
+-\label{tab:ch4-module-database}
+-\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+-\textbf{Nhóm} & \textbf{Bảng tiêu biểu và vai trò} \\ \hline
+-Tài khoản và doanh nghiệp & \texttt{users}, \texttt{roles}, \texttt{departments}; \texttt{companies}, \texttt{suppliers}. \\ \hline
+-Ngành hàng và đánh giá NCC & \path{supplier_registrations}, \path{supplier_registration_groups}, \path{supplier_evaluations}; không phải hồ sơ tạo tài khoản. \\ \hline
+-Kế hoạch và đấu thầu & \path{procurement_plans}, \path{bidding_package_items}, \path{bidding_participants}, \path{bidding_result_proposals}. \\ \hline
+-Hợp đồng và đơn hàng & \texttt{contracts}, \texttt{orders}, \path{contract_execution_items}, \path{contract_execution_order_items}. \\ \hline
+-Tiếp nhận và nghiệm thu & \path{contract_delivery_batches}, \path{warehouse_custody_records}, \path{contract_acceptance_records} và các bảng dòng. \\ \hline
+-Nhập và tài sản & \path{contract_stock_releases}, \path{warehouse_receipts}, \path{warehouse_receipt_items}, \texttt{items} và ánh xạ nguồn. \\ \hline
+-Theo dõi và chứng từ & \path{contract_payment_schedules}, \path{contract_evidence_documents}, outbox và lịch sử nghiệp vụ. \\ \hline
+-\end{tabularx}
+-\end{table}
+-
+-Danh sách trên phục vụ giải thích thiết kế, không phải thống kê tổng số bảng server. Các migration lịch sử có thể chứa cấu trúc của chức năng đã ngừng sử dụng; không lấy số file model hoặc số câu lệnh tạo bảng làm số bảng đang hoạt động. Muốn công bố tổng số cần xác định database, phiên bản và thời điểm kiểm tra catalog. Phụ lục~\ref{app:data-source} chỉ dẫn các nguồn đối chiếu được dùng trong báo cáo.
+-
+-\input{Components/main/chuong_4_data_dictionary}
+-
+-\subsection{Theo dõi thanh toán theo hợp đồng giấy}
+-Theo Mục~\ref{subsec:c3-hai-truc}, lịch thanh toán lưu nội dung, số tiền, ngày đến hạn và trạng thái của từng mốc trong hợp đồng giấy. Khoản đã trả lưu ngày thực trả và chứng từ; tổng đã trả chỉ tính những khoản ghi nhận còn hiệu lực. Khi trả một phần, hệ thống giữ rõ phần chưa trả và nhận diện yêu cầu gửi lại để tránh ghi trùng.
+-
+-Ngày đến hạn và ngày thực trả là căn cứ xác định tiến độ thanh toán. Phần giá trị hợp đồng chưa trả được tính từ giá trị hợp đồng và tổng khoản đã trả, không lấy giá trị hàng nhập làm căn cứ xác định khoản đến hạn. Kết thúc bàn giao không tự chuyển mốc chưa trả thành đã trả.
+-
+-Giá trị nhập kho được xác định riêng từ số lượng nhập chính thức và căn cứ giá, thuế. Phân bổ qua nhiều đợt phải giữ đúng tổng giá trị của phần hàng tương ứng; thiếu căn cứ định giá được hiển thị là chưa đủ dữ liệu. Quy tắc này phục vụ hồ sơ hàng nhập, tách khỏi lịch thanh toán.
++\input{Components/main/chuong_4_database_design}
+ 
+ \section{Thiết kế giao dịch và xử lý lỗi}
+ \subsection{Thứ tự khóa và kiểm tra lại}

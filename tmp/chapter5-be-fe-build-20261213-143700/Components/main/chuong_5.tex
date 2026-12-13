@@ -1,0 +1,405 @@
+\chapter{Hiện thực hệ thống}
+\label{chap:hien-thuc}
+
+Chương này trình bày cách hiện thực UNIASSET từ mã nguồn phía máy chủ (backend) và phía giao diện (frontend). Nội dung tập trung vào tổ chức chương trình, tiếp nhận và xử lý yêu cầu, truy cập dữ liệu, quản lý phiên đăng nhập và xây dựng các thành phần giao diện. Các phần sau làm rõ việc phối hợp những thành phần này trong các nghiệp vụ mua sắm và quản lý tài sản.
+
+Phần hiện thực được đối chiếu với mã nguồn của hai ứng dụng. Các đoạn mã tiêu biểu được lược trích và định dạng lại để thuận tiện trình bày. Kết quả kiểm thử và phạm vi đã xác nhận khi chạy hệ thống được trình bày riêng tại Chương~\ref{chap:kiem-thu}.
+
+\floatname{listing}{Đoạn mã}
+
+\section{Công nghệ và tổ chức hiện thực}
+\label{sec:ch5-cong-nghe}
+
+UNIASSET gồm một ứng dụng giao diện web và một ứng dụng máy chủ. Giao diện tiếp nhận thao tác của cán bộ và nhà cung cấp, sau đó gọi API để tra cứu hoặc cập nhật hồ sơ. Máy chủ xác thực người sử dụng, kiểm tra điều kiện nghiệp vụ và thực hiện các thay đổi dữ liệu. Hai cổng nội bộ và nhà cung cấp sử dụng chung nền tảng giao diện, nhưng được tổ chức thành các nhóm trang và quyền truy cập riêng.
+
+Bảng~\ref{tab:ch5-technology} tổng hợp các công nghệ được khai báo trong mã nguồn và cấu hình ứng dụng, cùng vai trò của từng thành phần.
+
+\begin{table}[H]
+\centering\small
+\caption{Công nghệ sử dụng trong hiện thực UNIASSET}
+\label{tab:ch5-technology}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|p{4.1cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò trong ứng dụng} \\ \hline
+Giao diện web & React, TypeScript, Vite & Xây dựng thành phần giao diện, kiểm tra kiểu dữ liệu và tổ chức quá trình phát triển, đóng gói ứng dụng. \\ \hline
+Điều hướng và dữ liệu giao diện & TanStack Router, TanStack Query, TanStack Store & Quản lý các trang, truy vấn dữ liệu từ máy chủ và trạng thái dùng chung. \\ \hline
+Biểu mẫu và trình bày & Ant Design, Tailwind CSS & Xây dựng bảng, biểu mẫu, hộp thoại, thông báo và bố cục các màn hình nghiệp vụ. \\ \hline
+Kết nối API & Axios & Gửi yêu cầu HTTP, bổ sung thông tin xác thực và xử lý phản hồi dùng chung. \\ \hline
+Máy chủ & Node.js, TypeScript, Express & Tiếp nhận yêu cầu, đăng ký API, kiểm tra quyền và điều phối xử lý nghiệp vụ. \\ \hline
+Truy cập dữ liệu & PostgreSQL, Sequelize, GenDB & Lưu dữ liệu quan hệ, quản lý giao dịch và ánh xạ cấu trúc bảng sang model TypeScript. \\ \hline
+Dịch vụ hỗ trợ & Redis, S3/MinIO, Nodemailer & Quản lý phiên, lưu tệp đính kèm và hỗ trợ gửi email. \\ \hline
+\end{tabularx}
+\end{table}
+
+Mã nguồn backend sử dụng quy ước tên mô-đun với dấu gạch dưới, như \path{md_contract}; frontend sử dụng tên tương ứng với dấu gạch nối, như \path{md-contract}. Hai cách đặt tên phục vụ tổ chức mã nguồn của từng ứng dụng, trong khi việc trao đổi dữ liệu được thống nhất qua API.
+
+\section{Hiện thực phía máy chủ}
+\label{sec:ch5-backend}
+
+\subsection{Cấu trúc mã nguồn backend}
+
+Backend được khởi tạo từ \path{main.ts}. Các thành phần cấu hình và hỗ trợ dùng chung được đặt trong \path{config}; các nhóm chức năng được tổ chức trong \path{modules}. Mỗi mô-đun có thể gồm bộ điều khiển tiếp nhận yêu cầu và các model truy cập dữ liệu. Những nghiệp vụ hợp đồng có nhiều bước xử lý được tách thành các lớp chuyên trách trong \path{config/lib}.
+
+Cấu trúc rút gọn của ứng dụng máy chủ được trình bày như sau:
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,frame=single]
+qttb-be/
+|-- main.ts
+|-- config/
+|   |-- app/
+|   |-- databases/
+|   |-- hooks/
+|   |-- lib/
+|-- modules/
+|   |-- _default/
+|   |-- md_asset/
+|   |-- md_bidding/
+|   |-- md_budget/
+|   |-- md_catalog/
+|   |-- md_contract/
+|   |-- md_partner/
+|   |-- md_procurement/
+|   |-- md_warehouse/
+|-- migrations/
+|-- scripts/
+|-- test/
+\end{Verbatim}
+
+Bảng~\ref{tab:ch5-backend-structure} làm rõ trách nhiệm của các thành phần chính. Cách tổ chức này cho phép dùng chung cơ chế kết nối, xác thực và xử lý lỗi, đồng thời phân định phần xử lý của từng nhóm nghiệp vụ.
+
+\begin{table}[H]
+\centering\small
+\caption{Trách nhiệm của các thành phần backend}
+\label{tab:ch5-backend-structure}
+\begin{tabularx}{\textwidth}{|p{4.0cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Trách nhiệm} \\ \hline
+\path{config/app} & Khởi tạo ứng dụng Express, cấu hình thành phần trung gian, đăng ký bộ điều khiển và chuẩn hóa phản hồi. \\ \hline
+\path{config/databases} & Quản lý kết nối PostgreSQL, Redis, các model và lớp truy cập dữ liệu dùng chung. \\ \hline
+\path{modules/.../controller} & Khai báo đường dẫn API, tiếp nhận tham số và chuyển yêu cầu đến thành phần xử lý phù hợp. \\ \hline
+\path{modules/.../model} & Khai báo thuộc tính dữ liệu và phương thức truy vấn của từng đối tượng. \\ \hline
+\path{config/lib} & Cung cấp xác thực, kiểm tra quyền, lưu trữ tệp và các lớp nghiệp vụ dùng chung hoặc chuyên biệt. \\ \hline
+\path{migrations}, \path{scripts} & Quản lý thay đổi cơ sở dữ liệu và các công cụ hỗ trợ phát triển, sinh model, đóng gói. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Khởi tạo ứng dụng và đăng ký API}
+
+Tệp \path{main.ts} nạp cấu hình môi trường và khởi tạo ứng dụng thông qua \path{ApplicationStatic}. Thành phần này tạo máy chủ, nạp các kết nối và đăng ký các mô-đun trước khi lắng nghe yêu cầu. Hàm \path{loadModules} trong \path{config/app/core.ts} duyệt các tệp chương trình trong thư mục mô-đun và nạp các bộ điều khiển tương ứng.
+
+Các phương thức \texttt{app.get}, \texttt{app.post} và \texttt{app.put} được dùng để đăng ký API. Ứng dụng còn cung cấp hàm hỗ trợ \texttt{app.api}. Hàm \texttt{app.api} cho phép khai báo bộ kiểm tra tham số, quyền truy cập và hàm xử lý trong cùng một vị trí. Các API đăng ký trực tiếp thực hiện những kiểm tra tương ứng trong thành phần trung gian hoặc lớp nghiệp vụ.
+
+Đoạn mã~\ref{lst:ch5-stock-api} minh họa API tra cứu các lần nhập kho của một đợt giao. Bộ điều khiển nhận mã hợp đồng, đơn đặt hàng và đợt giao từ đường dẫn, xác định tài khoản nội bộ từ phiên đăng nhập, rồi gọi lớp nghiệp vụ. Phần xử lý được trích từ \path{execution_stock_release.ts}.
+
+\begin{listing}[H]
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,frame=single]
+const suffix =
+  '/:id/purchase-orders/:orderId/deliveries/:batchId/stock-releases';
+
+app.get('/api/contract' + suffix, permission,
+  app.wrap(async (req, res) =>
+    res.send(await service().list(
+      id(req, 'id'),
+      id(req, 'orderId'),
+      id(req, 'batchId'),
+      staff(req)
+    ).catch(rethrowPostgresError))
+  )
+);
+\end{Verbatim}
+\caption{Khai báo API tra cứu các lần nhập kho theo đợt giao}
+\label{lst:ch5-stock-api}
+\end{listing}
+
+Bộ điều khiển chủ yếu phối hợp đầu vào và phản hồi; các điều kiện về phạm vi hợp đồng, kho nhận, trạng thái và số lượng được kiểm tra trong lớp nghiệp vụ. Cách tách này giúp các API nội bộ và nhà cung cấp có thể sử dụng cùng thành phần xử lý nhưng áp dụng phạm vi truy cập khác nhau.
+
+\subsection{Xác thực và kiểm soát quyền truy cập}
+
+Các API đăng nhập nội bộ và nhà cung cấp được khai báo trong \path{modules/_default/auth/controller/auth.ts}. Sau khi đăng nhập, phiên chứa thông tin định danh và loại tài khoản. Các yêu cầu tiếp theo được kiểm tra tại thành phần quản lý phiên và bộ kiểm tra quyền trước khi thực hiện nghiệp vụ.
+
+Máy chủ kết hợp quyền chức năng với phạm vi dữ liệu. Với nội bộ, điều kiện xử lý còn phụ thuộc đơn vị, nhiệm vụ và trạng thái hồ sơ. Với nhà cung cấp, lớp nghiệp vụ đối chiếu công ty trong phiên với doanh nghiệp sở hữu hợp đồng, đồng thời kiểm tra tình trạng tài khoản và doanh nghiệp. Mã công ty hoặc người xử lý do giao diện gửi lên không thay thế danh tính đã xác thực.
+
+Cơ chế làm mới phiên được hiện thực trong \path{config/lib/auth-refresh.ts} và các thành phần xác thực liên quan. Redis lưu thông tin quản lý nhóm mã làm mới và giá trị băm; máy chủ kiểm tra thời hạn và trạng thái trước khi cấp mã mới. Các thao tác đăng xuất hoặc thu hồi phiên được xử lý trên thông tin phiên tương ứng.
+
+\subsection{Kiểm tra dữ liệu và chuẩn hóa phản hồi}
+
+Dữ liệu đầu vào được kiểm tra theo khai báo của API và điều kiện trong lớp nghiệp vụ. Các kiểm tra thường gặp gồm định dạng mã UUID, trường bắt buộc, ngày hợp lệ, số lượng và số phiên bản hồ sơ. Với nghiệp vụ nhập kho, máy chủ kiểm tra lại các dòng nghiệm thu được chọn có thuộc đúng đợt giao và còn số lượng đủ điều kiện nhập hay không.
+
+Phản hồi của ứng dụng được bao trong cấu trúc chung gồm \texttt{time}, \texttt{status}, \texttt{message} và \texttt{data}. Lỗi nghiệp vụ được biểu diễn bằng các lớp như \texttt{ValidationError}, \texttt{ForbiddenError} hoặc \texttt{NotFoundError}, sau đó chuyển về bộ xử lý lỗi tập trung.
+
+Trong quy ước hiện có, một số phản hồi lỗi sử dụng mã HTTP 200 nhưng đặt mã lỗi nghiệp vụ trong trường \texttt{status}. Vì vậy, phía giao diện kiểm tra cả phản hồi HTTP và nội dung trả về để xác định thành công hoặc thất bại. Phân biệt này giúp giải thích đúng cách phối hợp giữa backend và lớp Axios, thay vì giả định mọi lỗi đều được biểu diễn trực tiếp bằng mã HTTP.
+
+\subsection{Truy cập dữ liệu và sinh model}
+
+Các model trong mô-đun được khai báo bằng Sequelize và có thể được sinh từ lược đồ PostgreSQL qua GenDB. Tệp \path{scripts/regen.js} gọi công cụ sinh, bảo toàn các vùng mã tùy chỉnh và thực hiện các bước hậu xử lý. Những model chuyên biệt của thực hiện hợp đồng còn được khai báo trong \path{contract-execution-models.ts}.
+
+Ứng dụng sử dụng kết hợp phương thức trên model, truy vấn SQL có tham số và hàm PostgreSQL. Chẳng hạn, bộ điều khiển hợp đồng gọi các phương thức \texttt{internalList}, \texttt{internalDetail}, trong khi lớp nhập kho thực hiện các truy vấn ghi nhận phiếu và tài sản trong cùng giao dịch. Các giá trị đầu vào được truyền bằng tham số để tách dữ liệu khỏi nội dung câu lệnh.
+
+Thay đổi cấu trúc dữ liệu được quản lý bằng migration. Việc sinh lại model phục vụ đồng bộ lớp truy cập dữ liệu với lược đồ, còn các quy tắc trạng thái, quyền và số lượng tiếp tục được thực hiện tại những thành phần nghiệp vụ tương ứng.
+
+\subsection{Giao dịch, khóa bản ghi và ngăn ghi nhận trùng}
+
+Các lớp nghiệp vụ hợp đồng sử dụng hàm \texttt{executionTransaction} để quản lý giao dịch. Hàm này áp dụng mức cô lập Read Committed và giới hạn số lần thực hiện lại khi gặp lỗi khóa chéo hoặc xung đột giao dịch của PostgreSQL.
+
+Trước khi khóa, danh sách mã được kiểm tra, loại bỏ phần tử trùng và sắp xếp tăng dần. Đoạn mã~\ref{lst:ch5-lock-ids} được trích từ \path{contract-execution-locks.ts}, minh họa bước chuẩn hóa danh sách. Các nhóm bảng sau đó được khóa theo thứ tự đã quy định trong cùng tệp.
+
+\begin{listing}[H]
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,frame=single]
+export function executionIds(ids: readonly string[]): string[] {
+  if (ids.some(id =>
+    !/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(id)
+  )) throw new ValidationError('ID khóa phải là UUID');
+
+  return [...new Set(ids.map(id => id.toLowerCase()))].sort();
+}
+\end{Verbatim}
+\caption{Chuẩn hóa mã bản ghi trước khi khóa}
+\label{lst:ch5-lock-ids}
+\end{listing}
+
+Trong thao tác nhập kho, lớp \texttt{ContractExecutionStockRelease} kiểm tra hồ sơ nguồn, quyền nhập và số lượng nghiệm thu đạt còn lại. Hệ thống tiếp tục tạo phiếu nhập, dòng hàng, tài sản và liên kết nguồn trong cùng giao dịch. Mã nhận diện yêu cầu cùng giá trị băm được dùng để nhận biết thao tác gửi lại; nếu yêu cầu đã được xử lý hợp lệ, lớp nghiệp vụ trả về kết quả đã ghi nhận.
+
+\subsection{Phối hợp lưu tệp và gửi thông báo}
+
+Tệp đính kèm được tiếp nhận qua thành phần xử lý tải lên và lưu bằng lớp \texttt{Storage}. Với hồ sơ giao nhận, máy chủ kiểm tra quyền, định dạng, kích thước và nội dung tệp trước khi hoàn tất liên kết chứng từ. Khi lưu tệp thành công nhưng ghi hồ sơ thất bại, phần xử lý có cơ chế thu hồi các tệp mới để hạn chế tài liệu không còn liên kết.
+
+Thông báo nghiệp vụ được phối hợp qua hàng đợi và tiến trình gửi email. Việc ghi nhận yêu cầu thông báo được tách với thao tác gửi qua SMTP, giúp theo dõi trạng thái gửi riêng với quyết định đã lưu. Cách sử dụng cụ thể đối với từng nghiệp vụ được trình bày ở các mục sau.
+
+\section{Hiện thực phía giao diện}
+\label{sec:ch5-frontend}
+
+\subsection{Cấu trúc mã nguồn frontend}
+
+Frontend được xây dựng bằng React và TypeScript, sử dụng Vite trong quá trình phát triển và đóng gói. Tệp \path{src/main.tsx} khởi tạo ứng dụng, kết nối bộ định tuyến với bộ quản lý truy vấn và thành phần cung cấp thông tin đăng nhập.
+
+Các tệp xác định trang được đặt trong \path{src/routes}; phần giao diện và xử lý theo nghiệp vụ nằm trong \path{src/modules}. Các hook tách phần gọi API và cập nhật dữ liệu khỏi thành phần hiển thị để có thể tái sử dụng. Các thư mục dùng chung phục vụ bố cục, kết nối API, trạng thái người dùng và kiểu dữ liệu. Cấu trúc rút gọn được trình bày như sau:
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,frame=single]
+src/
+|-- main.tsx
+|-- routeTree.gen.ts
+|-- routes/
+|-- modules/
+|-- components/
+|-- context/
+|-- integrations/
+|-- lib/
+|-- helper/
+|-- store/
+|-- types/
+\end{Verbatim}
+
+\begin{table}[H]
+\centering\small
+\caption{Trách nhiệm của các thành phần frontend}
+\label{tab:ch5-frontend-structure}
+\begin{tabularx}{\textwidth}{|p{4.0cm}|X|}\hline
+\textbf{Thành phần} & \textbf{Trách nhiệm} \\ \hline
+\path{src/routes} & Khai báo đường dẫn, điều kiện truy cập và thành phần trang; cây điều hướng được sinh trong \path{routeTree.gen.ts}. \\ \hline
+\path{src/modules} & Tổ chức trang, biểu mẫu, hook và kiểu dữ liệu theo từng nhóm nghiệp vụ. \\ \hline
+\path{src/components} & Cung cấp các thành phần giao diện được tái sử dụng. \\ \hline
+\path{src/context}, \path{src/store} & Quản lý thông tin đăng nhập và trạng thái dùng chung của giao diện. \\ \hline
+\path{src/lib} & Cung cấp lớp gọi API, hàm hỗ trợ và các thành phần kỹ thuật dùng chung. \\ \hline
+\path{src/integrations} & Khởi tạo các thành phần tích hợp, tiêu biểu là bộ quản lý truy vấn TanStack Query. \\ \hline
+\path{src/helper}, \path{src/types} & Khai báo quy tắc điều hướng, quyền truy cập, menu và kiểu dữ liệu dùng chung. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Điều hướng và phân chia hai cổng sử dụng}
+
+Ứng dụng sử dụng TanStack Router với các tuyến được khai báo theo tệp. Cấu hình Vite đăng ký phần mở rộng định tuyến, sinh cây trang và hỗ trợ tách mã theo tuyến. Tại thời điểm khởi tạo, \texttt{RouterProvider} nhận thông tin xác thực để các trang kiểm tra điều kiện truy cập.
+
+Tuyến gốc trong \path{src/routes/__root.tsx} gọi \texttt{getSessionUser} trước khi mở các trang cần đăng nhập. Người chưa có phiên hợp lệ được chuyển đến trang đăng nhập; người đã đăng nhập được chuyển đến trang chính phù hợp loại tài khoản. Thành phần lỗi và trang không tìm thấy được khai báo tại tuyến gốc để xử lý những trường hợp không thể hiển thị trang.
+
+Bố cục \path{src/routes/user/route.tsx} tổ chức menu, thanh tiêu đề và vùng nội dung. Các trang nhà cung cấp sử dụng tiền tố \path{/user/supplier-portal}; các trang nội bộ được tổ chức theo nhóm chức năng tương ứng. Menu được lọc theo quyền và vai trò, còn máy chủ tiếp tục kiểm tra thẩm quyền khi nhận yêu cầu.
+
+\subsection{Quản lý thông tin đăng nhập}
+
+Thành phần \texttt{AuthProvider} trong \path{src/context/auth.tsx} cung cấp thông tin người dùng và các thao tác đăng nhập, đăng xuất. Thông tin phiên được xác nhận qua API tương ứng với tài khoản nội bộ hoặc nhà cung cấp. Khi chuyển tài khoản, các truy vấn đang chạy được hủy và dữ liệu truy vấn cũ được xóa để tránh sử dụng lại thông tin của phiên trước.
+
+Mã truy cập được lưu trong \texttt{localStorage} theo cách hiện thực hiện tại; mã làm mới được trao đổi bằng cookie. Lớp gọi API kiểm tra thời hạn mã truy cập và phối hợp làm mới phiên khi cần. Khi nhiều yêu cầu cùng gặp lỗi hết hạn, chúng sử dụng chung một tác vụ làm mới trước khi được gửi lại.
+
+Ứng dụng còn theo dõi dấu mốc thay đổi phiên đăng nhập. Phản hồi đến chậm từ phiên cũ được đối chiếu với dấu mốc này để tránh ghi đè thông tin của tài khoản đang sử dụng. Các thay đổi đăng nhập giữa những thẻ trình duyệt cũng được tiếp nhận qua sự kiện lưu trữ.
+
+\subsection{Kết nối API và xử lý phản hồi}
+
+Các yêu cầu HTTP dùng chung đối tượng Axios tại \path{src/lib/axios-instance.tsx}. Lớp này thiết lập địa chỉ API, cho phép trao đổi cookie và bổ sung mã truy cập cho những yêu cầu phù hợp. Các API đăng nhập được xử lý riêng để mã truy cập cũ không ảnh hưởng thao tác xác thực mới.
+
+Bộ xử lý phản hồi kiểm tra trường \texttt{status} trong dữ liệu trả về. Nếu trường này biểu thị lỗi nghiệp vụ, phản hồi được chuyển thành lỗi Axios để các thành phần giao diện xử lý thống nhất. Với phản hồi thành công, lớp dùng chung trả về phần nội dung phản hồi; hook tiếp tục lấy trường \texttt{data} theo cấu trúc của từng API.
+
+Các hook khai báo kiểu dữ liệu kết quả bằng TypeScript, giúp làm rõ cấu trúc danh sách, thông tin phân trang và đối tượng chi tiết. Mỗi hook lấy đúng trường chứa dữ liệu mà thành phần hiển thị cần sử dụng, phù hợp với cấu trúc phản hồi của API.
+
+\subsection{Truy vấn dữ liệu và cập nhật sau thao tác}
+
+TanStack Query quản lý trạng thái truy vấn, lưu kết quả tạm và cập nhật dữ liệu sau thao tác. Mỗi truy vấn sử dụng một khóa xác định bởi loại hồ sơ cùng tham số liên quan. Ví dụ, danh sách hợp đồng sử dụng số trang, kích thước trang và bộ lọc; dữ liệu nhập kho còn gắn với người dùng, doanh nghiệp, hợp đồng, đơn đặt hàng và đợt giao.
+
+Đoạn mã~\ref{lst:ch5-stock-query} minh họa phần truy vấn trong \texttt{useStockReleases}. Điều kiện \texttt{enabled} chỉ cho phép truy vấn khi có đủ thông tin định danh và đúng loại tài khoản. Tham số \texttt{signal} được chuyển đến Axios để hỗ trợ hủy yêu cầu.
+
+\begin{listing}[H]
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,frame=single]
+return useQuery({
+  queryKey: [
+    'contract-stock-releases', user?.id, user?.companyId,
+    portal, contractId, orderId, batchId
+  ],
+  enabled: !!contractId && !!orderId && !!batchId && !!user
+    && user.accountType === (portal ? 'supplier' : 'staff'),
+  retry: false,
+  queryFn: async ({ signal }) =>
+    (await axios.get<Response<StockReleases>>(
+      endpoint(contractId, orderId, batchId, portal),
+      { signal }
+    )).data
+});
+\end{Verbatim}
+\caption{Truy vấn các lần nhập kho theo tài khoản và đợt giao}
+\label{lst:ch5-stock-query}
+\end{listing}
+
+Các thao tác ghi sử dụng \texttt{useMutation}. Sau khi thành công, hook đánh dấu những nhóm truy vấn liên quan cần lấy lại dữ liệu. Chẳng hạn, xác nhận nhập kho làm cập nhật danh sách lần nhập, nghiệm thu, đợt giao, đơn đặt hàng, phiếu nhập và tài sản. Cách phối hợp này giúp các vùng thông tin được làm mới từ kết quả máy chủ thay vì chỉ sửa một ô trên giao diện.
+
+Bộ truy vấn dùng chung không tự thử lại lỗi xác thực hoặc thiếu quyền. Một số truy vấn nghiệp vụ nhạy cảm cũng tắt cơ chế thử lại để thành phần xử lý rõ thông báo và điều kiện tiếp tục.
+
+\subsection{Biểu mẫu và trạng thái giao diện}
+
+Ant Design cung cấp các thành phần \texttt{Table}, \texttt{Form}, \texttt{Modal}, \texttt{Alert}, \texttt{Steps} và các trường nhập liệu. Các thành phần trang kết hợp dữ liệu từ hook với trạng thái cục bộ như bộ lọc, hộp thoại đang mở, danh sách tệp đã chọn và nội dung lỗi.
+
+Trong \path{stock-release-panel.tsx}, thành phần hiển thị trạng thái đang tải trước khi có dữ liệu; lỗi truy vấn được trình bày bằng thông báo riêng. Biểu mẫu nhập kho sử dụng \texttt{Form.useForm}; nút xác nhận và trạng thái hộp thoại phản ánh việc yêu cầu đang được xử lý. Những điều kiện như \texttt{canRelease} và số lượng còn lại được lấy từ dữ liệu máy chủ để xác định thao tác phù hợp.
+
+Chứng từ được lựa chọn qua thành phần \texttt{OperationEvidenceFiles}. Hàm \texttt{evidenceBody} gửi đối tượng dữ liệu thông thường khi không có tệp; khi có tệp, dữ liệu được đóng gói bằng \texttt{FormData} cùng danh sách tệp. Các giới hạn được kiểm tra trên giao diện để hỗ trợ người dùng, đồng thời được kiểm tra lại tại backend.
+
+\subsection{Tổ chức giao diện theo nhóm người dùng}
+
+Các nhóm giao diện nội bộ và nhà cung cấp được tổng hợp trong Bảng~\ref{tab:ch5-ui-modules}. Những nhóm này dùng chung cơ chế gọi API và quản lý phiên, nhưng khác dữ liệu hiển thị và thao tác được phép.
+
+\begin{table}[H]
+\centering\small
+\caption{Các nhóm giao diện và thành phần hiện thực tiêu biểu}
+\label{tab:ch5-ui-modules}
+\begin{tabularx}{\textwidth}{|p{2.6cm}|p{4.1cm}|X|}\hline
+\textbf{Người sử dụng} & \textbf{Nhóm giao diện} & \textbf{Thành phần tiêu biểu trong mã nguồn} \\ \hline
+Cán bộ nội bộ & Đấu thầu, sơ tuyển và kết quả & \path{md-bidding/bidding-notice}, \path{md-bidding/evaluation}, \path{md-bidding/results}. \\ \hline
+Cán bộ nội bộ & Hợp đồng và đơn đặt hàng & \path{md-contract/list-page.tsx}, \path{order-detail-page.tsx}, các hook hợp đồng và đơn hàng. \\ \hline
+Cán bộ tiếp nhận & Tiếp nhận, nghiệm thu và nhập kho & \path{receiving-pipeline.tsx}, \path{acceptance-panel.tsx}, \path{stock-release-panel.tsx}. \\ \hline
+Cán bộ quản lý tài sản & Danh mục, thiết bị và bàn giao & Các mô-đun \path{md-product}, \path{md-asset}, \path{md-assets} và các trang liên quan. \\ \hline
+Nhà cung cấp & Tìm gói thầu và nộp hồ sơ & \path{supplier-portal/pages/tenders.tsx}, \path{bids.tsx}, \path{submit-bid-modal.tsx}. \\ \hline
+Nhà cung cấp & Hợp đồng, đơn hàng và giao nhận & \path{supplier-portal/operation-pages.tsx}, các hook và thành phần giao nhận dùng chung theo phạm vi nhà cung cấp. \\ \hline
+Nhà cung cấp & Hồ sơ doanh nghiệp và thành viên & Các thành phần trong \path{supplier-portal}, \path{experience-pages.tsx} và các hook hồ sơ doanh nghiệp. \\ \hline
+\end{tabularx}
+\end{table}
+
+Thành phần \texttt{ReceivingPipeline} tổ chức tiếp nhận theo từng đợt giao, kết hợp các vùng kiểm đếm, nghiệm thu và nhập kho. Bước gợi ý được xác định từ hồ sơ lưu kho tạm và kết quả xử lý hiện có. Việc chuyển bước trên giao diện phục vụ tra cứu hoặc mở biểu mẫu; dữ liệu chỉ được ghi khi người dùng thực hiện thao tác lưu hoặc xác nhận.
+
+\subsection{Phối hợp frontend và backend trong một thao tác}
+
+Thao tác xác nhận nhập kho minh họa cách phối hợp hai phía. Đầu tiên, hook truy vấn lấy các dòng nghiệm thu còn đủ điều kiện. Người dùng chọn số lượng, ngày nhập và chứng từ trong biểu mẫu. Khi xác nhận, hook gửi dữ liệu đến API nhập kho; máy chủ kiểm tra quyền, hồ sơ nguồn và số lượng trước khi ghi giao dịch.
+
+Kết quả trả về được lớp Axios và hook chuyển cho thành phần giao diện. Khi thành công, các truy vấn liên quan được cập nhật để hiển thị phiếu nhập, tài sản và tiến độ mới. Nếu có lỗi, biểu mẫu trình bày nguyên nhân để người dùng xử lý. Những bước nghiệp vụ cụ thể được phân tích tiếp trong các mục dưới đây.
+
+
+\section{Tài khoản, phiên và cổng doanh nghiệp}
+\subsection{Đăng nhập và làm mới phiên}
+Backend có luồng đăng nhập cho nhân sự nội bộ và nhà cung cấp; phiên chứa loại tài khoản cùng dữ liệu phục vụ phân quyền. Endpoint refresh thực hiện việc kiểm tra và luân phiên mã làm mới, lưu dữ liệu băm cùng họ phiên trong Redis. Khi đổi thông tin xác thực hoặc thu hồi phiên, việc dùng mã cũ phải bị từ chối theo cơ chế hiện hành.
+
+Frontend xử lý hết hạn trong lớp gọi API. Nhiều request cùng hết hạn được gom về một lần refresh, sau đó thử lại với mã mới. Các trường hợp đăng xuất, đăng nhập tài khoản khác hoặc phản hồi refresh đến chậm cần được phân biệt để tránh khôi phục danh tính cũ. Kiểm thử client mới chạy ở Chương 7 trực tiếp kiểm tra các nhánh này; nó không thay thế kiểm thử Redis và cookie trên trình duyệt thật.
+
+\subsection{Đăng ký tài khoản, hồ sơ và ngành hàng}
+API \path{/api/auth/supplier/register} tiếp nhận đăng ký doanh nghiệp. Các chức năng quản trị xử lý trạng thái tài khoản theo quyền. Hồ sơ công ty và tài khoản nhà cung cấp là hai đối tượng liên kết: thông tin pháp nhân, liên hệ và ngành hàng không được đọc như thuộc tính riêng của một tài khoản khi giao diện cần hiển thị công ty.
+
+Hồ sơ \path{supplier_registrations} phục vụ đăng ký nhóm hàng cung cấp. Xét duyệt tài khoản không đồng nghĩa tự cấp tất cả nhóm hàng, và duyệt nhóm hàng không thay thế bước chấp thuận tài khoản. Doanh nghiệp chỉ truy cập hồ sơ, hợp đồng và đơn hàng thuộc công ty của mình. Nhân viên doanh nghiệp được nộp/rút hồ sơ và phản hồi PO theo điều kiện đã xác định, thay vì mặc định giới hạn tất cả thao tác cho giám đốc.
+
+\section{Kế hoạch và lựa chọn nhà cung cấp}
+\subsection{Tổng hợp và phê duyệt kế hoạch}
+Controller kế hoạch có hai cấp duyệt, xác định người thẩm định từ đơn vị Tài chính và chức danh phù hợp, còn Ban Giám hiệu phê duyệt cuối. QLTS tổng hợp nhu cầu đã được xem xét và kiểm tra hạng mục, nguồn, số lượng cùng phương thức mua sắm. Các màn danh sách, chi tiết và lịch sử cần cùng sử dụng kết quả do máy chủ xác định, tránh hiển thị ba cấp theo bản thiết kế cũ.
+
+\subsection{Thông báo, hồ sơ và báo giá}
+Gói thầu lưu danh sách mặt hàng và dự toán; thông báo quy định cửa sổ nhận hồ sơ. Kiểm tra thời hạn dùng thời điểm có múi giờ, không lấy ngày thực hiện gói thầu thay cho hạn nộp. Báo giá theo mặt hàng là nguồn cho bảng hàng và giá hợp đồng khi hồ sơ được duyệt.
+
+Luồng tạo mới chỉ dùng đấu thầu. Các API RFQ đã ngừng tạo mới trong phiên bản hiện tại; dữ liệu lịch sử và phần tương thích được giữ theo migration. Không đưa màn hình RFQ cũ vào danh sách chức năng mới hoặc dùng việc còn cột lịch sử để kết luận tính năng đã mở lại.
+
+\subsection{Sơ tuyển và phương án kết quả}
+QLTS ghi sơ tuyển đạt/không đạt và lập phương án có căn cứ lựa chọn. Controller và hàm quản lý kết quả kiểm tra cấp, dữ liệu nguồn và revision. Tài chính thẩm định, Ban Giám hiệu phê duyệt sau; quyết định cuối tạo hợp đồng nháp cùng các thay đổi liên quan trong transaction.
+
+Kết quả đang trình không phải kết quả trúng thầu chính thức. Giao diện hiển thị bước chờ hiện tại và thao tác theo quyền được backend trả về. Tài liệu báo giá được truy cập theo phạm vi; không có cơ chế tự động trao thầu chỉ từ thứ tự tăng dần của giá.
+
+\section{Hợp đồng và đơn đặt hàng}
+\subsection{Kế thừa dữ liệu và ghi nhận ký}
+Hợp đồng từ kết quả được duyệt kế thừa doanh nghiệp và giá trị nguồn. Bảng hàng theo dòng giữ liên kết tới nguồn và thông tin định giá. Cán bộ kiểm tra thông tin giấy, hoàn thiện ngày và hạn giao trước khi ghi nhận ký. Đối với luồng đơn kế hoạch, ký và tạo PO nháp là một giao dịch; phát hành là hành động tách riêng.
+
+PO không bắt buộc một dòng tương ứng một thiết bị. Một dòng có thể đặt nhiều máy cùng loại, còn tài sản cá biệt chỉ xuất hiện khi nhập kho đủ điều kiện. Trang đơn độc lập được liên kết từ hợp đồng; dữ liệu nhận hàng tiếp tục dùng cùng ID để giữ chứng từ nguồn.
+
+\subsection{Các API thao tác chính}
+Bảng~\ref{tab:ch5-contract-api} ghi các đường dẫn tiêu biểu đã đối chiếu controller. Những đoạn có ký hiệu tham số biểu diễn ID của tài nguyên, không phải giá trị do client được phép tự thay để mở rộng quyền.
+
+\begin{table}[H]
+\centering\small\caption{Các API tiêu biểu của hợp đồng và PO}
+\label{tab:ch5-contract-api}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|X|p{3.4cm}|}\hline
+\textbf{HTTP} & \textbf{Đường dẫn} & \textbf{Ý nghĩa} \\ \hline
+POST & \path{/api/contract/:id/sign} & Ghi nhận ký theo điều kiện. \\ \hline
+GET/POST & \path{/api/contract/:id/purchase-orders} & Xem/tạo đơn theo luồng phù hợp. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/place} & Phát hành đơn. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/complete} & Hoàn tất đủ điều kiện. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/close-short} & Đóng thiếu có thỏa thuận. \\ \hline
+GET & \path{/api/contract/:id/tracking} & Xem hai trục và dữ liệu đối chiếu. \\ \hline
+POST & \path{/api/contract/:id/tracking/payments} & Ghi khoản tiền thực trả ngoài hệ thống. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Đóng thiếu theo thỏa thuận}
+Lớp xử lý PO tính phần thiếu từ dữ liệu thực có, kiểm tra vướng mắc mở rồi lưu thông tin đóng thiếu vào hồ sơ đơn. Client yêu cầu người dùng nhập lý do và căn cứ thỏa thuận, hiển thị phần bị hủy để đối chiếu trước quyết định. Thao tác không sửa lượng đặt ban đầu hoặc tự điều chỉnh khoản tiền đã trả.
+
+\section{Hiện thực chuỗi tiếp nhận và hình thành tài sản}
+\subsection{Tiếp nhận và nghiệm thu}
+Đợt giao tham chiếu PO và các dòng nguồn. Tiếp nhận tạo hồ sơ lưu kho tạm; nghiệm thu có người được phân công, trạng thái, biên bản và các dòng số lượng đạt/không đạt. Phần đạt còn có thể nhập được xác định từ các kết quả có hiệu lực sau khi xét số đã sử dụng, đảo hoặc xử lý liên quan.
+
+Controller \path{execution_acceptance.ts} kiểm tra loại tài khoản, nhận ID theo ngữ cảnh và gọi lớp nghiệp vụ; việc xác nhận được tích hợp xử lý chứng từ theo điều kiện. Quyền đăng nhập chỉ là cửa vào route, không thay cho kiểm tra phân công và dữ liệu trong service.
+
+\subsection{Nhập chính thức và giữ nguồn gốc}
+Lớp \path{contract-execution-stock-release.ts} xử lý từ phần nghiệm thu hợp lệ sang phiếu nhập chính thức. Các bảng ánh xạ nối dòng nghiệm thu, dòng nhập và tài sản. Dữ liệu nguồn được bảo vệ để không dùng endpoint tạo phiếu nhập thông thường vượt qua chuỗi tiếp nhận của hợp đồng.
+
+Một phiếu nhập gồm phần thông tin chung và các dòng hàng. Với thiết bị định danh, hệ thống tạo đúng số tài sản của lượng nhập, gắn mã và liên kết nguồn. Khi gửi lại cùng yêu cầu, kết quả không được tăng thêm phiếu hoặc tài sản. Xung đột số lượng giữa hai người dùng phải được phát hiện trong phần giao dịch, không chỉ từ giá trị tối đa trên biểu mẫu.
+
+\subsection{Màn hình tiếp nhận thống nhất}
+Thành phần \path{receiving-pipeline.tsx} tổ chức thao tác theo đợt giao được chọn, kết hợp các phần tiếp nhận, nghiệm thu và nhập kho. Số lượng còn lại, lỗi và chứng từ xuất hiện trong cùng ngữ cảnh; màn hình đưa người dùng đến hành động tiếp theo. Những thông tin như vận chuyển có thể thu gọn khi tùy chọn, phù hợp với bàn giao thiết bị trực tiếp tại trường.
+
+Giao diện không được tự ghi nhận dữ liệu khi người dùng chỉ mở trang, đổi tab hoặc chọn đợt. Gợi ý mặc định chỉ điền biểu mẫu; hành động lưu/xác nhận phải do người dùng thực hiện rõ ràng. Các ca kiểm thử giao diện trong Chương 7 phân biệt hiển thị, gợi ý và tác dụng ghi.
+
+\section{Theo dõi thanh toán và chứng từ}
+\subsection{Ghi nhận tiền theo giấy}
+\path{contract-tracking.ts} cung cấp phần theo dõi giao hàng và lịch thanh toán. Thao tác ghi nhận nhận số tiền, ngày thực trả, hạn thanh toán, loại khoản trả và chứng từ; backend kiểm tra quyền, mốc được chọn và phần tiền còn có thể ghi nhận. Mỗi yêu cầu có mã nhận diện để gửi lại không làm tăng tổng đã trả. Khi trả một phần, mã hiện có tách phần đã trả và giữ phần còn lại của mốc.
+
+Những API kế toán chuyên sâu như đề nghị thanh toán, posting hay đối trừ ledger đã được đánh dấu ngừng sử dụng bằng xử lý trả lỗi 410. Chương hiện thực không trình bày chúng như chức năng phải đi qua để hoàn tất nhập hàng hoặc thanh toán đơn giản. Dữ liệu hoặc tên cấu trúc tương thích còn tồn tại không làm thay đổi ranh giới nghiệp vụ này.
+
+\subsection{Giá trị hàng nhập và phần cần điều chỉnh}
+Định giá hàng nhập sử dụng phiếu nhập chính thức và căn cứ giá, thuế. Lưu kho tạm hoặc nghiệm thu chưa làm tăng giá trị nhập chính thức; phân bổ qua nhiều lần nhập phải giữ đúng tổng tiền nguồn.
+
+Phiên bản mã nguồn được đối chiếu còn có bảng so sánh tiền đã trả với giá trị hàng nhập trong \path{contract-tracking-settlement.ts} và điều kiện bàn giao cho mốc thanh toán cuối trong \path{contract-tracking.ts}. Các cơ chế này cần được điều chỉnh để khớp FR-33 và FR-42: việc ghi nhận khoản đã trả dựa trên hợp đồng giấy, độc lập với giá trị hàng nhập. Đây là phần chênh lệch giữa yêu cầu và hiện thực cần tiếp tục xử lý; các phép thử của cơ chế cũ chưa chứng minh yêu cầu mới đã đạt.
+
+\subsection{Tệp chứng từ và thông báo}
+Các thành phần \path{contract-evidence-files.ts}, \path{contract-evidence.ts} và lưu trữ dùng chung kết hợp tệp với thao tác nghiệp vụ. Quyền truy cập và liên kết chứng từ được kiểm tra theo hồ sơ. Email có outbox và worker trong \path{business-email.ts}; vòng quét mặc định của mã hiện tại là 5 giây, có cơ chế claim để phối hợp nhiều tiến trình. Đây là mô tả mã nguồn, không phải xác nhận SMTP trên server đã gửi thành công.
+
+\section{Cấp phát, thu hồi, điều chuyển và sửa chữa}
+Các mô-đun tài sản xử lý hồ sơ cấp phát, bàn giao, thu hồi và điều chuyển theo tài sản cụ thể. Hồ sơ tham chiếu thiết bị, bên nhận/vị trí và các bước xử lý. Lịch sử sửa chữa, bảo trì và đánh giá được gắn với cùng tài sản để tra cứu sau thay đổi vị trí. Đây là phần nối tiếp mục tiêu quản lý tài sản, thay vì kết thúc luồng ngay khi nhà cung cấp đã giao hàng.
+
+Khi đánh giá một thiết bị, cần phân biệt tình trạng hiện tại với các lần đánh giá trước. Khi cấp phát hoặc thu hồi, cần giữ mã nguồn và xác nhận trách nhiệm. Việc có bảng cho một chức năng chỉ cho thấy cấu trúc hỗ trợ; mức độ đáp ứng các nhánh thực tế phải dựa trên bộ kiểm thử phù hợp.
+
+\section{Ví dụ dữ liệu minh họa liên thông}
+Ví dụ dưới đây dùng dữ liệu giả định để giải thích cách đối chiếu, không phải kết quả một lần chạy end-to-end mới. Hợp đồng đặt 10 máy, đơn giá gồm thuế một triệu đồng, tổng 10 triệu. Nhà trường tạm ứng 3 triệu; đợt đầu giao 6 máy, 5 đạt và đã nhập, 1 lỗi còn xử lý.
+
+\begin{table}[H]
+\centering\small\caption{Ví dụ minh họa số lượng và tiền theo hai trục}
+\begin{tabularx}{\textwidth}{|X|p{4.4cm}|}\hline
+\textbf{Chỉ số} & \textbf{Giá trị ở thời điểm minh họa} \\ \hline
+Đặt / thực nhận / đạt / đã nhập & 10 / 6 / 5 / 5 máy. \\ \hline
+Tài sản chính thức từ lần nhập & 5 tài sản, không phải 6 hoặc 10. \\ \hline
+Giá trị hợp đồng theo giấy & 10 triệu đồng. \\ \hline
+Khoản tạm ứng đã ghi nhận & 3 triệu đồng, theo thỏa thuận giấy. \\ \hline
+Phần giá trị hợp đồng chưa trả & 7 triệu đồng; hạn trả theo các mốc hợp đồng. \\ \hline
+Điều kiện tiếp tục & Xử lý 1 máy lỗi và 4 máy chưa giao; các khoản trả tiếp tục theo giấy. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nếu sau đó nhập thêm 3 máy và hai bên thống nhất hủy 2 máy còn lại, PO có thể được xem xét đóng thiếu sau khi hết vướng mắc và có chứng từ hợp lệ. Lượng tài sản là 8; dữ liệu hợp đồng và khoản trả không được tự điều chỉnh như thể hai máy chưa giao đã nhập hoặc đã được hoàn tiền.
+
+\section*{Tiểu kết chương 5}
+\addcontentsline{toc}{section}{Tiểu kết chương 5}
+Hiện thực kết hợp các lớp nghiệp vụ TypeScript, ORM và hàm PostgreSQL, đồng thời tổ chức giao diện theo các công việc của nhà trường và doanh nghiệp. Các cấu trúc quan trọng cho dòng hàng, tiếp nhận và tài sản đã được nhận diện trong mã nguồn. Phần triển khai tiếp theo xác định điều kiện để những thành phần này hoạt động đồng bộ; Chương 7 công bố phạm vi kiểm chứng cùng những hạn chế còn lại.

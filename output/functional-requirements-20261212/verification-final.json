@@ -1,0 +1,52 @@
+{
+  "pdfPages": 163,
+  "locations": {
+    "FR-33": [
+      48,
+      55,
+      98
+    ],
+    "FR-45": [
+      48,
+      55
+    ],
+    "FR-47": [
+      46,
+      49,
+      55
+    ],
+    "BR-18": [
+      50
+    ],
+    "UC-07: Ghi nhận": [
+      53
+    ],
+    "Theo dõi thanh toán theo hợp đồng giấy": [
+      90
+    ],
+    "Giá trị hàng nhập và phần cần điều chỉnh": [
+      98
+    ],
+    "Đối chiếu ở phạm vi cũ": [
+      106
+    ],
+    "IT-13": [
+      108
+    ],
+    "Hệ thống kiểm tra phần tiền còn lại của mốc": [
+      150
+    ]
+  },
+  "typesettingIssues": [],
+  "changedExistingSources": [
+    "Components\\main\\chuong_3.tex",
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\chuong_5.tex",
+    "Components\\main\\chuong_7.tex",
+    "Components\\main\\usecase_specs\\contract.tex"
+  ],
+  "pdfSha256": "adab2c47f39c868209b93e665e7a5ea0a23dd17f09442340a9afd58830bca38f",
+  "historicalTestCountsUnchanged": true,
+  "applicationChanged": false,
+  "databaseChanged": false
+}

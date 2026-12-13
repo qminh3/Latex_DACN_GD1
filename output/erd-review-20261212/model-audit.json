@@ -1,0 +1,4942 @@
+{
+  "asset_transfer_requests": {
+    "path": "modules\\md_asset\\asset_transfer_request\\model\\asset_transfer_requests.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(24)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "requested_by",
+        "attribute": "requestedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "reason",
+        "attribute": "reason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "desired_location",
+        "attribute": "desiredLocation",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "requested_items",
+        "attribute": "requestedItems",
+        "type": "JSONB",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "review_note",
+        "attribute": "reviewNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reviewed_by",
+        "attribute": "reviewedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "reviewed_at",
+        "attribute": "reviewedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "closed_by",
+        "attribute": "closedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "closed_at",
+        "attribute": "closedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "buildings": {
+    "path": "modules\\md_asset\\building\\model\\buildings.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "facility_id",
+        "attribute": "facilityId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "facilities",
+          "key": "id"
+        }
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "facilities": {
+    "path": "modules\\md_asset\\facility\\model\\facilities.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "address",
+        "attribute": "address",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "managed_by",
+        "attribute": "managedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "items": {
+    "path": "modules\\md_asset\\item\\model\\items.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "product_id",
+        "attribute": "productId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "products",
+          "key": "id"
+        }
+      },
+      {
+        "name": "barcode",
+        "attribute": "barcode",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "room_id",
+        "attribute": "roomId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "rooms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "warehouse_id",
+        "attribute": "warehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "position",
+        "attribute": "position",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "detail",
+        "attribute": "detail",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "product_execution_id",
+        "attribute": "productExecutionId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "product_executions",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "eval_condition",
+        "attribute": "evalCondition",
+        "type": "ENUM(\"PENDING\"",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_usability",
+        "attribute": "evalUsability",
+        "type": "ENUM(\"UNUSABLE\"",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_recommendation",
+        "attribute": "evalRecommendation",
+        "type": "ENUM(\"RETIRE\"",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_gate",
+        "attribute": "evalGate",
+        "type": "ENUM(\"FAIL\"",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_score",
+        "attribute": "evalScore",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_at",
+        "attribute": "evalAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "eval_evaluation_id",
+        "attribute": "evalEvaluationId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_evaluations",
+          "key": "id"
+        }
+      },
+      {
+        "name": "bidding_id",
+        "attribute": "biddingId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "biddings",
+          "key": "id"
+        }
+      },
+      {
+        "name": "receipt_id",
+        "attribute": "receiptId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouse_receipts",
+          "key": "id"
+        }
+      },
+      {
+        "name": "receipt_item_id",
+        "attribute": "receiptItemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouse_receipt_items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "supplier_serial",
+        "attribute": "supplierSerial",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "released_for_general_use",
+        "attribute": "releasedForGeneralUse",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "maintenances": {
+    "path": "modules\\md_asset\\maintenance\\model\\maintenances.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "item_id",
+        "attribute": "itemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "start_date",
+        "attribute": "startDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "end_date",
+        "attribute": "endDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "cost",
+        "attribute": "cost",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "technician",
+        "attribute": "technician",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "request_id",
+        "attribute": "requestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_requests",
+          "key": "id"
+        }
+      },
+      {
+        "name": "repair_request_id",
+        "attribute": "repairRequestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_repair_requests",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "rooms": {
+    "path": "modules\\md_asset\\room\\model\\rooms.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "building_id",
+        "attribute": "buildingId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "buildings",
+          "key": "id"
+        }
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "transfer_request_groups": {
+    "path": "modules\\md_asset\\transfer_request_group\\model\\transfer_request_groups.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "title",
+        "attribute": "title",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reason",
+        "attribute": "reason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "from_room_id",
+        "attribute": "fromRoomId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "rooms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "from_warehouse_id",
+        "attribute": "fromWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "to_room_id",
+        "attribute": "toRoomId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "rooms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "to_warehouse_id",
+        "attribute": "toWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "template_id",
+        "attribute": "templateId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "transfer_approval_templates",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approver_user_id",
+        "attribute": "approverUserId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "operator_user_id",
+        "attribute": "operatorUserId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "requested_by",
+        "attribute": "requestedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "reject_reason",
+        "attribute": "rejectReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "transfer_type",
+        "attribute": "transferType",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "asset_transfer_request_id",
+        "attribute": "assetTransferRequestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "asset_transfer_requests",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approval_outcome",
+        "attribute": "approvalOutcome",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "source_prf_id",
+        "attribute": "sourcePrfId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "purchase_request_forms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "source_plan_id",
+        "attribute": "sourcePlanId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "source_order_id",
+        "attribute": "sourceOrderId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "orders",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "warehouses": {
+    "path": "modules\\md_asset\\warehouse\\model\\warehouses.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "address",
+        "attribute": "address",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "managed_by",
+        "attribute": "managedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "facility_id",
+        "attribute": "facilityId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "facilities",
+          "key": "id"
+        }
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "warehouse_type",
+        "attribute": "warehouseType",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_default_base",
+        "attribute": "isDefaultBase",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "parent_warehouse_id",
+        "attribute": "parentWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "biddings": {
+    "path": "modules\\md_bidding\\bidding\\model\\biddings.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "bidding_code",
+        "attribute": "biddingCode",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "title",
+        "attribute": "title",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "plan_id",
+        "attribute": "planId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "method",
+        "attribute": "method",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "estimated_amount",
+        "attribute": "estimatedAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "winning_amount",
+        "attribute": "winningAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "winning_supplier_id",
+        "attribute": "winningSupplierId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "start_date",
+        "attribute": "startDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "end_date",
+        "attribute": "endDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "package_type",
+        "attribute": "packageType",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "duration_months",
+        "attribute": "durationMonths",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "evaluation_deadline",
+        "attribute": "evaluationDeadline",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "warranty_months",
+        "attribute": "warrantyMonths",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "bidding_participants": {
+    "path": "modules\\md_bidding\\bidding_participant\\model\\bidding_participants.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "bidding_id",
+        "attribute": "biddingId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "biddings",
+          "key": "id"
+        }
+      },
+      {
+        "name": "company_id",
+        "attribute": "companyId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "bid_amount",
+        "attribute": "bidAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "submitted_at",
+        "attribute": "submittedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "withdrawn_at",
+        "attribute": "withdrawnAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "execution_days",
+        "attribute": "executionDays",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by_supplier",
+        "attribute": "createdBySupplier",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "suppliers",
+          "key": "id"
+        }
+      },
+      {
+        "name": "withdrawn_by_supplier",
+        "attribute": "withdrawnBySupplier",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "suppliers",
+          "key": "id"
+        }
+      },
+      {
+        "name": "withdraw_reason",
+        "attribute": "withdrawReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "qualification_note",
+        "attribute": "qualificationNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "qualified_by",
+        "attribute": "qualifiedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "qualified_at",
+        "attribute": "qualifiedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "revision",
+        "attribute": "revision",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "categories": {
+    "path": "modules\\md_catalog\\category\\model\\categories.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "group_category_id",
+        "attribute": "groupCategoryId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "group_categories",
+          "key": "id"
+        }
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "products": {
+    "path": "modules\\md_catalog\\product\\model\\products.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "category_id",
+        "attribute": "categoryId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "categories",
+          "key": "id"
+        }
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "model",
+        "attribute": "model",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_component",
+        "attribute": "isComponent",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "delete_time",
+        "attribute": "deleteTime",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "contracts": {
+    "path": "modules\\md_contract\\contract\\model\\contracts.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "bidding_id",
+        "attribute": "biddingId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "biddings",
+          "key": "id"
+        }
+      },
+      {
+        "name": "supplier_id",
+        "attribute": "supplierId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "value",
+        "attribute": "value",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "signed_date",
+        "attribute": "signedDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "effective_date",
+        "attribute": "effectiveDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "expiry_date",
+        "attribute": "expiryDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "buyer_name",
+        "attribute": "buyerName",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "buyer_contact",
+        "attribute": "buyerContact",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "responsible_person",
+        "attribute": "responsiblePerson",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "milestones",
+        "attribute": "milestones",
+        "type": "JSONB",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "delivery_due_date",
+        "attribute": "deliveryDueDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "contract_payment_schedules": {
+    "path": "modules\\md_contract\\contract_payment_schedule\\model\\contract_payment_schedules.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "contract_id",
+        "attribute": "contractId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "contracts",
+          "key": "id"
+        }
+      },
+      {
+        "name": "order_no",
+        "attribute": "orderNo",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "phase",
+        "attribute": "phase",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "amount",
+        "attribute": "amount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "percentage",
+        "attribute": "percentage",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "due_date",
+        "attribute": "dueDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "paid_date",
+        "attribute": "paidDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "companies": {
+    "path": "modules\\md_partner\\company\\model\\companies.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "tax_code",
+        "attribute": "taxCode",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "address",
+        "attribute": "address",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "phone",
+        "attribute": "phone",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "email",
+        "attribute": "email",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "website",
+        "attribute": "website",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "contact_person",
+        "attribute": "contactPerson",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "contact_phone",
+        "attribute": "contactPhone",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "bank_account",
+        "attribute": "bankAccount",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "bank_name",
+        "attribute": "bankName",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "avg_score",
+        "attribute": "avgScore",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "evaluation_count",
+        "attribute": "evaluationCount",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_active",
+        "attribute": "isActive",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_blacklisted",
+        "attribute": "isBlacklisted",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "blacklist_reason",
+        "attribute": "blacklistReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_by",
+        "attribute": "updatedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "legal_representative",
+        "attribute": "legalRepresentative",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "bank_branch",
+        "attribute": "bankBranch",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "bank_account_holder",
+        "attribute": "bankAccountHolder",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "suppliers": {
+    "path": "modules\\md_partner\\supplier\\model\\suppliers.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "company_id",
+        "attribute": "companyId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "email",
+        "attribute": "email",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "password",
+        "attribute": "password",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "full_name",
+        "attribute": "fullName",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "phone",
+        "attribute": "phone",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "position",
+        "attribute": "position",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "role_id",
+        "attribute": "roleId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "roles",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "last_login",
+        "attribute": "lastLogin",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "reject_reason",
+        "attribute": "rejectReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reviewed_by",
+        "attribute": "reviewedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "reviewed_at",
+        "attribute": "reviewedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "orders": {
+    "path": "modules\\md_procurement\\order\\model\\orders.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "proposal_id",
+        "attribute": "proposalId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "purchase_request_forms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "supplier_id",
+        "attribute": "supplierId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "total_actual_amount",
+        "attribute": "totalActualAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "purchase_date",
+        "attribute": "purchaseDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "approval_level",
+        "attribute": "approvalLevel",
+        "type": "SMALLINT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "contract_id",
+        "attribute": "contractId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "contracts",
+          "key": "id"
+        }
+      },
+      {
+        "name": "order_code",
+        "attribute": "orderCode",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "plan_id",
+        "attribute": "planId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "acknowledged_at",
+        "attribute": "acknowledgedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "acknowledged_by",
+        "attribute": "acknowledgedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "suppliers",
+          "key": "id"
+        }
+      },
+      {
+        "name": "expected_delivery",
+        "attribute": "expectedDelivery",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "supplier_note",
+        "attribute": "supplierNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "delivery_address",
+        "attribute": "deliveryAddress",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "procurement_plans": {
+    "path": "modules\\md_procurement\\procurement_plan\\model\\procurement_plans.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "fiscal_year_id",
+        "attribute": "fiscalYearId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "fiscal_years",
+          "key": "id"
+        }
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "budget_line_id",
+        "attribute": "budgetLineId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "department_budget_lines",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "approval_level",
+        "attribute": "approvalLevel",
+        "type": "SMALLINT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "finance_recommendation",
+        "attribute": "financeRecommendation",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "purchase_method",
+        "attribute": "purchaseMethod",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "estimated_total",
+        "attribute": "estimatedTotal",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reject_reason",
+        "attribute": "rejectReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "submitted_at",
+        "attribute": "submittedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "procurement_plan_items": {
+    "path": "modules\\md_procurement\\procurement_plan\\model\\procurement_plan_items.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "plan_id",
+        "attribute": "planId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "product_id",
+        "attribute": "productId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "products",
+          "key": "id"
+        }
+      },
+      {
+        "name": "quantity",
+        "attribute": "quantity",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "estimated_unit_price",
+        "attribute": "estimatedUnitPrice",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "estimated_total",
+        "attribute": "estimatedTotal",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "unit",
+        "attribute": "unit",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "source_prf_ids",
+        "attribute": "sourcePrfIds",
+        "type": "JSONB",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "fulfilled_quantity",
+        "attribute": "fulfilledQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "proposal_items": {
+    "path": "modules\\md_procurement\\proposal_item\\model\\proposal_items.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "proposal_id",
+        "attribute": "proposalId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "purchase_request_forms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "product_id",
+        "attribute": "productId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "products",
+          "key": "id"
+        }
+      },
+      {
+        "name": "acquisition_type",
+        "attribute": "acquisitionType",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "proposed_quantity",
+        "attribute": "proposedQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "approved_quantity",
+        "attribute": "approvedQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "estimated_unit_price",
+        "attribute": "estimatedUnitPrice",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "total_estimated_amount",
+        "attribute": "totalEstimatedAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "fulfilled_quantity",
+        "attribute": "fulfilledQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "plan_id",
+        "attribute": "planId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "asset_request_id",
+        "attribute": "assetRequestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "asset_transfer_requests",
+          "key": "id"
+        }
+      },
+      {
+        "name": "allocated_quantity",
+        "attribute": "allocatedQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "purchase_request_forms": {
+    "path": "modules\\md_procurement\\purchase_request_form\\model\\purchase_request_forms.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "proposal_code",
+        "attribute": "proposalCode",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "quarter_budget_id",
+        "attribute": "quarterBudgetId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "quarter_budgets",
+          "key": "id"
+        }
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "proposer_id",
+        "attribute": "proposerId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "proposal_date",
+        "attribute": "proposalDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "total_estimated_amount",
+        "attribute": "totalEstimatedAmount",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "approval_level",
+        "attribute": "approvalLevel",
+        "type": "SMALLINT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "plan_id",
+        "attribute": "planId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "target_warehouse_id",
+        "attribute": "targetWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "asset_request_id",
+        "attribute": "assetRequestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "asset_transfer_requests",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "departments": {
+    "path": "modules\\_default\\department\\model\\departments.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name_en",
+        "attribute": "nameEn",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "short_name",
+        "attribute": "shortName",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "parent_id",
+        "attribute": "parentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "email",
+        "attribute": "email",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "phone",
+        "attribute": "phone",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "is_active",
+        "attribute": "isActive",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_by",
+        "attribute": "updatedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "item_evaluations": {
+    "path": "modules\\_default\\item_evaluations\\model\\item_evaluations.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "item_id",
+        "attribute": "itemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "evaluated_by",
+        "attribute": "evaluatedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "evaluation_date",
+        "attribute": "evaluationDate",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "condition_status",
+        "attribute": "conditionStatus",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "condition_score",
+        "attribute": "conditionScore",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "usability",
+        "attribute": "usability",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "recommendation",
+        "attribute": "recommendation",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "template_id",
+        "attribute": "templateId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_evaluation_templates",
+          "key": "id"
+        }
+      },
+      {
+        "name": "template_name_snapshot",
+        "attribute": "templateNameSnapshot",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "evaluation_type",
+        "attribute": "evaluationType",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "total_score",
+        "attribute": "totalScore",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "auto_condition",
+        "attribute": "autoCondition",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "auto_usability",
+        "attribute": "autoUsability",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "auto_recommendation",
+        "attribute": "autoRecommendation",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "critical_fail_level",
+        "attribute": "criticalFailLevel",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "sync_item_status",
+        "attribute": "syncItemStatus",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_overridden",
+        "attribute": "isOverridden",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "override_reason",
+        "attribute": "overrideReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "overridden_by",
+        "attribute": "overriddenBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "overridden_at",
+        "attribute": "overriddenAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "deleted_by",
+        "attribute": "deletedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "delete_reason",
+        "attribute": "deleteReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "total_max_score",
+        "attribute": "totalMaxScore",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "request_id",
+        "attribute": "requestId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_evaluation_requests",
+          "key": "id"
+        }
+      },
+      {
+        "name": "context_type",
+        "attribute": "contextType",
+        "type": "STRING(40)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "context_id",
+        "attribute": "contextId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "context_line_id",
+        "attribute": "contextLineId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "item_evaluation_requests": {
+    "path": "modules\\_default\\item_evaluation_requests\\model\\item_evaluation_requests.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "request_type",
+        "attribute": "requestType",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "start_date",
+        "attribute": "startDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "due_date",
+        "attribute": "dueDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "deleted_by",
+        "attribute": "deletedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "delete_reason",
+        "attribute": "deleteReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approval_note",
+        "attribute": "approvalNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "item_evaluation_templates": {
+    "path": "modules\\_default\\item_evaluation_templates\\model\\item_evaluation_templates.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_default",
+        "attribute": "isDefault",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "source",
+        "attribute": "source",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "base_template_id",
+        "attribute": "baseTemplateId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_evaluation_templates",
+          "key": "id"
+        }
+      },
+      {
+        "name": "override_note",
+        "attribute": "overrideNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "product_id",
+        "attribute": "productId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "products",
+          "key": "id"
+        }
+      }
+    ]
+  },
+  "item_repair_requests": {
+    "path": "modules\\_default\\item_repair_requests\\model\\item_repair_requests.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "item_id",
+        "attribute": "itemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "evaluation_id",
+        "attribute": "evaluationId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "item_evaluations",
+          "key": "id"
+        }
+      },
+      {
+        "name": "repair_type",
+        "attribute": "repairType",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "issue_description",
+        "attribute": "issueDescription",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "estimated_cost",
+        "attribute": "estimatedCost",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "priority_level",
+        "attribute": "priorityLevel",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "previous_item_status",
+        "attribute": "previousItemStatus",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approval_note",
+        "attribute": "approvalNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "completed_by",
+        "attribute": "completedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "completed_at",
+        "attribute": "completedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "actual_cost",
+        "attribute": "actualCost",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "cancelled_by",
+        "attribute": "cancelledBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "cancelled_at",
+        "attribute": "cancelledAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "cancel_reason",
+        "attribute": "cancelReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "item_requests": {
+    "path": "modules\\_default\\item_requests\\model\\item_requests.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "item_id",
+        "attribute": "itemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "request_type",
+        "attribute": "requestType",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "requested_by",
+        "attribute": "requestedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "request_date",
+        "attribute": "requestDate",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "reason",
+        "attribute": "reason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "target_room_id",
+        "attribute": "targetRoomId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "rooms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "target_warehouse_id",
+        "attribute": "targetWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reject_reason",
+        "attribute": "rejectReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "request_group_id",
+        "attribute": "requestGroupId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "transfer_request_groups",
+          "key": "id"
+        }
+      },
+      {
+        "name": "from_room_id",
+        "attribute": "fromRoomId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "rooms",
+          "key": "id"
+        }
+      },
+      {
+        "name": "from_warehouse_id",
+        "attribute": "fromWarehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "line_status",
+        "attribute": "lineStatus",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "moved_by",
+        "attribute": "movedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "moved_at",
+        "attribute": "movedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "received_by",
+        "attribute": "receivedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "received_at",
+        "attribute": "receivedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "rejected_by",
+        "attribute": "rejectedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "rejected_at",
+        "attribute": "rejectedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "requested_need_index",
+        "attribute": "requestedNeedIndex",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "product_categories": {
+    "path": "modules\\_default\\product_categories\\model\\product_categories.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "is_active",
+        "attribute": "isActive",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_by",
+        "attribute": "updatedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "product_groups": {
+    "path": "modules\\_default\\product_groups\\model\\product_groups.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "category_id",
+        "attribute": "categoryId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "product_categories",
+          "key": "id"
+        }
+      },
+      {
+        "name": "code",
+        "attribute": "code",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "description",
+        "attribute": "description",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "is_active",
+        "attribute": "isActive",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_by",
+        "attribute": "updatedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "deleted_at",
+        "attribute": "deletedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "roles": {
+    "path": "modules\\_default\\role\\model\\roles.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "role_key",
+        "attribute": "roleKey",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "name",
+        "attribute": "name",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "is_active",
+        "attribute": "isActive",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      }
+    ]
+  },
+  "users": {
+    "path": "modules\\_default\\user\\model\\users.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "username",
+        "attribute": "username",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "email",
+        "attribute": "email",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "password",
+        "attribute": "password",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "first_name",
+        "attribute": "firstName",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "last_name",
+        "attribute": "lastName",
+        "type": "STRING(100)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "gender",
+        "attribute": "gender",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "date_of_birth",
+        "attribute": "dateOfBirth",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "phone_number",
+        "attribute": "phoneNumber",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "avatar",
+        "attribute": "avatar",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "role_id",
+        "attribute": "roleId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "roles",
+          "key": "id"
+        }
+      },
+      {
+        "name": "department_id",
+        "attribute": "departmentId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "departments",
+          "key": "id"
+        }
+      },
+      {
+        "name": "refresh_token",
+        "attribute": "refreshToken",
+        "type": "STRING(500)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "active",
+        "attribute": "active",
+        "type": "BOOLEAN",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "employee_code",
+        "attribute": "employeeCode",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "start_date",
+        "attribute": "startDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "job_title",
+        "attribute": "jobTitle",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "work_description",
+        "attribute": "workDescription",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "personal_email",
+        "attribute": "personalEmail",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "tax_code",
+        "attribute": "taxCode",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "identity_number",
+        "attribute": "identityNumber",
+        "type": "STRING(30)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "identity_issued_at",
+        "attribute": "identityIssuedAt",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "identity_issuer",
+        "attribute": "identityIssuer",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "warehouse_receipts": {
+    "path": "modules\\_default\\warehouse_receipts\\model\\warehouse_receipts.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "receipt_code",
+        "attribute": "receiptCode",
+        "type": "STRING(50)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "receipt_type",
+        "attribute": "receiptType",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "order_id",
+        "attribute": "orderId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "orders",
+          "key": "id"
+        }
+      },
+      {
+        "name": "warehouse_id",
+        "attribute": "warehouseId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "warehouses",
+          "key": "id"
+        }
+      },
+      {
+        "name": "receipt_date",
+        "attribute": "receiptDate",
+        "type": "DATEONLY",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "total_quantity",
+        "attribute": "totalQuantity",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "supplier_id",
+        "attribute": "supplierId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "companies",
+          "key": "id"
+        }
+      },
+      {
+        "name": "donation_source",
+        "attribute": "donationSource",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "status",
+        "attribute": "status",
+        "type": "STRING(20)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_by",
+        "attribute": "createdBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "attribute": "updatedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "procurement_plan_id",
+        "attribute": "procurementPlanId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "procurement_plans",
+          "key": "id"
+        }
+      },
+      {
+        "name": "submitted_by",
+        "attribute": "submittedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "submitted_at",
+        "attribute": "submittedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "reviewed_by",
+        "attribute": "reviewedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "reviewed_at",
+        "attribute": "reviewedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "approved_by",
+        "attribute": "approvedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "approved_at",
+        "attribute": "approvedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "returned_by",
+        "attribute": "returnedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "returned_at",
+        "attribute": "returnedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "return_reason",
+        "attribute": "returnReason",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  },
+  "warehouse_receipt_items": {
+    "path": "modules\\_default\\warehouse_receipt_items\\model\\warehouse_receipt_items.model.ts",
+    "fields": [
+      {
+        "name": "id",
+        "attribute": "id",
+        "type": "UUID",
+        "primaryKey": true,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "receipt_id",
+        "attribute": "receiptId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "warehouse_receipts",
+          "key": "id"
+        }
+      },
+      {
+        "name": "product_id",
+        "attribute": "productId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": false,
+        "references": {
+          "table": "products",
+          "key": "id"
+        }
+      },
+      {
+        "name": "product_name",
+        "attribute": "productName",
+        "type": "STRING(255)",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "quantity_ordered",
+        "attribute": "quantityOrdered",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "quantity_received",
+        "attribute": "quantityReceived",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "unit_price",
+        "attribute": "unitPrice",
+        "type": "DECIMAL",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "barcodes",
+        "attribute": "barcodes",
+        "type": "JSONB",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "note",
+        "attribute": "note",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "attribute": "createdAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "quantity_declared",
+        "attribute": "quantityDeclared",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "quantity_counted",
+        "attribute": "quantityCounted",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "quantity_accepted",
+        "attribute": "quantityAccepted",
+        "type": "INTEGER",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "receipt_purpose",
+        "attribute": "receiptPurpose",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": false,
+        "references": null
+      },
+      {
+        "name": "shortfall_source_item_id",
+        "attribute": "shortfallSourceItemId",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "warehouse_receipt_items",
+          "key": "id"
+        }
+      },
+      {
+        "name": "inspection_note",
+        "attribute": "inspectionNote",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "inspected_by",
+        "attribute": "inspectedBy",
+        "type": "UUID",
+        "primaryKey": false,
+        "nullable": true,
+        "references": {
+          "table": "users",
+          "key": "id"
+        }
+      },
+      {
+        "name": "inspected_at",
+        "attribute": "inspectedAt",
+        "type": "DATE",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "rejected_location",
+        "attribute": "rejectedLocation",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "rejected_return_evidence",
+        "attribute": "rejectedReturnEvidence",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "supplier_serials",
+        "attribute": "supplierSerials",
+        "type": "JSONB",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "rejected_return_recipient",
+        "attribute": "rejectedReturnRecipient",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      },
+      {
+        "name": "rejected_return_authority",
+        "attribute": "rejectedReturnAuthority",
+        "type": "TEXT",
+        "primaryKey": false,
+        "nullable": true,
+        "references": null
+      }
+    ]
+  }
+}

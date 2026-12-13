@@ -1,0 +1,24 @@
+{
+  "pdfPages": 159,
+  "locations": {
+    "Mục tiêu của chương": [
+      53
+    ],
+    "Giới thiệu ứng dụng UNIASSET": [
+      53
+    ],
+    "Mô hình hệ thống đề xuất": [
+      55
+    ],
+    "Các ca được lựa chọn theo yêu cầu chức năng": [
+      101
+    ]
+  },
+  "changedExistingSources": [
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\chuong_7.tex"
+  ],
+  "typesettingIssues": [],
+  "pdfSha256": "b5cf8deb448a99d2dc593467f4cdca9e79a681c7815fa7fd3322f2d47d789a59",
+  "imagesChanged": false
+}

@@ -1,0 +1,43 @@
+{
+  "pdfPages": 161,
+  "changedExistingSources": [
+    "Components\\main\\chuong_4_usecases.tex",
+    "appendices\\dac_ta_usecase.tex",
+    "appendices\\doi_chieu_so_do.tex"
+  ],
+  "newSpecificationPages": {
+    "UC-C-05": [
+      123
+    ],
+    "UC-C-06": [
+      124
+    ],
+    "UC-C-07": [
+      124
+    ],
+    "UC-C-08": [
+      124
+    ],
+    "UC-C-09": [
+      125
+    ],
+    "UC-M7-01": [
+      160
+    ],
+    "UC-M7-02": [
+      161
+    ],
+    "UC-M7-03": [
+      161
+    ],
+    "UC-M7-04": [
+      161
+    ]
+  },
+  "reviewPages": [
+    10,
+    118
+  ],
+  "typesettingErrors": [],
+  "pdfSha256": "fc664b3cb657156375fa20fcd6140f5f12b5d3e69e3df2a3fc771bc720582395"
+}

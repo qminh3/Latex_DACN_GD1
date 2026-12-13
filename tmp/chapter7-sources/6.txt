@@ -1,0 +1,67 @@
+Kiểm thử tích hợp hệ thống QTTB
+Kiểm thử tích hợp được thực hiện trên backend qttb-be nhằm xác minh các luồng tài sản hoạt động đúng khi controller, model, cơ sở dữ liệu và các hàm nghiệp vụ phối hợp với nhau. Bộ kiểm thử ưu tiên các điểm có thể làm sai trạng thái tài sản hoặc hồ sơ: duyệt và nhận tài sản, xử lý từ chối, tạo yêu cầu cấp tài sản, chuyển tài sản và chống gửi lặp. Các test dùng PostgreSQL thật trong giao dịch bao ngoài; dữ liệu fixture được rollback sau khi chạy.
+6.x.1 Mục tiêu và phạm vi
+Mục tiêu là kiểm tra side effect ở nhiều tầng, không chỉ xác nhận API trả phản hồi thành công. Mỗi luồng được đối chiếu với trạng thái phiếu, trạng thái tài sản, dòng chi tiết và bản ghi đánh giá tương ứng. Phạm vi tích hợp tập trung vào các module md_asset trong Bảng 6.x.1.
+Bảng 6.x.1: Phạm vi kiểm thử tích hợp theo nhóm nghiệp vụ
+[BẢNG]
+Nhóm nghiệp vụ | Thành phần được gọi | Trọng tâm kiểm thử
+Cấp phát tài sản | Asset Allocation Controller, model và dữ liệu đánh giá | Duyệt, xuất kho, nhận từng dòng, từ chối có lý do và bằng chứng, rollback khi batch không hợp lệ
+Thu hồi tài sản | Asset Recall Controller, model và pipeline | Đánh giá của phòng nhận và kho, xác nhận nhận hàng, cập nhật vị trí/trạng thái tài sản
+Yêu cầu cấp tài sản | Asset Transfer Request Controller/Model | Tạo yêu cầu, đề xuất tài sản, phản hồi, lập allocation và truy vấn tiến độ
+Luân chuyển nội bộ | Item Transfer Controller và Transfer Request Group Model | Duyệt từng dòng, thực hiện bàn giao, từ chối khi nhận, xóa dòng nháp
+Quy trình và lịch sử | Asset Pipeline, approval models, item transfer history | Kiểm tra phân công, lịch sử duyệt, gợi ý người xử lý và lịch sử luân chuyển
+6.x.2 Công cụ và môi trường
+Bảng 6.x.2: Công cụ và cấu hình kiểm thử
+[BẢNG]
+Thành phần | Công cụ / cấu hình | Vai trò
+Trình chạy | Yarn, tsx, Node.js | Nạp trực tiếp integration suite TypeScript
+Độ bao phủ | c8, báo cáo text và HTML | Đo statements, branches, functions và lines theo phạm vi include
+Cơ sở dữ liệu | PostgreSQL qua Sequelize | Chạy các truy vấn và hàm lưu trữ thật trong luồng kiểm thử
+Cô lập dữ liệu | Giao dịch bao ngoài và rollback | Giữ fixture trong phiên chạy, hoàn tác sau khi hoàn tất
+Kiểm tra kỳ vọng | node:assert/strict | Đối chiếu phản hồi, lỗi nghiệp vụ, trạng thái và side effect
+Lệnh tạo báo cáo tích hợp theo phạm vi luồng tài sản là `yarn test:asset-movement:coverage`. Báo cáo HTML được ghi vào `coverage/asset-movement`. Lệnh `yarn test:md-asset:coverage` chạy test suite trên toàn bộ mã nguồn md_asset và ghi kết quả vào `coverage/md-asset`; hai phạm vi này được báo cáo riêng vì phạm vi file được instrument khác nhau.
+6.x.3 Kỹ thuật thiết kế test case
+Bảng 6.x.3: Kỹ thuật kiểm thử được áp dụng
+[BẢNG]
+Kỹ thuật | Cách áp dụng | Ví dụ trong hệ thống
+Kiểm thử luồng giao dịch | Gọi lần lượt các thao tác theo trạng thái nghiệp vụ | Tạo yêu cầu → đề xuất → xác nhận → cấp phát
+Kiểm thử âm | Gửi dữ liệu sai, dòng không thuộc phiếu hoặc bằng chứng thiếu | Batch nhận rỗng, dòng lặp, dòng lạ, từ chối thiếu lý do
+Kiểm tra side effect | Đọc lại dữ liệu sau thao tác hoặc sau lỗi | Tài sản/dòng giữ trạng thái cũ khi batch lỗi; cập nhật vị trí sau khi nhận
+Kiểm thử phân quyền | Thực hiện cùng thao tác với vai trò hoặc phòng ban khác nhau | Admin chưa được phân công không được đề xuất tài sản
+Kiểm thử chống lặp | Gửi lại thao tác sau khi hồ sơ đã hoàn tất | Không nhận lại phiếu đã hoàn thành hoặc gửi lại yêu cầu đã xử lý
+6.x.4 Test case tích hợp chi tiết
+Bảng 6.x.4 liệt kê các nhóm test có mã được ghi nhận trong log của integration suite. KQ = P nghĩa là nhóm test chạy qua các assertion đã khai báo.
+Bảng 6.x.4: Các nhóm test tích hợp tiêu biểu
+[BẢNG]
+Mã test | Tình huống | Kết quả mong đợi | KQ
+INT-MODEL-01 | Khởi tạo model mẫu phê duyệt luân chuyển | Bảng và thuộc tính bắt buộc được khai báo | P
+INT-HISTORY-01 | Lịch sử duyệt gồm trạng thái đã duyệt, từ chối, chờ, thiếu người dùng và nháp | Trạng thái và tên người quyết định được ánh xạ đúng | P
+INT-ALLOC-01..06 | Batch nhận rỗng; dòng lạ; dòng lặp; từ chối thiếu bằng chứng; khóa đính kèm rỗng; batch lỗi | Request không hợp lệ bị từ chối và không ghi side effect một phần | P
+INT-RECALL-01 | Kho xác nhận trạng thái cuối không được hỗ trợ | Lỗi validation; dòng phiếu giữ trạng thái trước đó | P
+INT-DEMAND-01 | Đọc yêu cầu, chi tiết và tài sản sẵn có trong kho | Model trả đúng yêu cầu và danh sách tài sản | P
+INT-MODEL-02 | Đọc tiến độ yêu cầu, dữ liệu nhóm đã enrich, gợi ý người duyệt và lịch sử tài sản | Các hàm truy vấn trả cấu trúc dữ liệu hợp lệ | P
+INT-TRANSFER-01 | Xóa tài sản khỏi phiếu luân chuyển nháp | Dòng bị xóa; tài sản vẫn ở vị trí nguồn | P
+Ngoài các nhóm có mã trên, suite còn chạy chuỗi cấp phát và thu hồi có duyệt nhiều vai trò, kiểm tra quyền đề xuất tài sản theo phân công, đồng ý yêu cầu cấp tài sản rồi tạo allocation, và luân chuyển nội bộ qua duyệt trưởng phòng, QLTS, bàn giao và từ chối khi nhận. Tất cả fixture được tạo trong giao dịch kiểm thử và rollback khi kết thúc.
+6.x.5 Kết quả thực thi và độ bao phủ mã
+Các log có mã trong suite ghi nhận 12 nhóm test Passed: INT-MODEL-01, INT-HISTORY-01, INT-ALLOC-01 đến INT-ALLOC-06, INT-RECALL-01, INT-DEMAND-01, INT-MODEL-02 và INT-TRANSFER-01. Đây là số nhóm được gắn mã, không phải tổng số assertion trong toàn bộ suite.
+Bảng 6.x.5: Kết quả c8 theo phạm vi chạy
+[BẢNG]
+Phạm vi báo cáo | Statements | Branches | Functions | Lines
+Luồng asset-movement và các module liên quan | 62.21% (5,589/8,983) | 54.20% (805/1,485) | 75.80% (260/343) | 62.21%
+Toàn bộ mã nguồn md_asset | 37.71% (5,313/14,087) | 53.79% (779/1,448) | 67.74% (273/403) | 37.71%
+Báo cáo theo luồng asset-movement có include một số model liên quan thuộc `_default`, vì vậy số tổng hợp 62.21% không đại diện riêng cho toàn bộ md_asset. Bảng 6.x.6 trích tỷ lệ dòng của các module md_asset xuất hiện trong báo cáo luồng.
+Bảng 6.x.6: Độ bao phủ dòng của một số module md_asset
+[BẢNG]
+Module | Lines | Đánh giá
+asset_movement | 82.95% | Trên ngưỡng 50%
+asset_allocation/controller | 80.58% | Trên ngưỡng 50%
+asset_pipeline | 79.92% | Trên ngưỡng 50%
+asset_recall/controller | 74.29% | Trên ngưỡng 50%
+asset_transfer_request/controller | 51.27% | Vừa trên ngưỡng 50%
+asset_transfer_request/model | 30.74% | Cần bổ sung test
+item_transfer | 100% | Đạt trong phạm vi đã include
+transfer_request_group/model | 36.25% | Cần bổ sung test
+6.x.6 Thảo luận
+Kết quả cho thấy các luồng chính đã có kiểm thử tích hợp qua controller, model và PostgreSQL; báo cáo c8 xác nhận nhiều vùng xử lý đạt trên 50%. Hai model còn dưới ngưỡng là `asset_transfer_request/model` (30.74%) và `transfer_request_group/model` (36.25%). Do đó, mục tiêu đưa mọi dòng module trên 50% chưa đạt. Cần bổ sung các nhánh nghiệp vụ còn thiếu của hai model này rồi chạy lại báo cáo để xác nhận.
+Kết quả phải được diễn giải theo đúng phạm vi. Báo cáo `asset-movement` chỉ đo các file được chọn bằng tùy chọn include; báo cáo `md-asset` đo toàn bộ source md_asset nên tỷ lệ thấp hơn do chứa thêm nhiều module chưa nằm trong integration suite này. Coverage phản ánh mã được thực thi, không tự chứng minh rằng mọi hành vi đều đúng; các assertion về trạng thái, quyền và dữ liệu sau thao tác là bằng chứng nghiệp vụ đi kèm.
+Giới hạn hiện tại gồm: chưa có kiểm thử tải trong báo cáo này; các luồng ngoài phạm vi asset movement chưa được đại diện đầy đủ; và mức coverage theo từng model cho thấy còn nhánh chưa chạy. Hướng mở rộng là thêm test cho quyết định review/đóng yêu cầu, tạo hoặc bổ sung phiếu điều chuyển và các nhánh hủy/cấp phát của transfer request group, sau đó đối chiếu lại cả coverage lẫn trạng thái dữ liệu sau mỗi thao tác.

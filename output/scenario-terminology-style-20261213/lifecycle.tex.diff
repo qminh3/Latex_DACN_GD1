@@ -1,0 +1,47 @@
+--- before
++++ after
+@@ -12,7 +12,7 @@
+ Luồng thay thế & Đơn vị phản hồi đề xuất của QLTS; phần chưa đáp ứng có thể được kết thúc với căn cứ, không tự tạo đề xuất mua sắm. \\ \hline
+ Ngoại lệ & Sai đơn vị, số lượng không hợp lệ hoặc thiếu lý do: không gửi yêu cầu. \\ \hline
+ Hậu điều kiện & Có yêu cầu và nguồn đơn vị rõ ràng; chưa thay đổi nơi giữ tài sản. \\ \hline
+-Liên hệ & Là đầu vào cho luồng cấp phát thuộc UC-08 ở Chương 3. \\ \hline
++Liên hệ & Là đầu vào cho luồng cấp phát thuộc KB-08 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -30,7 +30,7 @@
+ Luồng thay thế & Từ chối toàn bộ hoặc xử lý các dòng không đạt theo luồng hỗ trợ. \\ \hline
+ Ngoại lệ & Thiếu đánh giá, sai bước/phân công hoặc tài sản không khả dụng: không duyệt để xuất kho. \\ \hline
+ Hậu điều kiện & Có phiếu đủ điều kiện chuyển sang giao; duyệt chưa được coi là bên nhận đã nhận thiết bị. \\ \hline
+-Liên hệ & Thuộc UC-08; tuyến duyệt cấp phát khác tuyến duyệt kế hoạch mua sắm. \\ \hline
++Liên hệ & Thuộc KB-08; tuyến duyệt cấp phát khác tuyến duyệt kế hoạch mua sắm. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -48,7 +48,7 @@
+ Luồng thay thế & Một số tài sản bị từ chối được xử lý riêng trước khi kết thúc phiếu. \\ \hline
+ Ngoại lệ & Tài sản không đúng nguồn, đã nằm trong thao tác xung đột hoặc sai người xác nhận: không bàn giao. \\ \hline
+ Hậu điều kiện & Kết quả giao nhận phản ánh từng tài sản; chưa ghi nhận toàn bộ thành công khi còn phần từ chối. \\ \hline
+-Liên hệ & UC-M6-12 mở rộng khi có phần từ chối; thuộc UC-08. \\ \hline
++Liên hệ & UC-M6-12 mở rộng khi có phần từ chối; thuộc KB-08. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -84,7 +84,7 @@
+ Luồng thay thế & Từ chối đề xuất hoặc yêu cầu làm rõ kết quả kiểm tra theo quyền ở bước hiện tại. \\ \hline
+ Ngoại lệ & Sai người giữ, thiếu đánh giá hoặc tài sản đang ở hồ sơ xung đột: không cập nhật về kho. \\ \hline
+ Hậu điều kiện & Tài sản thu hồi giữ ID và có chứng từ/nguồn biến động; vị trí kho chỉ đổi ở bước đủ điều kiện. \\ \hline
+-Liên hệ & Là một nhánh của UC-08; không đồng nhất với nhập mới tài sản mua sắm. \\ \hline
++Liên hệ & Là một nhánh của KB-08; không đồng nhất với nhập mới tài sản mua sắm. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -102,7 +102,7 @@
+ Luồng thay thế & Một dòng không được duyệt thì giữ kết quả riêng; chuyển giữa đơn vị theo chuỗi thu hồi--cấp phát phù hợp, không mở chuyển trực tiếp trái phạm vi. \\ \hline
+ Ngoại lệ & Sai phòng/đích, thiếu đánh giá, chưa giao hoặc tài sản xung đột: không đổi vị trí như đã hoàn thành. \\ \hline
+ Hậu điều kiện & Tài sản giữ ID, có lịch sử và vị trí đúng sau bàn giao; phiếu chỉ hoàn tất khi đủ điều kiện. \\ \hline
+-Liên hệ & Bổ sung góc nhìn điều chuyển trong UC-08 ở Chương 3. \\ \hline
++Liên hệ & Bổ sung góc nhìn điều chuyển trong KB-08 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 

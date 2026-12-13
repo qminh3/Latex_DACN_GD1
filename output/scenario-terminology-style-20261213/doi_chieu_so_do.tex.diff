@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -32,7 +32,7 @@
+ \end{tabularx}
+ \end{table}
+ 
+-Trong ký pháp UML, \textit{include} biểu diễn hành vi được bao gồm bắt buộc trong một use case; \textit{extend} biểu diễn hành vi bổ sung theo điều kiện tại điểm mở rộng \cite{omg-uml-251}. Hai quan hệ không được dùng thay cho mũi tên ``bước sau''. Đăng nhập thường được nêu như điều kiện trước của thao tác đã xác thực; hướng phân rã cụ thể phải thống nhất với mức chi tiết của sơ đồ. Các UC-01--UC-08 trong Chương 3 là căn cứ diễn giải hành vi của phạm vi được báo cáo.
++Trong ký pháp UML, \textit{include} biểu diễn hành vi được bao gồm bắt buộc trong một use case; \textit{extend} biểu diễn hành vi bổ sung theo điều kiện tại điểm mở rộng \cite{omg-uml-251}. Hai quan hệ không được dùng thay cho mũi tên ``bước sau''. Đăng nhập thường được nêu như điều kiện trước của thao tác đã xác thực; hướng phân rã cụ thể phải thống nhất với mức chi tiết của sơ đồ. Các KB-01--KB-08 trong Chương 3 là căn cứ diễn giải hành vi của phạm vi được báo cáo.
+ 
+ \clearpage
+ \section{Đối chiếu ERD tổng quan với mã nguồn}

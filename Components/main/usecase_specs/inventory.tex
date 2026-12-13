@@ -1,0 +1,68 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M7-01: Quản lý mẫu và tiêu chí đánh giá}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M7-01: Quản lý mẫu và tiêu chí đánh giá}\label{tab:spec-uc-m7-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý mẫu và tiêu chí đánh giá. \\ \hline
+Tác nhân & Cán bộ có quyền quản lý mẫu đánh giá. \\ \hline
+Kích hoạt & Người dùng mở danh sách mẫu hoặc tiêu chí. \\ \hline
+Tiền điều kiện & Đã đăng nhập và có quyền quản lý mẫu. \\ \hline
+Luồng chính & \textbf{1.} Chọn hoặc tạo mẫu, xác định sản phẩm áp dụng và tiêu chí. \newline \textbf{2.} Khai báo mức điểm và nội dung đánh giá theo chức năng được cung cấp. \newline \textbf{3.} Kiểm tra và lưu mẫu làm căn cứ đánh giá tài sản. \\ \hline
+Luồng thay thế & Dùng mẫu đã có nếu đáp ứng nhu cầu. \\ \hline
+Ngoại lệ & Dữ liệu thiếu, mức điểm không hợp lệ hoặc không có quyền: từ chối lưu. \\ \hline
+Hậu điều kiện & Có mẫu tiêu chí để dùng khi ghi nhận kết quả. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M7-02: Lập yêu cầu rà soát và đánh giá tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M7-02: Lập yêu cầu rà soát và đánh giá tài sản}\label{tab:spec-uc-m7-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lập yêu cầu rà soát và đánh giá tài sản. \\ \hline
+Tác nhân & Cán bộ có quyền lập yêu cầu đánh giá. \\ \hline
+Kích hoạt & Phát sinh nhu cầu kiểm tra theo đợt. \\ \hline
+Tiền điều kiện & Có danh sách tài sản cần đánh giá và quyền lập yêu cầu. \\ \hline
+Luồng chính & \textbf{1.} Nhập tên, loại yêu cầu, mô tả và thời gian dự kiến. \newline \textbf{2.} Chọn tài sản thuộc đợt; đối chiếu phạm vi và danh sách. \newline \textbf{3.} Lưu yêu cầu; bổ sung tài sản hoặc minh chứng theo trạng thái cho phép. \\ \hline
+Luồng thay thế & Điều chỉnh thông tin hoặc danh sách khi yêu cầu còn cho phép thay đổi. \\ \hline
+Ngoại lệ & Thiếu tên, tài sản không tồn tại hoặc không được phép sửa: từ chối thao tác. \\ \hline
+Hậu điều kiện & Có yêu cầu và danh sách tài sản làm căn cứ ghi nhận kết quả. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M7-03: Ghi kết quả đánh giá từng tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M7-03: Ghi kết quả đánh giá từng tài sản}\label{tab:spec-uc-m7-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Ghi kết quả đánh giá từng tài sản. \\ \hline
+Tác nhân & Người có quyền ghi nhận đánh giá. \\ \hline
+Kích hoạt & Người dùng chọn tài sản trong yêu cầu. \\ \hline
+Tiền điều kiện & Tài sản thuộc yêu cầu đánh giá; thao tác được phép ở trạng thái hiện hành. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu tài sản, chọn tiêu chí và ghi điểm, tình trạng, khả năng sử dụng. \newline \textbf{2.} Bổ sung nhận xét, hình ảnh và khuyến nghị xử lý nếu có. \newline \textbf{3.} Hệ thống kiểm tra, lưu kết quả và liên kết với tài sản, yêu cầu, người đánh giá. \\ \hline
+Luồng thay thế & Nếu điều chỉnh kết luận tính từ tiêu chí, ghi lý do theo yêu cầu hệ thống. \\ \hline
+Ngoại lệ & Thiếu yêu cầu nguồn, giá trị không hợp lệ hoặc không có quyền: từ chối lưu. \\ \hline
+Hậu điều kiện & Có kết quả truy về đúng tài sản và đợt; xem thêm UC-M6-18. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M7-04: Tổng hợp và duyệt đợt đánh giá}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M7-04: Tổng hợp và duyệt đợt đánh giá}\label{tab:spec-uc-m7-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tổng hợp và duyệt đợt đánh giá. \\ \hline
+Tác nhân & Cán bộ có quyền xem và duyệt yêu cầu đánh giá. \\ \hline
+Kích hoạt & Người dùng mở chi tiết đợt đã có kết quả. \\ \hline
+Tiền điều kiện & Yêu cầu tồn tại; người dùng có quyền và trạng thái cho phép thao tác. \\ \hline
+Luồng chính & \textbf{1.} Xem danh sách thiết bị, kết quả và minh chứng của đợt. \newline \textbf{2.} Đối chiếu phần đã đánh giá, phần còn thiếu và các kết luận. \newline \textbf{3.} Duyệt đợt khi đủ điều kiện; lưu người duyệt, thời điểm và ghi chú. \\ \hline
+Luồng thay thế & Nếu còn thiếu kết quả, tiếp tục bổ sung theo trạng thái cho phép. \\ \hline
+Ngoại lệ & Điều kiện duyệt chưa đạt hoặc đợt đã xử lý: thông báo và giữ nguyên dữ liệu. \\ \hline
+Hậu điều kiện & Có kết quả tổng hợp và quyết định duyệt; không tự sinh bút toán điều chỉnh tài sản. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+

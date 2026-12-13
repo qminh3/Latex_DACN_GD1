@@ -1,0 +1,16 @@
+--- before
++++ after
+@@ -31,11 +31,11 @@
+ \clearpage
+ 
+ \subsection{Các nhóm thực thể và ý nghĩa}
+-Bảng~\ref{tab:ch4-module-database} chia các thực thể trên hình thành tám nhóm để dễ theo dõi. Cách chia theo dữ liệu có thể khác cách chia mô-đun xử lý; một quy trình thường sử dụng bảng thuộc nhiều nhóm.
++Bảng~\ref{tab:ch4-module-database-initial} chia các thực thể trên hình thành tám nhóm để dễ theo dõi. Cách chia theo dữ liệu có thể khác cách chia mô-đun xử lý; một quy trình thường sử dụng bảng thuộc nhiều nhóm.
+ 
+ \begin{table}[H]\centering\small
+ 	\caption{Các nhóm thực thể trên ERD tổng quan}
+-	\label{tab:ch4-module-database}
++	\label{tab:ch4-module-database-initial}
+ 	\begin{tabularx}{\textwidth}{|p{3.0cm}|X|}\hline
+ 		\textbf{Nhóm} & \textbf{Thực thể và trách nhiệm} \\ \hline
+ 		Tổ chức và phân quyền & \texttt{roles}, \texttt{users}, \texttt{departments}: vai trò, tài khoản nội bộ và đơn vị. \\ \hline

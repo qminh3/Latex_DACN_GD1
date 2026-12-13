@@ -1,0 +1,36 @@
+--- Components/main/chuong_5.tex (before)
++++ Components/main/chuong_5.tex (after)
+@@ -93,14 +93,16 @@
+ 
+ Giao diện không được tự ghi nhận dữ liệu khi người dùng chỉ mở trang, đổi tab hoặc chọn đợt. Gợi ý mặc định chỉ điền biểu mẫu; hành động lưu/xác nhận phải do người dùng thực hiện rõ ràng. Các ca kiểm thử giao diện trong Chương 7 phân biệt hiển thị, gợi ý và tác dụng ghi.
+ 
+-\section{Thanh toán, chứng từ và đối chiếu}
++\section{Theo dõi thanh toán và chứng từ}
+ \subsection{Ghi nhận tiền theo giấy}
+-\path{contract-tracking.ts} cung cấp phần theo dõi giao hàng và lịch trả. Ghi tiền nhận loại khoản trả, số tiền, ngày thực trả, hạn và chứng từ theo điều kiện. Client gợi ý theo công nợ/khả năng ghi nhận, nhưng backend tiếp tục kiểm tra phạm vi và số tiền. Một khoản tạm ứng không bị cộng thêm lần thứ hai khi đối chiếu với hàng nhập.
++\path{contract-tracking.ts} cung cấp phần theo dõi giao hàng và lịch thanh toán. Thao tác ghi nhận nhận số tiền, ngày thực trả, hạn thanh toán, loại khoản trả và chứng từ; backend kiểm tra quyền, mốc được chọn và phần tiền còn có thể ghi nhận. Mỗi yêu cầu có mã nhận diện để gửi lại không làm tăng tổng đã trả. Khi trả một phần, mã hiện có tách phần đã trả và giữ phần còn lại của mốc.
+ 
+ Những API kế toán chuyên sâu như đề nghị thanh toán, posting hay đối trừ ledger đã được đánh dấu ngừng sử dụng bằng xử lý trả lỗi 410. Chương hiện thực không trình bày chúng như chức năng phải đi qua để hoàn tất nhập hàng hoặc thanh toán đơn giản. Dữ liệu hoặc tên cấu trúc tương thích còn tồn tại không làm thay đổi ranh giới nghiệp vụ này.
+ 
+-\subsection{Giá trị hàng nhập và thuế}
+-Giá trị đối chiếu dựa trên phiếu nhập chính thức; lưu kho tạm và nghiệm thu chưa làm tăng giá trị nhập. Với giá có phân tách thuế, phân bổ qua các lần nhập phải giữ tổng tiền nguồn sau làm tròn. Bảng đối chiếu hiển thị tổng đã trả, nợ theo hàng nhập, tạm ứng còn dư và phần giá trị hợp đồng chưa trả như các chỉ số khác nhau.
++\subsection{Giá trị hàng nhập và phần cần điều chỉnh}
++Định giá hàng nhập sử dụng phiếu nhập chính thức và căn cứ giá, thuế. Lưu kho tạm hoặc nghiệm thu chưa làm tăng giá trị nhập chính thức; phân bổ qua nhiều lần nhập phải giữ đúng tổng tiền nguồn.
++
++Phiên bản mã nguồn được đối chiếu còn có bảng so sánh tiền đã trả với giá trị hàng nhập trong \path{contract-tracking-settlement.ts} và điều kiện bàn giao cho mốc thanh toán cuối trong \path{contract-tracking.ts}. Các cơ chế này cần được điều chỉnh để khớp FR-33 và FR-42: việc ghi nhận khoản đã trả dựa trên hợp đồng giấy, độc lập với giá trị hàng nhập. Lần chỉnh báo cáo này chưa thay đổi mã ứng dụng; các phép thử của cơ chế cũ không được dùng để kết luận yêu cầu mới đã đạt.
+ 
+ \subsection{Tệp chứng từ và thông báo}
+ Các thành phần \path{contract-evidence-files.ts}, \path{contract-evidence.ts} và lưu trữ dùng chung kết hợp tệp với thao tác nghiệp vụ. Quyền truy cập và liên kết chứng từ được kiểm tra theo hồ sơ. Email có outbox và worker trong \path{business-email.ts}; vòng quét mặc định của mã hiện tại là 5 giây, có cơ chế claim để phối hợp nhiều tiến trình. Đây là mô tả mã nguồn, không phải xác nhận SMTP trên server đã gửi thành công.
+@@ -119,9 +121,9 @@
+ \textbf{Chỉ số} & \textbf{Giá trị ở thời điểm minh họa} \\ \hline
+ Đặt / thực nhận / đạt / đã nhập & 10 / 6 / 5 / 5 máy. \\ \hline
+ Tài sản chính thức từ lần nhập & 5 tài sản, không phải 6 hoặc 10. \\ \hline
+-Giá trị hàng nhập / tổng đã trả & 5 triệu / 3 triệu đồng. \\ \hline
+-Nợ theo hàng nhập & 2 triệu đồng. \\ \hline
+-Giá trị hợp đồng chưa trả & 7 triệu đồng; không đồng nhất với nợ hàng nhập. \\ \hline
++Giá trị hợp đồng theo giấy & 10 triệu đồng. \\ \hline
++Khoản tạm ứng đã ghi nhận & 3 triệu đồng, theo thỏa thuận giấy. \\ \hline
++Phần giá trị hợp đồng chưa trả & 7 triệu đồng; hạn trả theo các mốc hợp đồng. \\ \hline
+ Điều kiện tiếp tục & Xử lý 1 máy lỗi và 4 máy chưa giao; các khoản trả tiếp tục theo giấy. \\ \hline
+ \end{tabularx}
+ \end{table}

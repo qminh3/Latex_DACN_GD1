@@ -1,0 +1,13 @@
+{
+  "changedSource": "Components/main/chuong_4.tex",
+  "addedSections": [
+    "Mục tiêu của chương",
+    "Giới thiệu ứng dụng UNIASSET"
+  ],
+  "renamedSection": {
+    "before": "Kiến trúc tổng thể",
+    "after": "Mô hình hệ thống đề xuất"
+  },
+  "existingLabelsPreserved": true,
+  "imagesChanged": false
+}

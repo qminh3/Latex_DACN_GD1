@@ -1,0 +1,27 @@
+{
+  "backup": "E:\\BCDATN\\backups\\scenario-terminology-style-20261213-004430",
+  "build": "E:\\BCDATN\\tmp\\scenario-terminology-style-build-20261213-004430",
+  "changed_sources": [
+    "appendices\\dac_ta_usecase.tex",
+    "appendices\\doi_chieu_so_do.tex",
+    "Components\\main\\usecase_specs\\contract.tex",
+    "Components\\main\\usecase_specs\\lifecycle.tex",
+    "Components\\main\\usecase_specs\\planning.tex",
+    "Components\\main\\usecase_specs\\receiving.tex",
+    "Components\\main\\usecase_specs\\tender.tex",
+    "Components\\main\\co_so_ly_thuyet.tex",
+    "Components\\main\\chuong_4.tex"
+  ],
+  "scenario_replacements": {
+    "appendices\\dac_ta_usecase.tex": 2,
+    "appendices\\doi_chieu_so_do.tex": 2,
+    "Components\\main\\usecase_specs\\contract.tex": 6,
+    "Components\\main\\usecase_specs\\lifecycle.tex": 5,
+    "Components\\main\\usecase_specs\\planning.tex": 4,
+    "Components\\main\\usecase_specs\\receiving.tex": 3,
+    "Components\\main\\usecase_specs\\tender.tex": 5
+  },
+  "total_replacements": 27,
+  "chapter2_paragraphs_rewritten": 12,
+  "protected_code_pattern": "\\bUC-(?:M\\d+|C)-\\d+\\b"
+}

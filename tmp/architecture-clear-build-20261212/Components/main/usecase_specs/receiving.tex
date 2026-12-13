@@ -1,0 +1,140 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-01: Quản lý vị trí và kho}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-01: Quản lý vị trí và kho}\label{tab:spec-uc-m6-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý vị trí và kho. \\ \hline
+Tác nhân & Cán bộ có quyền quản lý vị trí và kho. \\ \hline
+Kích hoạt & Mở danh mục vị trí hoặc kho để thêm/cập nhật. \\ \hline
+Tiền điều kiện & Có đơn vị quản lý hợp lệ và quyền đọc/ghi kho, tòa nhà hoặc phòng tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Xem cấu trúc vị trí và các kho hiện có. \newline \textbf{2.} Nhập tên, mã, đơn vị quản lý và các thông tin được phép. \newline \textbf{3.} Hệ thống kiểm tra quan hệ, trạng thái và lưu danh mục cho các nghiệp vụ sử dụng. \\ \hline
+Luồng thay thế & Ngừng sử dụng vị trí theo điều kiện khi không còn phù hợp. \\ \hline
+Ngoại lệ & Mã trùng, quan hệ không hợp lệ hoặc còn tài sản/ràng buộc không cho xử lý: từ chối thao tác. \\ \hline
+Hậu điều kiện & Có nơi lưu giữ và vị trí sử dụng hợp lệ; sửa danh mục không tự bàn giao tài sản. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-02: Phân công nghiệm thu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-02: Phân công nghiệm thu}\label{tab:spec-uc-m6-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Phân công nghiệm thu. \\ \hline
+Tác nhân & Cán bộ có quyền phân công nghiệm thu hợp đồng. \\ \hline
+Kích hoạt & Mở khối phân công nghiệm thu. \\ \hline
+Tiền điều kiện & Hợp đồng tồn tại và nhân viên được chọn đáp ứng chính sách phân công. \\ \hline
+Luồng chính & \textbf{1.} Xem các phân công đang hiệu lực. \newline \textbf{2.} Chọn nhân viên và ghi căn cứ phân công. \newline \textbf{3.} Hệ thống kiểm tra quyền và điều kiện nhân viên, lưu phân công để dùng khi lập/xác nhận nghiệm thu. \\ \hline
+Luồng thay thế & Thu hồi phân công có lý do theo quyền; giữ lịch sử người đã thực hiện biên bản. \\ \hline
+Ngoại lệ & Nhân viên không hợp lệ, phân công trùng hoặc thiếu quyền: không cấp quyền nghiệm thu. \\ \hline
+Hậu điều kiện & Có danh sách người được nghiệm thu theo hợp đồng; admin hoặc người quản kho không tự có phân công. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-03: Tiếp nhận / lưu kho tạm}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-03: Tiếp nhận / lưu kho tạm}\label{tab:spec-uc-m6-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tiếp nhận / lưu kho tạm. \\ \hline
+Tác nhân & Cán bộ tiếp nhận thuộc phạm vi QLTS được giao xử lý. \\ \hline
+Kích hoạt & Nhà cung cấp bàn giao hàng đến điểm tiếp nhận. \\ \hline
+Tiền điều kiện & PO/đợt giao cho phép tiếp nhận; kho nhận và các dòng nguồn hợp lệ. \\ \hline
+Luồng chính & \textbf{1.} Mở đợt giao và đối chiếu lượng khai báo với hàng thực tế. \newline \textbf{2.} Ghi ngày, lượng thực nhận, serial quan sát và căn cứ bàn giao khi cần. \newline \textbf{3.} Hệ thống kiểm tra lượng, ghi nhận tiếp nhận và phần lưu kho tạm theo nguồn. \\ \hline
+Luồng thay thế & Ghi thực nhận khác khai báo để thể hiện đúng thiếu/chênh lệch theo quy tắc tiếp nhận. \\ \hline
+Ngoại lệ & Vượt nguồn, kho không hợp lệ hoặc đợt không còn cho nhận: không ghi nhận; gửi lặp không tăng lượng thực nhận. \\ \hline
+Hậu điều kiện & Có lượng hàng giữ tạm làm nguồn kiểm tra; chưa sinh tài sản sử dụng. \\ \hline
+Liên hệ & Là mốc đầu trong UC-05 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-04: Lập / xác nhận nghiệm thu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-04: Lập / xác nhận nghiệm thu}\label{tab:spec-uc-m6-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lập / xác nhận nghiệm thu. \\ \hline
+Tác nhân & Nhân viên có phân công nghiệm thu còn hiệu lực. \\ \hline
+Kích hoạt & Chọn lập hoặc xác nhận biên bản nghiệm thu. \\ \hline
+Tiền điều kiện & Đợt đã thực nhận, có hàng lưu kho tạm còn có thể nghiệm thu; hợp đồng cho phép và người dùng được phân công. \\ \hline
+Luồng chính & \textbf{1.} Chọn các dòng lưu kho tạm cần kiểm tra. \newline \textbf{2.} Nhập ngày, tham chiếu biên bản, lượng đạt/không đạt và lý do với phần không đạt. \newline \textbf{3.} Hệ thống kiểm tra tổng lượng, quyền và nguồn; lưu nháp hoặc xác nhận theo hành động. \\ \hline
+Luồng thay thế & Nghiệm thu từng phần; phần chưa kiểm tra vẫn chờ, phần không đạt chuyển sang xử lý riêng. \\ \hline
+Ngoại lệ & Không có phân công, vượt lượng chưa nghiệm thu, thiếu căn cứ hoặc nguồn đã đổi: không xác nhận. \\ \hline
+Hậu điều kiện & Có kết quả nghiệm thu theo dòng và người xác nhận; chỉ phần đạt có hiệu lực mới dùng để nhập. \\ \hline
+Liên hệ & UC-M6-06 mở rộng khi có hàng không đạt; thuộc UC-05. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-05: Tra cứu phiếu nhập / tài sản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-05: Tra cứu phiếu nhập / tài sản}\label{tab:spec-uc-m6-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu phiếu nhập / tài sản. \\ \hline
+Tác nhân & Cán bộ hoặc người dùng nội bộ có quyền tra cứu phiếu nhập/tài sản. \\ \hline
+Kích hoạt & Mở danh sách phiếu nhập hoặc tra cứu thiết bị. \\ \hline
+Tiền điều kiện & Có quyền đọc dữ liệu theo phạm vi kho, đơn vị hoặc hồ sơ liên quan. \\ \hline
+Luồng chính & \textbf{1.} Tìm theo mã phiếu, PO, mặt hàng, mã tài sản hoặc bộ lọc được cung cấp. \newline \textbf{2.} Hệ thống tải chứng từ, dòng nhập và tài sản nguồn trong phạm vi cho phép. \newline \textbf{3.} Hiển thị vị trí, trạng thái và đường dẫn về căn cứ nhập. \\ \hline
+Luồng thay thế & Không có kết quả thì hiển thị danh sách rỗng và cho đổi bộ lọc. \\ \hline
+Ngoại lệ & Không đủ quyền hoặc mã không tồn tại: không trả thông tin ngoài phạm vi. \\ \hline
+Hậu điều kiện & Người dùng đối chiếu được tài sản với nguồn nhập; chứng từ chính thức không bị sửa từ thao tác đọc. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-06: Xử lý phần hàng không đạt}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-06: Xử lý phần hàng không đạt}\label{tab:spec-uc-m6-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xử lý phần hàng không đạt. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền xử lý hàng không đạt. \\ \hline
+Kích hoạt & Chọn xử lý phần hàng không đạt trong chuỗi tiếp nhận. \\ \hline
+Tiền điều kiện & Có lượng không đạt từ biên bản có hiệu lực và còn phần chưa được xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem lượng không đạt, lý do và các quyết định xử lý đã có. \newline \textbf{2.} Chọn cách xử lý được hỗ trợ, nhập số lượng và căn cứ trả/thay thế tương ứng. \newline \textbf{3.} Hệ thống kiểm tra nguồn, lưu hồ sơ xử lý và cập nhật phần còn phải giải quyết. \\ \hline
+Luồng thay thế & Nhà cung cấp giao thay thế được ghi bằng nguồn giao lại phù hợp, không đổi hàng lỗi thành hàng đạt. \\ \hline
+Ngoại lệ & Vượt phần còn lại, biên bản không còn hiệu lực hoặc thiếu căn cứ: không ghi quyết định. \\ \hline
+Hậu điều kiện & Hàng lỗi có trạng thái xử lý và căn cứ; chưa tạo tài sản cho phần chưa đạt. \\ \hline
+Liên hệ & Mở rộng UC-M6-04 khi xuất hiện hàng không đạt. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-07: Xác nhận nhập kho phần đạt}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-07: Xác nhận nhập kho phần đạt}\label{tab:spec-uc-m6-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xác nhận nhập kho phần đạt. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền xác nhận nhập kho phần đạt. \\ \hline
+Kích hoạt & Chọn phần đạt và xác nhận nhập chính thức. \\ \hline
+Tiền điều kiện & Có lượng nghiệm thu đạt còn lại, lưu kho tạm và kho nhận hợp lệ; hợp đồng/PO cho phép nhập. \\ \hline
+Luồng chính & \textbf{1.} Xem các dòng đạt và lượng chưa được dùng để nhập. \newline \textbf{2.} Chọn lượng nhập, ngày và thông tin chứng từ cần thiết. \newline \textbf{3.} Hệ thống khóa/kiểm tra lại nguồn, tạo phiếu và dòng nhập, tài sản và liên kết nguồn trong cùng giao dịch. \\ \hline
+Luồng thay thế & Chỉ nhập một phần lượng đạt; phần còn lại có thể nhập lần sau theo điều kiện. \\ \hline
+Ngoại lệ & Vượt lượng đạt còn lại, thiếu quyền hoặc ghi tài sản lỗi: hoàn tác, không để chứng từ và tài sản lệch nhau. \\ \hline
+Hậu điều kiện & Nhập đúng lượng chính thức và có tài sản tương ứng; gửi lặp không nhân đôi lượng. \\ \hline
+Liên hệ & Bao gồm UC-M6-08; là mốc nhập chính thức trong UC-05. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M6-08: Tạo tài sản và lưu nguồn}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M6-08: Tạo tài sản và lưu nguồn}\label{tab:spec-uc-m6-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tạo tài sản và lưu nguồn. \\ \hline
+Tác nhân & Cán bộ xác nhận nhập; hệ thống tạo tài sản và ánh xạ nguồn. \\ \hline
+Kích hoạt & UC-M6-07 đến bước hình thành tài sản. \\ \hline
+Tiền điều kiện & Đang có giao dịch nhập chính thức hợp lệ từ lượng đạt được chọn. \\ \hline
+Luồng chính & \textbf{1.} Xác định mặt hàng, số lượng, giá và dòng nhập nguồn. \newline \textbf{2.} Sinh từng tài sản với ID/mã định danh, vị trí kho và thông tin cần lưu. \newline \textbf{3.} Ghi liên kết tài sản--dòng nhập--nguồn nghiệm thu và kiểm tra số bản ghi tạo đúng lượng. \\ \hline
+Luồng thay thế & Nhiều thiết bị cùng mặt hàng dùng chung dòng nhập nhưng có các tài sản cá biệt khác nhau. \\ \hline
+Ngoại lệ & Mã trùng hoặc thiếu liên kết nguồn: không báo nhập thành công, hoàn tác phần dữ liệu của giao dịch. \\ \hline
+Hậu điều kiện & Mỗi tài sản có nguồn truy vết và định danh riêng; không tạo cho hàng chưa giao hoặc không đạt. \\ \hline
+Liên hệ & Được bao gồm trong UC-M6-07, không kích hoạt độc lập từ PO nháp. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

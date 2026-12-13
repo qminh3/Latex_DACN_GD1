@@ -1,0 +1,11 @@
+--- Components/main/chuong_7.tex (before)
++++ Components/main/chuong_7.tex (after)
+@@ -34,7 +34,7 @@
+     \item \textbf{End-to-end và dịch vụ ngoài:} thao tác các tài khoản trên trình duyệt, upload/download thật và email nhận thật. Đây là lớp kiểm chứng riêng, không suy ra từ unit test.
+ \end{enumerate}
+ 
+-Các ca được lựa chọn theo bảng truy vết ở Mục~\ref{sec:c3-truy-vet}. Ngoài luồng thành công, cần có sai quyền, quá hạn, thiếu chứng từ, gửi lặp, xung đột và lỗi giữa giao dịch. Mỗi loại lỗi kiểm chứng một ràng buộc khác nhau; chỉ chạy luồng chuẩn không đủ bảo đảm dữ liệu khi nhiều người cùng sử dụng.
++Các ca được lựa chọn theo yêu cầu chức năng ở Mục~\ref{sec:c3-yeu-cau-chuc-nang} và quy tắc nghiệp vụ ở Mục~\ref{sec:c3-business-rules}. Ngoài luồng thành công, cần có sai quyền, quá hạn, thiếu chứng từ, gửi lặp, xung đột và lỗi giữa giao dịch. Mỗi loại lỗi kiểm chứng một ràng buộc khác nhau; chỉ chạy luồng chuẩn không đủ bảo đảm dữ liệu khi nhiều người cùng sử dụng.
+ 
+ \subsection{Bộ kiểm thử đã chạy}
+ Sáu tệp được chọn là \path{bidding-rules.test.cjs}, \path{supplier-refresh-client.test.cjs}, \path{contract-receipt-settlement-client.test.cjs}, \path{standalone-tender-orders-client.test.cjs}, \path{supplier-po-short-closure-client.test.cjs} và \path{supplier-receiving-usability-client.test.cjs}. Chúng dùng mã nguồn của các thành phần liên quan, kết hợp phụ thuộc giả lập và các phép khẳng định hành vi.

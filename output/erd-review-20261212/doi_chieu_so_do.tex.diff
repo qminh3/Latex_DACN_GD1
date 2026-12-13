@@ -1,0 +1,38 @@
+--- appendices/doi_chieu_so_do.tex (before)
++++ appendices/doi_chieu_so_do.tex (after)
+@@ -4,7 +4,7 @@
+ \section{Nguồn sơ đồ và cách sử dụng}
+ Bộ hình use case dùng trong Chương 4 gồm hình tổng quan và 14 hình theo chức năng. Trong lần cập nhật này, 12 hình PNG trong \path{Images/usecase} được bổ sung hoặc dùng thay hình chi tiết cũ; hình tổng quan, danh mục và tiếp nhận--nghiệm thu vẫn lấy từ \path{Images/Usecase_DATN}. Nhóm còn có tệp Draw.io gồm 15 trang ERD, kiến trúc và các góc nhìn dữ liệu. Những bản này phản ánh các giai đoạn phân tích khác nhau. Một số trang dùng tên thực thể dự kiến, kiểu định danh hoặc luồng duyệt của phương án ban đầu. Vì vậy, báo cáo phân biệt mô hình phân tích với mô hình vật lý và mô tả hành vi của phiên bản mã nguồn được đối chiếu.
+ 
+-Các sơ đồ gốc được giữ nguyên trong bộ nguồn để bảo toàn quá trình thiết kế. Hình ở Chương 4 chỉ biểu diễn phần quan hệ cần giải thích cho luồng hiện tại. Số ``53 entity'' hoặc ``91 relationships'' trên một trang thiết kế là thông tin của chính mô hình đó, không được dùng như kết quả đếm bảng và khóa ngoại trên database vận hành.
++ERD tổng quan hiện dùng trong Chương 4 là \path{Images/diagram/ERD_HT.png}, gồm 29 thực thể chính. Hình hợp đồng--tiếp nhận rút gọn bổ sung các liên kết của luồng hiện thực. Các ảnh gốc và bản ERD cũ được giữ trong bộ nguồn để đối chiếu; số thực thể trên hình không được dùng làm tổng số bảng của database vận hành.
+ 
+ \section{Các điểm cần thống nhất ở bộ hình mới}
+ Các hình được chèn đúng tệp nhóm cung cấp; bản ảnh gốc được giữ nguyên. Những điểm dưới đây được diễn giải theo phạm vi đồ án trong phần mô tả và đặc tả:
+@@ -35,6 +35,26 @@
+ Trong ký pháp UML, \textit{include} biểu diễn hành vi được bao gồm bắt buộc trong một use case; \textit{extend} biểu diễn hành vi bổ sung theo điều kiện tại điểm mở rộng \cite{omg-uml-251}. Hai quan hệ không được dùng thay cho mũi tên ``bước sau''. Đăng nhập thường được nêu như điều kiện trước của thao tác đã xác thực; hướng phân rã cụ thể phải thống nhất với mức chi tiết của sơ đồ. Các UC-01--UC-08 trong Chương 3 là căn cứ diễn giải hành vi của phạm vi được báo cáo.
+ 
+ \clearpage
++\section{Đối chiếu ERD tổng quan với mã nguồn}
++ERD tổng quan được đọc cùng các model và mã truy vấn của phiên bản đối chiếu. Chưa truy vấn catalog của database local hoặc server trong lần kiểm tra này, nên không kết luận một bảng đang tồn tại chỉ dựa trên ảnh hoặc một migration lịch sử.
++
++\begin{table}[H]\centering\small
++\caption{Các điểm cần thống nhất trên ERD tổng quan}
++\label{tab:app-current-erd-review}
++\begin{tabularx}{\textwidth}{|p{3.4cm}|X|}\hline
++\textbf{Nội dung} & \textbf{Kết quả đối chiếu và hướng chỉnh hình} \\ \hline
++Danh mục sản phẩm & \path{products.category_id} tham chiếu \texttt{categories}. Giữ tên này; \texttt{product\_categories} và \texttt{product\_groups} là danh mục ngành hàng khác. \\ \hline
++Gói thầu ký hợp đồng & Đổi tên quan hệ thành hình thành hợp đồng. Migration \path{20261124_bidding_award_refusal.sql} giới hạn một hợp đồng chưa thu hồi trên mỗi gói thầu. \\ \hline
++Nhu cầu dẫn đến đề xuất & \path{asset_transfer_requests} là nhu cầu cấp phát; liên kết đề xuất khi có qua \path{asset_request_id}. Không diễn giải thành bước tự động hoặc luôn 1:1. \\ \hline
++Bảng kiểm tra từng thiết bị & Controller \path{receipt_workflow.ts} còn kiểm tra bảng, nhưng \path{20261116_unused_empty_warehouse_tables.sql} có thể xóa bảng khi rỗng và đủ điều kiện. Cần đối chiếu schema triển khai trước khi dùng bảng này như thành phần đang hoạt động. \\ \hline
++Tên và thuộc tính tổng hợp & \path{users.full_name} trên hình cần được hiểu theo các thành phần tên; model đang lưu \path{first_name}, \path{last_name}. Các mã dạng nét đứt không tự chứng minh là cột tính toán trong PostgreSQL. \\ \hline
++Ký pháp thực thể yếu & Một số khung đôi dùng cùng khóa UUID riêng trong model. Cần thống nhất ký pháp với mức mô hình; không suy ra khóa chính ghép hoặc phụ thuộc định danh chỉ từ khung đôi. \\ \hline
++Hàng nhập và tài sản & Bổ sung hoặc dẫn sang hình tiếp nhận chi tiết: đợt giao, lưu kho tạm, nghiệm thu, nhập phần đạt và ánh xạ tài sản; PO không sinh tài sản ngay khi được tạo. \\ \hline
++Ngân sách, mốc trả và đánh giá & Một số bảng hỗ trợ không có trên hình 29 thực thể. Chúng được mô tả riêng trong Chương 4, không đổi tên theo các bảng dự kiến của tài liệu tham khảo. \\ \hline
++\end{tabularx}
++\end{table}
++
++
+ \section{Ánh xạ tên và ranh giới dữ liệu}
+ {\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.15}
+ \begin{longtable}{|p{3.5cm}|p{8.8cm}|}

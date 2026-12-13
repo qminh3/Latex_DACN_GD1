@@ -1,0 +1,47 @@
+--- before
++++ after
+@@ -97,7 +97,7 @@
+ Luồng thay thế & Nếu chưa đủ nội dung, quay về hoàn thiện hồ sơ trước khi nộp. \\ \hline
+ Ngoại lệ & Hết hạn, tài khoản/công ty bị hạn chế hoặc hồ sơ bị khóa: không chuyển sang đã nộp. \\ \hline
+ Hậu điều kiện & Có hồ sơ nộp chính thức đúng công ty và thời điểm; không nhân đôi khi gửi lại cùng thao tác. \\ \hline
+-Liên hệ & Bao gồm UC-M4-08; thuộc quy trình UC-02 ở Chương 3. \\ \hline
++Liên hệ & Bao gồm UC-M4-08; thuộc quy trình KB-02 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -115,7 +115,7 @@
+ Luồng thay thế & Hoàn thiện phương án bị trả lại và trình lại theo trạng thái cho phép. \\ \hline
+ Ngoại lệ & Hồ sơ không đạt sơ tuyển, giá hoặc nguồn thay đổi, sai phạm vi: không trình phương án không còn hợp lệ. \\ \hline
+ Hậu điều kiện & Có phương án đang chờ xét duyệt; chưa có bên trúng thầu chính thức chỉ từ quyết định của người lập. \\ \hline
+-Liên hệ & Là bước chuẩn bị của quy trình UC-03 ở Chương 3. \\ \hline
++Liên hệ & Là bước chuẩn bị của quy trình KB-03 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -151,7 +151,7 @@
+ Luồng thay thế & Trả lại phương án kèm lý do để QLTS xử lý lại. \\ \hline
+ Ngoại lệ & Dữ liệu căn cứ thay đổi, sai người/bước hoặc không đủ quyền: không chuyển cấp. \\ \hline
+ Hậu điều kiện & Có quyết định thẩm định; chưa tự công bố kết quả trúng thầu hoặc tạo hợp đồng. \\ \hline
+-Liên hệ & Thuộc quy trình UC-03 ở Chương 3. \\ \hline
++Liên hệ & Thuộc quy trình KB-03 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -169,7 +169,7 @@
+ Luồng thay thế & Nếu vẫn còn thời hạn, có thể hoàn thiện và nộp lại theo luồng cho phép. \\ \hline
+ Ngoại lệ & Hết hạn, đã khóa xét kết quả hoặc hồ sơ không thuộc công ty: từ chối rút. \\ \hline
+ Hậu điều kiện & Hồ sơ rút không được xem là hồ sơ đang nộp hợp lệ; lịch sử nộp/rút còn nguyên. \\ \hline
+-Liên hệ & Là nhánh xử lý hồ sơ trong UC-02 ở Chương 3. \\ \hline
++Liên hệ & Là nhánh xử lý hồ sơ trong KB-02 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 
+@@ -187,7 +187,7 @@
+ Luồng thay thế & Từ chối hoặc trả lại có căn cứ theo quyền của cấp quyết định. \\ \hline
+ Ngoại lệ & Nguồn đã đổi, sai người/bước hoặc lỗi tạo hợp đồng: không ghi một phần kết quả; gửi lặp không tạo thêm hợp đồng. \\ \hline
+ Hậu điều kiện & Kết quả chính thức và hợp đồng nháp nhất quán; gửi thông báo thực hiện theo cơ chế sau giao dịch. \\ \hline
+-Liên hệ & Bao gồm UC-M4-12; là quyết định cuối của UC-03 ở Chương 3. \\ \hline
++Liên hệ & Bao gồm UC-M4-12; là quyết định cuối của KB-03 ở Chương 3. \\ \hline
+ \end{tabularx}}
+ \end{minipage}\par\addvspace{8pt}
+ 

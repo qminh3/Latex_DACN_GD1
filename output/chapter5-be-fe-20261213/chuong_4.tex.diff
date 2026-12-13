@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -330,7 +330,7 @@
+ 
+ Trang hợp đồng cung cấp thông tin định danh, nhà cung cấp, trạng thái, hồ sơ nguồn và các thao tác theo quyền của người sử dụng. Nội dung được tổ chức thành các nhóm gồm thông tin hợp đồng, phạm vi cung cấp, đơn đặt hàng, thanh toán và chứng từ. Tiến độ bàn giao và thanh toán được trình bày riêng để người dùng theo dõi trách nhiệm thực hiện của mỗi bên.
+ 
+-Hình~\ref{fig:ch4-contract-screen} minh họa cách bố trí thông tin trên trang hợp đồng ở mức thiết kế giao diện.
++% Hình~\ref{fig:ch4-contract-screen} minh họa cách bố trí thông tin trên trang hợp đồng ở mức thiết kế giao diện.
+ 
+ %\begin{figure}[H]
+ %    \centering

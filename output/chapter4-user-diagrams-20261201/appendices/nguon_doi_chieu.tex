@@ -4,8 +4,6 @@
 \section{Quy ước nguồn mã}
 BE và FE là hai repo tương ứng mã backend và frontend được kiểm tra ở Chương~\ref{chap:kiem-thu}. Các đường dẫn trong phụ lục tính từ gốc repo tương ứng để có thể tra cứu mà không phụ thuộc tên ổ đĩa hoặc tài khoản máy cá nhân. Tài liệu nguồn và migration mô tả cấu trúc, còn trạng thái một server cụ thể phải được kiểm tra riêng theo phiên bản triển khai.
 
-Để tái hiện các kiểm tra mới, chạy TypeScript với tùy chọn \texttt{--noEmit} tại từng repo và Node test runner với sáu tệp đã nêu ở Chương 7. Log được lưu cùng snapshot, thông tin phiên bản và checksum; đọc cả mã thoát, kết quả nhóm cha và subtest. Báo cáo không chứa file môi trường, mật khẩu, token hoặc dump database. Kiểm thử tích hợp cần môi trường riêng và kiểm tra bảo vệ đích trong helper trước khi chạy.
-
 {\footnotesize\setstretch{1.0}\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|p{2.7cm}|p{6.9cm}|p{2.7cm}|}
 \caption{Chỉ mục nguồn đối chiếu các nội dung chính}\label{tab:app-source-index}\\\hline
@@ -20,14 +18,37 @@ Duyệt kết quả & BE: \path{migrations/20261119_bidding_result_approval.sql}
 Nguồn giá/dòng PO & BE: \path{config/lib/contract-execution-models.ts}; migration báo giá NET và dòng hàng. & Chương 4, 5. \\ \hline
 Tiếp nhận/nghiệm thu/nhập & BE: \path{contract-execution-deliveries.ts}; \path{contract-execution-acceptance.ts}; \path{contract-execution-stock-release.ts} trong \path{config/lib}. & Chương 4, 5. \\ \hline
 Giao dịch/khóa & BE: \path{config/lib/contract-execution-locks.ts}. & Chương 4, 5, 7. \\ \hline
-Tiền và công nợ theo hàng & BE: \path{config/lib/contract-tracking.ts}; \path{migrations/20261121_contract_receipt_settlement.sql}. & Chương 3--5. \\ \hline
+Theo dõi thanh toán & BE: \path{config/lib/contract-tracking.ts} và \path{migrations/20261124_contract_final_settlement.sql}. & Chương 3--5. \\ \hline
 Chứng từ và email & BE: \path{config/lib/contract-evidence-files.ts}; \path{business-email.ts}; controller evidence. & Chương 4--6. \\ \hline
 Chức năng kế toán đã dừng & BE: \path{config/lib/retired-accounting.ts}. & Chương 1, 4, 5. \\ \hline
 Giao diện hợp đồng và PO & FE: \path{src/modules/md-contract/detail-page.tsx}; \path{order-detail-page.tsx}; thư mục \path{execution}. & Chương 4, 5. \\ \hline
 Tiếp nhận thống nhất & FE: \path{src/modules/md-contract/execution/receiving-pipeline.tsx}; \path{stock-release-panel.tsx}; \path{short-closure-panel.tsx}. & Chương 4, 5, 7. \\ \hline
 Pipeline/phát hành & BE: \path{scripts/enterprise-pipeline.cjs}; \path{enterprise-release.cjs}; \path{.gitlab-ci.yml}. & Chương 6. \\ \hline
-Kiểm thử mới & BE: sáu tệp \path{test/*.test.cjs} được liệt kê trong Chương 7; log TypeScript của BE/FE và TAP. & Chương 7. \\ \hline
 \end{longtable}}
+
+\subsection{Mã nguồn, lệnh chạy và minh chứng kiểm thử}
+\label{app:test-reproduction}
+
+Các báo cáo kiểm thử dùng backend \path{qttb-be} và frontend \path{hcmussh-qttb-fe}. Bản mã dùng để đối chiếu tài liệu ở lần rà soát này có commit \texttt{57dd8fc} ở backend và \texttt{16fcb26} ở frontend. Các báo cáo gốc chưa ghi commit của từng lượt chạy, vì vậy hai mã trên chỉ xác định bản mã đã đối chiếu. Kiểm thử tích hợp và E2E có thao tác ghi cần dùng cơ sở dữ liệu thử riêng.
+
+Bảng~\ref{tab:app-test-reproduction} ghi các lệnh theo báo cáo gốc. Bộ kiểm thử E2E và các script đo độ bao phủ cần được lấy từ bản mã có cấu hình tương ứng. Với các lượt chạy được tổng hợp từ tài liệu, cột minh chứng dẫn đến bảng kết quả và ảnh đã đưa vào báo cáo.
+
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{2.7cm}p{6.6cm}p{5cm}@{}}
+\caption{Nguồn, lệnh chạy và minh chứng kiểm thử}\label{tab:app-test-reproduction}\\
+\toprule
+\textbf{Bộ kiểm thử} & \textbf{Mã nguồn và lệnh trong báo cáo gốc} & \textbf{Nơi tra cứu minh chứng} \\ \midrule\endfirsthead
+\toprule
+\textbf{Bộ kiểm thử} & \textbf{Mã nguồn và lệnh trong báo cáo gốc} & \textbf{Nơi tra cứu minh chứng} \\ \midrule\endhead
+\bottomrule\endfoot
+Đơn vị backend & BE. Chạy \texttt{npx tsx --test} với các tệp \path{test/*.test.ts} và \path{test/*.test.cjs}. & Báo cáo kiểm thử đơn vị. Bảng~\ref{tab:ch7-unit-backend} ghi 273/273 trường hợp kiểm thử theo 20 bộ kiểm thử. \\
+Tích hợp tài sản & BE. Chạy \path{yarn test:asset-movement:coverage} hoặc \path{yarn test:md-asset:coverage}, tùy phạm vi đo c8. & Hai báo cáo kiểm thử tích hợp. Bảng~\ref{tab:ch7-integration}, Bảng~\ref{tab:ch7-coverage} và Hình~\ref{fig:ch7-c8}. Tài liệu ghi các thư mục đầu ra \path{coverage/asset-movement} và \path{coverage/md-asset}. \\
+Vitest & FE. Lượt chạy 103 trường hợp kiểm thử dùng \texttt{npm.cmd test -- --reporter=dot --maxWorkers=1}. & Báo cáo kiểm thử frontend Vitest. Bảng~\ref{tab:ch7-vitest} ghi kết quả theo 5 tệp. \\
+Playwright khu vực tài sản & FE. Chạy \texttt{npm run test:e2e} trong bản nguồn có thư mục \path{e2e} và cấu hình Playwright. & Báo cáo E2E Playwright. Bảng~\ref{tab:ch7-e2e-assets} ghi 10/10 kịch bản. Hình~\ref{fig:ch7-playwright} trích từ ảnh của lần chạy. Báo cáo gốc nêu thư mục \path{playwright-report}. \\
+Playwright mua sắm đến cấp phát & FE. Khi BE và FE đã chạy, đặt \path{E2E_MANAGE_SERVER=0} và dùng \texttt{npx.cmd playwright test} với tệp \path{e2e/procurement-to-allocation.e2e.ts} và tùy chọn \path{--reporter=line}. & Báo cáo E2E mở rộng luồng mua sắm. Bảng~\ref{tab:ch7-e2e-procurement} ghi bằng chứng từng bước của kịch bản đạt 1/1 trên hồ sơ mẫu. \\
+\end{longtable}}
+
+Trong bản mã đã đối chiếu, backend có script \path{test:asset-movement}, còn frontend có script \path{test} chạy Vitest. Tại hai commit nêu trên, các script tạo báo cáo c8 trong bảng và bộ Playwright của lượt chạy chưa có đầy đủ. Khi tái hiện kết quả, cần xác định bản mã kèm script, tệp kiểm thử, cấu hình và dữ liệu mẫu tương ứng. Việc đọc các bảng và ảnh trong Chương~\ref{chap:kiem-thu} phục vụ đối chiếu kết quả của những lượt chạy được báo cáo.
 
 \section{Thuộc tính nghiệp vụ cần đối chiếu}
 Danh sách sau mô tả ý nghĩa dữ liệu trọng tâm. Nó không thay thế bản DDL đầy đủ; kiểu, tên và ràng buộc cụ thể cần đọc trong migration/model của đúng phiên bản.

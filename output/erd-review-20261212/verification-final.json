@@ -1,0 +1,120 @@
+{
+  "pdfPages": 164,
+  "entityDictionaryCount": 29,
+  "dictionaryPages": {
+    "roles": [
+      83
+    ],
+    "users": [
+      83
+    ],
+    "departments": [
+      83
+    ],
+    "facilities": [
+      84
+    ],
+    "buildings": [
+      84
+    ],
+    "rooms": [
+      84
+    ],
+    "warehouses": [
+      84
+    ],
+    "categories": [
+      84
+    ],
+    "products": [
+      85
+    ],
+    "items": [
+      85
+    ],
+    "purchase_request_forms": [
+      85
+    ],
+    "proposal_items": [
+      85
+    ],
+    "procurement_plans": [
+      86
+    ],
+    "procurement_plan_items": [
+      86
+    ],
+    "companies": [
+      86
+    ],
+    "suppliers": [
+      86
+    ],
+    "biddings": [
+      87
+    ],
+    "bidding_participants": [
+      87
+    ],
+    "contracts": [
+      87
+    ],
+    "orders": [
+      87
+    ],
+    "warehouse_receipts": [
+      88
+    ],
+    "warehouse_receipt_items": [
+      88
+    ],
+    "warehouse_receipt_inspection_units": [
+      88
+    ],
+    "asset_transfer_requests": [
+      89
+    ],
+    "transfer_request_groups": [
+      89
+    ],
+    "item_requests": [
+      89
+    ],
+    "item_evaluations": [
+      89
+    ],
+    "item_repair_requests": [
+      90
+    ],
+    "maintenances": [
+      90
+    ]
+  },
+  "sectionLocations": {
+    "Thiết kế cơ sở dữ liệu": [
+      78
+    ],
+    "ERD tổng quan UNIASSET do nhóm cung cấp": [
+      79
+    ],
+    "Ràng buộc dữ liệu và thanh toán theo hợp đồng giấy": [
+      90
+    ],
+    "Các điểm cần thống nhất trên ERD tổng quan": [
+      122
+    ]
+  },
+  "landscapePages": [
+    79
+  ],
+  "typesettingIssues": [],
+  "changedExistingSources": [
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\chuong_4_data_dictionary.tex",
+    "appendices\\doi_chieu_so_do.tex",
+    "main.tex"
+  ],
+  "sourceImageUnchanged": true,
+  "databaseChanged": false,
+  "pdfSha256": "7017828cab8c195c68eff626f9cd072ca48989256de9d33e6b1e046c5b158fae"
+}

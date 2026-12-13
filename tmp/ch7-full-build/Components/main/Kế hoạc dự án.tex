@@ -1,0 +1,453 @@
+\chapter{KẾ HOẠCH THỰC HIỆN ĐỒ ÁN TỐT NGHIỆP}
+
+Sau khi hoàn thành các nội dung phân tích yêu cầu, thiết kế kiến trúc và xây dựng các chức năng chính của hệ thống UNIASSET ở những chương trước, chương này trình bày kế hoạch triển khai dự án trong thực tế. Nội dung chương tập trung mô tả các giai đoạn thực hiện, cách phân chia công việc, quản lý tiến độ và các biện pháp giảm thiểu rủi ro trong quá trình phát triển hệ thống.
+
+Nội dung chương được xây dựng dựa trên tư duy phát triển phần mềm linh hoạt (Agile Development), tập trung vào ba nhiệm vụ chính:
+
+\begin{itemize}[leftmargin=*]
+	
+	\item \textbf{Xây dựng lộ trình triển khai:} Xác định các giai đoạn thực hiện của dự án từ khảo sát, phân tích, thiết kế, lập trình đến kiểm thử và hoàn thiện sản phẩm.
+	
+	\item \textbf{Phân chia công việc:} Lập cấu trúc phân rã công việc (WBS), phân bổ thời gian qua sơ đồ Gantt và theo dõi tiến độ cho từng nhóm chức năng của hệ thống.
+	
+	\item \textbf{Quản lý rủi ro:} Nhận diện các rủi ro có thể xảy ra trong quá trình phát triển và đề xuất các biện pháp xử lý nhằm hạn chế ảnh hưởng đến chất lượng và tiến độ dự án.
+	
+\end{itemize}
+Đây là cơ sở quan trọng để Hội đồng đánh giá tính khả thi và năng lực tổ chức thực hiện của nhóm
+nghiên cứu trong giai đoạn Đồ án Tốt nghiệp sắp tới.
+
+% =====================================================================
+\section{Tổng quan và định hướng triển khai}
+
+\subsection{Phạm vi và cấu trúc triển khai}
+
+Phạm vi kế hoạch bao phủ toàn bộ các hoạt động xây dựng, tích hợp và kiểm thử hệ thống UNIASSET trong khoảng 10 tuần, bao gồm:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Tầng giao diện (Frontend):} Hai cổng giao diện web SPA xây dựng bằng ReactJS + Ant Design: Internal Portal dành cho cán bộ nhà trường và Supplier Portal dành cho nhà cung cấp.
+	\item \textbf{Tầng nghiệp vụ (Backend):} Hệ thống API RESTful theo kiến trúc Modular Monolith gồm 5 module nghiệp vụ, \texttt{ApprovalService} dùng chung, hệ thống phân quyền RBAC với JWT và Redis session.
+	\item \textbf{Tầng dữ liệu (Database):} PostgreSQL Database-first với \texttt{sequelize-auto} sinh model tự động, Redis cache, cùng các Stored Procedure, Trigger và hàm nghiệp vụ.
+	\item \textbf{Tầng thông báo (Notification):} Socket.IO cho real-time notification, Nodemailer SMTP cho email, tích hợp MinIO cho lưu trữ file và ảnh.
+\end{itemize}
+
+\subsection{Chiến lược ưu tiên hóa tính năng}
+
+Để đảm bảo tiến độ và kiểm soát phạm vi trong điều kiện thời gian hữu hạn, nhóm áp dụng mô hình \textbf{MoSCoW} --- phương pháp phân loại ưu tiên tính năng trong phát triển phần mềm linh hoạt. Phương pháp này phân loại tính năng thành bốn nhóm:
+\textit{Must-have} (bắt buộc), \textit{Should-have} (nên có), \textit{Could-have} (có thể có) và \textit{Won't-have} (chưa triển khai). Việc áp dụng MoSCoW giúp nhóm duy trì phạm vi phát triển rõ ràng, tập trung nguồn lực vào các hạng mục có giá trị nghiệp vụ cao và đảm bảo sản phẩm có thể demo, đánh giá trong thời hạn đồ án.
+
+\begin{table}[H]
+	\centering
+	\caption{Ma trận ưu tiên tính năng MoSCoW của hệ thống UNIASSET}
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabularx}{\textwidth}{|p{2.5cm}|p{5cm}|X|}
+		\hline
+		\textbf{Nhóm ưu tiên} & \textbf{Tính năng} & \textbf{Lý do lựa chọn} \\
+		\hline
+		Must-have &
+		\begin{itemize}[leftmargin=*, topsep=0pt, noitemsep]
+			\item Xác thực JWT + Redis, RBAC đa vai trò
+			\item Quản lý hàng hóa 3 cấp (Module 1)
+			\item Quản lý nhà cung cấp, duyệt tài khoản (Module 2)
+			\item Ngân sách, kế hoạch mua sắm + phê duyệt đa cấp (Module 3)
+			\item Luồng đấu thầu chính (Module 4)
+			\item Phiếu gọi hàng và nhập kho (Module 5)
+		\end{itemize}
+		& Là nền tảng để hệ thống vận hành đúng chức năng. Thể hiện các điểm nghiệp vụ cốt lõi: phê duyệt đa cấp, đấu thầu tuân thủ Luật ĐT 2023, và quản lý kho. \\
+		\hline
+		Should-have &
+		\begin{itemize}[leftmargin=*, topsep=0pt, noitemsep]
+			\item Supplier Portal (đăng ký, đăng nhập, nộp HSDT)
+			\item Socket.IO real-time notification
+			\item SMTP email notification
+			\item Dashboard thống kê tổng quan
+		\end{itemize}
+		& Tăng tính hoàn thiện, đảm bảo nhà cung cấp có thể tham gia đấu thầu qua cổng riêng và người dùng nhận thông báo kịp thời. \\
+		\hline
+		Could-have &
+		\begin{itemize}[leftmargin=*, topsep=0pt, noitemsep]
+			\item Tờ trình điện tử (PAW) cấu hình linh hoạt
+			\item Khiếu nại đấu thầu (Phase 11)
+			\item Bảo lãnh thực hiện hợp đồng (Phase 12)
+		\end{itemize}
+		& Mở rộng giá trị nghiệp vụ và tuân thủ pháp luật cao hơn; tăng
+		tính hấp dẫn cho sản phẩm. \\
+		\hline
+		Won't-have &
+		\begin{itemize}[leftmargin=*, topsep=0pt, noitemsep]
+			\item Module xuất kho + quản lý tài sản đầy đủ
+			\item Báo cáo phân tích nâng cao (biểu đồ xu hướng)
+		\end{itemize}
+		& Không khả thi trong phạm vi
+		thời gian và nguồn lực \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Kế hoạch chi tiết theo từng giai đoạn}
+
+Phần này phân chia rõ ràng các mốc thời gian và kết quả cụ thể cần đạt được ở từng giai đoạn. Do các bước phân tích yêu cầu, thiết kế kiến trúc và xây dựng cơ sở dữ liệu đã hoàn thành ở các chương trước, kế hoạch hiện thực tập trung vào \textbf{6 giai đoạn triển khai chính} trong khoảng 14 tuần. Các giai đoạn được thiết kế có sự chồng lấp hợp lý nhằm tối ưu hóa thời gian --- ví dụ, Frontend bắt đầu từ tuần 5 trong khi Backend vẫn đang được hoàn thiện, giúp hai luồng công việc song song không ảnh hưởng lẫn nhau.
+
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 1: Thiết lập môi trường và nền tảng kỹ thuật (Tuần 1)}
+
+\textbf{Mục tiêu:} Khởi tạo môi trường phát triển nhất quán, cấu trúc mã nguồn và các thành phần nền tảng dùng chung cho toàn hệ thống, đảm bảo mọi module backend và frontend đều có thể bắt đầu phát triển song song từ tuần 2.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Cài đặt môi trường &
+	Docker Compose (PostgreSQL, Redis), cấu hình Node.js, TypeScript, ESLint; sinh model Database-first bằng \texttt{sequelize-auto} (GenDB) &
+	0,2 tuần &
+	Môi trường phát triển nhất quán, bộ model \texttt{gen-models/} đồng bộ với database thực tế \\
+	\hline
+	Nền tảng dùng chung \& Scaffold Frontend &
+	JWT auth middleware, RBAC middleware, \texttt{ApprovalService}, pagination helper, error handler, response wrapper; khởi tạo ReactJS + Ant Design, routing, Axios client, Supplier Portal &
+	0,8 tuần &
+	Các thành phần nền tảng hoạt động ổn định; bộ khung frontend sẵn sàng tích hợp API \\
+	\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 2: Hiện thực Backend --- 5 module nghiệp vụ (Tuần 2--4)}
+
+\textbf{Mục tiêu:} Xây dựng đầy đủ 142+ RESTful API cho 5 module nghiệp vụ, đảm bảo logic nghiệp vụ chính xác, phân quyền RBAC chặt chẽ và workflow phê duyệt đa cấp hoạt động đúng. Các module được phát triển tuần tự nhưng có sự chồng lấp để tận dụng thời gian.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Module 1 --- Hàng hóa &
+	API CRUD loại hàng, nhóm hàng, mặt hàng; kiểm tra ràng buộc xóa (soft-delete) &
+	0,25 tuần &
+	API Module 1 hoàn chỉnh, test qua Postman \\
+	\hline
+	Module 2 --- Nhà cung cấp &
+	API NCC, tài khoản Supplier Portal, đăng ký nhóm hàng, đánh giá NCC, blacklist; trigger \texttt{trg\_supplier\_registration\_approved} &
+	0,25 tuần &
+	API Module 2 hoàn chỉnh kèm luồng duyệt tài khoản và Supplier Portal \\
+	\hline
+	Module 3 --- Ngân sách \& Kế hoạch &
+	API năm tài chính, ngân sách năm/đơn vị, kế hoạch mua sắm; tích hợp \texttt{ApprovalService}  &
+	0,5 tuần &
+	API Module 3 hoàn chỉnh, luồng phê duyệt đa cấp hoạt động \\
+	\hline
+	Module 4 --- Đấu thầu &
+	API gói thầu (state machine 16 trạng thái), HSMT, HSDT, thẩm định, công bố kết quả, khiếu nại, hợp đồng, PO &
+	0,5 tuần &
+	API Module 4 hoàn chỉnh, state machine vận hành đúng \\
+	\hline
+	Module 5 --- Nhập kho \& Phiếu gọi hàng &
+	API phiếu gọi hàng, xác nhận nhập kho (transaction nguyên tử: tạo tài sản + cập nhật tồn kho + cập nhật PO) &
+	1,5 tuần &
+	API nhập kho hoạt động ổn định, transaction đảm bảo tính toàn vẹn dữ liệu \\
+	\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 3: Hoàn thiện Backend --- PAW, Thông báo và MinIO (Tuần 5)}
+
+\textbf{Mục tiêu:} Hiện thực các thành phần backend chạy ngang (cross-cutting) phục vụ toàn hệ thống, bao gồm hệ thống tờ trình điện tử PAW, tích hợp thông báo đa kênh và hệ thống lưu trữ file. Giai đoạn này chạy song song với cuối Giai đoạn 2 và đầu Giai đoạn 4.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Hệ thống PAW &
+	Tờ trình điện tử cấu hình linh hoạt: config cấu trúc trường + quy trình duyệt tùy chỉnh; tích hợp \texttt{ApprovalService} cho workflow PAW &
+	0,2 tuần &
+	PAW hoạt động theo cấu hình động, hỗ trợ nhiều loại tờ trình khác nhau \\
+	\hline
+	Tích hợp thông báo &
+	SMTP email (Nodemailer) + Socket.IO real-time notification tại các điểm nghiệp vụ quan trọng (phê duyệt, kết quả đấu thầu, nhập kho) &
+	0,3 tuần &
+	Hai kênh thông báo hoạt động ổn định, không bị mất/trùng sự kiện; log thông báo ghi vào \texttt{notification\_log} \\
+	\hline
+	MinIO --- Lưu trữ file \& ảnh &
+	Tích hợp MinIO object storage cho upload/download file hồ sơ thầu (HSMT, HSDT), ảnh hàng hóa và tài liệu hợp đồng &
+	0,5 tuần &
+	Hệ thống lưu trữ file hoạt động, API upload/download ổn định với phân quyền theo module \\
+	\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 4: Hiện thực Frontend và tích hợp end-to-end (Tuần 6--9)}
+
+\textbf{Mục tiêu:} Xây dựng giao diện web SPA với ReactJS và Ant Design cho cả Internal Portal và Supplier Portal, tích hợp đầy đủ với backend thông qua RESTful API. Giai đoạn này chồng lấp với Giai đoạn 2 và 3 để tối ưu thời gian --- Frontend bắt đầu với các màn hình đơn giản (đăng nhập, danh mục) trong khi Backend vẫn hoàn thiện các module phức tạp hơn.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Đăng nhập \& phân quyền &
+	Màn hình đăng nhập, điều hướng theo role, ẩn/hiện menu theo quyền (RBAC-aware UI) &
+	0,5 tuần &
+	RBAC UI hoạt động đúng với mọi role \\
+	\hline
+	Internal Portal --- Module 1 \& 2 &
+	Giao diện quản lý danh mục hàng hóa (3 cấp); duyệt tài khoản NCC, đánh giá, xếp hạng NCC &
+	0,5 tuần &
+	Module 1 \& 2 frontend hoàn chỉnh, kết nối đầy đủ với API \\
+	\hline
+	Internal Portal --- Module 3 &
+	Giao diện lập ngân sách, kế hoạch mua sắm; timeline phê duyệt đa cấp (Ant Design Steps) &
+	0,5 tuần &
+	Module 3 frontend hoàn chỉnh, luồng phê duyệt hiển thị trực quan \\
+	\hline
+	Internal Portal --- Module 4 &
+	Giao diện tạo gói thầu, chấm điểm HSDT, quản lý hợp đồng, PO; badge trạng thái theo state machine 16 trạng thái &
+	0,5 tuần &
+	Module 4 frontend hoàn chỉnh, đồng bộ trạng thái real-time qua Socket.IO \\
+	\hline
+	Internal Portal --- Module 5 &
+	Giao diện nhập kho, danh sách tài sản, tra cứu tồn kho theo đơn vị/nhóm hàng &
+	1 tuần &
+	Module 5 frontend hoàn chỉnh, tích hợp upload ảnh qua MinIO \\
+	\hline
+	Supplier Portal &
+	Giao diện đăng ký NCC, đăng nhập, xem gói thầu công khai, nộp HSDT (kèm upload file MinIO), theo dõi hợp đồng/PO &
+	1 tuần &
+	Supplier Portal hoàn chỉnh, nhà cung cấp tham gia đấu thầu end-to-end \\
+	\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 5: Kiểm thử và triển khai (Tuần 10--13)}
+
+\textbf{Mục tiêu:} Đảm bảo hệ thống hoạt động đúng chức năng qua các lớp kiểm thử có hệ thống, sau đó triển khai phiên bản demo hoàn chỉnh với dữ liệu mẫu phong phú để phục vụ báo cáo và bảo vệ đồ án.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Kiểm thử đơn vị &
+	Unit test \texttt{ApprovalService}, tính điểm thẩm định, kiểm tra ngân sách, state machine transition (các trường hợp hợp lệ và không hợp lệ) &
+	1 tuần &
+	Coverage đạt mức chấp nhận được; phát hiện sớm các lỗi logic nghiệp vụ \\
+	\hline
+	Kiểm thử tích hợp &
+	End-to-end bằng Postman Collection: luồng phê duyệt, luồng đấu thầu, luồng nhập kho; kiểm tra RBAC (403 khi sai role); kiểm thử regression sau khi sửa lỗi &
+	2 tuần &
+	Phát hiện và sửa lỗi; các kịch bản chính đều pass; tập Postman Collection được lưu trữ làm tài liệu kiểm thử \\
+	\hline
+	Triển khai demo \& seed data &
+	Deploy Docker Compose, cấu hình environment variables; seed dữ liệu mẫu đầy đủ (NCC, hàng hóa, gói thầu, hợp đồng, PO) đủ để demo toàn bộ luồng nghiệp vụ &
+	1 tuần &
+	Phiên bản demo chạy ổn định với dữ liệu phong phú, sẵn sàng cho buổi bảo vệ đồ án \\
+	\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsection{Giai đoạn 6: Hoàn thiện báo cáo đồ án (Tuần 14)}
+
+\textbf{Mục tiêu:} Rà soát, chỉnh sửa và hoàn chỉnh toàn bộ báo cáo đồ án theo đúng yêu cầu của Hội đồng, chuẩn bị tài liệu và nội dung trình bày cho buổi bảo vệ.
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.12\textwidth}|p{0.22\textwidth}|}
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{Công việc} & \textbf{Mô tả / Deliverable} & \textbf{Thời gian} & \textbf{Kết quả mong đợi} \\
+	\hline
+	\endhead
+	Hoàn thiện báo cáo &
+	Rà soát toàn bộ nội dung các chương; cập nhật kết quả kiểm thử, hình ảnh demo hệ thống; kiểm tra định dạng, trích dẫn, danh mục hình và bảng &
+	0,5 tuần &
+	Báo cáo đồ án hoàn chỉnh, nhất quán về nội dung và định dạng \\
+	\hline
+	Chuẩn bị bảo vệ &
+	Soạn slide trình bày tóm tắt các điểm nổi bật của hệ thống; chuẩn bị kịch bản demo live; dự kiến câu hỏi phản biện và chuẩn bị câu trả lời &
+	0,5 tuần &
+	Slide và kịch bản demo sẵn sàng; nhóm tự tin bảo vệ trước Hội đồng \\
+	\hline
+\end{longtable}
+
+\section{Sơ đồ lịch trình Gantt}
+
+Để theo dõi tiến độ thực hiện và mối quan hệ giữa các công việc trong dự án, nhóm xây dựng sơ đồ Gantt dựa trên kế hoạch triển khai đã được xác định. Sơ đồ này thể hiện thời gian thực hiện của từng giai đoạn, các mốc công việc quan trọng cũng như sự chồng lấp hợp lý giữa các hoạt động nhằm tối ưu hóa tiến độ phát triển hệ thống.
+
+Trong quá trình triển khai, một số công việc được thực hiện song song để tận dụng thời gian và nguồn lực. Cụ thể, giai đoạn phát triển Frontend được bắt đầu khi Backend đã hoàn thành các chức năng nền tảng, giúp quá trình tích hợp diễn ra sớm hơn. Bên cạnh đó, các hạng mục như hệ thống thông báo, lưu trữ tệp tin và giao diện người dùng cũng được triển khai đồng thời với việc hoàn thiện các module nghiệp vụ nhằm rút ngắn tổng thời gian thực hiện dự án.
+
+Sơ đồ Gantt ở Hình \ref{fig:gantt_schedule} cung cấp cái nhìn tổng quan về toàn bộ lộ trình triển khai hệ thống UNIASSET, từ giai đoạn thiết lập môi trường, phát triển chức năng, kiểm thử đến hoàn thiện báo cáo và chuẩn bị bảo vệ đồ án.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Images/Gantt.jpg}
+	\caption{Sơ đồ lịch trình Gantt của dự án}
+	\label{fig:gantt_schedule}
+\end{figure}
+% =====================================================================
+\section{Kế hoạch quản trị rủi ro dự án}
+
+\subsection{Phương pháp đánh giá và chỉ số rủi ro}
+
+Các rủi ro tiềm ẩn trong quá trình phát triển hệ thống UNIASSET được phân tích và định lượng thông qua \textbf{chỉ số rủi ro RPN} (Risk Priority Number). Chỉ số này được tính bằng tích của ba thành phần:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{I} (Impact): Mức độ ảnh hưởng nếu rủi ro xảy ra.
+	\item \textbf{P} (Probability): Xác suất rủi ro xảy ra.
+	\item \textbf{D} (Detectability): Khả năng phát hiện sớm.
+\end{itemize}
+
+\begin{center}
+	$\text{RPN} = I \times P \times D$
+\end{center}
+
+Thang đo mức độ ưu tiên dựa trên giá trị RPN: Cao (RPN $>$ 30), Trung bình ($15 \leq$ RPN $\leq 30$), Thấp (RPN $<$ 15).
+
+\begin{table}[H]
+	\centering
+	\caption{Giải thích thang đo IPD}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|p{1.2cm}|p{3cm}|X|X|}
+		\hline
+		\textbf{Mức} & \textbf{I (Ảnh hưởng)} & \textbf{P (Xác suất)} & \textbf{D (Phát hiện)} \\
+		\hline
+		1 & Không đáng kể & Rất hiếm & Rất dễ phát hiện \\
+		\hline
+		2 & Nhỏ (1 tính năng phụ) & Hiếm & Dễ phát hiện \\
+		\hline
+		3 & Vừa (ảnh hưởng uy tín) & Thỉnh thoảng & Phát hiện được \\
+		\hline
+		4 & Lớn (module ngưng trệ) & Thường xuyên & Khó phát hiện \\
+		\hline
+		5 & Thảm họa (dự án thất bại) & Chắc chắn & Rất khó phát hiện \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\subsection{Danh sách rủi ro tiềm ẩn}
+
+\begin{table}[H]
+	\centering
+	\caption{Danh sách các rủi ro trong quá trình thực hiện UNIASSET}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|p{0.8cm}|p{0.6cm}|X|p{0.5cm}|p{0.5cm}|p{0.5cm}|p{0.8cm}|}
+		\hline
+		\textbf{Loại} & \textbf{Mã} & \textbf{Mô tả rủi ro} & \textbf{I} & \textbf{P} & \textbf{D} & \textbf{RPN} \\
+		\hline
+		Kỹ thuật & T1 &
+		Độ phức tạp của state machine gói thầu (16 trạng thái): lỗi chuyển trạng thái sai làm hỏng toàn bộ luồng đấu thầu.
+		& 4 & 3 & 2 & 24 \\
+		\hline
+		Kỹ thuật & T2 &
+		Thiết kế Database-first với \texttt{sequelize-auto}: thay đổi schema PostgreSQL buộc phải chạy lại GenDB và cập nhật toàn bộ model.
+		& 3 & 4 & 2 & 24 \\
+		\hline
+		Kỹ thuật & T3 &
+		Tích hợp đa kênh thông báo (Socket.IO + SMTP): sự kiện bị phát trùng hoặc bị mất khi có lỗi mạng.
+		& 3 & 3 & 2 & 18 \\
+		\hline
+		Kỹ thuật & T4 &
+		Hiệu năng truy vấn với nhiều JOIN phức tạp (đấu thầu, phê duyệt, kho) khi dữ liệu tăng trưởng lớn.
+		& 4 & 2 & 2 & 16 \\
+		\hline
+		Kỹ thuật & T5 &
+		Tích hợp MinIO với hệ thống upload file: lỗi phân quyền bucket hoặc mất file khi container bị restart.
+		& 3 & 2 & 2 & 12 \\
+		\hline
+		Quản lý & PM1 &
+		Trễ tiến độ do scope rộng: 70+ use case, 5 module, 2 portal phải hoàn thành trong 10 tuần với sự chồng lấp giai đoạn.
+		& 4 & 4 & 1 & 16 \\
+		\hline
+		Quản lý & PM2 &
+		Không đồng bộ giữa thiết kế database và logic backend: \texttt{ApprovalService} bị gọi sai cấp hoặc thiếu validate quyền.
+		& 4 & 3 & 2 & 24 \\
+		\hline
+		Người dùng & U1 &
+		Giao diện phức tạp do nhiều trạng thái và vai trò: người dùng không hiểu được tại sao một chức năng bị ẩn.
+		& 3 & 3 & 2 & 18 \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\noindent Từ bảng phân tích trên, các rủi ro trọng yếu (RPN $\geq$ 20) cần sự quan tâm đặc biệt là T1 (state machine phức tạp), T2 (Database-first cần đồng bộ liên tục) và PM2 (logic phân quyền trong ApprovalService).
+
+\subsection{Các biện pháp xử lý rủi ro}
+
+\begin{table}[H]
+	\centering
+	\caption{Chiến lược giảm nhẹ rủi ro (Mitigating Risk)}
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabularx}{\textwidth}{|p{0.8cm}|p{3cm}|X|}
+		\hline
+		\textbf{Mã} & \textbf{Rủi ro} & \textbf{Giải pháp thực hiện} \\
+		\hline
+		T1 & State machine phức tạp &
+		Viết unit test cho từng transition hợp lệ và không hợp lệ của gói thầu. Dùng enum tập trung cho trạng thái và validate trong service layer trước khi ghi DB. \\
+		\hline
+		T2 & Database-first drift &
+		Thiết lập quy trình: mọi thay đổi schema chạy qua script GenDB trước khi commit. Dùng Git để track sự thay đổi của model. \\
+		\hline
+		T3 & Notification trùng/mất &
+		Ghi log từng sự kiện thông báo vào bảng \texttt{notification\_log}. Retry đơn giản cho email (Nodemailer retry). \\
+		\hline
+		T5 & MinIO phân quyền/mất file &
+		Cấu hình volume mount cố định cho MinIO container; kiểm tra bucket policy khi khởi động; viết integration test cho upload/download. \\
+		\hline
+		PM1 & Scope rộng / trễ tiến độ &
+		Áp dụng MoSCoW: hoàn thành Must-have trước, chia sprint 1 tuần. Dùng Postman Collection để kiểm thử song song với code. Tận dụng các giai đoạn chồng lấp để tối ưu thời gian. \\
+		\hline
+		PM2 & Logic ApprovalService sai &
+		Viết test case cho từng role và từng loại tài liệu. Chuẩn hóa interface \texttt{IApprovalTarget} để mọi module đều dùng chung. \\
+		\hline
+		U1 & UX phức tạp &
+		Hiển thị badge trạng thái màu sắc rõ ràng, tooltip giải thích quyền bị ẩn, timeline phê duyệt dọc (Ant Design Steps) cho mọi tài liệu có workflow. \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Chiến lược tránh và chấp nhận rủi ro}
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabularx}{\textwidth}{|p{0.8cm}|p{3cm}|p{2.5cm}|X|}
+		\hline
+		\textbf{Mã} & \textbf{Rủi ro} & \textbf{Chiến lược} & \textbf{Hành động} \\
+		\hline
+		T4 & Query performance &
+		Chấp nhận / Giảm nhẹ &
+		Sử dụng PostgreSQL Stored Procedure cho các truy vấn tổng hợp phức tạp; thêm index cho các cột lọc/sort thường dùng. \\
+		\hline
+		T2 & Sequelize migration &
+		Tránh &
+		Không dùng Sequelize migration (code-first); chỉ dùng Database-first với \texttt{sequelize-auto} để giữ schema PostgreSQL là nguồn sự thật duy nhất. \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section*{Tiểu kết chương}
+
+Chương này đã trình bày kế hoạch triển khai hệ thống UNIASSET, bao gồm lộ trình thực hiện, phân chia công việc và các biện pháp quản lý rủi ro trong quá trình phát triển. Các công việc được tổ chức theo từng giai đoạn cụ thể nhằm đảm bảo tiến độ thực hiện và chất lượng sản phẩm.
+
+Bên cạnh đó, nhóm cũng xác định các rủi ro có thể phát sinh và đề xuất các phương án xử lý phù hợp để hạn chế ảnh hưởng đến dự án. Những nội dung được trình bày trong chương này là cơ sở giúp nhóm triển khai và hoàn thiện hệ thống UNIASSET một cách hiệu quả trong thực tế.

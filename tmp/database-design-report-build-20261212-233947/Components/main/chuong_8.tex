@@ -1,0 +1,38 @@
+\chapter{Kết luận và hướng phát triển}
+\label{chap:ket-luan}
+
+\section{Tổng kết đề tài}
+UNIASSET được xây dựng để kết nối hoạt động mua sắm với quản lý thiết bị trong trường đại học. Bài toán trọng tâm là duy trì dữ liệu từ nhu cầu, kế hoạch, lựa chọn nhà cung cấp, hợp đồng và PO đến quá trình tiếp nhận và từng tài sản cá biệt. Trong sử dụng, tài sản được tiếp tục theo dõi qua vị trí, bàn giao, cấp phát, thu hồi, điều chuyển, sửa chữa và đánh giá.
+
+Phạm vi được giữ ở quản lý tài sản và các hồ sơ cần thiết. Theo dõi thanh toán phản ánh khoản đã thực trả theo hợp đồng giấy, tách khỏi việc giao nhận. Cách tách này cho phép tiếp nhận thiết bị không bị phụ thuộc vào một quy trình kế toán ngoài mục tiêu, đồng thời vẫn có các chỉ số đáo hạn và đối chiếu để nhà trường và doanh nghiệp theo dõi trách nhiệm.
+
+\section{Các kết quả chính}
+\subsection{Phân tích và thiết kế}
+Đề tài xác định các nhóm tác nhân, quyền theo đơn vị/doanh nghiệp, tuyến thẩm định và phê duyệt cùng các yêu cầu chức năng và quy tắc nghiệp vụ. Các phân biệt sản phẩm--tài sản, PO--phiếu nhập và lưu kho tạm--nghiệm thu--nhập chính thức được thể hiện trong mô hình dữ liệu và luồng xử lý. Những ngoại lệ như đóng thiếu có thỏa thuận được đưa vào thiết kế thay vì buộc mọi đơn đạt đủ lượng bằng cách sửa dữ liệu gốc.
+
+Kiến trúc Modular Monolith kết hợp dữ liệu quan hệ tập trung phù hợp với nhu cầu giao dịch liên thông trong phạm vi đồ án. ORM và hàm SQL được sử dụng theo trách nhiệm hiện thực; các cấu trúc mới cần có lý do về dữ liệu hoặc ràng buộc cần lưu. Giao diện được tổ chức theo công việc, đặc biệt ở hợp đồng hai trục và chuỗi tiếp nhận theo đợt.
+
+\subsection{Hiện thực và kiểm chứng}
+Mã nguồn đã có các thành phần cho tài khoản, cổng doanh nghiệp, kế hoạch, đấu thầu, hợp đồng/PO, tiếp nhận, tài sản và thông báo. Việc làm mới phiên được tổ chức theo vòng đời có thu hồi, giảm nhu cầu đăng nhập lại khi access token hết hạn. Các liên kết nguồn và cơ chế giao dịch hỗ trợ bảo vệ trạng thái và số lượng trong các thao tác quan trọng.
+
+Đợt kiểm tra ngày 01/12/2026 xác nhận TypeScript backend và frontend đạt. Bộ thử chọn lọc ghi 25 mục đạt, 4 mục thất bại theo cách đếm của runner, trong đó có lỗi nạp mô-đun và nhóm cha thất bại liên quan. Kết quả được công bố theo đúng phạm vi, không suy rộng thành mọi chức năng đã vận hành ổn định hoặc toàn bộ hệ thống đã đạt kiểm thử tích hợp.
+
+\section{Đóng góp của đề tài}
+Đóng góp thứ nhất là mô hình liên thông giữa hồ sơ mua sắm và tài sản cá biệt, cho phép giải thích nguồn của từng thiết bị và phần số lượng đang ở mỗi mốc. Đóng góp thứ hai là xác định các ranh giới kiểm soát: quyền theo phạm vi, hai cấp duyệt của kế hoạch/kết quả, tách hàng lưu tạm khỏi tài sản và tách bàn giao khỏi theo dõi tiền. Đóng góp thứ ba là hệ thống hóa các yêu cầu và tình huống kiểm chứng để việc phát triển tiếp có căn cứ thay vì chỉ dựa vào danh sách màn hình.
+
+Các đóng góp được xem trong phạm vi một ứng dụng và quy trình quản lý được lựa chọn. Đề tài không khẳng định ưu thế định lượng so với sản phẩm thương mại, không tuyên bố tự động tuân thủ toàn bộ thủ tục đấu thầu công và không thay thế phần mềm kế toán.
+
+\section{Hạn chế}
+\begin{itemize}
+    \item Các phép thử mới chưa bao gồm toàn bộ database, Redis, trình duyệt, lưu trữ và SMTP thật. Một số test client cần cập nhật cách nạp phụ thuộc và chạy lại trước khi dùng làm cổng phát hành.
+    \item Chưa đo hiệu năng và khả năng chịu tải theo bộ dữ liệu đại diện; chưa có số liệu đối chứng thời gian công việc thủ công so với hệ thống.
+    \item Mô hình quyền và quy trình hiện phù hợp cấu hình đơn vị được lựa chọn; áp dụng cho đơn vị khác cần khảo sát và rà soát lại thẩm quyền.
+    \item Dữ liệu lịch sử có thể thiếu bảng hàng, chứng từ hoặc nguồn định giá; không thể tự khôi phục căn cứ chưa từng được lưu bằng một migration chung.
+    \item Khả năng sao lưu/phục hồi và dịch vụ ngoài cần được diễn tập theo từng môi trường; sự hiện diện của script hoặc cấu hình không tự chứng minh mức sẵn sàng vận hành.
+\end{itemize}
+
+\section{Hướng hoàn thiện ưu tiên}
+Trước hết cần xử lý các lỗi nạp trong bộ test, chạy lại các ca hiện có và thực hiện ma trận tích hợp ở Chương 7 trên môi trường riêng. Các điểm ưu tiên là sai phạm vi, tranh chấp số lượng, rollback khi nhập kho, chống gửi lặp, chứng từ và hai trục tiền--hàng. Tiếp theo là xác nhận luồng đầy đủ trên trình duyệt với nhân sự và doanh nghiệp, thu nhận phản hồi về số bước, nhãn trường và thông báo để tiếp tục giảm thao tác.
+
+Trong vận hành, cần hoàn thành diễn tập phục hồi, giám sát dịch vụ và quy trình phát hành có bảo toàn dữ liệu. Các cải tiến tiếp theo nên bám mục tiêu quản lý thiết bị: tra cứu mã tài sản thuận tiện, chất lượng dữ liệu vị trí, bàn giao và báo cáo tình trạng sử dụng. Tích hợp kế toán, đa tiền tệ, ký số pháp lý hoặc mở rộng vật tư tiêu hao chỉ xem xét khi có yêu cầu độc lập và nguồn lực, tránh làm rộng đồ án trước khi các luồng cốt lõi được xác nhận.
+

@@ -1,0 +1,36 @@
+{
+  "full_pdf_pages": 151,
+  "abstract_pdf_page": 4,
+  "chapter1_pdf_range": [
+    14,
+    19
+  ],
+  "chapter1_pages": 6,
+  "goals": 7,
+  "research_questions": 4,
+  "source_files_changed": [
+    "Components/Tóm tắt.tex",
+    "Components/main/Phần mở đầu.tex"
+  ],
+  "backup": "E:\\BCDATN\\backups\\abstract-chapter1-clear-20261212-142849",
+  "missing_references": 0,
+  "missing_citations": 0,
+  "duplicate_labels": 0,
+  "overfull_boxes": 0,
+  "missing_glyphs": 0,
+  "main_pdf_sha256": "0ae57a497450adf905b95572413a0d1c0af58c9e05c5620da208a18739882451",
+  "visual_review_pdf_pages": [
+    4,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "visual_review_passed": true,
+  "source_sha256": {
+    "Components/Tóm tắt.tex": "5e411c56b60ffbf37d5eec9d8b91cf0ff87a3790056776fe45a54381ddd66028",
+    "Components/main/Phần mở đầu.tex": "4b2edbb23719adea3849092f848eebbdd0f30ae9dde6dcb301cb25988252bce2"
+  }
+}

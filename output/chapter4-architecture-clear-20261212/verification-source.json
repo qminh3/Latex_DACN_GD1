@@ -1,0 +1,20 @@
+{
+  "changedSource": "Components/main/chuong_4.tex",
+  "section": "Mô hình hệ thống đề xuất",
+  "labelsPreserved": [
+    "sec:ch4-kien-truc",
+    "subsec:ch4-kien-truc-tong-the",
+    "fig:ch4-architecture",
+    "fig:ch4-component-architecture",
+    "tab:ch4-decisions",
+    "tab:ch4-cac-lop-backend"
+  ],
+  "imagePathsPreserved": [
+    "Images/kientruc.png",
+    "Images/archi.png"
+  ],
+  "beforeWords": 1015,
+  "afterWords": 919,
+  "databaseChanged": false,
+  "applicationChanged": false
+}

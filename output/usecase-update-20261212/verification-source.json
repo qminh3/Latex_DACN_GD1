@@ -1,0 +1,18 @@
+{
+  "specifications": 84,
+  "figures": 15,
+  "newImages": [
+    "Images/usecase/usecase-quan-ly-tai-san.png",
+    "Images/usecase/usecase-quan-ly-tai-san-ncc.png",
+    "Images/usecase/usecase-quan-ly-tai-san-mua-sam.png",
+    "Images/usecase/ngan-sach.png",
+    "Images/usecase/dau-thau.png",
+    "Images/usecase/hop-dong.png",
+    "Images/usecase/kho.png",
+    "Images/usecase/QLTS.png",
+    "Images/usecase/KK-DG.png",
+    "Images/usecase/QLPB-NV.png",
+    "Images/usecase/TB_EMAIL.png",
+    "Images/usecase/NCC.png"
+  ]
+}

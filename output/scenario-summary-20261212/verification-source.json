@@ -1,0 +1,12 @@
+{
+  "scenarioCount": 8,
+  "functionalRequirementCount": 47,
+  "sectionLabelPreserved": true,
+  "changedSources": [
+    "Components/main/chuong_3.tex",
+    "Components/main/chuong_4_usecases.tex",
+    "appendices/dac_ta_usecase.tex"
+  ],
+  "imagesChanged": false,
+  "detailedSpecificationsChanged": false
+}

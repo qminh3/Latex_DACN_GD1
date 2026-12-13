@@ -1,0 +1,172 @@
+\subsection{Từ điển dữ liệu các đối tượng trọng tâm}
+\label{subsec:ch4-data-dictionary}
+Phần này trình bày các đối tượng dữ liệu chính trong quy trình mua sắm và quản lý tài sản. Tên thuộc tính được ghi theo tên cột PostgreSQL; mã TypeScript có thể sử dụng tên tương ứng theo cách viết camelCase. Mỗi bảng nêu thuộc tính, kiểu dữ liệu và ý nghĩa. Các thông tin tạo, cập nhật và người thực hiện giúp tra cứu lịch sử hồ sơ; ràng buộc chi tiết được quản lý trong tập lệnh thay đổi cơ sở dữ liệu.
+
+\subsubsection{Doanh nghiệp và tài khoản nhà cung cấp}
+\texttt{companies} biểu diễn pháp nhân, còn \texttt{suppliers} biểu diễn người đăng nhập thuộc pháp nhân đó. Tách hai bảng cho phép một công ty có giám đốc và nhiều nhân viên mà không lặp thông tin thuế, địa chỉ hoặc ngân hàng. Hồ sơ đấu thầu và hợp đồng gắn với công ty; người thao tác được lưu riêng để xác định trách nhiệm.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính chính của doanh nghiệp và tài khoản NCC}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Bảng/thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{companies.id} & UUID & Khóa định danh công ty. \\ \hline
+\path{companies.name}, \path{tax_code} & Chuỗi & Tên doanh nghiệp và mã số thuế dùng để nhận diện pháp nhân. \\ \hline
+\path{address}, \path{phone}, \path{email} & Chuỗi & Thông tin liên hệ của công ty; khác thông tin liên hệ cá nhân đăng nhập. \\ \hline
+\path{is_active}, \path{is_blacklisted} & Boolean & Điều kiện hoạt động và tình trạng hạn chế giao dịch. \\ \hline
+\path{avg_score}, \path{evaluation_count} & Số & Điểm đánh giá tổng hợp và số lượt làm căn cứ xếp loại. \\ \hline
+\path{suppliers.company_id} & UUID & Công ty sở hữu tài khoản; tham chiếu \texttt{companies}. \\ \hline
+\path{suppliers.email}, \path{role_id} & Chuỗi, UUID & Danh tính đăng nhập và vai trò doanh nghiệp. \\ \hline
+\path{suppliers.status}, \path{reviewed_at} & Chuỗi, thời gian & Trạng thái xét duyệt và thời điểm xử lý tài khoản. \\ \hline
+\end{tabularx}
+\end{table}
+
+Trạng thái tài khoản và trạng thái công ty là hai điều kiện khác nhau. Một tài khoản đã được duyệt vẫn có thể bị từ chối thực hiện nghiệp vụ khi công ty không còn đủ điều kiện. Các trường định danh công ty phải lấy từ phiên và quan hệ tài khoản, không tin trực tiếp mã công ty được gửi từ giao diện.
+
+\subsubsection{Gói thầu, thông báo và hồ sơ tham gia}
+Gói thầu lưu đối tượng mua sắm và nguồn kế hoạch; thông báo lưu nội dung công bố cùng khoảng thời gian nhận hồ sơ. Việc tách \texttt{biddings} với \path{bidding_notices} giúp hạn nộp hồ sơ không bị nhầm với ngày thực hiện gói thầu. \path{bidding_package_items} lưu yêu cầu theo mặt hàng; \path{bidding_participants} gắn hồ sơ tham gia với công ty và trạng thái xử lý.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính trọng tâm của gói thầu và thông báo}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Bảng/thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{biddings.id}, \path{bidding_code} & UUID, chuỗi & Định danh và mã gói thầu. \\ \hline
+\path{title}, \path{plan_id} & Chuỗi, UUID & Nội dung mua sắm và nguồn kế hoạch khi có. \\ \hline
+\path{estimated_amount} & Số tiền & Giá trị dự kiến, khác giá được chọn sau đánh giá. \\ \hline
+\path{winning_supplier_id}, \path{winning_amount} & UUID, số tiền & Công ty và giá trị kết quả sau quyết định hợp lệ. \\ \hline
+\path{bidding_package_items.product_id}, \path{quantity} & UUID, số & Mặt hàng và số lượng yêu cầu của gói. \\ \hline
+\path{bidding_notices.bidding_id} & UUID & Liên kết thông báo với gói thầu. \\ \hline
+\path{start_at}, \path{end_at} & Thời gian & Thời gian nhận hồ sơ, được đối chiếu ở máy chủ. \\ \hline
+\path{required_document_types} & JSON & Các loại tài liệu theo yêu cầu của thông báo. \\ \hline
+\path{bidding_notices.status} & Chuỗi & Trạng thái nháp, công bố hoặc kết thúc theo nghiệp vụ. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính trọng tâm của hồ sơ doanh nghiệp tham gia thầu}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{id}, \path{bidding_id}, \path{company_id} & UUID & Hồ sơ, gói thầu và công ty tham gia. \\ \hline
+\path{bid_amount}, \path{execution_days} & Số tiền, số & Giá chào và thời gian thực hiện do doanh nghiệp khai báo. \\ \hline
+\path{status} & Chuỗi & Trạng thái hồ sơ theo luồng nộp, rút và xử lý kết quả. \\ \hline
+\path{submitted_at}, \path{withdrawn_at} & Thời gian & Căn cứ thời điểm nộp và rút. \\ \hline
+\path{created_by_supplier}, \path{withdrawn_by_supplier} & UUID & Tài khoản doanh nghiệp thực hiện hành động. \\ \hline
+\path{qualification_note}, \path{qualified_by}, \path{qualified_at} & Chuỗi, UUID, thời gian & Căn cứ, người và thời điểm sơ tuyển. \\ \hline
+\path{revision} & Số nguyên & Phiên bản hồ sơ để phát hiện thao tác trên dữ liệu cũ. \\ \hline
+\end{tabularx}
+\end{table}
+
+Báo giá chi tiết và tài liệu được liên kết với hồ sơ tham gia; không gộp toàn bộ vào cột tổng tiền rồi bỏ nguồn từng mặt hàng. Phương án kết quả ở \path{bidding_result_proposals} quản lý việc trình và xét duyệt. Bản chụp căn cứ tại thời điểm trình giúp giải thích quyết định ngay cả khi thông tin hiển thị của danh mục thay đổi sau đó.
+
+\subsubsection{Hợp đồng và bảng hàng thực hiện}
+\texttt{contracts} lưu phần đầu hợp đồng như công ty cung cấp, giá trị, ngày ký và thời hạn. \path{contract_execution_items} lưu các dòng hàng có nguồn từ gói thầu và báo giá được chọn. Lưu bảng hàng riêng giúp tính lượng có thể đặt và lượng đã nhập theo từng sản phẩm mà không phải suy từ văn bản ghi chú.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính chính của hợp đồng}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{id}, \path{code} & UUID, chuỗi & Định danh và mã hợp đồng. \\ \hline
+\path{bidding_id}, \path{supplier_id} & UUID & Gói thầu nguồn và công ty ký hợp đồng; \path{supplier_id} ở đây chỉ công ty, không phải tài khoản đăng nhập. \\ \hline
+\path{value} & Số tiền & Giá trị hợp đồng làm căn cứ đối chiếu. \\ \hline
+\path{signed_date}, \path{effective_date}, \path{expiry_date} & Ngày & Ngày ký, hiệu lực và kết thúc theo hồ sơ giấy. \\ \hline
+\path{delivery_due_date} & Ngày & Hạn giao dùng để theo dõi sớm, đúng hoặc trễ hạn. \\ \hline
+\path{status}, \path{note} & Chuỗi & Trạng thái hợp đồng và ghi chú nghiệp vụ. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính chính của dòng hàng hợp đồng}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{id}, \path{contract_id} & UUID & Định danh dòng và hợp đồng sở hữu. \\ \hline
+\path{bidding_item_id}, \path{product_id} & UUID & Dòng gói thầu và mặt hàng nguồn. \\ \hline
+\path{line_number}, \path{product_name} & Số, chuỗi & Thứ tự và tên hiển thị của dòng hợp đồng. \\ \hline
+\path{quantity}, \path{requested_quantity} & Số nguyên & Lượng hợp đồng và thông tin lượng yêu cầu khi có. \\ \hline
+\path{unit_price_net}, \path{unit_price_gross} & Số thập phân & Căn cứ đơn giá trước thuế và gồm thuế. \\ \hline
+\path{vat_rate}, \path{tax_amount}, \path{gross_amount} & Số & Thuế suất, tiền thuế và tổng dòng phục vụ đối chiếu giá trị. \\ \hline
+\end{tabularx}
+\end{table}
+
+Thông tin giá trên hồ sơ đã chốt cần được bảo toàn thay vì đọc lại giá danh mục tại thời điểm xem báo cáo. Giá danh mục có thể thay đổi theo thời gian; giá hợp đồng phải tiếp tục phản ánh căn cứ đã được xác nhận. Dữ liệu tiền dùng kiểu số chính xác và quy tắc làm tròn phù hợp VND, tránh phép cộng tiền bằng số thực nhị phân ở tầng ứng dụng.
+
+\subsubsection{PO và các dòng gọi hàng}
+\texttt{orders} lưu đầu phiếu gọi hàng. Các dòng ở \path{contract_execution_order_items} tham chiếu dòng hợp đồng, lưu lượng đặt và giá trị của lần gọi hàng. Quan hệ nguồn cho phép xác định lượng còn lại của hợp đồng và nhu cầu, đồng thời bảo vệ các dòng sau khi phát hành.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính trọng tâm của PO và dòng PO}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Bảng/thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{orders.id}, \path{order_code} & UUID, chuỗi & Định danh và mã phiếu gọi hàng. \\ \hline
+\path{contract_id}, \path{proposal_id}, \path{plan_id} & UUID & Nguồn hợp đồng, nhu cầu hoặc kế hoạch theo luồng. \\ \hline
+\path{status}, \path{total_actual_amount} & Chuỗi, số tiền & Trạng thái xử lý và tổng giá trị của phiếu. \\ \hline
+\path{acknowledged_at}, \path{acknowledged_by} & Thời gian, UUID & Phản hồi của doanh nghiệp khi luồng yêu cầu xác nhận. \\ \hline
+\path{contract_execution_order_items.order_id} & UUID & PO sở hữu dòng hàng. \\ \hline
+\path{contract_item_id}, \path{product_id} & UUID & Dòng hợp đồng nguồn và mặt hàng. \\ \hline
+\path{quantity}, \path{unit_price_gross}, \path{gross_amount} & Số & Lượng gọi hàng, đơn giá và tổng dòng. \\ \hline
+\end{tabularx}
+\end{table}
+
+Thông tin bổ sung ở \path{contract_execution_order_profiles} ghi nhận phiên bản, khóa yêu cầu và đặc điểm của luồng tạo đơn. Trường \path{short_closure} lưu bản chụp quyết định đóng thiếu, gồm lý do, căn cứ, người thực hiện, lượng hủy và giá trị liên quan. Dùng dữ liệu gắn với hồ sơ PO giúp giữ lượng đặt ban đầu và không cần tạo một bảng riêng cho từng chỉ số tiến độ có thể tính lại.
+
+\subsubsection{Đợt giao, lưu kho tạm và nghiệm thu}
+Chuỗi tiếp nhận cần giữ ba loại số lượng: doanh nghiệp khai báo, nhà trường thực nhận và lượng đạt sau kiểm tra. \path{contract_delivery_batches} quản lý đợt giao theo PO; \path{warehouse_custody_records} và các dòng lưu phần đang giữ tạm; \path{contract_acceptance_records} cùng các dòng lưu kết quả kiểm tra. Căn cứ nghiệm thu được lưu bằng số/tham chiếu biên bản và có thể gắn tài liệu điện tử theo chức năng chứng từ.
+
+\begin{table}[H]\centering\small
+\caption{Các liên kết và thuộc tính chính trong chuỗi tiếp nhận}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|X|}\hline
+\textbf{Đối tượng} & \textbf{Thuộc tính và trách nhiệm} \\ \hline
+Đợt giao & \path{contract_id}, \path{order_id}, \path{company_id} xác định nguồn; \path{expected_date}, \path{received_at}, \path{status} theo dõi dự kiến và thực tế. \\ \hline
+Dòng đợt giao & \path{order_item_id} giữ nguồn PO; lượng khai báo và lượng thực nhận được phân biệt. \\ \hline
+Lưu kho tạm & \path{batch_id} xác định đợt giao; kho giữ hàng và các dòng nguồn phục vụ kiểm đếm, nghiệm thu. \\ \hline
+Biên bản nghiệm thu & \path{batch_id}, \path{record_date}, \path{evidence_reference}, \path{status}, \path{confirmed_by}, \path{confirmed_at}. \\ \hline
+Dòng nghiệm thu & \path{custody_item_id}, \path{accepted_quantity}, \path{rejected_quantity}, \path{rejection_reason} mô tả phần được kiểm tra và kết quả. \\ \hline
+Lần nhập chính thức & \path{contract_stock_releases} liên kết đợt giao, lưu kho tạm và \path{receipt_id}; các dòng sử dụng phần nghiệm thu đạt còn lại. \\ \hline
+\end{tabularx}
+\end{table}
+
+Không thể chỉ kiểm tra một số tổng trên đầu phiếu vì cùng mặt hàng có thể xuất hiện ở nhiều lần giao hoặc biên bản. Kiểm tra cần lần theo dòng nguồn để tính lượng đã sử dụng và phần còn lại. Hàng bị trả hoặc cần thay thế tiếp tục giữ căn cứ tới phần không đạt; chỉ phần đủ điều kiện mới được nhập chính thức.
+
+\subsubsection{Phiếu nhập và tài sản cá biệt}
+\path{warehouse_receipts} và \path{warehouse_receipt_items} lưu chứng từ nhập chính thức và các dòng hàng. Bảng \texttt{items} lưu từng thiết bị được hình thành sau nhập. Với một dòng nhập 5 máy tính cùng mẫu, dữ liệu có thể gồm một dòng phiếu nhập nhưng năm bản ghi tài sản, mỗi bản ghi có ID và mã định danh riêng.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính trọng tâm của phiếu nhập và tài sản}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Bảng/thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{warehouse_receipts.id}, \path{receipt_code} & UUID, chuỗi & Định danh và mã chứng từ nhập. \\ \hline
+\path{order_id}, \path{warehouse_id}, \path{receipt_date} & UUID, ngày & PO nguồn, kho nhận và ngày nhập chính thức. \\ \hline
+\path{total_quantity}, \path{status} & Số, chuỗi & Tổng lượng nhập và trạng thái chứng từ. \\ \hline
+\path{warehouse_receipt_items.receipt_id}, \path{product_id} & UUID & Phiếu nhập sở hữu dòng và mặt hàng nhập. \\ \hline
+\path{quantity_received}, \path{unit_price} & Số & Lượng và căn cứ giá của dòng nhập theo luồng tương ứng. \\ \hline
+\path{items.id}, \path{barcode}, \path{product_id} & UUID, chuỗi & Định danh thiết bị, mã quét và mặt hàng cùng loại. \\ \hline
+\path{items.receipt_id}, \path{receipt_item_id} & UUID & Truy ngược phiếu nhập và dòng tạo tài sản. \\ \hline
+\path{warehouse_id}, \path{room_id}, \path{status} & UUID, chuỗi & Vị trí và trạng thái hiện tại của thiết bị. \\ \hline
+\path{supplier_serial}, \path{released_for_general_use} & Chuỗi, Boolean & Serial từ NCC và thông tin cho phép sử dụng chung theo quy trình. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nguồn nhập và lịch sử biến động được giữ song song với vị trí hiện hành. Nếu chỉ cập nhật vị trí mà không lưu hồ sơ, người dùng không thể giải thích vì sao máy được chuyển từ khoa này sang khoa khác. Ngược lại, chỉ lưu chứng từ mà không cập nhật trạng thái hiện hành sẽ làm danh sách khả dụng không chính xác. Hai phần cần thay đổi nhất quán tại bước xác nhận phù hợp.
+
+\subsubsection{Lịch thanh toán, chứng từ và lịch sử}
+Phần thanh toán theo dõi các mốc theo hợp đồng giấy và ghi nhận khoản đã thực trả bên ngoài. \path{contract_payment_schedules} lưu các mốc và kết quả ghi nhận; \path{contract_evidence_documents} lưu thông tin mô tả tệp chứng từ và hồ sơ liên quan. Nội dung tệp được lưu riêng trên S3/MinIO để các bảng nghiệp vụ chỉ cần giữ thông tin dùng cho tra cứu.
+
+\begin{table}[H]\centering\small
+\caption{Thuộc tính phục vụ theo dõi thanh toán theo hợp đồng giấy}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.9cm}|X|}\hline
+\textbf{Thuộc tính} & \textbf{Nhóm kiểu} & \textbf{Ý nghĩa} \\ \hline
+\path{id}, \path{contract_id} & UUID & Khoản/mốc theo dõi và hợp đồng sở hữu. \\ \hline
+\path{order_no}, \path{phase} & Số, chuỗi & Thứ tự và tên đợt theo thỏa thuận giấy. \\ \hline
+\path{amount}, \path{percentage} & Số & Giá trị mốc; tỷ lệ là thông tin bổ sung khi có. \\ \hline
+\path{due_date}, \path{paid_date} & Ngày & Ngày đáo hạn và ngày chuyển tiền thực tế được ghi nhận. \\ \hline
+\path{status}, \path{note} & Chuỗi & Trạng thái đã/chưa trả và ghi chú. \\ \hline
+\path{tracking_payment_kind} & Chuỗi & Phân biệt tạm ứng và thanh toán trong phần theo dõi. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nhãn sớm/đúng/trễ hạn được tính từ các ngày có ý nghĩa nghiệp vụ. Đối với khoản chưa trả, ngày hiện tại so với đáo hạn xác định tình trạng quá hạn; vì vậy không cần một bảng riêng chỉ để lưu số ngày trễ mỗi ngày. Việc thay đổi hoặc hủy ghi nhận phải có lý do và lịch sử, không xóa dấu vết khoản đã từng được ghi nhận.
+
+\subsubsection{Ràng buộc và tổ chức truy vấn}
+Thiết kế dữ liệu kết hợp ba lớp kiểm soát. Khóa và ràng buộc duy nhất bảo vệ định danh, mã nghiệp vụ và liên kết không được trùng; kiểm tra nghiệp vụ bảo vệ quyền, trạng thái và giới hạn số lượng; giao dịch bảo vệ tính nhất quán giữa các bản ghi liên quan. Một khóa ngoại tồn tại không đủ chứng minh việc nhập hàng là hợp lệ nếu phần nghiệm thu nguồn đã bị dùng hết.
+
+Các màn danh sách cần truy vấn theo những khóa nguồn như công ty, hợp đồng, PO, trạng thái và thời gian. Chỉ mục được tổ chức theo điều kiện lọc và thứ tự sắp xếp thực tế của truy vấn; không mặc định tạo chỉ mục cho mọi cột. Các danh sách phải có thứ tự ổn định, chẳng hạn thời gian kèm ID, để phân trang nhất quán khi nhiều hồ sơ có cùng thời điểm.
+
+Đối với chứng từ đã xác nhận, thiết kế ưu tiên bảo toàn nguồn và ghi sự kiện xử lý tiếp theo thay vì sửa trực tiếp dữ liệu đã trở thành căn cứ của tài sản. Việc xóa danh mục hoặc hồ sơ phải xét quan hệ đang tham chiếu. Các thay đổi lược đồ được quản lý bằng migration; mô tả trong báo cáo không yêu cầu bổ sung bảng mới khi một giá trị có thể tính từ dữ liệu hiện hữu.

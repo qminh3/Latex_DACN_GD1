@@ -1,0 +1,10 @@
+--- main.tex (before)
++++ main.tex (after)
+@@ -29,6 +29,7 @@
+ \usepackage[table]{xcolor}
+ \usepackage{caption, float}
+ \usepackage{placeins}
++\usepackage{pdflscape}
+ \usepackage[most]{tcolorbox}
+ \usepackage{mdframed}
+ \usepackage{fontawesome}

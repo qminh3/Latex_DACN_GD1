@@ -1,0 +1,531 @@
+\newpage
+\chapter{HIỆN THỰC HỆ THỐNG}
+
+\section{Mục tiêu của chương}
+
+Chương này trình bày quá trình hiện thực hệ thống UNIASSET dựa trên kiến trúc và thiết kế đã được xác định ở chương trước. Nội dung bao gồm môi trường phát triển, cấu trúc mã nguồn, cơ chế xác thực và phân quyền, và hiện thực chi tiết từng module nghiệp vụ thông qua các RESTful API được cung cấp bởi tầng backend và giao diện tương ứng ở tầng frontend.
+
+% =====================================================================
+\section{Môi trường và công cụ phát triển}
+
+\subsection{Công nghệ sử dụng}
+
+Bảng~\ref{tab:tech-stack} tóm tắt các công nghệ được sử dụng trong dự án UNIASSET.
+
+\begin{table}[H]
+\centering
+\caption{Danh sách công nghệ sử dụng trong hệ thống UNIASSET}
+\label{tab:tech-stack}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3cm}|p{4cm}|X|}
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ / Phiên bản} & \textbf{Mục đích sử dụng} \\
+\hline
+Runtime backend & Node.js 20 LTS & Môi trường thực thi JavaScript phía server \\
+\hline
+Framework backend & Express.js 4.x & Xây dựng RESTful API \\
+\hline
+Ngôn ngữ & TypeScript 5.x & Kiểu tĩnh cho cả backend và frontend \\
+\hline
+DB Model (GenDB) & sequelize-auto + sequelize 6.x & Tự động sinh TypeScript model từ schema PostgreSQL (Database-first, không dùng ORM code-first truyền thống) \\
+\hline
+Cơ sở dữ liệu & PostgreSQL 15 & Lưu trữ dữ liệu nghiệp vụ chính \\
+\hline
+Cache / Session & Redis 7 & Quản lý session người dùng, cache dữ liệu thường xuyên truy vấn \\
+\hline
+Framework frontend & ReactJS 18 & Xây dựng giao diện người dùng SPA \\
+\hline
+UI Component & Ant Design 5.x & Bộ component giao diện chuyên nghiệp \\
+\hline
+Real-time & Socket.IO & Thông báo đẩy real-time trong ứng dụng \\
+\hline
+Push notification & Firebase FCM & Thông báo đẩy cho trình duyệt/thiết bị di động \\
+\hline
+Email & Nodemailer (SMTP) & Gửi email tự động (mời thầu, kết quả phê duyệt) \\
+\hline
+Authentication & JWT + Redis session & Xác thực người dùng và quản lý token \\
+\hline
+Bundler frontend & Vite & Build và hot-reload cho frontend \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Công cụ phát triển}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{IDE:} Visual Studio Code với các extension TypeScript, ESLint, Prettier.
+    \item \textbf{Quản lý phiên bản:} Git, lưu trữ trên GitHub với nhánh chính \texttt{main} và nhánh phát triển \texttt{develop}.
+    \item \textbf{Quản lý API:} Postman/Insomnia để kiểm thử các endpoint trong quá trình phát triển.
+    \item \textbf{Quản lý cơ sở dữ liệu:} DBeaver / pgAdmin 4 để quản lý schema và dữ liệu PostgreSQL.
+    \item \textbf{Container hóa:} Docker Compose để khởi động môi trường phát triển (PostgreSQL, Redis) nhất quán trên mọi máy.
+    \item \textbf{Quản lý gói:} npm / pnpm cho cả backend và frontend.
+\end{itemize}
+
+% =====================================================================
+\section{Cấu trúc dự án}
+
+\subsection{Cấu trúc backend}
+
+Backend được tổ chức theo mô hình Modular Monolith, trong đó mỗi module nghiệp vụ là một thư mục độc lập chứa đầy đủ controller, service, repository và định nghĩa model.
+
+\begin{verbatim}
+backend/
+├── src/
+│   ├── config/          # Cấu hình DB, Redis, SMTP, JWT
+│   ├── middleware/       # Auth, RBAC, error handler, logger
+│   ├── modules/
+│   │   ├── auth/         # Xác thực, đăng nhập, quản lý session
+│   │   ├── user/         # Quản lý tài khoản người dùng nội bộ
+│   │   ├── department/   # Quản lý phòng ban
+│   │   ├── product/      # Module 1: Hàng hóa
+│   │   ├── supplier/     # Module 2: Nhà cung cấp
+│   │   ├── procurement/  # Module 3: Kế hoạch mua sắm & ngân sách
+│   │   ├── bidding/      # Module 4: Đấu thầu, hợp đồng, PO
+│   │   └── warehouse/    # Module 5: Nhập kho, tài sản
+│   ├── shared/           # Utilities, pagination, constants
+│   └── app.ts            # Entry point Express
+├── gen-models/           # Model TypeScript sinh tự động bởi sequelize-auto (GenDB)
+├── seeders/              # Dữ liệu mẫu
+└── package.json
+\end{verbatim}
+
+Mỗi module con tuân theo cấu trúc nhất quán:
+
+\begin{verbatim}
+modules/<tên-module>/
+├── <module>.controller.ts   # Xử lý HTTP request/response
+├── <module>.service.ts      # Logic nghiệp vụ
+├── <module>.repository.ts   # Truy cập CSDL qua Sequelize
+├── <module>.model.ts        # Model Sequelize (sinh tự động từ GenDB, không viết tay)
+├── <module>.routes.ts       # Khai báo routes và middleware
+├── <module>.dto.ts          # Data Transfer Objects (validation)
+└── <module>.types.ts        # Type definitions
+\end{verbatim}
+
+\subsection{Cấu trúc frontend}
+
+Frontend được xây dựng dưới dạng ứng dụng SPA ReactJS, tổ chức theo module tương ứng với backend:
+
+\begin{verbatim}
+frontend/
+├── src/
+│   ├── api/              # Các hàm gọi API (axios wrappers)
+│   ├── components/       # Shared components (Table, Modal, Form)
+│   ├── layouts/          # Layout chính, sidebar, header
+│   ├── pages/
+│   │   ├── auth/         # Đăng nhập
+│   │   ├── products/     # Module 1
+│   │   ├── suppliers/    # Module 2
+│   │   ├── procurement/  # Module 3
+│   │   ├── bidding/      # Module 4
+│   │   └── warehouse/    # Module 5
+│   ├── store/            # Zustand / Redux Toolkit state
+│   ├── hooks/            # Custom React hooks
+│   ├── utils/            # Helpers, formatters
+│   └── App.tsx
+└── package.json
+\end{verbatim}
+
+% =====================================================================
+\section{Hiện thực cơ chế xác thực và phân quyền}
+
+\subsection{Xác thực người dùng}
+
+Hệ thống sử dụng cơ chế xác thực dựa trên JWT (JSON Web Token) kết hợp với Redis để quản lý session. Quy trình đăng nhập được mô tả như sau:
+
+\begin{enumerate}[leftmargin=*]
+    \item Client gửi \texttt{POST /api/auth/login} với \texttt{\{email, password\}}.
+    \item Backend kiểm tra thông tin đăng nhập, so sánh \texttt{bcrypt.compare(password, hash)}.
+    \item Nếu hợp lệ, tạo \texttt{accessToken} (JWT, TTL 15 phút) và \texttt{refreshToken} (JWT, TTL 7 ngày).
+    \item \texttt{refreshToken} được lưu vào Redis với key \texttt{refresh:\{userId\}} để hỗ trợ thu hồi token.
+    \item Client lưu \texttt{accessToken} trong memory và \texttt{refreshToken} trong HttpOnly cookie.
+    \item Khi \texttt{accessToken} hết hạn, client gọi \texttt{POST /api/auth/refresh} để lấy token mới mà không cần đăng nhập lại.
+\end{enumerate}
+
+\subsection{Middleware phân quyền RBAC}
+
+Mỗi route được bảo vệ bởi hai lớp middleware:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{\texttt{authMiddleware}}: Xác minh JWT, giải mã \texttt{userId} và \texttt{roles}, gắn vào \texttt{req.user}.
+    \item \textbf{\texttt{requirePermission(permission)}}: Kiểm tra xem \texttt{req.user.permissions} có chứa quyền yêu cầu hay không. Nếu không đủ quyền, trả về \texttt{403 Forbidden}.
+\end{enumerate}
+
+Ví dụ khai báo route có phân quyền:
+
+\begin{verbatim}
+router.post(
+  '/procurement-plans',
+  authMiddleware,
+  requirePermission('procurementPlan:create'),
+  procurementController.createPlan
+);
+\end{verbatim}
+
+Quyền (\textit{permissions}) được định nghĩa theo cú pháp \texttt{resource:action}, ví dụ: \texttt{product:read}, \texttt{supplier:approve}, \texttt{procurementPlan:submit}. Mỗi role giữ một mảng permissions được tải vào Redis khi server khởi động để tối ưu hiệu năng kiểm tra.
+
+\subsection{Cơ chế phê duyệt đa cấp}
+
+Workflow phê duyệt được hiện thực qua một service dùng chung \texttt{ApprovalService} được các module tái sử dụng. Service này quản lý:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Trạng thái tài liệu:} \texttt{draft} $\rightarrow$ \texttt{submitted} $\rightarrow$ \texttt{pending\_l1} $\rightarrow$ \texttt{pending\_l2} $\rightarrow$ \texttt{pending\_l3} $\rightarrow$ \texttt{pending\_final} $\rightarrow$ \texttt{approved} (hoặc \texttt{rejected} ở bất kỳ cấp nào).
+    \item \textbf{Bản ghi lịch sử:} Mỗi hành động phê duyệt/từ chối được ghi vào bảng \texttt{approval\_logs} với \texttt{(entity\_type, entity\_id, actor\_id, action, level, comment, timestamp)}.
+    \item \textbf{Thông báo:} Sau mỗi hành động phê duyệt, hệ thống gửi thông báo real-time qua Socket.IO đến người dùng liên quan và email qua SMTP nếu cần.
+\end{itemize}
+
+% =====================================================================
+\section{Hiện thực Module 1 --- Quản lý hàng hóa}
+
+\subsection{Tổng quan}
+
+Module Quản lý hàng hóa cung cấp các API để quản lý danh mục nhóm hàng (\texttt{product\_groups}), đơn vị tính (\texttt{units}) và mặt hàng (\texttt{products}). Đây là module nền tảng, các module khác tham chiếu đến \texttt{product\_id} khi lập kế hoạch và phiếu gọi hàng.
+
+\subsection{Các API endpoint chính}
+
+\begin{table}[H]
+\centering
+\caption{API endpoints --- Module Quản lý hàng hóa}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|p{5cm}|X|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Mô tả} \\
+\hline
+GET & \texttt{/api/product-groups} & Lấy danh sách nhóm hàng (phân trang, tìm kiếm) \\
+\hline
+POST & \texttt{/api/product-groups} & Tạo nhóm hàng mới \\
+\hline
+PUT & \texttt{/api/product-groups/:id} & Cập nhật thông tin nhóm hàng \\
+\hline
+DELETE & \texttt{/api/product-groups/:id} & Xóa nhóm hàng (kiểm tra ràng buộc) \\
+\hline
+GET & \texttt{/api/units} & Lấy danh sách đơn vị tính \\
+\hline
+POST & \texttt{/api/units} & Tạo đơn vị tính mới \\
+\hline
+PUT & \texttt{/api/units/:id} & Cập nhật đơn vị tính \\
+\hline
+DELETE & \texttt{/api/units/:id} & Xóa đơn vị tính \\
+\hline
+GET & \texttt{/api/products} & Lấy danh sách mặt hàng (lọc theo nhóm, trạng thái) \\
+\hline
+POST & \texttt{/api/products} & Tạo mặt hàng mới \\
+\hline
+GET & \texttt{/api/products/:id} & Lấy chi tiết mặt hàng \\
+\hline
+PUT & \texttt{/api/products/:id} & Cập nhật thông tin mặt hàng \\
+\hline
+PATCH & \texttt{/api/products/:id/status} & Kích hoạt / vô hiệu hóa mặt hàng \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Điểm kỹ thuật nổi bật}
+
+Khi xóa nhóm hàng hoặc đơn vị tính, hệ thống kiểm tra ràng buộc khóa ngoại trước khi thực hiện: nếu tồn tại mặt hàng đang sử dụng nhóm hàng/đơn vị tính đó, trả về lỗi \texttt{409 Conflict} thay vì xóa cascade, nhằm bảo toàn tính toàn vẹn dữ liệu lịch sử. Mặt hàng không bị xóa vật lý mà chỉ chuyển sang trạng thái \texttt{inactive} để giữ tham chiếu lịch sử.
+
+% =====================================================================
+\section{Hiện thực Module 2 --- Quản lý nhà cung cấp}
+
+\subsection{Tổng quan}
+
+Module này quản lý toàn bộ vòng đời nhà cung cấp: từ đăng ký qua Supplier Portal, xét duyệt hồ sơ, đánh giá định kỳ, xếp hạng, đến quản lý tài khoản đăng nhập và danh sách đen. Module hoạt động theo mô hình multi-tenant: mỗi nhà cung cấp có một không gian riêng với tài khoản \texttt{partner\_director} và các \texttt{partner\_employee}.
+
+\subsection{Luồng đăng ký nhà cung cấp}
+
+\begin{enumerate}[leftmargin=*]
+    \item NCC truy cập trang \texttt{/register-supplier} (không yêu cầu đăng nhập).
+    \item Điền thông tin công ty và tải lên hồ sơ năng lực (tài liệu PDF).
+    \item Hệ thống tạo bản ghi \texttt{supplier} với trạng thái \texttt{pending}.
+    \item Cán bộ mua sắm xét duyệt hồ sơ qua giao diện nội bộ.
+    \item Khi duyệt, hệ thống tự động tạo tài khoản \texttt{partner\_director} và gửi email thông báo kèm mật khẩu tạm thời qua SMTP.
+\end{enumerate}
+
+\subsection{Các API endpoint chính}
+
+\begin{table}[H]
+\centering
+\caption{API endpoints --- Module Quản lý nhà cung cấp}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|p{5.5cm}|X|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Mô tả} \\
+\hline
+POST & \texttt{/api/suppliers/register} & Đăng ký NCC mới (public) \\
+\hline
+GET & \texttt{/api/suppliers} & Danh sách NCC (phân trang, lọc trạng thái) \\
+\hline
+GET & \texttt{/api/suppliers/:id} & Chi tiết NCC \\
+\hline
+PATCH & \texttt{/api/suppliers/:id/approve} & Duyệt hồ sơ NCC \\
+\hline
+PATCH & \texttt{/api/suppliers/:id/reject} & Từ chối hồ sơ NCC \\
+\hline
+PATCH & \texttt{/api/suppliers/:id/blacklist} & Đưa vào danh sách đen \\
+\hline
+PATCH & \texttt{/api/suppliers/:id/unblacklist} & Gỡ khỏi danh sách đen \\
+\hline
+POST & \texttt{/api/suppliers/:id/evaluate} & Thêm đánh giá sau giao hàng \\
+\hline
+GET & \texttt{/api/suppliers/:id/evaluations} & Lịch sử đánh giá NCC \\
+\hline
+GET & \texttt{/api/suppliers/ranking} & Bảng xếp hạng NCC (sort theo rating) \\
+\hline
+POST & \texttt{/api/suppliers/:id/employees} & Thêm nhân viên NCC \\
+\hline
+PATCH & \texttt{/api/suppliers/:id/employees/:eid/toggle} & Kích hoạt / khóa TK nhân viên NCC \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Cơ chế thông báo khi duyệt nhà cung cấp}
+
+Khi hồ sơ NCC được phê duyệt hoặc từ chối, hệ thống thực hiện đồng thời hai kênh thông báo: gửi email SMTP đến địa chỉ đăng ký của NCC (kèm thông tin tài khoản Supplier Portal nếu được duyệt), và phát sự kiện Socket.IO \texttt{supplier:status\_changed} đến các cán bộ quản lý đang online để cập nhật real-time trên dashboard nội bộ.
+
+\subsection{Cơ chế tính điểm xếp hạng}
+
+Điểm rating của NCC được tính tự động sau mỗi lần đánh giá dựa trên trung bình có trọng số của ba tiêu chí: \textbf{chất lượng hàng hóa} (40\%), \textbf{đúng hạn giao hàng} (40\%) và \textbf{hỗ trợ hậu mãi} (20\%). Điểm được làm tròn đến hai chữ số thập phân và lưu vào trường \texttt{suppliers.rating}.
+
+% =====================================================================
+\section{Hiện thực Module 3 --- Quản lý kế hoạch mua sắm}
+
+\subsection{Tổng quan}
+
+Module này xử lý hai luồng nghiệp vụ song song: quản lý ngân sách theo năm tài chính (\texttt{annual\_budgets}, \texttt{department\_budgets}) và lập kế hoạch mua sắm (\texttt{procurement\_plans}). Cả hai đều áp dụng workflow phê duyệt đa cấp thông qua \texttt{ApprovalService} dùng chung.
+
+\subsection{Các API endpoint chính}
+
+\begin{table}[H]
+\centering
+\caption{API endpoints --- Module Quản lý kế hoạch mua sắm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|p{5.5cm}|X|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Mô tả} \\
+\hline
+GET & \texttt{/api/fiscal-years} & Danh sách năm tài chính \\
+\hline
+POST & \texttt{/api/fiscal-years} & Tạo năm tài chính mới \\
+\hline
+POST & \texttt{/api/budgets} & Tạo kế hoạch ngân sách phòng ban \\
+\hline
+GET & \texttt{/api/budgets} & Danh sách ngân sách (lọc theo năm, phòng ban) \\
+\hline
+PATCH & \texttt{/api/budgets/:id/submit} & Trình duyệt ngân sách \\
+\hline
+PATCH & \texttt{/api/budgets/:id/approve} & Phê duyệt ngân sách (theo cấp) \\
+\hline
+PATCH & \texttt{/api/budgets/:id/reject} & Từ chối ngân sách \\
+\hline
+POST & \texttt{/api/procurement-plans} & Tạo kế hoạch mua sắm \\
+\hline
+GET & \texttt{/api/procurement-plans} & Danh sách kế hoạch mua sắm \\
+\hline
+POST & \texttt{/api/procurement-plans/:id/items} & Thêm mặt hàng vào kế hoạch \\
+\hline
+PATCH & \texttt{/api/procurement-plans/:id/submit} & Trình duyệt kế hoạch \\
+\hline
+PATCH & \texttt{/api/procurement-plans/:id/approve} & Phê duyệt kế hoạch \\
+\hline
+PATCH & \texttt{/api/procurement-plans/:id/reject} & Từ chối kế hoạch \\
+\hline
+GET & \texttt{/api/procurement-plans/:id/approval-log} & Lịch sử phê duyệt \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Điểm kỹ thuật nổi bật}
+
+Hệ thống kiểm tra tổng dự toán kế hoạch mua sắm không vượt quá \texttt{remaining\_budget} của phòng ban trong năm tài chính tương ứng trước khi cho phép trình duyệt. Việc kiểm tra này được thực hiện ở tầng Service với truy vấn tổng hợp để tránh race condition khi nhiều kế hoạch được trình duyệt đồng thời.
+
+Mỗi lần phê duyệt hoặc từ chối, \texttt{ApprovalService} thực hiện đồng thời: cập nhật trạng thái tài liệu trong database, phát sự kiện Socket.IO \texttt{plan:approval\_updated} đến các thành viên liên quan (người tạo kế hoạch, người phê duyệt cấp tiếp theo), và gửi email SMTP thông báo kết quả phê duyệt kèm ghi chú của người duyệt.
+
+% =====================================================================
+\section{Hiện thực Module 4 --- Quản lý quá trình mua sắm}
+
+\subsection{Tổng quan}
+
+Đây là module phức tạp nhất trong hệ thống, bao gồm toàn bộ luồng từ tạo dự án đấu thầu, đăng hồ sơ mời thầu, thu hồ sơ dự thầu từ nhà cung cấp, thành lập tổ chuyên gia chấm thầu, công bố kết quả, ký hợp đồng đến phát hành phiếu gọi hàng (PO).
+
+\subsection{Các API endpoint chính}
+
+\begin{table}[H]
+\centering
+\caption{API endpoints --- Module Quản lý đấu thầu và hợp đồng}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|p{5.5cm}|X|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Mô tả} \\
+\hline
+POST & \texttt{/api/bidding/projects} & Tạo dự án mua sắm \\
+\hline
+GET & \texttt{/api/bidding/projects} & Danh sách dự án mua sắm \\
+\hline
+POST & \texttt{/api/bidding/tender-posts} & Tạo hồ sơ mời thầu \\
+\hline
+PATCH & \texttt{/api/bidding/tender-posts/:id/submit} & Trình duyệt hồ sơ mời thầu \\
+\hline
+PATCH & \texttt{/api/bidding/tender-posts/:id/approve} & Phê duyệt hồ sơ mời thầu \\
+\hline
+PATCH & \texttt{/api/bidding/tender-posts/:id/publish} & Đăng công khai hồ sơ mời thầu \\
+\hline
+GET & \texttt{/api/bidding/tender-posts/public} & Danh sách gói thầu công khai (Supplier Portal) \\
+\hline
+POST & \texttt{/api/bidding/tender-bids} & NCC nộp hồ sơ dự thầu \\
+\hline
+GET & \texttt{/api/bidding/tender-posts/:id/bids} & Danh sách hồ sơ dự thầu \\
+\hline
+POST & \texttt{/api/bidding/expert-committees} & Thành lập tổ chuyên gia \\
+\hline
+POST & \texttt{/api/bidding/review-committees} & Thành lập tổ thẩm định \\
+\hline
+POST & \texttt{/api/bidding/evaluations} & Chấm điểm hồ sơ dự thầu \\
+\hline
+POST & \texttt{/api/bidding/results} & Công bố kết quả trúng thầu \\
+\hline
+POST & \texttt{/api/contracts} & Tạo hợp đồng từ kết quả đấu thầu \\
+\hline
+GET & \texttt{/api/contracts} & Danh sách hợp đồng \\
+\hline
+GET & \texttt{/api/contracts/:id} & Chi tiết hợp đồng \\
+\hline
+POST & \texttt{/api/purchase-orders} & Tạo phiếu gọi hàng (PO) \\
+\hline
+GET & \texttt{/api/purchase-orders} & Danh sách PO \\
+\hline
+PATCH & \texttt{/api/purchase-orders/:id/submit} & Trình duyệt PO \\
+\hline
+PATCH & \texttt{/api/purchase-orders/:id/approve} & Phê duyệt PO \\
+\hline
+PATCH & \texttt{/api/purchase-orders/:id/cancel} & Hủy PO \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Cơ chế thông báo mời thầu}
+
+Khi hồ sơ mời thầu được phê duyệt và đăng công khai, hệ thống thực hiện đồng thời:
+
+\begin{itemize}[leftmargin=*]
+    \item Gửi email thông báo (SMTP/Nodemailer) đến tất cả nhà cung cấp có trạng thái \texttt{active} và chưa trong blacklist, liệt kê thông tin gói thầu và hạn nộp hồ sơ.
+    \item Phát sự kiện Socket.IO \texttt{tender:published} để cập nhật real-time trên giao diện Supplier Portal.
+    \item Ghi log vào bảng \texttt{notification\_logs} để kiểm tra gửi thành công.
+\end{itemize}
+
+\subsection{Luồng chấm điểm và công bố kết quả}
+
+Sau khi hết hạn nộp hồ sơ, cán bộ mua sắm kích hoạt pha chấm điểm. Mỗi thành viên tổ chuyên gia chấm điểm độc lập từng tiêu chí của từng hồ sơ dự thầu. Điểm tổng của mỗi NCC được tính theo công thức trung bình có trọng số:
+
+\[
+\text{Điểm tổng} = w_1 \times \text{Điểm kỹ thuật} + w_2 \times \text{Điểm tài chính} + w_3 \times \text{Điểm kinh nghiệm}
+\]
+
+trong đó $w_1 + w_2 + w_3 = 1$, trọng số được cấu hình khi tạo dự án đấu thầu. NCC đạt điểm cao nhất và vượt ngưỡng tối thiểu được chọn trúng thầu; kết quả được ghi vào bảng \texttt{tender\_results} và thông báo đến tất cả NCC tham gia.
+
+% =====================================================================
+\section{Hiện thực Module 5 --- Quản lý vật tư trong kho}
+
+\subsection{Tổng quan}
+
+Module 5 được triển khai theo hai phạm vi: \textbf{Nhóm A --- đã hiện thực đầy đủ} bao gồm xử lý PO từ phía kho, nhận hàng và nhập kho; \textbf{Nhóm B --- thiết kế đề xuất} bao gồm xuất kho, theo dõi tồn kho và báo cáo (chưa triển khai trong phiên bản hiện tại do giới hạn thời gian, được ghi nhận làm hướng phát triển trong tương lai).
+
+\subsection{Các API endpoint chính (Nhóm A --- đã hiện thực)}
+
+\begin{table}[H]
+\centering
+\caption{API endpoints --- Module Quản lý vật tư trong kho (Nhóm A)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|p{5.5cm}|X|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Mô tả} \\
+\hline
+GET & \texttt{/api/purchase-orders/pending-receipt} & Danh sách PO đã duyệt chờ nhận hàng \\
+\hline
+GET & \texttt{/api/purchase-orders/:id/items} & Các dòng hàng của PO \\
+\hline
+POST & \texttt{/api/warehouse/receipts} & Tạo phiếu nhập kho từ PO \\
+\hline
+GET & \texttt{/api/warehouse/receipts} & Danh sách phiếu nhập kho \\
+\hline
+GET & \texttt{/api/warehouse/receipts/:id} & Chi tiết phiếu nhập kho \\
+\hline
+PATCH & \texttt{/api/warehouse/receipts/:id/confirm} & Xác nhận nhập kho \\
+\hline
+PATCH & \texttt{/api/warehouse/receipts/:id/reject} & Từ chối nhập kho (hàng lỗi/thiếu) \\
+\hline
+GET & \texttt{/api/warehouse/assets} & Danh sách tài sản (lọc theo phòng ban, trạng thái) \\
+\hline
+GET & \texttt{/api/warehouse/assets/:id} & Chi tiết tài sản \\
+\hline
+GET & \texttt{/api/warehouse/inventory} & Tra cứu tồn kho theo mặt hàng \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Cơ chế tạo tài sản tự động}
+
+Khi cán bộ kho xác nhận phiếu nhập kho (\texttt{PATCH /warehouse/receipts/:id/confirm}), hệ thống tự động thực hiện transaction nguyên tử gồm:
+
+\begin{enumerate}[leftmargin=*]
+    \item Cập nhật trạng thái phiếu nhập kho sang \texttt{confirmed}.
+    \item Với mỗi dòng hàng trong phiếu, tạo một bản ghi \texttt{asset} tương ứng với \texttt{serial\_no} được sinh tự động (hoặc nhập thủ công nếu là thiết bị có serial number).
+    \item Cộng số lượng vào bảng \texttt{inventory} (tồn kho hiện tại của mặt hàng tại kho).
+    \item Cập nhật trạng thái PO sang \texttt{received} nếu tất cả dòng hàng đã được nhận đủ.
+\end{enumerate}
+
+Toàn bộ các bước trên được bọc trong một database transaction (thực hiện qua Sequelize) để đảm bảo tính nhất quán — nếu bất kỳ bước nào thất bại, toàn bộ sẽ rollback.
+
+% =====================================================================
+\section{Kiểm thử hệ thống}
+
+\subsection{Phương pháp kiểm thử}
+
+Hệ thống được kiểm thử ở hai cấp độ:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Kiểm thử đơn vị (Unit Testing):} Viết test cho các hàm xử lý nghiệp vụ quan trọng trong tầng Service sử dụng Jest, đặc biệt là các hàm tính toán (điểm xếp hạng NCC, kiểm tra ngân sách, tính điểm đấu thầu).
+    \item \textbf{Kiểm thử tích hợp (Integration Testing):} Kiểm thử toàn bộ luồng nghiệp vụ từ đầu đến cuối (end-to-end) bằng Postman Collection kết hợp môi trường test với cơ sở dữ liệu riêng biệt.
+\end{itemize}
+
+\subsection{Kịch bản kiểm thử trọng tâm}
+
+Bảng~\ref{tab:test-cases} liệt kê các kịch bản kiểm thử quan trọng và kết quả đạt được.
+
+\begin{table}[H]
+\centering
+\caption{Kịch bản kiểm thử và kết quả}
+\label{tab:test-cases}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{0.8cm}|p{5cm}|p{2.5cm}|X|}
+\hline
+\textbf{STT} & \textbf{Kịch bản} & \textbf{Kết quả mong đợi} & \textbf{Kết quả thực tế} \\
+\hline
+TC01 & Đăng nhập với tài khoản hợp lệ & 200 + JWT token & Đạt \\
+\hline
+TC02 & Đăng nhập sai mật khẩu 5 lần & 401, khóa tài khoản tạm thời & Đạt \\
+\hline
+TC03 & Truy cập API không có token & 401 Unauthorized & Đạt \\
+\hline
+TC04 & Truy cập API không đủ quyền & 403 Forbidden & Đạt \\
+\hline
+TC05 & Tạo kế hoạch mua sắm vượt ngân sách & 400 Bad Request kèm thông báo & Đạt \\
+\hline
+TC06 & Luồng phê duyệt kế hoạch L1→L2→L3→Final & Trạng thái \texttt{approved}, email gửi thành công & Đạt \\
+\hline
+TC07 & Từ chối ở cấp L2 & Trạng thái \texttt{rejected}, thông báo người tạo & Đạt \\
+\hline
+TC08 & NCC trong blacklist nộp hồ sơ dự thầu & 403, hồ sơ bị từ chối & Đạt \\
+\hline
+TC09 & Xác nhận nhập kho tạo tài sản & Tài sản được tạo, tồn kho cập nhật & Đạt \\
+\hline
+TC10 & Hủy PO đã xác nhận nhập kho & 400 Bad Request & Đạt \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Tiểu kết chương}
+
+Chương này đã trình bày toàn bộ quá trình hiện thực hệ thống UNIASSET, từ môi trường phát triển, cấu trúc mã nguồn đến hiện thực chi tiết từng module nghiệp vụ. Backend được xây dựng theo kiến trúc Modular Monolith với Node.js/TypeScript/Express, sử dụng PostgreSQL làm cơ sở dữ liệu chính và Redis cho quản lý session. Cơ chế xác thực JWT kết hợp middleware RBAC đảm bảo kiểm soát truy cập chặt chẽ ở từng endpoint.
+
+Năm module nghiệp vụ đã được hiện thực đầy đủ ở phía backend với tổng cộng hơn 60 endpoint RESTful. Module 5 nhóm A (nhập kho và quản lý tài sản cơ bản) đã hoàn thành, trong khi nhóm B (xuất kho, báo cáo tồn kho chi tiết) được xác định là hướng phát triển tiếp theo. Kết quả kiểm thử cho thấy tất cả 10 kịch bản trọng tâm đều đạt yêu cầu, bao gồm các luồng phê duyệt đa cấp, kiểm tra ràng buộc nghiệp vụ và xử lý lỗi ngoại lệ.

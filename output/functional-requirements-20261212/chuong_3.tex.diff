@@ -1,0 +1,101 @@
+--- Components/main/chuong_3.tex (before)
++++ Components/main/chuong_3.tex (after)
+@@ -396,11 +396,11 @@
+ \subsection{Cấp phát, thu hồi, điều chuyển và bảo trì}
+ Sau nhập kho, tài sản được quản lý theo mã riêng và vị trí hiện tại. Cấp phát chuyển tài sản từ kho cho đơn vị/người sử dụng theo hồ sơ; bàn giao xác nhận việc nhận thực tế. Thu hồi đưa tài sản trở lại phạm vi quản lý của bộ phận phụ trách. Điều chuyển thay đổi nơi hoặc bên sử dụng theo quy trình duyệt tương ứng. Các thao tác này phải cập nhật vị trí, trạng thái và lịch sử nhất quán, không tạo lại một tài sản mới từ tài sản đã có.
+ 
+-Khi thiết bị hỏng, nhân viên tạo yêu cầu sửa chữa; cán bộ phụ trách ghi nhận xử lý, bảo trì và kết quả theo quyền. Đánh giá tài sản theo bộ tiêu chí hỗ trợ ghi lại tình trạng và kiến nghị. Ví dụ, tra cứu một máy chiếu phải nối được thông tin nhập kho, lần cấp phát cho phòng A, lần chuyển đến phòng B và các yêu cầu sửa chữa liên quan. Trường hợp chưa đủ dữ liệu lịch sử phải được thể hiện rõ, không tự dựng lịch sử từ vị trí hiện tại.
++Khi thiết bị hỏng, nhân viên tạo yêu cầu sửa chữa; cán bộ phụ trách ghi nhận xử lý, bảo trì và kết quả theo quyền. Đánh giá tài sản theo bộ tiêu chí hỗ trợ ghi lại tình trạng và kiến nghị. Người có quyền quản lý mẫu tiêu chí, lập đợt rà soát và chọn các tài sản cần đánh giá. Kết quả từng tài sản được ghi kèm minh chứng, tổng hợp và duyệt theo trạng thái của đợt. Ví dụ, tra cứu một máy chiếu phải nối được thông tin nhập kho, lần cấp phát cho phòng A, lần chuyển đến phòng B và các yêu cầu sửa chữa liên quan. Trường hợp chưa đủ dữ liệu lịch sử phải được thể hiện rõ, không tự dựng lịch sử từ vị trí hiện tại.
+ 
+ \section{Đặc tả yêu cầu chức năng}
+ \label{sec:c3-yeu-cau-chuc-nang}
+-Yêu cầu chức năng là những thao tác mà UNIASSET cần cung cấp cho người dùng. Để dễ kiểm tra, các yêu cầu được chia thành từng nhóm và đánh mã từ \textbf{FR-01} đến \textbf{FR-44}. Trong các bảng, P0 là chức năng ưu tiên cốt lõi, P1 là chức năng mở rộng quan trọng và P2 là nội dung có thể tiếp tục phát triển. \textbf{Mức ưu tiên không có nghĩa chức năng đã hoàn thành.}
++Yêu cầu chức năng là những thao tác mà UNIASSET cần cung cấp cho người dùng. Để dễ kiểm tra, các yêu cầu được chia thành từng nhóm và đánh mã từ \textbf{FR-01} đến \textbf{FR-47}. Trong các bảng, P0 là chức năng ưu tiên cốt lõi, P1 là chức năng mở rộng quan trọng và P2 là nội dung có thể tiếp tục phát triển. \textbf{Mức ưu tiên không có nghĩa chức năng đã hoàn thành.}
+ 
+ 
+ \subsection{Quản lý người dùng và tổ chức}
+@@ -430,7 +430,7 @@
+         FR-10 & Hiển thị tiến trình và quyết định đã lưu, gồm người xử lý, thời điểm và lý do. & P0 \\ \hline
+         FR-11 & Quản lý năm tài chính và ngân sách theo kỳ/đơn vị phục vụ lập kế hoạch. & P1 \\ \hline
+         FR-12 & Kiểm tra hạn mức khi ghi nhận sử dụng/điều chỉnh ngân sách, kể cả xử lý đồng thời. & P1 \\ \hline
+-        FR-13 & Xử lý duyệt ngân sách đơn vị và hồ sơ chuyên biệt theo thẩm quyền riêng của phân hệ. & P1 \\ \hline
++        FR-13 & Phê duyệt, trả lại hoặc từ chối ngân sách đơn vị theo quy trình và thẩm quyền được quy định. & P1 \\ \hline
+         FR-32 & QLTS tổng hợp nhu cầu hợp lệ thành kế hoạch; Tài chính thẩm định và Ban Giám hiệu duyệt cuối qua hai cấp. & P0 \\ \hline
+     \end{tabularx}
+ \end{table}
+@@ -451,12 +451,12 @@
+     \hline\multicolumn{3}{r}{\small Còn tiếp ở trang sau}\\\endfoot
+     \endlastfoot
+     FR-14 & Quản lý sản phẩm, nhóm hàng và thông tin danh mục; không đồng nhất sản phẩm với tài sản cá biệt. & P0 \\ \hline
+-    FR-15 & Quản lý hồ sơ công ty, tài khoản, trạng thái, ngành hàng và đánh giá nhà cung cấp. & P0 \\ \hline
++    FR-15 & Quản lý hồ sơ công ty, trạng thái, ngành hàng và đánh giá nhà cung cấp; phân biệt quyền quản lý hồ sơ, thành viên của Giám đốc NCC với quyền của nhân viên. & P0 \\ \hline
+     FR-16 & Liên kết hồ sơ mua sắm với kế hoạch/đề xuất nguồn và nhà cung cấp; kiểm tra số lượng nguồn còn hợp lệ. & P0 \\ \hline
+     FR-17 & Quản lý hợp đồng, hạn giao, trạng thái ký và đơn đặt hàng; giữ liên kết tới kết quả lựa chọn và chứng từ. & P0 \\ \hline
+     FR-18 & Ghi thực nhận, lưu kho tạm, nghiệm thu và nhập kho chính thức với số lượng riêng cho từng mốc. & P0 \\ \hline
+-    FR-19 & Cho doanh nghiệp thực hiện hồ sơ và theo dõi hợp đồng/PO của mình; nhân viên được nộp, rút và phản hồi PO theo điều kiện. & P0 \\ \hline
+-    FR-33 & Lập lịch và ghi nhận tạm ứng/thanh toán ngoài hệ thống; lưu ngày thực trả, chứng từ, trả từng phần và hủy có lý do. & P1 \\ \hline
++    FR-19 & Cho doanh nghiệp soạn, nộp, rút hồ sơ dự thầu và xem hợp đồng, PO của công ty mình; nhân viên được xác nhận PO và cập nhật giao nhận theo quyền, trạng thái cho phép. & P0 \\ \hline
++    FR-33 & Lập các mốc thanh toán theo hợp đồng giấy; ghi số tiền, ngày thực trả và chứng từ. Hỗ trợ trả từng phần, điều chỉnh hoặc hủy ghi nhận theo quyền và lưu lịch sử. & P1 \\ \hline
+     FR-34 & Tạo gói thầu và thông báo có danh sách thiết bị, thời gian nhận hồ sơ và tài liệu; công bố theo điều kiện hợp lệ. & P0 \\ \hline
+     FR-35 & Tiếp nhận hồ sơ dự thầu và báo giá theo mặt hàng; cho sửa, nộp/rút trước hạn khi còn được phép; bảo vệ tài liệu. & P0 \\ \hline
+     FR-36 & Sơ tuyển đạt/không đạt có lý do và so sánh giá, điều kiện, tài liệu của các hồ sơ trong quyền được xem. & P0 \\ \hline
+@@ -464,7 +464,7 @@
+     FR-38 & Kế thừa bảng hàng và giá đã duyệt; với hợp đồng đấu thầu có nguồn phù hợp, ghi nhận ký đồng thời tạo một PO kế hoạch nháp để phát hành. & P0 \\ \hline
+     FR-39 & Quản lý nhiều đợt giao trên một PO; hiển thị chuỗi tiếp nhận, nghiệm thu, nhập kho và phần còn lại trong cùng ngữ cảnh. & P0 \\ \hline
+     FR-40 & Hoàn tất PO đủ hàng; cho đóng thiếu theo thỏa thuận có căn cứ, giữ phần hủy riêng và không sinh thêm tài sản. & P0 \\ \hline
+-    FR-42 & Theo dõi hạn giao, hạn thanh toán, ngày thực tế; đối chiếu tiền thực trả với hàng đã nhập và phân biệt nợ hàng nhập với giá trị hợp đồng chưa trả. & P1 \\ \hline
++    FR-42 & Theo dõi độc lập tiến độ giao hàng và thanh toán; hiển thị khoản chưa trả, sắp đến hạn, quá hạn và xác định thanh toán sớm, đúng hạn hoặc trễ hạn theo ngày thực trả. & P1 \\ \hline
+     FR-43 & Quản lý chứng từ giao nhận, nghiệm thu và thanh toán theo đúng hồ sơ; tài liệu riêng chỉ mở được qua kiểm tra quyền. & P1 \\ \hline
+     FR-44 & Ghi nhận từ chối ký của bên trúng thầu và xử lý thu hồi/lựa chọn lại theo thẩm quyền, giữ lịch sử và không tự chuyển bên thắng. & P1 \\ \hline
+ \end{longtable}
+@@ -484,6 +484,8 @@
+         FR-25 & Lập và xử lý điều chuyển, cập nhật vị trí và trách nhiệm sử dụng theo quyết định hợp lệ. & P1 \\ \hline
+         FR-26 & Ghi nhận yêu cầu sửa chữa, bảo trì và đánh giá tình trạng; tra lịch sử theo tài sản. & P1 \\ \hline
+         FR-41 & Quản lý cấp phát, bàn giao và thu hồi; cập nhật trạng thái, nơi giữ và bên sử dụng mà không tạo lại tài sản. & P0 \\ \hline
++        FR-45 & Quản lý mẫu, tiêu chí và mức điểm đánh giá phù hợp với từng nhóm sản phẩm hoặc tài sản. & P1 \\ \hline
++        FR-46 & Lập đợt rà soát, đánh giá; chọn tài sản, ghi kết quả và minh chứng; tổng hợp và duyệt đợt theo quyền, trạng thái cho phép. & P1 \\ \hline
+     \end{tabularx}
+ \end{table}
+ 
+@@ -498,6 +500,7 @@
+         FR-29 & Thống kê tài sản, tiến độ hồ sơ, giao nhận và thanh toán theo dữ liệu hiện có và phạm vi truy cập. & P1 \\ \hline
+         FR-30 & Tìm kiếm, lọc, phân trang danh sách; thông báo lỗi và dữ liệu rỗng rõ ràng. & P0 \\ \hline
+         FR-31 & Tải lên và truy xuất tệp gắn đúng hồ sơ, theo giới hạn và quyền của từng loại tài liệu. & P1 \\ \hline
++        FR-47 & Cho người có quyền soạn, chọn người nhận và gửi email thông báo; tra cứu nội dung, thời điểm, trạng thái và lỗi gửi nếu có. & P1 \\ \hline
+     \end{tabularx}
+ \end{table}
+ 
+@@ -536,7 +539,7 @@
+     BR-15 & Chỉ phần nghiệm thu đạt, còn chưa nhập mới được nhập chính thức và sinh tài sản. Hàng lưu tạm chưa được cấp phát. & Một máy lỗi không được đưa vào phiếu nhập phần đạt. \\ \hline
+     BR-16 & Đóng thiếu cần căn cứ thỏa thuận, hết vấn đề giao nhận mở; giữ lượng đặt gốc và ghi riêng phần hủy. & Đặt 10, nhập 8, hủy 2; số tài sản vẫn là 8. \\ \hline
+     BR-17 & Nhập hàng và ghi tiền độc lập; tổng đã trả chỉ gồm khoản thực trả có hiệu lực, tạm ứng tính một lần. & Trả trước khi nhận; nhận trước khi trả; lập lịch chưa làm tăng tiền đã trả. \\ \hline
+-    BR-18 & Giá trị đối chiếu lấy từ hàng nhập chính thức; tính thuế và làm tròn phải bảo toàn tổng khi giao nhiều đợt. & Tổng giá trị 2 lần nhập bằng giá trị đã duyệt của phần hàng đó. \\ \hline
++    BR-18 & Giá trị hàng nhập dựa trên phần nhập chính thức và căn cứ giá, thuế hợp lệ; phân bổ qua nhiều đợt phải giữ đúng tổng giá trị của phần hàng đó. & Quy tắc phục vụ định giá nhập, không xác định số tiền đến hạn theo hợp đồng giấy. \\ \hline
+     BR-19 & Tài liệu phải gắn đúng hồ sơ và chỉ được mở trong phạm vi được phép. Thiếu chứng từ bắt buộc thì chưa được xác nhận nghiệp vụ. & Doanh nghiệp không mở được tài liệu dự thầu của công ty khác. \\ \hline
+     BR-20 & Email được gửi sau khi lưu quyết định; lỗi gửi không làm mất quyết định, gửi lại cùng quyết định không tạo trùng yêu cầu thông báo. & Kết quả đã duyệt vẫn giữ nguyên khi dịch vụ email tạm thời bị lỗi. \\ \hline
+     BR-21 & Từ chối ký không tự chọn bên kế tiếp; thu hồi kết quả chưa thực hiện phải có thẩm quyền và giữ bản chụp lịch sử. & Bên thắng từ chối, phương án mới phải qua quy trình duyệt. \\ \hline
+@@ -622,7 +625,7 @@
+ \begin{enumerate}
+     \item Người dùng chọn mốc hoặc phần giá trị có thể ghi nhận, nhập loại khoản trả, số tiền, ngày thực trả và chứng từ.
+     \item Hệ thống kiểm tra phần còn lại, lưu khoản đã trả; nếu trả một phần thì tách rõ phần đã trả và phần còn lại.
+-    \item Bảng theo dõi cập nhật tiến độ đáo hạn, tổng đã trả và đối chiếu với hàng nhập lũy kế.
++    \item Bảng theo dõi cập nhật trạng thái mốc thanh toán, tổng đã trả và phần giá trị hợp đồng chưa thanh toán; so sánh ngày thực trả với ngày đến hạn. Việc ghi nhận không phụ thuộc vào giá trị hàng đã nhập.
+ \end{enumerate}
+ \textbf{Kết quả sau:} tiền thực trả được tính một lần, không thay đổi số lượng hàng. \textbf{Ngoại lệ:} số tiền không hợp lệ, vượt phần được ghi nhận hoặc sai quyền thì không lưu; gửi lại cùng yêu cầu không nhân đôi khoản trả; hủy ghi nhận phải có lý do và giữ lịch sử.
+ 
+@@ -689,11 +692,13 @@
+     FR-14--16, 19, 34--36; BR-11 & UC-02 & Hồ sơ có báo giá và tệp; nộp/rút trước hạn, chặn sau hạn; không lộ tài liệu công ty khác; ghi sơ tuyển không đạt có lý do. \\ \hline
+     FR-37, 44; BR-02, 12, 21 & UC-03 & Hai cấp duyệt đúng thứ tự; dữ liệu căn cứ thay đổi; lỗi tạo hợp đồng; duyệt lặp; bên thắng từ chối và quy trình lựa chọn lại. \\ \hline
+     FR-17, 38; BR-13, 14 & UC-04 & Ký và tạo một PO nháp; không ghi nhận ký thành công nếu chưa tạo được PO; phát hành mới thấy bên NCC; không bắt phản hồi đối với đúng luồng đơn kế hoạch. \\ \hline
+-    FR-18, 20--23, 39, 43; BR-05, 06, 08, 15 & UC-05 & Đặt 10, nhận 6, đạt 5, nhập 5; đúng 5 tài sản; nhập nhiều lần, gửi lặp và hai người cùng lấy phần đạt còn lại. \\ \hline
++    FR-18, 20--23, 39, 43; BR-05, 06, 08, 15, 18 & UC-05 & Đặt 10, nhận 6, đạt 5, nhập 5; đúng 5 tài sản; nhập nhiều lần, gửi lặp, tranh chấp phần đạt và giữ đúng giá trị nhập qua các đợt. \\ \hline
+     FR-40; BR-16 & UC-06 & Hoàn tất đủ hàng; đặt 10 nhập 8 hủy 2 có căn cứ; chặn khi còn hàng lưu tạm/vấn đề mở; không đổi giá trị hợp đồng tự động. \\ \hline
+-    FR-33, 42; BR-17, 18 & UC-07 & Trả trước/nhận trước; khoản tạm ứng không tính hai lần; trả một phần; hủy có lý do; nhiều đợt nhập bảo toàn giá trị và thuế. \\ \hline
++    FR-33, 42; BR-17 & UC-07 & Ghi khoản đã trả theo hợp đồng giấy, kể cả trước khi nhận hàng; trả một phần, hủy có lý do và chống ghi lặp; xác định sớm, đúng hạn hoặc quá hạn theo mốc thanh toán. \\ \hline
+     FR-24--26, 41; BR-08 & UC-08 & Cấp phát và xác nhận nhận; thu hồi/điều chuyển giữ ID tài sản; ngăn cấp trùng; tra cứu sửa chữa và đánh giá. \\ \hline
+     FR-27--31; BR-10, 19, 20 & Xuyên suốt & Tệp đúng hồ sơ và quyền; lỗi lưu trữ; email lỗi sau giao dịch; lịch sử, tìm kiếm, dữ liệu rỗng và báo cáo có phạm vi. \\ \hline
++    FR-45, 46 & Đánh giá theo đợt & Mẫu, tiêu chí và tài sản thuộc đợt hợp lệ; lưu kết quả, minh chứng, tổng hợp và duyệt theo quyền; đối chiếu các đặc tả UC-M7 ở phụ lục. \\ \hline
++    FR-47 & Thông báo email & Người có quyền soạn, chọn người nhận và gửi; tra cứu kết quả; dữ liệu thiếu hoặc lỗi gửi không được hiển thị thành công. \\ \hline
+ \end{longtable}
+ }
+ 

@@ -1,0 +1,46 @@
+\chapter{Đặc tả chi tiết các trường hợp sử dụng}
+\label{app:usecase-specifications}
+
+Phụ lục này tập hợp 75 đặc tả chi tiết cho các chức năng dùng chung và các mục tiêu trên bộ sơ đồ use case ở Mục~\ref{sec:ch4-usecases}. Mỗi bảng mô tả tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Mã use case được giữ nguyên để đối chiếu với các liên hệ giữa chức năng và với bảng truy vết trong báo cáo.
+
+Các mã UC-C-01--UC-C-04 dành cho chức năng dùng chung. Các mã UC-M1 đến UC-M6 thuộc sáu nhóm chức năng chính; tiếp nhận và sử dụng tài sản là hai phần của nhóm kho--tài sản. Tám kịch bản UC-01--UC-08 tại Mục~\ref{sec:c3-use-cases} minh họa quy trình đi qua nhiều chức năng. Các bảng trong phụ lục đặc tả riêng từng use case tham gia các quy trình đó.
+
+\section{Chức năng dùng chung}
+\label{sec:app-uc-common}
+Liên quan khung chức năng chung trong Hình~\ref{fig:ch4-uc-overview}; gồm 4 use case về phiên, quản trị quyền, thông báo và chứng từ.
+\input{Components/main/usecase_specs/common}
+
+\section{Quản lý hàng hóa}
+\label{sec:app-uc-catalog}
+Liên quan Hình~\ref{fig:ch4-uc-catalog}; gồm 7 use case về tra cứu, mặt hàng, loại và nhóm hàng.
+\input{Components/main/usecase_specs/catalog}
+
+\section{Quản lý nhà cung cấp}
+\label{sec:app-uc-supplier}
+Liên quan Hình~\ref{fig:ch4-uc-supplier}; gồm 11 use case về tài khoản doanh nghiệp, hồ sơ công ty, nhóm hàng và đánh giá nhà cung cấp.
+\input{Components/main/usecase_specs/supplier}
+
+\section{Ngân sách, nhu cầu và kế hoạch mua sắm}
+\label{sec:app-uc-planning}
+Liên quan Hình~\ref{fig:ch4-uc-planning}; gồm 11 use case, trong đó quyền xét ngân sách và nhu cầu được phân biệt với tuyến duyệt kế hoạch.
+\input{Components/main/usecase_specs/planning}
+
+\section{Quản lý đấu thầu}
+\label{sec:app-uc-tender}
+Liên quan Hình~\ref{fig:ch4-uc-tender}; gồm 12 use case từ chuẩn bị gói thầu, nộp hồ sơ đến phê duyệt kết quả và tạo hợp đồng nháp.
+\input{Components/main/usecase_specs/tender}
+
+\section{Hợp đồng và phiếu gọi hàng}
+\label{sec:app-uc-contract}
+Liên quan Hình~\ref{fig:ch4-uc-contract}; gồm 12 use case về hợp đồng, PO, tiến độ và ghi nhận khoản trả theo giấy.
+\input{Components/main/usecase_specs/contract}
+
+\section{Tiếp nhận, nghiệm thu và nhập kho}
+\label{sec:app-uc-receiving}
+Liên quan Hình~\ref{fig:ch4-uc-stock}; gồm 8 use case về vị trí, phân công, lưu kho tạm, nghiệm thu và hình thành tài sản từ phần đạt.
+\input{Components/main/usecase_specs/receiving}
+
+\section{Cấp phát, điều chuyển và sử dụng tài sản}
+\label{sec:app-uc-lifecycle}
+Liên quan Hình~\ref{fig:ch4-uc-lifecycle}; gồm 10 use case về cấp phát, giao nhận, thu hồi, điều chuyển, sửa chữa, lịch sử và đánh giá tài sản.
+\input{Components/main/usecase_specs/lifecycle}

@@ -1,0 +1,33 @@
+{
+  "pages": 176,
+  "new_content_pdf_pages": [
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "backend_starts_pdf_page": 100,
+  "frontend_starts_pdf_page": 103,
+  "business_content_unchanged": true,
+  "reviewed_source_files": 35,
+  "verified_code_snippets": 3,
+  "modified_sources": [
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\chuong_4_database_design.tex",
+    "Components\\main\\chuong_5.tex"
+  ],
+  "missing_labels": [],
+  "duplicate_labels": [],
+  "warnings": [],
+  "published_pdf": "E:\\BCDATN\\main.pdf",
+  "published_pdf_sha256": "2b017d113fd122d5536303262e49bdf08048261107d8a3e7432ca4f34ceb6376",
+  "source": "E:\\BCDATN\\Components\\main\\chuong_5.tex",
+  "reference_repairs": {
+    "chapter4": "Commented only the sentence pointing to the already commented-out figure.",
+    "database": "Renamed the first duplicated table label and its local reference; both existing tables remain."
+  }
+}

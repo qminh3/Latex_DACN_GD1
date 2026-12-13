@@ -1,0 +1,102 @@
+\chapter{Kết luận và hướng phát triển}
+\label{chap:ket-luan}
+Chương này tổng kết kết quả của đề tài, đối chiếu với các mục tiêu và câu hỏi nghiên cứu đã đặt ra ở Chương~1, nêu những hạn chế còn tồn tại và đề xuất hướng phát triển tiếp theo
+\section{Kết quả đạt được}
+
+Đề tài xây dựng UNIASSET để quản lý tập trung hoạt động mua sắm và tài sản trong trường đại học. Hệ thống kết nối yêu cầu mua sắm, kế hoạch, gói thầu, hợp đồng, đơn đặt hàng và phiếu nhập kho với hồ sơ của từng thiết bị. Sau khi nhập kho, cán bộ có thể tiếp tục theo dõi vị trí, tình trạng và các lần cấp phát, thu hồi, điều chuyển, sửa chữa hoặc đánh giá tài sản.
+
+Đóng góp chính của hệ thống là khả năng truy ngược từ mã tài sản về phiếu nhập, đơn đặt hàng và hồ sơ mua sắm. Đối với đơn hàng giao nhiều đợt, hệ thống lưu riêng số lượng thực nhận, số lượng nghiệm thu đạt và số lượng đã nhập kho chính thức. Khi hai bên có thỏa thuận kết thúc với số lượng thấp hơn đơn hàng, hệ thống lưu lý do và chứng từ đóng thiếu cùng hồ sơ gốc. Tiến độ bàn giao được theo dõi riêng với lịch và khoản thanh toán ghi nhận theo hợp đồng giấy.
+
+Hệ thống cung cấp cổng nội bộ cho cán bộ nhà trường và cổng nhà cung cấp cho doanh nghiệp. Quyền thao tác được xác định theo vai trò, đơn vị, doanh nghiệp và nhiệm vụ được giao. Phiên bản phục vụ trình diễn và nghiệm thu đã được triển khai qua HTTPS. Frontend, backend và PostgreSQL cùng chạy trên VPS ứng dụng. Nginx, backend và Redis được quản lý bằng Docker Compose. MinIO và Mailpit chạy trong các container Docker trên máy chủ phụ trợ để lưu tệp và tiếp nhận thư thử nghiệm. Cấu hình và quy trình phát hành được trình bày ở Chương~\ref{chap:trien-khai}.
+
+\section{Đánh giá theo mục tiêu của đề tài}
+
+\subsection{Mức độ đáp ứng các mục tiêu cụ thể}
+
+Bảng~\ref{tab:ch8-objectives} đối chiếu bảy mục tiêu đã đặt ra ở Chương 1 với các nội dung đã phân tích, hiện thực và kiểm thử.
+
+\begin{table}[H]\centering\small
+	\caption{Đối chiếu mục tiêu cụ thể với kết quả của UNIASSET}
+	\label{tab:ch8-objectives}
+	\begin{tabularx}{\linewidth}{@{}p{4.15cm}X@{}}\toprule
+		\textbf{Mục tiêu} & \textbf{Kết quả và minh chứng} \\ \midrule
+		1. Phân tích và đặc tả yêu cầu & Xác định tác nhân, quy trình, yêu cầu chức năng, yêu cầu phi chức năng và quy tắc nghiệp vụ. Các nội dung được trình bày ở Chương~\ref{chap:phan-tich-yeu-cau}. \\
+		2. Thiết kế kiến trúc và dữ liệu & Tổ chức backend thành các mô-đun trong cùng ứng dụng. Mô hình PostgreSQL liên kết các hồ sơ mua sắm, hợp đồng, tiếp nhận và tài sản. Chương~\ref{chap:thiet-ke-he-thong} trình bày ERD tổng quan và mô hình dữ liệu của quy trình tiếp nhận. \\
+		3. Hiện thực nghiệp vụ mua sắm & Xây dựng chức năng quản lý nhà cung cấp, ngân sách, kế hoạch, đấu thầu, hợp đồng, đơn đặt hàng và tiếp nhận theo quyền. Ca Playwright đối chiếu chuỗi hồ sơ đã liên kết trên dữ liệu mẫu. \\
+		4. Hiện thực quản lý tài sản & Quản lý mã thiết bị, danh mục, vị trí, tình trạng và các hồ sơ cấp phát, thu hồi, điều chuyển, sửa chữa và đánh giá. Kiểm thử tích hợp và Playwright đã kiểm tra các chức năng tài sản trong những phạm vi nêu ở Chương~\ref{chap:kiem-thu}. \\
+		5. Hỗ trợ đồng bộ tầng dữ liệu & Sử dụng Sequelize, phương pháp Database-first và GenDB để sinh model từ PostgreSQL. Khi sinh lại model, nhóm cần đối chiếu phần mã tùy chỉnh trước khi tích hợp. Chương~\ref{chap:hien-thuc} trình bày cách tổ chức tầng dữ liệu. \\
+		6. Xây dựng hai cổng giao diện & Cổng nội bộ và cổng nhà cung cấp trao đổi dữ liệu với backend qua API. Các màn hình và thao tác theo vai trò được minh họa ở Chương~\ref{chap:hien-thuc}. \\
+		7. Triển khai và đánh giá & Đã triển khai bản trình diễn qua HTTPS và ghi nhận kết quả kiểm thử theo từng bộ. Kiểm thử tải và diễn tập phục hồi dữ liệu là các bước cần thực hiện để tiếp tục đánh giá khả năng vận hành. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{Đánh giá theo câu hỏi nghiên cứu}
+
+\begin{description}[leftmargin=!,labelwidth=1.1cm]
+	\item[RQ1] Sử dụng các khóa liên kết nguồn để nối yêu cầu, kế hoạch, đấu thầu, hợp đồng, đơn đặt hàng và phiếu nhập. Kịch bản Playwright đã tra cứu được chuỗi hồ sơ này trên bộ dữ liệu mẫu.
+	\item[RQ2] Kiểm tra quyền ở backend theo hành động và phạm vi dữ liệu, đồng thời hiển thị thao tác phù hợp trên giao diện. Các ca đã chạy cung cấp minh chứng cho những vai trò và tình huống được chọn. Ma trận quyền toàn bộ API vẫn cần được kiểm thử thêm.
+	\item[RQ3] Theo dõi từng đợt giao và từng dòng hàng từ lúc tiếp nhận đến khi nhập kho. Các liên kết đến dòng phiếu nhập hỗ trợ truy vết nguồn hình thành tài sản. Việc nhập kho từng phần và xử lý tranh chấp số lượng cần thêm ca chạy qua toàn bộ quy trình.
+	\item[RQ4] Dùng kiểm thử đơn vị để kiểm tra quy tắc quyền và khóa, kiểm thử tích hợp để đối chiếu trạng thái hồ sơ sau thao tác, và E2E để xác nhận hành vi trên trình duyệt. Các tình huống ghi đồng thời từ nhiều kết nối cần được kiểm tra ở tầng tích hợp.
+\end{description}
+
+\subsection{Kết quả kiểm thử và phạm vi xác nhận}
+
+Chương~\ref{chap:kiem-thu} ghi nhận 273/273 ca kiểm thử đơn vị backend đạt, 103/103 ca Vitest đạt ở lượt chạy có bảng chi tiết, và 12 nhóm kiểm thử tích hợp có mã đạt trên PostgreSQL. Playwright ghi nhận 10/10 ca ở khu vực quản lý tài sản và 1/1 ca cho luồng mua sắm đến cấp phát. Trong ca mua sắm, các hồ sơ từ yêu cầu đến nhập kho đã có sẵn. Phần phát sinh mới là bước tạo và hủy phiếu cấp phát nháp.
+
+Bản tổng kết bảo trì ghi nhận thêm 106/106 ca Vitest và 21 dòng \texttt{PASS} trong nhật ký kiểm thử tích hợp luân chuyển tài sản. Tài liệu này ghi số tổng hợp. Bảng~\ref{tab:ch7-results} trình bày kết quả có danh sách ca và nhóm kiểm thử dùng để đối chiếu. Hai mươi mốt dòng \texttt{PASS} là số dòng nhật ký, còn 12 là số nhóm tích hợp được gắn mã trong Chương~\ref{chap:kiem-thu}.
+
+\section{Bảo trì và quản lý thay đổi}
+
+Khi tiếp nhận lỗi hoặc yêu cầu mới, nhóm bảo trì ghi lại điều kiện tái hiện, vai trò thực hiện và hồ sơ bị ảnh hưởng. Sau đó, nhóm xác định các mô-đun, API và bước nghiệp vụ liên quan. Ví dụ, thay đổi cách xác nhận phiếu nhập có thể ảnh hưởng đến số lượng đã nhận trên đơn đặt hàng và danh sách tài sản đủ điều kiện cấp phát. Nhóm cần cập nhật tài liệu kỹ thuật, tài liệu hướng dẫn và cấu hình liên quan cùng với mã nguồn.
+
+Bảng~\ref{tab:ch8-maintenance} trình bày các phép kiểm thử nên chạy lại khi thay đổi từng nhóm chức năng. Dữ liệu kiểm thử cần được khởi tạo riêng để có thể lặp lại thao tác tạo, sửa, duyệt và hủy hồ sơ.
+
+\begin{table}[H]\centering\small
+	\caption{Kiểm thử hồi quy khi bảo trì hệ thống}
+	\label{tab:ch8-maintenance}
+	\begin{tabularx}{\linewidth}{@{}p{3.5cm}X@{}}\toprule
+		\textbf{Nhóm chức năng} & \textbf{Nội dung kiểm tra sau thay đổi} \\ \midrule
+		Tài sản, cấp phát và thu hồi & Kiểm tra điều kiện chọn và khóa tài sản, quyền gửi duyệt, xác nhận bàn giao và xử lý yêu cầu gửi lặp. \\
+		Kế hoạch, đấu thầu và hợp đồng & Kiểm tra dữ liệu biên, tuyến phê duyệt và liên kết giữa kế hoạch, gói thầu, hợp đồng và đơn đặt hàng. \\
+		Tiếp nhận và nhập kho & Đối chiếu số lượng thực nhận, số lượng đạt, số lượng nhập và nguồn của tài sản. Kiểm tra trạng thái dữ liệu khi thao tác thất bại giữa chừng. \\
+		Phân quyền & Kiểm tra giao diện và API theo các vai trò bị ảnh hưởng, bao gồm tài khoản ngoài đơn vị hoặc ngoài doanh nghiệp liên quan. \\
+		Cấu hình và dịch vụ hỗ trợ & Xác nhận địa chỉ API, phiên bản cơ sở dữ liệu, thời hạn phiên, kết nối Redis, quyền tải tệp và luồng nhận thư thử nghiệm. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Trước khi phát hành, nhóm rà soát cấu hình theo từng môi trường, chuẩn bị bản sao lưu khi có migration và xác định điều kiện rollback. Sau khi cập nhật, nhóm kiểm tra lại các chức năng bị ảnh hưởng, theo dõi nhật ký lỗi và ghi nhận phản hồi của người dùng. Quy trình đóng gói, phát hành và kiểm tra trên VPS được trình bày ở Chương~\ref{chap:trien-khai}.
+
+\section{Hạn chế và hướng phát triển}
+
+\subsection{Hạn chế}
+
+\begin{itemize}
+	\item \textbf{Độ bao phủ nghiệp vụ.} Ca E2E hiện kiểm tra chuỗi mua sắm dựa trên các hồ sơ đã liên kết. Cần có dữ liệu thử riêng và tài khoản theo từng vai trò để chạy trọn luồng từ yêu cầu mua sắm mới đến cấp phát.
+	\item \textbf{Hiệu năng và xử lý đồng thời.} Chương~\ref{chap:kiem-thu} chưa có số đo tải với dữ liệu đại diện. Khả năng xử lý khi nhiều người cùng nhập kho, cấp phát hoặc duyệt hồ sơ cần được đo bằng các ca chạy đồng thời.
+	\item \textbf{Dữ liệu và phạm vi áp dụng.} Hồ sơ cũ có thể thiếu dòng hàng, chứng từ hoặc căn cứ định giá. Khi áp dụng cho đơn vị khác, cần đối chiếu chất lượng dữ liệu, vai trò và thẩm quyền phê duyệt theo quy trình của đơn vị đó.
+	\item \textbf{Vận hành.} Môi trường trình diễn dùng một VPS ứng dụng và Mailpit để nhận thư thử nghiệm. Sao lưu định kỳ, diễn tập khôi phục, giám sát dịch vụ và xác nhận khả năng phát email thực tế là các công việc cần hoàn thiện.
+\end{itemize}
+
+\subsection{Hướng phát triển}
+
+Bảng~\ref{tab:ch8-next} tập trung vào những việc giúp kiểm chứng các luồng đang có và hỗ trợ cán bộ quản lý thiết bị trong quá trình sử dụng.
+
+\begin{table}[H]\centering\small
+	\caption{Các hướng phát triển của UNIASSET}
+	\label{tab:ch8-next}
+	\begin{tabularx}{\linewidth}{@{}p{3.6cm}X@{}}\toprule
+		\textbf{Hướng phát triển} & \textbf{Công việc đề xuất} \\ \midrule
+		Kiểm thử toàn quy trình & Xây dựng môi trường E2E riêng, tự động tạo và dọn dữ liệu thử. Chạy luồng mua sắm đến cấp phát với nhiều vai trò, gồm nhánh từ chối, giao từng phần và đóng thiếu. \\
+		Hiệu năng và tính nhất quán & Đo thời gian phản hồi và tỷ lệ lỗi khi nhiều người dùng thao tác. Thử tranh chấp số lượng, chống gửi lặp và hoàn tác giao dịch nhập kho. \\
+		Vòng đời tài sản & Hoàn thiện theo dõi bảo hành, bảo dưỡng và hiệu chuẩn. Mở rộng tra cứu tại nơi kiểm kê bằng QR hoặc barcode và tổng hợp lịch sử theo từng thiết bị. \\
+		Trải nghiệm người dùng & Cải thiện danh sách hồ sơ cần xử lý theo vai trò, tìm kiếm, bộ lọc và xuất báo cáo. Tối ưu màn hình kiểm kê và bàn giao trên thiết bị di động. \\
+		Vận hành và an toàn dữ liệu & Bổ sung môi trường thử nghiệm trước phát hành, sao lưu PostgreSQL và MinIO, diễn tập phục hồi, giám sát lỗi và rà soát quyền đối với thao tác quan trọng. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Kết luận}
+
+Đề tài đã xây dựng UNIASSET, một hệ thống liên kết hồ sơ mua sắm với từng thiết bị hình thành sau nhập kho, hỗ trợ cán bộ nhà trường và nhà cung cấp làm việc theo phạm vi được giao. Trong bảy mục tiêu đề ra, các mục tiêu về phân tích, thiết kế, hiện thực nghiệp vụ mua sắm và quản lý tài sản đã đạt được ở mức kiểm chứng trên dữ liệu mẫu; mục tiêu về triển khai và đánh giá vận hành mới đạt một phần do chưa có kiểm thử tải và diễn tập phục hồi. Các bước tiếp theo là kiểm thử trọn chuỗi trên dữ liệu được tạo mới, đo khả năng xử lý đồng thời và diễn tập phục hồi trước khi mở rộng phạm vi sử dụng.

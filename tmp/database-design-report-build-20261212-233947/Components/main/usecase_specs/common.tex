@@ -1,0 +1,67 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-01: Đăng nhập và quản lý phiên}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-01: Đăng nhập và quản lý phiên}\label{tab:spec-uc-c-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đăng nhập và quản lý phiên. \\ \hline
+Tác nhân & Người dùng nội bộ hoặc người dùng doanh nghiệp. \\ \hline
+Kích hoạt & Người dùng gửi thông tin đăng nhập hoặc tiếp tục làm việc khi phiên cần làm mới. \\ \hline
+Tiền điều kiện & Có tài khoản còn hiệu lực; đăng nhập đúng cổng tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Người dùng chọn cổng, nhập thông tin và yêu cầu đăng nhập. \newline \textbf{2.} Hệ thống kiểm tra tài khoản, trạng thái và thiết lập phiên với danh tính, vai trò, phạm vi phù hợp. \newline \textbf{3.} Trong khi sử dụng, hệ thống kiểm tra phiên; nếu đủ điều kiện thì làm mới phiên và tiếp tục yêu cầu. \newline \textbf{4.} Khi đăng xuất, hệ thống kết thúc phiên và đưa người dùng về màn hình đăng nhập. \\ \hline
+Luồng thay thế & Nếu access token hết hạn nhưng phiên làm mới còn hợp lệ, cấp mã mới rồi thử lại yêu cầu có giới hạn. \\ \hline
+Ngoại lệ & Sai thông tin, tài khoản bị khóa hoặc phiên làm mới không hợp lệ: từ chối; không khôi phục danh tính đã đăng xuất. \\ \hline
+Hậu điều kiện & Có phiên hợp lệ đúng loại tài khoản, hoặc kết thúc phiên và yêu cầu đăng nhập lại khi không thể làm mới. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-02: Quản trị người dùng và quyền}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-02: Quản trị người dùng và quyền}\label{tab:spec-uc-c-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản trị người dùng và quyền. \\ \hline
+Tác nhân & Quản trị viên có quyền quản lý người dùng và vai trò. \\ \hline
+Kích hoạt & Quản trị viên mở danh sách người dùng hoặc cấu hình vai trò. \\ \hline
+Tiền điều kiện & Đã đăng nhập nội bộ và có quyền quản trị đối tượng cần xử lý. \\ \hline
+Luồng chính & \textbf{1.} Tìm người dùng hoặc vai trò cần quản lý. \newline \textbf{2.} Xem thông tin hiện hành, cập nhật trạng thái, đơn vị hoặc quyền được phép gán. \newline \textbf{3.} Hệ thống kiểm tra giá trị và phạm vi, sau đó lưu thay đổi và kết quả thao tác. \\ \hline
+Luồng thay thế & Tạo mới người dùng hoặc ngừng sử dụng tài khoản theo chức năng được cấp. \\ \hline
+Ngoại lệ & Thông tin trùng, đơn vị không hợp lệ hoặc thiếu quyền: không lưu; quyền quản trị không thay thế điều kiện duyệt nghiệp vụ. \\ \hline
+Hậu điều kiện & Thông tin quản trị được cập nhật; các thao tác tiếp theo được kiểm tra theo quyền hiện hành. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-03: Gửi thông báo nghiệp vụ}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-03: Gửi thông báo nghiệp vụ}\label{tab:spec-uc-c-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Gửi thông báo nghiệp vụ. \\ \hline
+Tác nhân & Người thực hiện nghiệp vụ; dịch vụ SMTP là tác nhân hỗ trợ gửi email. \\ \hline
+Kích hoạt & Một thay đổi nghiệp vụ cần thông báo được ghi nhận thành công. \\ \hline
+Tiền điều kiện & Có sự kiện thông báo hợp lệ từ nghiệp vụ; kênh gửi và đối tượng nhận được xác định theo cấu hình. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác định nội dung và người nhận từ sự kiện nghiệp vụ. \newline \textbf{2.} Ghi thông báo hoặc sự kiện email cùng quyết định liên quan theo cơ chế của kênh. \newline \textbf{3.} Với email, tiến trình gửi nhận sự kiện sau khi giao dịch hoàn tất, gửi qua SMTP và lưu kết quả. \\ \hline
+Luồng thay thế & Không có người nhận hợp lệ thì đánh dấu bỏ qua theo quy tắc của sự kiện. \\ \hline
+Ngoại lệ & Dịch vụ gửi không sẵn sàng: lưu trạng thái lỗi để xử lý; không đảo quyết định nghiệp vụ đã hoàn tất. \\ \hline
+Hậu điều kiện & Thông báo có trạng thái theo dõi; không coi email đã gửi chỉ vì hồ sơ nghiệp vụ đã thành công. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-04: Lưu / tra cứu chứng từ}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-04: Lưu / tra cứu chứng từ}\label{tab:spec-uc-c-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lưu / tra cứu chứng từ. \\ \hline
+Tác nhân & Người dùng có quyền trên hồ sơ; S3/MinIO là dịch vụ lưu trữ hỗ trợ. \\ \hline
+Kích hoạt & Người dùng chọn tải lên hoặc mở chứng từ của hồ sơ. \\ \hline
+Tiền điều kiện & Có hồ sơ nghiệp vụ và quyền đọc hoặc ghi loại chứng từ tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống kiểm tra hồ sơ, phạm vi truy cập và yêu cầu đối với tệp. \newline \textbf{2.} Khi tải lên, kiểm tra tệp, lưu đối tượng và metadata cùng liên kết nghiệp vụ phù hợp. \newline \textbf{3.} Khi tra cứu, kiểm tra lại quyền rồi cung cấp cách tải hoặc xem tệp được phép. \\ \hline
+Luồng thay thế & Người dùng tra cứu chứng từ đã lưu mà không tải tệp mới. \\ \hline
+Ngoại lệ & Tệp sai loại, quá giới hạn, không thuộc hồ sơ hoặc lưu trữ lỗi: báo rõ lý do; không báo hoàn thành khi thiếu chứng từ bắt buộc. \\ \hline
+Hậu điều kiện & Chứng từ được gắn đúng hồ sơ hoặc được cung cấp cho người có quyền; dữ liệu công ty khác không bị lộ. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

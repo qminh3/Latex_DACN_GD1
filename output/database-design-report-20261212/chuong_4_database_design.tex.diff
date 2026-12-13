@@ -1,0 +1,267 @@
+--- before
++++ after
+@@ -1,128 +1,182 @@
+ \clearpage
+ \section{Thiết kế cơ sở dữ liệu}
+ \label{sec:ch4-csdl}
+-Thiết kế dữ liệu liên kết nhu cầu mua sắm, lựa chọn nhà cung cấp, hợp đồng, giao nhận và từng tài sản đưa vào sử dụng. Phần này sử dụng ERD tổng quan do nhóm cung cấp, sau đó giải thích các nhóm thực thể, quan hệ chính và cách ánh xạ sang cấu trúc trong mã nguồn.
+ 
+-\subsection{Nguyên tắc thiết kế}
+-\begin{itemize}
+-\item \textbf{Tách đầu phiếu và dòng chi tiết:} thông tin chung của kế hoạch, đề xuất, PO hoặc phiếu nhập được lưu riêng với danh sách mặt hàng.
+-\item \textbf{Phân biệt danh mục và thiết bị:} sản phẩm là loại/model; tài sản là từng đơn vị vật lý có mã và lịch sử riêng.
+-\item \textbf{Giữ liên kết nguồn:} hồ sơ ở bước sau tham chiếu đúng hồ sơ và dòng hàng làm căn cứ ở bước trước.
+-\item \textbf{Kết hợp khóa với kiểm tra nghiệp vụ:} PK, FK và ràng buộc duy nhất bảo vệ cấu trúc; số lượng còn lại, trạng thái và quyền được kiểm tra trong giao dịch.
+-\item \textbf{Bảo toàn lịch sử:} thay đổi vị trí, đánh giá, sửa chữa và quyết định xử lý được ghi nhận theo hồ sơ, thay vì chỉ ghi đè trạng thái tài sản.
+-\end{itemize}
++Cơ sở dữ liệu của UNIASSET được thiết kế để quản lý thông tin mua sắm và theo dõi tài sản từ khi phát sinh nhu cầu đến khi đưa vào sử dụng. Dữ liệu giữa các giai đoạn được liên kết nhằm xác định căn cứ hình thành hợp đồng, đơn đặt hàng, phiếu nhập kho và từng tài sản. Đồng thời, hệ thống lưu các hồ sơ cấp phát, thu hồi, điều chuyển, đánh giá và bảo trì để phục vụ tra cứu quá trình sử dụng.
++
++Phần này trình bày mô hình thực thể--liên kết tổng thể, cách tổ chức các nhóm bảng, những quan hệ dữ liệu chính và đặc tả thuộc tính. PostgreSQL được sử dụng làm hệ quản trị cơ sở dữ liệu quan hệ, thống nhất với kiến trúc ứng dụng đã lựa chọn.
++
++\subsection{Phương pháp và nguyên tắc thiết kế}
++
++Mô hình dữ liệu được xây dựng từ các đối tượng và quy trình nghiệp vụ đã phân tích ở Chương 3. Các đối tượng được xác định thành thực thể, sau đó tổ chức thành bảng với khóa chính, khóa ngoại và các thuộc tính tương ứng. Thiết kế tuân theo những nguyên tắc sau:
++
++\begin{enumerate}
++    \item \textbf{Phân tách thông tin chung và thông tin chi tiết.} Kế hoạch, đề xuất mua sắm, đơn đặt hàng và phiếu nhập kho được tổ chức thành hồ sơ chung và các dòng hàng. Mỗi dòng lưu mặt hàng, số lượng và giá trị liên quan, giúp hạn chế lặp lại thông tin của hồ sơ.
++    \item \textbf{Phân biệt sản phẩm và tài sản.} Sản phẩm mô tả một loại hoặc mẫu thiết bị; tài sản biểu diễn từng thiết bị vật lý có mã định danh, tình trạng và vị trí riêng.
++    \item \textbf{Sử dụng khóa để xác định và liên kết dữ liệu.} Khóa chính xác định duy nhất bản ghi; khóa ngoại liên kết với hồ sơ nguồn. Những quan hệ nhiều--nhiều được tổ chức qua bảng liên kết khi cần lưu riêng từng lần tham gia hoặc phát sinh.
++    \item \textbf{Bảo toàn căn cứ và lịch sử xử lý.} Dữ liệu đề xuất, phê duyệt, tiếp nhận và bàn giao được lưu theo hồ sơ. Những thay đổi trong danh mục không được làm mất căn cứ của giao dịch đã xác nhận.
++    \item \textbf{Kết hợp ràng buộc dữ liệu với kiểm tra nghiệp vụ.} Các ràng buộc tại cơ sở dữ liệu bảo vệ khóa và giá trị hợp lệ; những điều kiện liên quan đến nhiều hồ sơ được kiểm tra trong giao dịch xử lý.
++\end{enumerate}
+ 
+ \subsection{Mô hình thực thể--liên kết tổng thể}
+-Hình~\ref{fig:ch4-erd-chen} sử dụng ký pháp Chen: hình chữ nhật biểu diễn thực thể, hình elip biểu diễn thuộc tính, hình thoi biểu diễn quan hệ; các nhãn 1 và N thể hiện lực lượng kết hợp. Hình có 29 thực thể chính, không phải thống kê toàn bộ bảng PostgreSQL. Các thuộc tính và quan hệ được đọc cùng phần mô tả để phân biệt góc nhìn nghiệp vụ với ràng buộc lưu trữ.
++
++Hình~\ref{fig:ch4-erd-chen} mô tả 29 thực thể chính theo ký pháp Chen. Hình chữ nhật biểu diễn thực thể, hình elip biểu diễn thuộc tính và hình thoi biểu diễn quan hệ. Các nhãn 1 và N cho biết quan hệ một--một hoặc một--nhiều giữa các thực thể tham gia.
++
++Mô hình tổng thể tập trung vào tổ chức, danh mục, mua sắm, tiếp nhận và quản lý tài sản. Các nhóm bảng phục vụ chi tiết giao nhận, lịch thanh toán và chứng từ được trình bày bổ sung ở những mục tiếp theo. Những điểm khác biệt giữa mô hình tổng thể và cấu trúc triển khai được tổng hợp tại Phụ lục~\ref{app:diagram-review}.
+ 
+ \clearpage
+-\begin{landscape}
+-\begin{figure}[p]\centering
+-\includegraphics[width=\linewidth,height=.85\textwidth,keepaspectratio]{Images/diagram/ERD_HT.png}
+-\caption{ERD tổng quan UNIASSET do nhóm cung cấp, gồm 29 thực thể chính}
+-\label{fig:ch4-erd-chen}
++% Trang A4 ngang, xoay toàn bộ trang khi hiển thị để phù hợp bản in đóng cuốn.
++\begingroup
++\newgeometry{layoutwidth=297mm,layoutheight=210mm,left=2.5cm,right=2cm,top=2.5cm,bottom=2.5cm}
++\setlength{\paperwidth}{297mm}
++\setlength{\paperheight}{210mm}
++\setlength{\headwidth}{\textwidth}
++\AddToHookNext{shipout/before}{\global\setbox\ShipoutBox\vbox{\special{papersize=297mm,210mm}\box\ShipoutBox}}
++\makeatletter\PLS@Rotate{270}\makeatother
++\begin{figure}[p]
++    \centering
++    \includegraphics[width=\linewidth,height=.87\textheight,keepaspectratio]{Images/diagram/ERD_HT.png}
++    \caption{Mô hình thực thể--liên kết tổng thể của UNIASSET}
++    \label{fig:ch4-erd-chen}
++    \par\smallskip
++    {\footnotesize
++    Sơ đồ độ phân giải cao:
++    \href{https://drive.google.com/file/d/1EYMwHiJX64vIpvHhDxKvVNqpYD4T_Qev/view}{Xem trên Google Drive}.
++    \par}
+ \end{figure}
+-\end{landscape}
+ \clearpage
++\makeatletter\PLS@Rotate{0}\makeatother
++\endgroup
++\restoregeometry
++\AddToHookNext{shipout/before}{\global\setbox\ShipoutBox\vbox{\special{papersize=210mm,297mm}\box\ShipoutBox}}
+ 
+-\subsection{Các nhóm thực thể và ý nghĩa}
+-Bảng~\ref{tab:ch4-module-database} chia các thực thể trên hình thành tám nhóm để dễ theo dõi. Cách chia theo dữ liệu có thể khác cách chia mô-đun xử lý; một quy trình thường sử dụng bảng thuộc nhiều nhóm.
++\subsection{Tổ chức dữ liệu theo nhóm chức năng}
+ 
+-\begin{table}[H]\centering\small
+-\caption{Các nhóm thực thể trên ERD tổng quan}
++Các thực thể được tổ chức thành tám nhóm như Bảng~\ref{tab:ch4-module-database}. Việc phân nhóm làm rõ trách nhiệm của từng tập dữ liệu và mối liên hệ giữa các chức năng. Một quy trình nghiệp vụ có thể sử dụng dữ liệu thuộc nhiều nhóm, chẳng hạn nhập kho sử dụng đồng thời thông tin đơn đặt hàng, sản phẩm, kho và tài sản.
++
++\begin{table}[H]
++\centering\small
++\caption{Các nhóm dữ liệu chính của hệ thống}
+ \label{tab:ch4-module-database}
+ \begin{tabularx}{\textwidth}{|p{3.0cm}|X|}\hline
+-\textbf{Nhóm} & \textbf{Thực thể và trách nhiệm} \\ \hline
+-Tổ chức và phân quyền & \texttt{roles}, \texttt{users}, \texttt{departments}: vai trò, tài khoản nội bộ và đơn vị. \\ \hline
+-Cơ sở và vị trí & \texttt{facilities}, \texttt{buildings}, \texttt{rooms}, \texttt{warehouses}: địa điểm và nơi lưu giữ. \\ \hline
+-Danh mục và tài sản & \texttt{categories}, \texttt{products}, \texttt{items}: loại sản phẩm, mặt hàng và thiết bị cá biệt. \\ \hline
+-Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}, \path{procurement_plans}, \path{procurement_plan_items}: đầu phiếu và dòng hàng. \\ \hline
+-Doanh nghiệp và mua sắm & \texttt{companies}, \texttt{suppliers}, \texttt{biddings}, \path{bidding_participants}, \texttt{contracts}, \texttt{orders}: chủ thể cung cấp, hồ sơ tham gia, hợp đồng và PO. \\ \hline
+-Nhập và kiểm tra & \path{warehouse_receipts}, \path{warehouse_receipt_items}, \path{warehouse_receipt_inspection_units}: phiếu, dòng nhập và góc nhìn kiểm tra từng thiết bị. \\ \hline
+-Cấp phát và luân chuyển & \path{asset_transfer_requests}, \path{transfer_request_groups}, \path{item_requests}: nhu cầu, phiếu nhóm và dòng tài sản xử lý. \\ \hline
+-Đánh giá và bảo trì & \path{item_evaluations}, \path{item_repair_requests}, \texttt{maintenances}: tình trạng, yêu cầu sửa và công việc thực hiện. \\ \hline
++\textbf{Nhóm dữ liệu} & \textbf{Bảng chính và mục đích sử dụng} \\ \hline
++Tổ chức và phân quyền & \texttt{roles}, \texttt{users}, \texttt{departments}: quản lý vai trò, tài khoản nội bộ và cơ cấu đơn vị. \\ \hline
++Cơ sở và vị trí & \texttt{facilities}, \texttt{buildings}, \texttt{rooms}, \texttt{warehouses}: mô tả cơ sở, tòa nhà, phòng và kho lưu giữ. \\ \hline
++Danh mục và tài sản & \texttt{categories}, \texttt{products}, \texttt{items}: phân loại sản phẩm và quản lý từng tài sản vật lý. \\ \hline
++Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}, \path{procurement_plans}, \path{procurement_plan_items}: lưu đề xuất, kế hoạch và các dòng hàng tương ứng. \\ \hline
++Nhà cung cấp và mua sắm & \texttt{companies}, \texttt{suppliers}, \texttt{biddings}, \path{bidding_participants}, \texttt{contracts}, \texttt{orders}: quản lý doanh nghiệp, tài khoản, hồ sơ dự thầu, hợp đồng và đơn đặt hàng. \\ \hline
++Nhập kho và kiểm tra & \path{warehouse_receipts}, \path{warehouse_receipt_items}: quản lý phiếu nhập và dòng hàng; thực thể \path{warehouse_receipt_inspection_units} mô tả việc kiểm tra từng thiết bị trên ERD. \\ \hline
++Cấp phát và điều chuyển & \path{asset_transfer_requests}, \path{transfer_request_groups}, \path{item_requests}: lưu nhu cầu cấp phát, hồ sơ xử lý và từng tài sản được bàn giao. \\ \hline
++Đánh giá và bảo trì & \path{item_evaluations}, \path{item_repair_requests}, \texttt{maintenances}: lưu kết quả đánh giá, yêu cầu sửa chữa và công việc bảo trì. \\ \hline
+ \end{tabularx}
+ \end{table}
+ 
+-\subsection{Các quan hệ dữ liệu chính}
+-Những quan hệ sau được diễn giải theo cột tham chiếu trong mã nguồn. Dấu 1:N cho biết một bản ghi cha có thể được nhiều bản ghi con tham chiếu; việc liên kết bắt buộc hay tùy chọn còn phụ thuộc khả năng để trống của FK và điều kiện nghiệp vụ.
++Một số đối tượng có tên gần nhau nhưng đảm nhiệm trách nhiệm khác nhau. Bảng~\ref{tab:ch4-erd-naming} phân biệt các đối tượng này để thống nhất cách diễn giải mô hình.
+ 
+-{\small\renewcommand{\arraystretch}{1.12}
+-\begin{longtable}{|p{3.4cm}|p{1cm}|p{4.1cm}|p{4.2cm}|}
+-\caption{Quan hệ trọng tâm và khóa liên kết}\label{tab:ch4-core-relations}\\\hline
++\begin{table}[H]
++\centering\small
++\caption{Phân biệt các đối tượng dữ liệu trong hệ thống}
++\label{tab:ch4-erd-naming}
++\begin{tabularx}{\textwidth}{|p{3.3cm}|X|}\hline
++\textbf{Đối tượng} & \textbf{Phạm vi và ý nghĩa} \\ \hline
++Doanh nghiệp và tài khoản nhà cung cấp & \texttt{companies} lưu thông tin pháp nhân; \texttt{suppliers} lưu từng tài khoản đăng nhập thuộc doanh nghiệp. Một doanh nghiệp có thể có nhiều tài khoản. \\ \hline
++Sản phẩm và tài sản & \texttt{products} lưu thông tin dùng chung của một mẫu thiết bị; \texttt{items} lưu từng thiết bị với mã vạch, vị trí và tình trạng riêng. \\ \hline
++Danh mục sản phẩm và ngành hàng cung cấp & \texttt{categories} phân loại sản phẩm; \path{product_categories} và \path{product_groups} phục vụ đăng ký, quản lý ngành hàng của nhà cung cấp. \\ \hline
++Nhu cầu cấp phát và đề xuất mua sắm & Nhu cầu cấp phát thể hiện thiết bị đơn vị cần sử dụng. Đề xuất mua sắm có thể liên kết với nhu cầu này qua \path{asset_request_id} khi cần mua bổ sung. \\ \hline
++Đơn đặt hàng và phiếu nhập kho & \texttt{orders} xác định hàng cần đặt; \path{warehouse_receipts} ghi nhận lần nhập kho. Một đơn đặt hàng có thể được thực hiện qua nhiều lần nhập. \\ \hline
++Giao nhận và thanh toán & Dữ liệu giao nhận theo dõi số lượng hàng; lịch thanh toán theo dõi thời hạn và khoản đã trả theo hợp đồng giấy. Hai nhóm dữ liệu có tiến độ độc lập. \\ \hline
++\end{tabularx}
++\end{table}
++
++\subsection{Thiết kế quan hệ giữa các hồ sơ}
++
++Các bảng được liên kết bằng khóa ngoại hoặc thông qua bảng chi tiết. Bảng~\ref{tab:ch4-core-relations} trình bày những quan hệ trọng tâm. Ký hiệu 1:N biểu thị một bản ghi ở bảng cha có thể được nhiều bản ghi ở bảng con tham chiếu; liên kết có bắt buộc hay không còn phụ thuộc điều kiện cho phép để trống của khóa ngoại.
++
++{\small\renewcommand{\arraystretch}{1.10}
++\begin{longtable}{|p{3.3cm}|p{.9cm}|p{4.0cm}|p{4.1cm}|}
++\caption{Các quan hệ dữ liệu chính và khóa liên kết}\label{tab:ch4-core-relations}\\\hline
+ \textbf{Bảng cha} & \textbf{Quan hệ} & \textbf{Bảng con} & \textbf{Khóa liên kết ở bảng con} \\ \hline\endfirsthead
+ \multicolumn{4}{l}{Bảng~\thetable\ (tiếp theo)}\\\hline
+ \textbf{Bảng cha} & \textbf{Quan hệ} & \textbf{Bảng con} & \textbf{Khóa liên kết ở bảng con} \\ \hline\endhead
+ \hline\multicolumn{4}{r}{Còn tiếp ở trang sau}\\\endfoot\endlastfoot
+ \texttt{roles} & 1:N & \texttt{users}, \texttt{suppliers} & \path{role_id}. \\ \hline
+-\texttt{departments} & 1:N & \texttt{users}, \texttt{rooms} & \path{department_id}; quan hệ đơn vị cha qua \path{departments.parent_id}. \\ \hline
++\texttt{departments} & 1:N & \texttt{users}, \texttt{rooms} & \path{department_id}; đơn vị cha được tham chiếu qua \path{departments.parent_id}. \\ \hline
+ \texttt{facilities} & 1:N & \texttt{buildings}, \texttt{warehouses} & \path{facility_id}. \\ \hline
+ \texttt{buildings} & 1:N & \texttt{rooms} & \path{building_id}. \\ \hline
+ \texttt{categories} & 1:N & \texttt{products} & \path{category_id}. \\ \hline
+ \texttt{products} & 1:N & \texttt{items} & \path{product_id}. \\ \hline
+ \path{purchase_request_forms} & 1:N & \path{proposal_items}, \texttt{orders} & \path{proposal_id}. \\ \hline
+ \path{procurement_plans} & 1:N & \path{procurement_plan_items}, \texttt{biddings} & \path{plan_id}. \\ \hline
+-\texttt{companies} & 1:N & \texttt{suppliers}, \path{bidding_participants}, \texttt{contracts} & \path{company_id} ở hai bảng đầu; \path{supplier_id} ở hợp đồng. \\ \hline
+-\texttt{biddings} & 1:N & \path{bidding_participants} & \path{bidding_id}; hồ sơ tham gia kết nối gói thầu và công ty. \\ \hline
+-\texttt{contracts} & 1:N & \texttt{orders} & \path{contract_id}; luồng kế hoạch có quy tắc tạo PO riêng. \\ \hline
+-\texttt{orders} & 1:N & \path{warehouse_receipts} & \path{order_id}; tiếp nhận hợp đồng còn qua các bảng đợt giao. \\ \hline
+-\path{warehouse_receipts} & 1:N & \path{warehouse_receipt_items}, \texttt{items} & \path{receipt_id}; tài sản còn có \path{receipt_item_id}. \\ \hline
++\texttt{companies} & 1:N & \texttt{suppliers}, \path{bidding_participants}, \texttt{contracts} & \path{company_id} ở tài khoản và hồ sơ dự thầu; \path{supplier_id} ở hợp đồng. \\ \hline
++\texttt{biddings} & 1:N & \path{bidding_participants} & \path{bidding_id}. \\ \hline
++\texttt{biddings} & 1:N & \texttt{contracts} & \path{bidding_id}; tại một thời điểm chỉ có một hợp đồng từ kết quả chưa bị thu hồi. \\ \hline
++\texttt{contracts} & 1:N & \texttt{orders} & \path{contract_id}; quy trình đặt hàng theo kế hoạch có điều kiện tạo đơn riêng. \\ \hline
++\texttt{orders} & 1:N & \path{warehouse_receipts} & \path{order_id}. \\ \hline
++\path{warehouse_receipts} & 1:N & \path{warehouse_receipt_items}, \texttt{items} & \path{receipt_id}; tài sản còn liên kết dòng nhập qua \path{receipt_item_id}. \\ \hline
+ \path{transfer_request_groups} & 1:N & \path{item_requests} & \path{request_group_id}. \\ \hline
+ \texttt{items} & 1:N & \path{item_evaluations}, \path{item_repair_requests}, \texttt{maintenances} & \path{item_id}. \\ \hline
+ \end{longtable}}
+ 
+-Quan hệ giữa gói thầu và công ty là nhiều--nhiều, được biểu diễn qua \path{bidding_participants}. Các bảng dòng như \path{proposal_items} và \path{procurement_plan_items} nối đầu phiếu với sản phẩm, đồng thời lưu số lượng và giá trị của từng lần phát sinh.
++Quan hệ giữa gói thầu và doanh nghiệp tham gia là nhiều--nhiều, được tổ chức thông qua \path{bidding_participants}. Bảng này đồng thời lưu giá dự thầu, thời gian thực hiện, thời điểm nộp và trạng thái hồ sơ của từng doanh nghiệp.
+ 
+-\subsection{Đối chiếu ERD với cấu trúc hiện thực}
+-ERD tổng quan chưa thể hiện mọi bảng hỗ trợ. Bảng~\ref{tab:ch4-erd-naming} làm rõ những điểm dễ nhầm khi chuyển từ hình sang thiết kế quan hệ; nội dung kiểm tra chi tiết nằm ở Phụ lục~\ref{app:diagram-review}.
++Các bảng \path{proposal_items} và \path{procurement_plan_items} liên kết đề xuất hoặc kế hoạch với sản phẩm. Việc lưu số lượng và giá trị tại dòng chi tiết giúp bảo toàn nội dung của từng lần phát sinh. Đối với thông tin tổng hợp lưu bằng JSONB, như danh sách đề xuất nguồn, hệ thống kiểm tra từng phần tử khi xử lý vì các phần tử này không được bảo vệ bằng khóa ngoại trực tiếp.
+ 
+-\begin{table}[H]\centering\small
+-\caption{Các điểm cần phân biệt khi đọc ERD}
+-\label{tab:ch4-erd-naming}
+-\begin{tabularx}{\textwidth}{|p{3.5cm}|X|}\hline
+-\textbf{Nội dung trên hình} & \textbf{Diễn giải theo mã nguồn} \\ \hline
+-\texttt{CATEGORIES} & Tương ứng \texttt{categories}; không đổi thành \texttt{product\_categories}. Hai danh mục phục vụ mục đích khác nhau. \\ \hline
+-Gói thầu và hợp đồng & Gói thầu là căn cứ hình thành hợp đồng, không phải chủ thể ký. Migration kết quả giới hạn một hợp đồng chưa thu hồi cho mỗi gói thầu. \\ \hline
+-Nhu cầu cấp phát và đề xuất & Liên kết qua \path{purchase_request_forms.asset_request_id} khi có. Không xem mọi nhu cầu cấp phát là tự động tạo một đề xuất mua sắm theo quan hệ 1:1. \\ \hline
+-Kiểm tra từng thiết bị & \path{warehouse_receipt_inspection_units} cần xác minh theo môi trường do có migration dọn bảng rỗng; sự xuất hiện trên hình chưa chứng minh bảng đang hoạt động. \\ \hline
+-Thuộc tính nhiều giá trị & \path{requested_items}, \path{source_prf_ids}, \path{barcodes} có cách lưu JSONB tương ứng; ứng dụng vẫn phải kiểm tra nội dung và nguồn tham chiếu. \\ \hline
+-Tiếp nhận và thanh toán & Luồng hợp đồng có bảng đợt giao, lưu kho tạm, nghiệm thu và nhập phần đạt; lịch thanh toán theo giấy nằm ở bảng riêng, độc lập với số lượng nhập. \\ \hline
++\subsection{Dữ liệu thực hiện hợp đồng và theo dõi thanh toán}
++
++Để quản lý giao hàng theo nhiều đợt và nhập kho từng phần, dữ liệu thực hiện hợp đồng được tổ chức thành các hồ sơ liên kết với hợp đồng và đơn đặt hàng. Các bảng bổ sung ở Bảng~\ref{tab:ch4-extra-tables} làm rõ những nghiệp vụ chưa được thể hiện đầy đủ trên ERD tổng thể.
++
++\begin{table}[H]
++\centering\small
++\caption{Các nhóm bảng bổ sung cho nghiệp vụ chi tiết}
++\label{tab:ch4-extra-tables}
++\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
++\textbf{Nhóm nghiệp vụ} & \textbf{Bảng chính và vai trò} \\ \hline
++Ngân sách và ngành hàng & \path{fiscal_years}, \path{department_budgets}, \path{department_budget_lines}, \path{quarter_budgets} lưu ngân sách; \path{product_categories}, \path{product_groups} phục vụ ngành hàng nhà cung cấp. \\ \hline
++Thông báo và kết quả thầu & \path{bidding_notices}, \path{bidding_package_items}, \path{bidding_result_proposals} lưu thông tin công bố, hàng hóa của gói thầu và phương án kết quả. \\ \hline
++Hàng hóa hợp đồng và đơn đặt hàng & \path{contract_execution_items}, \path{contract_execution_order_items} lưu các dòng hàng, số lượng và giá phục vụ thực hiện hợp đồng. \\ \hline
++Giao nhận và nghiệm thu & \path{contract_delivery_batches}, \path{warehouse_custody_records}, \path{contract_acceptance_records} cùng các bảng chi tiết lưu đợt giao, hàng giữ tạm và kết quả nghiệm thu. \\ \hline
++Nhập kho và nguồn tài sản & \path{contract_stock_releases}, \path{contract_stock_release_items}, \path{contract_stock_release_assets} liên kết phần hàng đủ điều kiện nhập với phiếu nhập kho và từng tài sản. \\ \hline
++Thanh toán và chứng từ & \path{contract_payment_schedules}, \path{contract_evidence_documents} lưu lịch thanh toán, ngày thực trả và tài liệu liên quan theo hợp đồng giấy. \\ \hline
++Tổ chức đánh giá tài sản & \path{item_evaluation_requests}, \path{item_evaluation_templates} cùng các bảng điểm lưu đợt đánh giá, mẫu tiêu chí và kết quả. \\ \hline
+ \end{tabularx}
+ \end{table}
+ 
+-\subsection{Những bảng hỗ trợ ngoài hình tổng quan}
+-Các bảng sau có trong mã xử lý hoặc migration tương ứng, không phải đề xuất tạo thêm bảng chỉ để khớp tên trong tài liệu tham khảo.
++Trong quá trình giao nhận, số lượng đặt, thực nhận, nghiệm thu đạt và nhập kho chính thức được theo dõi riêng. Hàng lưu kho tạm chưa làm phát sinh tài sản. Mỗi lần nhập chỉ sử dụng phần hàng đã nghiệm thu đạt nhưng chưa được nhập trước đó. Hình~\ref{fig:ch4-erd-overview} trình bày các liên kết chính của nhóm dữ liệu này.
+ 
+-\begin{table}[H]\centering\small
+-\caption{Nhóm bảng hỗ trợ các luồng đã phân tích}
+-\label{tab:ch4-extra-tables}
+-\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+-\textbf{Nghiệp vụ} & \textbf{Bảng và vai trò} \\ \hline
+-Ngân sách và ngành hàng & \path{fiscal_years}, \path{department_budgets}, \path{department_budget_lines}, \path{quarter_budgets}; \path{product_categories}, \path{product_groups} và đăng ký nhóm hàng NCC. \\ \hline
+-Thông báo và kết quả thầu & \path{bidding_notices}, \path{bidding_package_items}, \path{bidding_result_proposals}: thời hạn công bố, mặt hàng và phương án kết quả. \\ \hline
+-Bảng hàng hợp đồng và PO & \path{contract_execution_items}, \path{contract_execution_order_items}: dòng hàng, số lượng và giá đã xác nhận; các bảng profile giữ thông tin điều khiển luồng. \\ \hline
+-Tiếp nhận và nghiệm thu & \path{contract_delivery_batches}, \path{warehouse_custody_records}, \path{contract_acceptance_records} cùng bảng dòng: tách thực nhận, phần giữ tạm và phần đạt. \\ \hline
+-Nhập và nguồn tài sản & \path{contract_stock_releases}, \path{contract_stock_release_items}, \path{contract_stock_release_assets}: liên kết phần đạt với dòng nhập, tài sản và giao dịch nhập. \\ \hline
+-Thanh toán và chứng từ & \path{contract_payment_schedules}, \path{contract_evidence_documents}: mốc, ngày đã trả và tài liệu; không thực hiện chuyển tiền hoặc hạch toán. \\ \hline
+-Đợt đánh giá & \path{item_evaluation_requests}, \path{item_evaluation_templates} và bảng điểm: tổ chức đợt, mẫu và kết quả theo tài sản. \\ \hline
+-\end{tabularx}
+-\end{table}
+-
+-Hình~\ref{fig:ch4-erd-overview} làm rõ phần tiếp nhận hợp đồng đang được lược bỏ trên ERD tổng quan. Đường liền mô tả liên kết ở mức đầu phiếu; đường đứt chỉ liên kết qua các bảng dòng hoặc ánh xạ chưa vẽ đầy đủ.
+-
+-\begin{figure}[H]\centering
+-\resizebox{\textwidth}{!}{\input{Components/figures/erd-receiving}}
+-\caption{Quan hệ rút gọn của hợp đồng, PO và tiếp nhận trong hiện thực}
+-\label{fig:ch4-erd-overview}
++\begin{figure}[H]
++    \centering
++    \resizebox{\textwidth}{!}{\input{Components/figures/erd-receiving}}
++    \caption{Quan hệ dữ liệu giữa hợp đồng, đơn đặt hàng và tiếp nhận tài sản}
++    \label{fig:ch4-erd-overview}
+ \end{figure}
+ 
+-Trong hình, (*) đi qua dòng nghiệm thu đạt, còn (**) đi qua dòng phiếu nhập và ánh xạ tài sản. Một đợt giao có tối đa một hồ sơ lưu kho tạm theo ràng buộc duy nhất trên \path{warehouse_custody_records.batch_id}. Bảng \path{contract_stock_release_assets} dùng \path{item_id} làm khóa chính và liên kết đến dòng nhập phần đạt cùng giao dịch nhập, giúp truy ngược nguồn của từng thiết bị.
++Trong hình, đường liền biểu diễn liên kết trực tiếp giữa các hồ sơ. Đường đứt ký hiệu (*) thể hiện liên kết qua dòng nghiệm thu đạt; ký hiệu (**) thể hiện liên kết qua dòng phiếu nhập và bảng xác định nguồn tài sản. Mỗi đợt giao có tối đa một hồ sơ lưu kho tạm. Bảng \path{contract_stock_release_assets} sử dụng \path{item_id} làm khóa chính để liên kết từng tài sản với lần nhập tương ứng, phục vụ tra cứu nguồn hình thành.
++
++Dữ liệu thanh toán được tổ chức riêng theo hợp đồng giấy như Mục~\ref{subsec:c3-hai-truc}. Mỗi mốc thanh toán lưu nội dung, số tiền, ngày đáo hạn, trạng thái và ngày thực trả. Hệ thống tổng hợp số tiền đã trả từ các khoản ghi nhận còn hiệu lực và xác định phần giá trị hợp đồng còn phải trả. Tiến độ nhập kho không quyết định số tiền đến hạn; giao nhận và thanh toán được theo dõi độc lập.
+ 
+ \input{Components/main/chuong_4_data_dictionary}
+ 
+-\subsection{Ràng buộc dữ liệu và thanh toán theo hợp đồng giấy}
+-Các cột ID định danh bản ghi; FK giữ liên kết với hồ sơ nguồn. Những giá trị có nhiều phần tử lưu bằng JSONB cần được kiểm tra riêng vì không tự có ràng buộc tham chiếu cho từng phần tử. Ràng buộc duy nhất và khóa yêu cầu hỗ trợ ngăn tạo trùng hồ sơ khi gửi lại thao tác.
++\subsection{Ràng buộc toàn vẹn và tổ chức truy vấn}
+ 
+-Số lượng đặt, thực nhận, nghiệm thu đạt và nhập chính thức được theo dõi riêng. Khi nhập theo hợp đồng, chỉ phần đạt còn chưa nhập mới được dùng để tạo phiếu và tài sản. Dữ liệu tiền được lưu bằng kiểu số chính xác; giá trị nhập dựa trên căn cứ giá của phần hàng tương ứng.
++\subsubsection{Khóa định danh và toàn vẹn tham chiếu}
+ 
+-Lịch thanh toán lưu nội dung, số tiền, hạn và ngày thực trả theo hợp đồng giấy như Mục~\ref{subsec:c3-hai-truc}. Tổng đã trả chỉ tính các khoản có hiệu lực; phần chưa trả của hợp đồng được xác định từ giá trị hợp đồng và khoản đã trả. Giá trị hàng nhập không được dùng để xác định số tiền đến hạn. Việc trả tiền và việc nhập hàng giữ hai tiến độ độc lập.
++Các bảng nghiệp vụ sử dụng khóa chính để định danh bản ghi. Khóa ngoại bảo đảm bản ghi được liên kết với đối tượng tồn tại, chẳng hạn tài sản tham chiếu sản phẩm và dòng phiếu nhập nguồn. Các mã nghiệp vụ và mã vạch được áp dụng ràng buộc duy nhất theo phạm vi sử dụng. Riêng hợp đồng hình thành từ kết quả đấu thầu, ràng buộc duy nhất có điều kiện giới hạn một hợp đồng chưa bị thu hồi cho mỗi gói thầu.
++
++Dữ liệu đã được sử dụng làm căn cứ giao dịch cần được bảo toàn khi thay đổi danh mục hoặc trạng thái hoạt động. Việc xóa hồ sơ có liên kết phải tuân theo ràng buộc tham chiếu và điều kiện của nghiệp vụ.
++
++\subsubsection{Kiểm soát giá trị và số lượng}
++
++Kiểu số chính xác được sử dụng cho đơn giá, dự toán và giá trị hợp đồng. Số lượng được lưu theo kiểu phù hợp với từng bảng. Những điều kiện như số lượng hợp lệ, phần còn được phân bổ và phần còn được nhập được kiểm tra trước khi xác nhận thao tác.
++
++Các quy tắc tổng hợp trên nhiều dòng, như giới hạn số lượng nhập theo kết quả nghiệm thu, được kiểm tra trong giao dịch cơ sở dữ liệu. Việc tạo phiếu nhập, ghi nhận số lượng và hình thành tài sản phải hoàn tất đồng thời để tránh thiếu hoặc trùng dữ liệu.
++
++\subsubsection{Lịch sử và khả năng tra cứu}
++
++Hồ sơ nghiệp vụ lưu trạng thái, người thực hiện và thời điểm xử lý theo từng chức năng. Liên kết giữa hợp đồng, đơn đặt hàng, phiếu nhập và tài sản cho phép truy ngược căn cứ hình thành thiết bị. Các hồ sơ cấp phát, thu hồi, điều chuyển, đánh giá và bảo trì tiếp tục bổ sung lịch sử trong quá trình sử dụng.
++
++Tệp đính kèm được lưu tại hệ thống lưu trữ tệp; cơ sở dữ liệu giữ thông tin mô tả và liên kết với hồ sơ liên quan. Quyền truy cập dữ liệu và tài liệu được kiểm tra theo đơn vị, doanh nghiệp và phân công của người sử dụng.
++
++\subsubsection{Tổ chức chỉ mục}
++
++Chỉ mục được tổ chức theo các điều kiện tra cứu thường dùng, như mã hồ sơ, mã tài sản, khóa liên kết, trạng thái và thời điểm phát sinh. Các truy vấn danh sách kết hợp lọc theo phạm vi dữ liệu với phân trang để giới hạn số bản ghi trả về. Việc lựa chọn chỉ mục cần phù hợp với truy vấn thực tế và được đánh giá trong quá trình kiểm thử hiệu năng.
++

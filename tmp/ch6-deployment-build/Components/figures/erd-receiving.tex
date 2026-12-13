@@ -1,0 +1,87 @@
+\begin{tikzpicture}[
+	font=\footnotesize,
+	box/.style={
+		draw,
+		align=center,
+		text width=5.2cm,
+		minimum height=1cm
+	},
+	rel/.style={->}
+	]
+	
+	\node[box] (contracts) at (-3.3,0) {
+		\texttt{contracts}\\
+		PK: id
+	};
+	
+	\node[box] (orders) at (-3.3,-1.8) {
+		\texttt{orders}\\
+		PK: id; FK: contract\_id
+	};
+	
+	\node[box] (lines) at (3.3,-1.8) {
+		\texttt{contract\_execution\_order\_items}\\
+		PK: id\\
+		FK: order\_id, contract\_id, contract\_item\_id
+	};
+	
+	\node[box] (batches) at (-3.3,-3.6) {
+		\texttt{contract\_delivery\_batches}\\
+		PK: id; FK: order\_id, contract\_id
+	};
+	
+	\node[box] (custody) at (3.3,-3.6) {
+		\texttt{warehouse\_custody\_records}\\
+		PK: id; FK: batch\_id
+	};
+	
+	\node[box] (accept) at (-3.3,-5.4) {
+		\texttt{contract\_acceptance\_records}\\
+		PK: id; FK: batch\_id, order\_id, contract\_id
+	};
+	
+	\node[box] (release) at (3.3,-5.4) {
+		\texttt{contract\_stock\_releases}\\
+		PK: id\\
+		FK: batch\_id, custody\_id, receipt\_id
+	};
+	
+	\node[box] (receipt) at (3.3,-7.2) {
+		\texttt{warehouse\_receipts}\\
+		PK: id; FK: order\_id, warehouse\_id
+	};
+	
+	\node[box] (assets) at (-3.3,-7.2) {
+		\texttt{items}\\
+		PK: id; FK: receipt\_id, receipt\_item\_id
+	};
+	
+	\draw[rel] (contracts) --
+	node[left]{1:N} (orders);
+	
+	\draw[rel] (orders) --
+	node[above]{1:N} (lines);
+	
+	\draw[rel] (orders) --
+	node[left]{1:N} (batches);
+	
+	\draw[rel] (batches) --
+	node[above]{1:0..1} (custody);
+	
+	\draw[rel] (batches) --
+	node[left]{1:N} (accept);
+	
+	\draw[rel] (custody) --
+	node[right]{1:N} (release);
+	
+	\draw[rel] (receipt) --
+	node[right]{1:0..1} (release);
+	
+	\draw[rel,dashed] (accept) --
+	node[above]{(*)} (release);
+	
+	\draw[rel] (receipt) --
+	node[above]{1:N} (assets);
+	
+\end{tikzpicture}
+

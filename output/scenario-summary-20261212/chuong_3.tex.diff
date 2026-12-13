@@ -1,0 +1,116 @@
+--- Components/main/chuong_3.tex (before)
++++ Components/main/chuong_3.tex (after)
+@@ -548,95 +548,27 @@
+ 
+ \section{Các kịch bản nghiệp vụ tiêu biểu}
+ \label{sec:c3-use-cases}
+-Tám kịch bản dưới đây minh họa cách người dùng phối hợp để giải quyết những công việc chính, từ lập kế hoạch đến sử dụng tài sản. Mỗi kịch bản nêu tác nhân, điều kiện thực hiện, các bước chính, kết quả và tình huống cần lưu ý. Các mã UC-01--UC-08 được giữ để đối chiếu trong báo cáo. Sơ đồ use case theo nhóm chức năng được trình bày tại Mục~\ref{sec:ch4-usecases}; đặc tả chi tiết từng use case nằm ở Phụ lục~\ref{app:usecase-specifications}. Một kịch bản có thể đi qua nhiều use case, chẳng hạn quy trình lựa chọn nhà cung cấp bao gồm lập phương án, thẩm định và phê duyệt kết quả.
+-
+-\subsection{UC-01: Tổng hợp và duyệt kế hoạch mua sắm}
+-\textbf{Tác nhân:} QLTS, người thẩm định Tài chính, Ban Giám hiệu. \textbf{Điều kiện trước:} nhu cầu nguồn đã được xét duyệt theo quy trình; tài khoản và đơn vị xử lý còn hiệu lực.
+-\begin{enumerate}
+-    \item QLTS chọn nhu cầu hợp lệ, kiểm tra mặt hàng, số lượng, dự toán và thông tin ngân sách, rồi lưu và trình kế hoạch.
+-    \item Người thẩm định Tài chính xem hồ sơ đến cấp 1, ghi nhận xét và đề xuất phương thức mua sắm phù hợp.
+-    \item Ban Giám hiệu xem hồ sơ đến cấp 2 và quyết định theo thẩm quyền. Kết quả duyệt được lưu cùng lịch sử.
+-\end{enumerate}
+-\textbf{Kết quả sau:} kế hoạch đã duyệt là nguồn cho mua sắm tiếp theo. \textbf{Ngoại lệ:} nhu cầu không hợp lệ, sai phạm vi hoặc trạng thái thay đổi thì không được trình/duyệt; trả lại có lý do, không cập nhật nửa chừng hạn mức và hồ sơ.
+-
+-\subsection{UC-02: Doanh nghiệp nộp và rút hồ sơ dự thầu}
+-\textbf{Tác nhân:} đại diện hoặc nhân viên doanh nghiệp được phép. \textbf{Điều kiện trước:} doanh nghiệp đủ điều kiện, thông báo đang nhận hồ sơ và chưa hết hạn.
+-\begin{enumerate}
+-    \item Người dùng mở thông báo, nhập báo giá và các thông tin theo yêu cầu, tải tài liệu và lưu hồ sơ.
+-    \item Hệ thống kiểm tra nội dung, dòng hàng, tệp và thời hạn ở máy chủ trước khi ghi nhận nộp.
+-    \item Người dùng xem trạng thái; nếu còn đủ điều kiện có thể rút và chỉnh sửa/nộp lại theo quy trình.
+-\end{enumerate}
+-\textbf{Kết quả sau:} lưu đúng hồ sơ của công ty và lịch sử thao tác. \textbf{Ngoại lệ:} hết hạn, thiếu tài liệu, tài khoản bị khóa hoặc hồ sơ bị khóa xét kết quả thì không thay đổi nội dung; người dùng được biết lý do và phần cần bổ sung.
+-
+-\subsection{UC-03: Phê duyệt kết quả và sinh hợp đồng}
+-\begin{table}[H]
+-\centering\small\caption{Kịch bản UC-03: Phê duyệt kết quả và sinh hợp đồng}
+-\label{tab:c3-uc03}
+-\begin{tabularx}{\textwidth}{|p{2.5cm}|X|}\hline
+-\textbf{Thành phần} & \textbf{Đặc tả} \\ \hline
+-Mục tiêu, tác nhân & QLTS chuẩn bị; Tài chính thẩm định; BGH quyết định lựa chọn nhà cung cấp và hình thành hợp đồng nháp. \\ \hline
+-Kích hoạt & QLTS trình phương án kết quả của gói thầu đã hết hạn nhận hồ sơ. \\ \hline
+-Điều kiện trước & Gói thầu hợp lệ; hồ sơ được chọn đạt sơ tuyển, có báo giá đủ điều kiện; người xử lý có đúng thẩm quyền ở bước tương ứng. \\ \hline
+-Luồng chính & (1) QLTS so sánh, chọn phương án và ghi căn cứ. (2) Hệ thống lưu bản chụp khi trình. (3) Tài chính thẩm định và chuyển bước. (4) BGH phê duyệt cuối. (5) Hệ thống ghi kết quả, cập nhật các bên tham gia, tạo hợp đồng nháp và lưu lịch sử. (6) Thông báo kết quả được gửi đến các bên liên quan. \\ \hline
+-Luồng thay thế & Người xử lý trả lại có lý do; QLTS hoàn thiện và trình lại theo trạng thái cho phép. Phương án chưa được duyệt cuối chưa tạo kết quả trúng thầu chính thức. \\ \hline
+-Ngoại lệ & Sai thẩm quyền, sai bước, dữ liệu nguồn thay đổi hoặc phiên bản lỗi thời: từ chối chuyển trạng thái. Nếu không lưu đầy đủ kết quả và hợp đồng, hệ thống thông báo chưa hoàn tất để người dùng xử lý lại. \\ \hline
+-Điều kiện sau & Có một hợp đồng nháp cho kết quả đã duyệt; chưa được coi là hợp đồng đã ký. Gửi lặp không tạo thêm hợp đồng hoặc nhân đôi sự kiện của cùng quyết định. \\ \hline
+-Tiêu chí kiểm chứng & Sau phê duyệt có đúng một hợp đồng nháp, kết quả và lịch sử khớp nhau. Các trường hợp kiểm thử được trình bày ở Chương 7, kịch bản IT-03. \\ \hline
++Bảng~\ref{tab:c3-scenario-summary} tóm tắt tám kịch bản chính từ lập kế hoạch mua sắm đến sử dụng tài sản. Mỗi kịch bản có thể liên quan đến nhiều use case; các mã UC-01--UC-08 được giữ để đối chiếu yêu cầu, sơ đồ và kiểm thử. Quy trình được phân tích tại Mục~\ref{sec:c3-quy-trinh}; sơ đồ theo nhóm chức năng nằm ở Mục~\ref{sec:ch4-usecases} và đặc tả chi tiết từng use case ở Phụ lục~\ref{app:usecase-specifications}.
++
++\begin{table}[H]
++\centering\small
++\caption{Tóm tắt các kịch bản nghiệp vụ tiêu biểu}
++\label{tab:c3-scenario-summary}
++\renewcommand{\arraystretch}{1.15}
++\begin{tabularx}{\textwidth}{|p{1.1cm}|p{3.2cm}|p{3.0cm}|X|}\hline
++\textbf{Mã} & \textbf{Kịch bản} & \textbf{Tác nhân chính} & \textbf{Kết quả đầu ra} \\ \hline
++UC-01 & Tổng hợp và duyệt kế hoạch mua sắm & QLTS, Tài chính, Ban Giám hiệu. & Kế hoạch được tổng hợp từ nhu cầu hợp lệ, qua Tài chính thẩm định và BGH phê duyệt cuối; lưu quyết định và lịch sử. \\ \hline
++UC-02 & Doanh nghiệp nộp và rút hồ sơ dự thầu & Giám đốc hoặc nhân viên NCC được cấp quyền. & Hồ sơ, báo giá và tài liệu của công ty được ghi nhận; nộp, rút hoặc sửa theo thời hạn và trạng thái cho phép. \\ \hline
++UC-03 & Phê duyệt kết quả và sinh hợp đồng & QLTS, Tài chính, Ban Giám hiệu. & Có kết quả lựa chọn được duyệt và một hợp đồng nháp tương ứng; chưa được xem là hợp đồng đã ký. \\ \hline
++UC-04 & Ghi nhận ký và phát hành đơn đặt hàng & Cán bộ QLTS có quyền hợp đồng và PO. & Với luồng kế hoạch đấu thầu, ghi nhận ký tạo một PO nháp theo nguồn hợp lệ; doanh nghiệp xem đơn sau khi phát hành. \\ \hline
++UC-05 & Tiếp nhận và nhập kho một phần đợt giao & Cán bộ tiếp nhận, người được phân công nghiệm thu, cán bộ nhập kho. & Phân biệt lượng thực nhận, đạt, không đạt và đã nhập; tạo phiếu nhập chính thức và tài sản từ phần đạt còn lại. \\ \hline
++UC-06 & Hoàn tất hoặc đóng thiếu PO & Cán bộ có thẩm quyền quản lý PO. & PO kết thúc khi đủ điều kiện; đóng thiếu có thỏa thuận và căn cứ, giữ lượng đặt gốc, lượng nhập và phần hủy riêng. \\ \hline
++UC-07 & Ghi nhận khoản tiền đã thực trả & Cán bộ QLTS có quyền thanh toán theo giấy; NCC tra cứu. & Lưu khoản đã trả, ngày thực trả và chứng từ theo hợp đồng giấy; cập nhật tiến độ thanh toán độc lập với giao nhận. \\ \hline
++UC-08 & Cấp phát, bàn giao và thu hồi tài sản & Cán bộ QLTS, người có thẩm quyền duyệt, bên nhận. & Ghi nhận giao, nhận hoặc thu hồi theo hồ sơ; giữ mã tài sản, cập nhật nơi giữ, trách nhiệm sử dụng và lịch sử. \\ \hline
+ \end{tabularx}
+ \end{table}
+ 
+-\subsection{UC-04: Ghi nhận ký và phát hành đơn đặt hàng}
+-\textbf{Tác nhân:} cán bộ QLTS có quyền hợp đồng. \textbf{Điều kiện trước:} hợp đồng nháp có bảng hàng, giá và nguồn hợp lệ; thỏa thuận giấy đã hoàn thiện.
+-\begin{enumerate}
+-    \item Cán bộ kiểm tra thông tin hợp đồng, hạn giao và bảng hàng theo kết quả được duyệt, ghi ngày ký theo thực tế.
+-    \item Với luồng đơn kế hoạch đấu thầu, hệ thống ghi nhận đã ký và tạo một PO nháp; hai kết quả phải được lưu đầy đủ cùng nhau.
+-    \item Cán bộ mở PO, kiểm tra và phát hành; doanh nghiệp mới thấy đơn theo phạm vi của mình.
+-\end{enumerate}
+-\textbf{Kết quả sau:} đơn có căn cứ số lượng/giá và được phép tiếp tục đợt giao. \textbf{Ngoại lệ:} thiếu nguồn, lỗi tạo PO hoặc phiên bản thay đổi thì thao tác không được ghi thành công một phần; hợp đồng lịch sử thiếu dữ liệu không được tự tạo bảng hàng suy đoán.
+-
+-\subsection{UC-05: Tiếp nhận và nhập kho một phần đợt giao}
+-\begin{table}[H]
+-\centering\small\caption{Kịch bản UC-05: Tiếp nhận và nhập kho một phần đợt giao}
+-\label{tab:c3-uc05}
+-\begin{tabularx}{\textwidth}{|p{2.5cm}|X|}\hline
+-\textbf{Thành phần} & \textbf{Đặc tả} \\ \hline
+-Mục tiêu, tác nhân & Cán bộ tiếp nhận, người được phân công nghiệm thu và cán bộ nhập kho thuộc phạm vi QLTS ghi nhận đúng hàng thực tế và hình thành tài sản từ phần đạt. \\ \hline
+-Kích hoạt & Đợt giao hợp lệ được đưa đến điểm tiếp nhận của nhà trường. \\ \hline
+-Điều kiện trước & PO đã phát hành và cho phép tiếp nhận; đợt giao, kho nhận và phân công còn hiệu lực; có căn cứ cho thao tác xác nhận tương ứng. \\ \hline
+-Luồng chính & (1) Ghi ngày, lượng thực nhận và căn cứ bàn giao. (2) Lưu kho tạm. (3) Người được phân công ghi, xác nhận phần đạt/không đạt và biên bản. (4) Chọn phần đạt còn chưa nhập. (5) Xác nhận kho/chứng từ. (6) Hệ thống tạo phiếu nhập và hồ sơ tài sản, đồng thời cập nhật tiến độ của đơn hàng. \\ \hline
+-Luồng thay thế & Chỉ nhập một phần lượng đạt; phần còn lại vẫn chờ. Hàng không đạt có lý do và được xử lý theo hồ sơ riêng, không tự chuyển thành tài sản sử dụng. \\ \hline
+-Ngoại lệ & Vượt phần đạt còn lại, sai phân công, thiếu căn cứ hoặc trạng thái thay đổi: không xác nhận. Gửi lại cùng yêu cầu không được làm tăng số lượng đã nhập; nếu có lỗi, hệ thống không được tạo phiếu nhập hoặc tài sản thiếu thông tin nguồn. \\ \hline
+-Điều kiện sau & Tăng đúng số tài sản của phần nhập chính thức; lượng chưa giao, chưa đạt hoặc chưa nhập vẫn được theo dõi riêng. Chứng từ nhập và liên kết nguồn nhất quán. \\ \hline
+-Tiêu chí kiểm chứng & PO đặt 10 máy, nhận 6, trong đó 5 máy đạt: nhập chính thức 5 máy và có đúng 5 hồ sơ tài sản. Phần chưa giao và máy lỗi được theo dõi riêng. Xem IT-05 và IT-06 ở Chương 7. \\ \hline
+-\end{tabularx}
+-\end{table}
+-
+-\subsection{UC-06: Hoàn tất hoặc đóng thiếu PO}
+-\textbf{Tác nhân:} cán bộ có thẩm quyền quản lý PO. \textbf{Điều kiện trước:} trạng thái đơn cho phép kết thúc, không còn hàng lưu tạm hoặc vấn đề giao nhận chưa xử lý.
+-\begin{enumerate}
+-    \item Người dùng xem tổng đặt, đã nhập và phần còn lại theo từng dòng.
+-    \item Nếu đủ hàng, xác nhận hoàn tất theo luồng chuẩn. Nếu thiếu nhưng đã có thỏa thuận, chọn đóng thiếu, cung cấp lý do và căn cứ.
+-    \item Hệ thống kiểm tra lại điều kiện, ghi phần hủy riêng và quyết định kết thúc cùng lịch sử.
+-\end{enumerate}
+-\textbf{Kết quả sau:} đơn được kết thúc đúng loại, giữ lượng đặt và lượng nhập thực tế. \textbf{Ngoại lệ:} còn đợt giao hoặc vấn đề mở, thiếu chứng từ, trạng thái đã đổi thì không được đóng; không dùng việc sửa lượng đặt hoặc tạo tài sản giả để vượt kiểm tra.
+-
+-\subsection{UC-07: Ghi nhận khoản tiền đã thực trả}
+-\textbf{Tác nhân:} QLTS có quyền ghi nhận thanh toán; doanh nghiệp là bên xem. \textbf{Điều kiện trước:} hợp đồng đủ điều kiện và có căn cứ khoản chuyển tiền thực tế ngoài hệ thống.
+-\begin{enumerate}
+-    \item Người dùng chọn mốc hoặc phần giá trị có thể ghi nhận, nhập loại khoản trả, số tiền, ngày thực trả và chứng từ.
+-    \item Hệ thống kiểm tra phần còn lại, lưu khoản đã trả; nếu trả một phần thì tách rõ phần đã trả và phần còn lại.
+-    \item Bảng theo dõi cập nhật trạng thái mốc thanh toán, tổng đã trả và phần giá trị hợp đồng chưa thanh toán; so sánh ngày thực trả với ngày đến hạn. Việc ghi nhận không phụ thuộc vào giá trị hàng đã nhập.
+-\end{enumerate}
+-\textbf{Kết quả sau:} tiền thực trả được tính một lần, không thay đổi số lượng hàng. \textbf{Ngoại lệ:} số tiền không hợp lệ, vượt phần được ghi nhận hoặc sai quyền thì không lưu; gửi lại cùng yêu cầu không nhân đôi khoản trả; hủy ghi nhận phải có lý do và giữ lịch sử.
+-
+-\subsection{UC-08: Cấp phát, bàn giao và thu hồi tài sản}
+-\textbf{Tác nhân:} cán bộ quản lý tài sản, người có thẩm quyền duyệt và bên nhận. \textbf{Điều kiện trước:} tài sản chính thức có trạng thái và vị trí phù hợp, thuộc phạm vi được phép xử lý.
+-\begin{enumerate}
+-    \item Người lập chọn thiết bị cụ thể và bên nhận, khai báo mục đích và trình theo quy trình.
+-    \item Các bên xử lý theo đúng bước; khi bàn giao, hệ thống ghi nhận bên giữ, vị trí và thời điểm thực tế.
+-    \item Khi có nhu cầu thu hồi hoặc điều chuyển, lập hồ sơ mới liên kết với tài sản đang có và cập nhật sau quyết định hợp lệ.
+-\end{enumerate}
+-\textbf{Kết quả sau:} mã tài sản giữ nguyên, vị trí và lịch sử phản ánh đúng việc bàn giao. \textbf{Ngoại lệ:} tài sản đã nằm trong hồ sơ xung đột hoặc không đủ điều kiện thì không được cấp phát lần hai; thất bại cập nhật phải giữ nhất quán hồ sơ và tài sản.
++Các chức năng dùng chung, quản trị, email và tổ chức đợt đánh giá tài sản được mô tả tại phần yêu cầu chức năng và phụ lục. Bảng tóm tắt tập trung vào các quy trình liên thông, không liệt kê lại toàn bộ mục tiêu trên từng hình use case.
+ 
+ \section{Yêu cầu phi chức năng và tiêu chí đánh giá}
+ \label{sec:c3-nfr}

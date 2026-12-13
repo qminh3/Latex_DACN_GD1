@@ -1,0 +1,48 @@
+--- Components/main/chuong_4.tex (before)
++++ Components/main/chuong_4.tex (after)
+@@ -2,7 +2,32 @@
+ \label{chap:thiet-ke-he-thong}
+ 
+ 
+-Chương 3 đã trình bày các quy trình nghiệp vụ và những chức năng mà UNIASSET cần hỗ trợ. Từ các yêu cầu đó, chương này mô tả cách nhóm tổ chức hệ thống, chia các chức năng thành từng phân hệ, thiết kế cơ sở dữ liệu và xây dựng cơ chế xử lý các nghiệp vụ quan trọng. Nội dung được trình bày theo thứ tự từ kiến trúc tổng thể đến thiết kế chi tiết, giúp người đọc hình dung cách các thành phần phối hợp với nhau trước khi tìm hiểu mã nguồn.
++\section{Mục tiêu của chương}
++\label{sec:ch4-muc-tieu}
++Chương này trình bày cách thiết kế UNIASSET từ các yêu cầu đã xác định ở Chương 3. Nội dung gồm mô hình hệ thống đề xuất, kiến trúc tổng thể, use case, dữ liệu, phân quyền và các luồng xử lý chính.
++
++Thiết kế tập trung liên kết ngân sách, nhu cầu mua sắm, đấu thầu, hợp đồng và đơn đặt hàng với tiếp nhận, nghiệm thu, nhập kho và quản lý tài sản. Các sơ đồ kiến trúc, quy trình, tuần tự và mô hình dữ liệu làm rõ trách nhiệm của từng thành phần, là cơ sở cho phần hiện thực và kiểm thử ở các chương sau.
++
++\section{Giới thiệu ứng dụng UNIASSET}
++\label{sec:ch4-gioi-thieu-uniasset}
++\subsection{Tên và ý nghĩa}
++UNIASSET là ứng dụng quản lý tài sản và mua sắm dành cho môi trường giáo dục đại học. Tên gọi được ghép từ hai thành phần:
++\begin{itemize}
++    \item \textbf{UNI:} gợi từ \textit{University} (trường đại học), thể hiện môi trường sử dụng mà đề tài hướng đến.
++    \item \textbf{ASSET:} nghĩa là tài sản, thể hiện đối tượng quản lý cốt lõi là các thiết bị được định danh riêng.
++\end{itemize}
++
++Tên gọi thể hiện định hướng kết nối hoạt động mua sắm với quản lý từng thiết bị. Thông tin từ nhu cầu, lựa chọn nhà cung cấp, hợp đồng và nhập kho được liên kết với hồ sơ tài sản để tiếp tục theo dõi cấp phát, thu hồi, điều chuyển, sửa chữa và đánh giá tình trạng.
++
++\subsection{Cách tổ chức sử dụng}
++Ứng dụng được tổ chức thành hai cổng giao diện theo nhóm người dùng:
++\begin{itemize}
++    \item \textbf{Cổng nội bộ:} cán bộ nhà trường lập và xử lý hồ sơ mua sắm, theo dõi ngân sách, lựa chọn nhà cung cấp, quản lý hợp đồng, tiếp nhận và quản lý tài sản. Mỗi người thực hiện công việc theo đơn vị, quyền và nhiệm vụ được giao.
++    \item \textbf{Cổng nhà cung cấp:} doanh nghiệp quản lý hồ sơ công ty theo quyền, đăng ký nhóm hàng, tham gia dự thầu và theo dõi hợp đồng, đơn hàng, giao nhận cùng các khoản thanh toán của công ty mình.
++\end{itemize}
++
++Hai cổng dùng chung dữ liệu nghiệp vụ và liên kết hồ sơ nguồn. Hệ thống tập trung thông tin, trạng thái, lịch sử và chứng từ để các bên tra cứu, phối hợp xử lý. Các khoản thanh toán được ghi nhận theo hợp đồng giấy và chứng từ chuyển tiền ngoài hệ thống, độc lập với tiến độ bàn giao thiết bị.
++
+ 
+ \section{Định hướng thiết kế hệ thống}
+ \label{sec:ch4-dinh-huong}
+@@ -45,8 +70,10 @@
+ Lựa chọn này không có nghĩa mọi thành phần đều độc lập hoàn toàn. Các mô-đun vẫn chạy trong cùng một backend và sử dụng chung cơ sở dữ liệu. Do đó, việc đặt ranh giới truy cập dữ liệu và tránh phụ thuộc chồng chéo giữa các mô-đun là yêu cầu cần chú ý trong quá trình hiện thực.
+ \FloatBarrier
+ 
+-\section{Kiến trúc tổng thể}
++\section{Mô hình hệ thống đề xuất}
+ \label{sec:ch4-kien-truc}
++\subsection{Kiến trúc tổng thể}
++\label{subsec:ch4-kien-truc-tong-the}
+ UNIASSET sử dụng một backend theo hướng Modular Monolith. Hai cổng giao diện sử dụng các API được giới hạn theo loại tài khoản. PostgreSQL lưu dữ liệu quan hệ; Redis lưu trạng thái phiên và refresh; S3/MinIO giữ tệp. Sơ đồ~\ref{fig:ch4-architecture} thể hiện các thành phần cần thiết cho phạm vi chính. Dịch vụ thông báo khác chỉ được xem là kênh bổ sung khi có cấu hình và kiểm chứng tương ứng.
+ 
+ \begin{figure}[H]\centering

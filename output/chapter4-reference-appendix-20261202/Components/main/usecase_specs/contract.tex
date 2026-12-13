@@ -46,7 +46,7 @@ Luồng chính & \textbf{1.} Đối chiếu thông tin, bảng giá và ngày k�
 Luồng thay thế & Nếu thiếu thông tin, quay về hoàn thiện trước khi ghi nhận ký. \\ \hline
 Ngoại lệ & Nguồn thay đổi hoặc tạo PO lỗi: không để hợp đồng ghi nhận ký thành công một phần; gửi lặp không sinh đơn mới. \\ \hline
 Hậu điều kiện & Hợp đồng được ghi nhận đã ký và có PO nháp phù hợp; phát hành đơn là hành động tiếp theo. \\ \hline
-Liên hệ & Bao gồm UC-M5-04 trong luồng đấu thầu kế hoạch; thuộc UC-04 ở Chương 3. \\ \hline
+Liên hệ & Bao gồm UC-M5-04 trong luồng đấu thầu kế hoạch; thuộc KB-04 ở Chương 3. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -82,7 +82,7 @@ Luồng chính & \textbf{1.} Xem công ty, hợp đồng, dòng hàng và lượ
 Luồng thay thế & Hủy nháp có lý do để giải phóng phần giữ chỗ theo quy tắc. \\ \hline
 Ngoại lệ & Vượt lượng của hợp đồng/nhu cầu, đơn đã phát hành bị sửa dòng hoặc nguồn không hợp lệ: từ chối. \\ \hline
 Hậu điều kiện & PO phản ánh đúng hành động hợp lệ; đơn phát hành giữ căn cứ hàng/giá và được NCC thấy theo phạm vi. \\ \hline
-Liên hệ & Thuộc UC-04; hoàn tất hoặc đóng thiếu được đặc tả riêng. \\ \hline
+Liên hệ & Thuộc KB-04; hoàn tất hoặc đóng thiếu được đặc tả riêng. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -113,11 +113,11 @@ Mục tiêu & Ghi nhận khoản tiền đã trả. \\ \hline
 Tác nhân & Cán bộ QLTS được phép ghi nhận thanh toán theo giấy. \\ \hline
 Kích hoạt & Chọn ghi nhận khoản đã trả hoặc thanh toán một mốc. \\ \hline
 Tiền điều kiện & Hợp đồng theo dõi theo giấy đã ký/đang thực hiện/đã bàn giao; có căn cứ chuyển tiền thực tế và phần giá trị có thể ghi nhận. \\ \hline
-Luồng chính & \textbf{1.} Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu. \newline \textbf{2.} Hệ thống đối chiếu phần còn lại và yêu cầu chống lặp. \newline \textbf{3.} Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử. \\ \hline
+Luồng chính & \textbf{1.} Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu. \newline \textbf{2.} Hệ thống kiểm tra phần tiền còn lại của mốc theo hợp đồng giấy và nhận diện yêu cầu chống lặp. \newline \textbf{3.} Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử. \\ \hline
 Luồng thay thế & Trả một phần mốc; điều chỉnh/hủy ghi nhận theo quyền, có lý do và giữ dấu vết. \\ \hline
-Ngoại lệ & Số tiền sai/vượt phần được phép, thiếu căn cứ hoặc dùng lại mã yêu cầu với dữ liệu khác: không ghi thêm. \\ \hline
+Ngoại lệ & Từ chối ghi thêm khi số tiền sai hoặc vượt mốc, thiếu căn cứ, hoặc mã yêu cầu đã dùng với dữ liệu khác. Bản hiện thực cũng từ chối ghi nhận mốc cuối khi chưa đủ điều kiện hoàn tất bàn giao. \\ \hline
 Hậu điều kiện & Tổng thực trả được tính đúng một lần; số lượng giao nhận không thay đổi và hệ thống không chuyển tiền ngân hàng. \\ \hline
-Liên hệ & Là mục tiêu ghi nhận trong UC-07 ở Chương 3. \\ \hline
+Liên hệ & Là mục tiêu ghi nhận trong KB-07 ở Chương 3. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -134,7 +134,7 @@ Tiền điều kiện & Được đọc hợp đồng và dữ liệu tiến đ�
 Luồng chính & \textbf{1.} Hệ thống tổng hợp lượng hợp đồng, thực nhận, đạt, đã nhập và phần còn lại. \newline \textbf{2.} Tổng hợp mốc/tiền đã trả, ngày đáo hạn và thực trả có hiệu lực. \newline \textbf{3.} Hiển thị hai trục cùng nhãn sớm/đúng/trễ hoặc chưa đủ căn cứ theo dữ liệu. \\ \hline
 Luồng thay thế & Chưa có hạn hoặc chưa đủ nguồn định giá thì hiển thị thiếu dữ liệu, không suy thành đã hoàn thành. \\ \hline
 Ngoại lệ & Không đủ quyền đọc hoặc nguồn không truy cập được: thông báo rõ, không hiển thị số tổng giả. \\ \hline
-Hậu điều kiện & Có bức tranh tiến độ độc lập giữa hàng và tiền; xem tiến độ không thay đổi chứng từ. \\ \hline
+Hậu điều kiện & Tiến độ giao nhận và tiến độ thanh toán được hiển thị ở hai phần. Thao tác xem giữ nguyên dữ liệu chứng từ. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -152,7 +152,7 @@ Luồng chính & \textbf{1.} Đối chiếu lượng đặt với nguồn giao, 
 Luồng thay thế & Người dùng chỉ xem kết quả, chưa thực hiện hành động kết thúc. \\ \hline
 Ngoại lệ & Nguồn thay đổi hoặc không đủ căn cứ: không kết luận đơn đủ điều kiện đóng chỉ từ nhãn cũ. \\ \hline
 Hậu điều kiện & Người xử lý biết phần còn lại và vướng mắc; không tự sửa lượng đặt. \\ \hline
-Liên hệ & UC-M5-10 mở rộng khi cần quyết định xử lý thiếu; liên quan UC-06. \\ \hline
+Liên hệ & UC-M5-10 mở rộng khi cần quyết định xử lý thiếu; liên quan KB-06. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -170,7 +170,7 @@ Luồng chính & \textbf{1.} Xem lượng đặt, đã nhập, lượng hủy v�
 Luồng thay thế & Nếu chưa có thỏa thuận hoặc còn vướng mắc, hủy thao tác và tiếp tục xử lý hàng. \\ \hline
 Ngoại lệ & Thiếu căn cứ, còn đợt/vấn đề mở hoặc trạng thái đã đổi: từ chối đóng; không tạo tài sản để bù lượng thiếu. \\ \hline
 Hậu điều kiện & PO kết thúc đúng nhánh, giữ lượng đặt gốc và lượng nhập thực; không tự điều chỉnh tiền đã trả hay hợp đồng giấy. \\ \hline
-Liên hệ & Mở rộng UC-M5-09 theo điều kiện thiếu và có thỏa thuận; thuộc UC-06. \\ \hline
+Liên hệ & Mở rộng UC-M5-09 theo điều kiện thiếu và có thỏa thuận; thuộc KB-06. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 
@@ -188,7 +188,7 @@ Luồng chính & \textbf{1.} Hệ thống đọc lại đơn và dữ liệu nh�
 Luồng thay thế & Đơn đã hoàn tất được trả kết quả hiện hành mà không tạo thêm chứng từ. \\ \hline
 Ngoại lệ & Còn thiếu, còn vấn đề mở hoặc mất quyền: không hoàn tất, nêu phần cần xử lý. \\ \hline
 Hậu điều kiện & PO được kết thúc theo luồng đủ hàng; không làm phát sinh thanh toán ngoài dữ liệu đã ghi nhận. \\ \hline
-Liên hệ & Là nhánh đủ hàng của UC-06; khác nhánh đóng thiếu UC-M5-10. \\ \hline
+Liên hệ & Là nhánh đủ hàng của KB-06; khác nhánh đóng thiếu UC-M5-10. \\ \hline
 \end{tabularx}}
 \end{minipage}\par\addvspace{8pt}
 

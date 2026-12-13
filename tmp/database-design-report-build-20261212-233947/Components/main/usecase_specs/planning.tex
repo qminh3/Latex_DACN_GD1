@@ -1,0 +1,192 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-01: Lập / trình ngân sách đơn vị}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-01: Lập / trình ngân sách đơn vị}\label{tab:spec-uc-m3-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lập / trình ngân sách đơn vị. \\ \hline
+Tác nhân & Cán bộ phụ trách ngân sách của đơn vị. \\ \hline
+Kích hoạt & Chọn tạo hoặc hoàn thiện ngân sách đơn vị. \\ \hline
+Tiền điều kiện & Đơn vị, năm tài chính và phạm vi ngân sách còn hợp lệ; người dùng có quyền lập hồ sơ. \\ \hline
+Luồng chính & \textbf{1.} Chọn năm tài chính, đơn vị và các thông tin ngân sách cần lập. \newline \textbf{2.} Nhập số tiền, nội dung và lưu hồ sơ để kiểm tra. \newline \textbf{3.} Gửi hồ sơ; hệ thống kiểm tra quyền, trạng thái và chuyển đến bước xét duyệt tương ứng. \\ \hline
+Luồng thay thế & Lưu nháp để tiếp tục bổ sung trước khi trình. \\ \hline
+Ngoại lệ & Sai năm/đơn vị, số tiền không hợp lệ hoặc hồ sơ không còn cho sửa: không chuyển bước. \\ \hline
+Hậu điều kiện & Có hồ sơ ngân sách gắn đúng nguồn và trạng thái; chưa được coi là hạn mức đã duyệt chỉ từ việc gửi. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-02: Duyệt ngân sách đơn vị}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-02: Duyệt ngân sách đơn vị}\label{tab:spec-uc-m3-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Duyệt ngân sách đơn vị. \\ \hline
+Tác nhân & Người có thẩm quyền duyệt ngân sách theo phạm vi đơn vị. \\ \hline
+Kích hoạt & Mở ngân sách chờ duyệt và chọn quyết định. \\ \hline
+Tiền điều kiện & Hồ sơ đã được trình và đang đến bước người dùng được phép xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem đơn vị, kỳ tài chính, số tiền và các căn cứ của hồ sơ. \newline \textbf{2.} Chấp thuận hoặc từ chối theo quyền, ghi nhận xét/lý do tương ứng. \newline \textbf{3.} Hệ thống kiểm tra lại trạng thái, ghi quyết định và cập nhật kết quả ngân sách nhất quán. \\ \hline
+Luồng thay thế & Yêu cầu chỉnh sửa hoặc từ chối có lý do theo nhánh hồ sơ cho phép. \\ \hline
+Ngoại lệ & Sai bước, sai đơn vị hoặc dữ liệu đã được người khác xử lý: không áp dụng quyết định. \\ \hline
+Hậu điều kiện & Kết quả và lịch sử duyệt được lưu; không tự áp tuyến duyệt kế hoạch cho ngân sách đơn vị. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-03: Lập / gửi đề xuất mua sắm}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-03: Lập / gửi đề xuất mua sắm}\label{tab:spec-uc-m3-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lập / gửi đề xuất mua sắm. \\ \hline
+Tác nhân & Nhân viên hoặc đại diện đơn vị có quyền lập nhu cầu mua sắm. \\ \hline
+Kích hoạt & Chọn lập hoặc sửa đề xuất mua sắm. \\ \hline
+Tiền điều kiện & Có đơn vị sử dụng hợp lệ và mặt hàng được phép đề xuất. \\ \hline
+Luồng chính & \textbf{1.} Nhập mục đích, mặt hàng, số lượng và thông tin dự kiến cần thiết. \newline \textbf{2.} Hệ thống kiểm tra các dòng nhu cầu và phạm vi đơn vị. \newline \textbf{3.} Người dùng lưu, kiểm tra rồi gửi đề xuất để xét duyệt. \\ \hline
+Luồng thay thế & Lưu nháp hoặc hoàn thiện hồ sơ được trả lại trước khi gửi lại. \\ \hline
+Ngoại lệ & Số lượng không hợp lệ, nguồn ngân sách không phù hợp hoặc hồ sơ bị khóa: từ chối thao tác. \\ \hline
+Hậu điều kiện & Đề xuất có nguồn đơn vị và các dòng hàng rõ ràng; chưa tạo PO hoặc tài sản. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-04: Xét duyệt nhu cầu đơn vị}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-04: Xét duyệt nhu cầu đơn vị}\label{tab:spec-uc-m3-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xét duyệt nhu cầu đơn vị. \\ \hline
+Tác nhân & Trưởng đơn vị hoặc người được giao xét duyệt nhu cầu. \\ \hline
+Kích hoạt & Mở đề xuất cần xem xét. \\ \hline
+Tiền điều kiện & Đề xuất đã gửi và thuộc phạm vi, bước xử lý của người duyệt. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu mục đích, mặt hàng, số lượng và nhu cầu thực tế. \newline \textbf{2.} Ghi quyết định và số lượng được chấp thuận theo biểu mẫu nghiệp vụ. \newline \textbf{3.} Hệ thống lưu kết quả, người/thời điểm xử lý và trả trạng thái mới. \\ \hline
+Luồng thay thế & Từ chối hoặc yêu cầu chỉnh sửa với lý do khi nhu cầu chưa phù hợp. \\ \hline
+Ngoại lệ & Sai quyền, giá trị duyệt không hợp lệ hoặc trạng thái đã thay đổi: giữ nguyên kết quả hiện hành. \\ \hline
+Hậu điều kiện & Có kết quả duyệt nhu cầu làm đầu vào cho tổng hợp kế hoạch theo điều kiện nguồn. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-05: Tổng hợp kế hoạch mua sắm}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-05: Tổng hợp kế hoạch mua sắm}\label{tab:spec-uc-m3-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tổng hợp kế hoạch mua sắm. \\ \hline
+Tác nhân & Cán bộ QLTS được phép lập kế hoạch. \\ \hline
+Kích hoạt & Chọn tạo hoặc hoàn thiện kế hoạch mua sắm. \\ \hline
+Tiền điều kiện & Có nhu cầu đã được duyệt và còn khả năng tổng hợp trong phạm vi xử lý. \\ \hline
+Luồng chính & \textbf{1.} Chọn kỳ, đơn vị và các nhu cầu đủ điều kiện. \newline \textbf{2.} Tổng hợp mặt hàng, số lượng, dự toán và thông tin nguồn ngân sách. \newline \textbf{3.} Hệ thống kiểm tra liên kết nguồn, lưu kế hoạch nháp để người lập đối chiếu. \\ \hline
+Luồng thay thế & Điều chỉnh dòng hoặc bỏ nhu cầu khỏi bản nháp trước khi trình. \\ \hline
+Ngoại lệ & Nguồn không còn hợp lệ, lượng vượt phần được phép hoặc sai phạm vi: không lưu liên kết sai. \\ \hline
+Hậu điều kiện & Có kế hoạch nháp giữ nguồn từng nhu cầu, chưa được dùng như kế hoạch đã phê duyệt. \\ \hline
+Liên hệ & Bao gồm UC-M3-06; liên quan quy trình tổng hợp UC-01 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-06: Chọn nhu cầu đã được duyệt}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-06: Chọn nhu cầu đã được duyệt}\label{tab:spec-uc-m3-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Chọn nhu cầu đã được duyệt. \\ \hline
+Tác nhân & Cán bộ QLTS lập kế hoạch. \\ \hline
+Kích hoạt & Mở danh sách nhu cầu nguồn cho kế hoạch. \\ \hline
+Tiền điều kiện & Đang tổng hợp một kế hoạch được phép chỉnh sửa. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống liệt kê các nhu cầu đã được duyệt, đúng phạm vi và còn phần có thể sử dụng. \newline \textbf{2.} Cán bộ chọn nhu cầu và lượng cần đưa vào kế hoạch. \newline \textbf{3.} Hệ thống kiểm tra lại nguồn và giữ liên kết đến từng dòng được chọn. \\ \hline
+Luồng thay thế & Thay đổi hoặc bỏ lựa chọn trước khi lưu kế hoạch. \\ \hline
+Ngoại lệ & Nhu cầu đã bị thay đổi, hết phần sử dụng hoặc chưa duyệt: không cho tổng hợp từ nguồn đó. \\ \hline
+Hậu điều kiện & Các dòng kế hoạch có nguồn hợp lệ và có thể truy ngược đơn vị đề xuất. \\ \hline
+Liên hệ & Được bao gồm trong UC-M3-05; không phải bước phê duyệt nhu cầu lần nữa. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-07: Trình kế hoạch mua sắm}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-07: Trình kế hoạch mua sắm}\label{tab:spec-uc-m3-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Trình kế hoạch mua sắm. \\ \hline
+Tác nhân & Cán bộ QLTS được phép trình kế hoạch. \\ \hline
+Kích hoạt & Chọn trình kế hoạch mua sắm. \\ \hline
+Tiền điều kiện & Kế hoạch ở trạng thái cho phép trình và đã đủ thông tin, nguồn hợp lệ. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải lại kế hoạch và các dòng nguồn. \newline \textbf{2.} Kiểm tra thông tin, dự toán, quyền và trạng thái hiện hành. \newline \textbf{3.} Ghi nhận trình, lưu thời điểm/lịch sử và chuyển hồ sơ đến Tài chính thẩm định. \\ \hline
+Luồng thay thế & Kế hoạch được trả lại có thể hoàn thiện và trình lại khi đủ điều kiện. \\ \hline
+Ngoại lệ & Thiếu dòng, nguồn sai hoặc hồ sơ đã chuyển bước: không gửi hồ sơ chưa hợp lệ. \\ \hline
+Hậu điều kiện & Kế hoạch chờ thẩm định, các thao tác sửa bị giới hạn theo trạng thái. \\ \hline
+Liên hệ & Là một mục tiêu trong quy trình UC-01 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-08: Thẩm định kế hoạch}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-08: Thẩm định kế hoạch}\label{tab:spec-uc-m3-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Thẩm định kế hoạch. \\ \hline
+Tác nhân & Người thẩm định Tài chính thuộc P-TC, có chức danh và quyền phù hợp. \\ \hline
+Kích hoạt & Mở kế hoạch chờ thẩm định. \\ \hline
+Tiền điều kiện & Kế hoạch đã trình, đang ở cấp thẩm định và thuộc phạm vi được xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem nhu cầu nguồn, dự toán và thông tin ngân sách. \newline \textbf{2.} Ghi nhận xét và kiến nghị phương thức mua sắm theo yêu cầu của hồ sơ. \newline \textbf{3.} Chấp thuận thẩm định; hệ thống lưu quyết định và chuyển đến Ban Giám hiệu. \\ \hline
+Luồng thay thế & Trả lại yêu cầu bổ sung khi hồ sơ chưa đủ căn cứ. \\ \hline
+Ngoại lệ & Sai chức danh/đơn vị, thiếu nội dung bắt buộc hoặc hồ sơ đã đổi: không chuyển cấp. \\ \hline
+Hậu điều kiện & Hồ sơ đã thẩm định được chuyển đúng cấp; chưa được coi là kế hoạch được duyệt cuối. \\ \hline
+Liên hệ & UC-M3-10 mở rộng tại tình huống cần bổ sung; liên quan UC-01. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-09: Phê duyệt kế hoạch}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-09: Phê duyệt kế hoạch}\label{tab:spec-uc-m3-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Phê duyệt kế hoạch. \\ \hline
+Tác nhân & Ban Giám hiệu có quyền phê duyệt kế hoạch. \\ \hline
+Kích hoạt & Mở kế hoạch chờ phê duyệt và chọn quyết định. \\ \hline
+Tiền điều kiện & Kế hoạch đã qua Tài chính, đang đến cấp phê duyệt cuối và đủ điều kiện nguồn. \\ \hline
+Luồng chính & \textbf{1.} Xem nội dung kế hoạch và kết quả thẩm định. \newline \textbf{2.} Đối chiếu dự toán, phương thức mua sắm và phạm vi cần phê duyệt. \newline \textbf{3.} Xác nhận phê duyệt; hệ thống ghi quyết định, người/thời điểm và trạng thái có hiệu lực. \\ \hline
+Luồng thay thế & Từ chối hoặc trả lại có căn cứ theo thao tác của cấp duyệt. \\ \hline
+Ngoại lệ & Hồ sơ chưa đến cấp cuối, nguồn thay đổi hoặc không đủ quyền: không phê duyệt. \\ \hline
+Hậu điều kiện & Kế hoạch được duyệt trở thành nguồn hợp lệ cho bước mua sắm tiếp theo. \\ \hline
+Liên hệ & Kết thúc nhánh thành công của quy trình UC-01 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-10: Trả lại yêu cầu bổ sung}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-10: Trả lại yêu cầu bổ sung}\label{tab:spec-uc-m3-10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Trả lại yêu cầu bổ sung. \\ \hline
+Tác nhân & Người thẩm định hoặc người duyệt được phép trả hồ sơ ở bước hiện tại. \\ \hline
+Kích hoạt & Người xem xét nhận thấy cần bổ sung căn cứ. \\ \hline
+Tiền điều kiện & Kế hoạch đang chờ xử lý và còn cho phép trả lại. \\ \hline
+Luồng chính & \textbf{1.} Chọn trả lại và nhập lý do/nội dung cần bổ sung. \newline \textbf{2.} Hệ thống kiểm tra thẩm quyền, bước xử lý và lý do. \newline \textbf{3.} Ghi quyết định trả lại, chuyển hồ sơ về trạng thái phù hợp để QLTS hoàn thiện. \\ \hline
+Luồng thay thế & Hủy thao tác trả lại để tiếp tục xem xét. \\ \hline
+Ngoại lệ & Lý do trống, sai cấp hoặc hồ sơ đã được xử lý: không thay đổi trạng thái. \\ \hline
+Hậu điều kiện & Người lập biết nội dung cần sửa; lịch sử quyết định trước vẫn được giữ. \\ \hline
+Liên hệ & Mở rộng UC-M3-08 khi cần bổ sung; không dùng mũi tên này thay cho toàn bộ tuyến duyệt. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M3-11: Tra cứu hồ sơ và lịch sử}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M3-11: Tra cứu hồ sơ và lịch sử}\label{tab:spec-uc-m3-11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu hồ sơ và lịch sử. \\ \hline
+Tác nhân & Người lập nhu cầu, QLTS hoặc người xem hồ sơ được cấp quyền. \\ \hline
+Kích hoạt & Mở danh sách, chi tiết hoặc lịch sử kế hoạch/nhu cầu. \\ \hline
+Tiền điều kiện & Có phiên hợp lệ và quyền đọc hồ sơ trong phạm vi tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Chọn hồ sơ theo bộ lọc và phạm vi được phép. \newline \textbf{2.} Hệ thống tải nội dung, các dòng nguồn và trạng thái hiện hành. \newline \textbf{3.} Hiển thị lịch sử người xử lý, thời điểm, nhận xét và kết quả của các bước. \\ \hline
+Luồng thay thế & Chỉ xem một loại hồ sơ hoặc một khoảng thời gian theo chức năng tra cứu. \\ \hline
+Ngoại lệ & Không tìm thấy hoặc không có quyền: không trả dữ liệu đơn vị ngoài phạm vi. \\ \hline
+Hậu điều kiện & Người dùng biết nguồn và tiến độ hồ sơ; thao tác tra cứu không cập nhật quyết định. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

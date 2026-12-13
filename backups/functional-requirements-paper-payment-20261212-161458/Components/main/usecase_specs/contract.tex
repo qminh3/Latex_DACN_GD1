@@ -1,0 +1,210 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-01: Hoàn thiện thông tin hợp đồng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-01: Hoàn thiện thông tin hợp đồng}\label{tab:spec-uc-m5-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Hoàn thiện thông tin hợp đồng. \\ \hline
+Tác nhân & Cán bộ QLTS được phân quyền quản lý hợp đồng. \\ \hline
+Kích hoạt & Mở hợp đồng và chọn chỉnh sửa thông tin/bảng hàng được phép. \\ \hline
+Tiền điều kiện & Hợp đồng thuộc nguồn được duyệt, còn cho hoàn thiện thông tin ở trạng thái hiện hành. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu công ty, giá trị và bảng hàng kế thừa từ kết quả thầu. \newline \textbf{2.} Nhập các ngày, hạn giao, thông tin phụ trách và điều khoản cần ghi theo hợp đồng giấy. \newline \textbf{3.} Hệ thống kiểm tra nguồn, giá và trường được sửa; lưu để tiếp tục ghi nhận ký khi đủ điều kiện. \\ \hline
+Luồng thay thế & Với hồ sơ cũ thiếu nguồn, thực hiện bước đối chiếu theo luồng tương thích được cho phép. \\ \hline
+Ngoại lệ & Sửa trái dữ liệu đã chốt, thiếu nguồn giá hoặc trạng thái khóa: từ chối; không tự suy đoán đơn giá. \\ \hline
+Hậu điều kiện & Hợp đồng được hoàn thiện theo quyền và giữ liên kết kết quả thầu, chưa tự chuyển sang đã ký. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-02: Tra cứu hợp đồng / bảng hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-02: Tra cứu hợp đồng / bảng hàng}\label{tab:spec-uc-m5-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu hợp đồng / bảng hàng. \\ \hline
+Tác nhân & Người dùng nội bộ có quyền đọc; người dùng NCC của công ty ký hợp đồng. \\ \hline
+Kích hoạt & Mở danh sách hoặc chi tiết hợp đồng. \\ \hline
+Tiền điều kiện & Hợp đồng tồn tại và người dùng có quyền xem theo loại tài khoản. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác minh quyền và công ty đối với phiên doanh nghiệp. \newline \textbf{2.} Tải thông tin hợp đồng, bảng hàng và các khối dữ liệu được phép đọc. \newline \textbf{3.} Hiển thị nguồn, trạng thái và thao tác phù hợp; cho mở chứng từ theo quyền riêng. \\ \hline
+Luồng thay thế & Chuyển giữa thông tin, bảng hàng, PO và tiến độ mà không sửa dữ liệu. \\ \hline
+Ngoại lệ & Mã hợp đồng không thuộc phạm vi hoặc tệp không đủ quyền: không trả dữ liệu ngoài phạm vi. \\ \hline
+Hậu điều kiện & Người dùng xem đúng hợp đồng và bảng hàng; việc đọc không tạo xác nhận ký hay giao nhận. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-03: Ghi nhận ký HĐ thầu kế hoạch}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-03: Ghi nhận ký HĐ thầu kế hoạch}\label{tab:spec-uc-m5-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Ghi nhận ký HĐ thầu kế hoạch. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền ghi nhận ký hợp đồng. \\ \hline
+Kích hoạt & Chọn ghi nhận hợp đồng đã ký. \\ \hline
+Tiền điều kiện & Hợp đồng đấu thầu kế hoạch còn nháp, nguồn được duyệt và bảng hàng đủ điều kiện; có căn cứ ký theo giấy. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu thông tin, bảng giá và ngày ký thực tế. \newline \textbf{2.} Hệ thống kiểm tra quyền, trạng thái và nguồn kế hoạch. \newline \textbf{3.} Ghi nhận ký và chuẩn bị PO kế hoạch nháp trong cùng giao dịch; trả lại trạng thái và đơn liên quan. \\ \hline
+Luồng thay thế & Nếu thiếu thông tin, quay về hoàn thiện trước khi ghi nhận ký. \\ \hline
+Ngoại lệ & Nguồn thay đổi hoặc tạo PO lỗi: không để hợp đồng ghi nhận ký thành công một phần; gửi lặp không sinh đơn mới. \\ \hline
+Hậu điều kiện & Hợp đồng được ghi nhận đã ký và có PO nháp phù hợp; phát hành đơn là hành động tiếp theo. \\ \hline
+Liên hệ & Bao gồm UC-M5-04 trong luồng đấu thầu kế hoạch; thuộc UC-04 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-04: Chuẩn bị PO kế hoạch nháp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-04: Chuẩn bị PO kế hoạch nháp}\label{tab:spec-uc-m5-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Chuẩn bị PO kế hoạch nháp. \\ \hline
+Tác nhân & Cán bộ ghi nhận ký; hệ thống chuẩn bị đơn từ nguồn hợp đồng. \\ \hline
+Kích hoạt & UC-M5-03 đến bước hình thành PO nháp. \\ \hline
+Tiền điều kiện & Đang thực hiện ghi nhận ký hợp đồng kế hoạch có nguồn và bảng hàng hợp lệ. \\ \hline
+Luồng chính & \textbf{1.} Lấy nguồn kế hoạch, nhu cầu và các dòng hàng hợp đồng. \newline \textbf{2.} Kiểm tra lượng có thể phân bổ, tạo đầu PO và các dòng với giá đã chốt. \newline \textbf{3.} Lưu liên kết nguồn và kết quả tạo đơn trong cùng giao dịch ghi nhận ký. \\ \hline
+Luồng thay thế & Thao tác lặp đúng nguồn sử dụng đơn đã hình thành theo cơ chế chống trùng. \\ \hline
+Ngoại lệ & Lượng nguồn không còn đủ, thiếu giá hoặc lỗi ghi dòng: hoàn tác thao tác liên quan. \\ \hline
+Hậu điều kiện & PO nháp có căn cứ lượng/giá, chưa được coi là đã phát hành cho NCC. \\ \hline
+Liên hệ & Được bao gồm trong UC-M5-03; không tạo tài sản hoặc phiếu nhập. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-05: Phát hành / quản lý PO}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-05: Phát hành / quản lý PO}\label{tab:spec-uc-m5-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Phát hành / quản lý PO. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền quản lý PO. \\ \hline
+Kích hoạt & Mở PO để kiểm tra, cập nhật nháp, hủy nháp hoặc phát hành. \\ \hline
+Tiền điều kiện & Có PO với hợp đồng và nguồn lượng/giá hợp lệ; trạng thái cho phép hành động được chọn. \\ \hline
+Luồng chính & \textbf{1.} Xem công ty, hợp đồng, dòng hàng và lượng còn được phép phân bổ. \newline \textbf{2.} Hoàn thiện các thông tin được sửa khi đơn còn nháp. \newline \textbf{3.} Khi phát hành, hệ thống kiểm tra lại nguồn/trạng thái, lưu quyết định và cho phép tiếp tục giao nhận theo luồng. \\ \hline
+Luồng thay thế & Hủy nháp có lý do để giải phóng phần giữ chỗ theo quy tắc. \\ \hline
+Ngoại lệ & Vượt lượng của hợp đồng/nhu cầu, đơn đã phát hành bị sửa dòng hoặc nguồn không hợp lệ: từ chối. \\ \hline
+Hậu điều kiện & PO phản ánh đúng hành động hợp lệ; đơn phát hành giữ căn cứ hàng/giá và được NCC thấy theo phạm vi. \\ \hline
+Liên hệ & Thuộc UC-04; hoàn tất hoặc đóng thiếu được đặc tả riêng. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-06: Phản hồi PO / báo đợt giao}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-06: Phản hồi PO / báo đợt giao}\label{tab:spec-uc-m5-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Phản hồi PO / báo đợt giao. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên NCC được phép thao tác đơn hàng. \\ \hline
+Kích hoạt & NCC mở đơn và chọn xác nhận hoặc báo đợt giao. \\ \hline
+Tiền điều kiện & PO đã phát hành, thuộc công ty và còn cho phản hồi/lập đợt giao. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải PO và các dòng còn có thể giao. \newline \textbf{2.} NCC ghi phản hồi cần thiết hoặc khai báo ngày dự kiến, mặt hàng và số lượng của đợt. \newline \textbf{3.} Hệ thống kiểm tra lượng, trạng thái và quyền, lưu phản hồi hoặc đợt giao cùng người thực hiện. \\ \hline
+Luồng thay thế & Với đơn kế hoạch không bắt xác nhận NCC, tiếp tục đợt giao theo luồng cho phép mà không giả lập dấu xác nhận. \\ \hline
+Ngoại lệ & Đơn ngoài công ty, vượt lượng hoặc đơn đã kết thúc: không ghi nhận. \\ \hline
+Hậu điều kiện & Có phản hồi/đợt giao hợp lệ; khai báo giao chưa được tính là hàng nhà trường đã nhận. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-07: Ghi nhận khoản tiền đã trả}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-07: Ghi nhận khoản tiền đã trả}\label{tab:spec-uc-m5-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Ghi nhận khoản tiền đã trả. \\ \hline
+Tác nhân & Cán bộ QLTS được phép ghi nhận thanh toán theo giấy. \\ \hline
+Kích hoạt & Chọn ghi nhận khoản đã trả hoặc thanh toán một mốc. \\ \hline
+Tiền điều kiện & Hợp đồng theo dõi theo giấy đã ký/đang thực hiện/đã bàn giao; có căn cứ chuyển tiền thực tế và phần giá trị có thể ghi nhận. \\ \hline
+Luồng chính & \textbf{1.} Nhập loại tạm ứng/thanh toán, số tiền, hạn, ngày thực trả và chứng từ theo yêu cầu. \newline \textbf{2.} Hệ thống đối chiếu phần còn lại và yêu cầu chống lặp. \newline \textbf{3.} Lưu khoản có hiệu lực, tách phần còn lại khi trả một phần, cập nhật tiến độ và lịch sử. \\ \hline
+Luồng thay thế & Trả một phần mốc; điều chỉnh/hủy ghi nhận theo quyền, có lý do và giữ dấu vết. \\ \hline
+Ngoại lệ & Số tiền sai/vượt phần được phép, thiếu căn cứ hoặc dùng lại mã yêu cầu với dữ liệu khác: không ghi thêm. \\ \hline
+Hậu điều kiện & Tổng thực trả được tính đúng một lần; số lượng giao nhận không thay đổi và hệ thống không chuyển tiền ngân hàng. \\ \hline
+Liên hệ & Là mục tiêu ghi nhận trong UC-07 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-08: Theo dõi giao hàng / khoản trả}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-08: Theo dõi giao hàng / khoản trả}\label{tab:spec-uc-m5-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Theo dõi giao hàng / khoản trả. \\ \hline
+Tác nhân & Nội bộ có quyền xem hợp đồng; NCC thuộc công ty liên quan. \\ \hline
+Kích hoạt & Mở khối tiến độ giao hàng và theo dõi khoản trả. \\ \hline
+Tiền điều kiện & Được đọc hợp đồng và dữ liệu tiến độ tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tổng hợp lượng hợp đồng, thực nhận, đạt, đã nhập và phần còn lại. \newline \textbf{2.} Tổng hợp mốc/tiền đã trả, ngày đáo hạn và thực trả có hiệu lực. \newline \textbf{3.} Hiển thị hai trục cùng nhãn sớm/đúng/trễ hoặc chưa đủ căn cứ theo dữ liệu. \\ \hline
+Luồng thay thế & Chưa có hạn hoặc chưa đủ nguồn định giá thì hiển thị thiếu dữ liệu, không suy thành đã hoàn thành. \\ \hline
+Ngoại lệ & Không đủ quyền đọc hoặc nguồn không truy cập được: thông báo rõ, không hiển thị số tổng giả. \\ \hline
+Hậu điều kiện & Có bức tranh tiến độ độc lập giữa hàng và tiền; xem tiến độ không thay đổi chứng từ. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-09: Đối chiếu tiến độ PO}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-09: Đối chiếu tiến độ PO}\label{tab:spec-uc-m5-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đối chiếu tiến độ PO. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền đọc và xử lý tiến độ PO. \\ \hline
+Kích hoạt & Mở đối chiếu tiến độ một PO. \\ \hline
+Tiền điều kiện & PO tồn tại và thuộc phạm vi được đọc/xử lý. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu lượng đặt với nguồn giao, nghiệm thu và nhập theo từng dòng. \newline \textbf{2.} Hệ thống chỉ ra lượng thiếu và các vấn đề hoặc hàng lưu tạm còn mở. \newline \textbf{3.} Hiển thị điều kiện tiếp tục nhận, hoàn tất đủ hàng hoặc xem xét đóng thiếu theo quyền. \\ \hline
+Luồng thay thế & Người dùng chỉ xem kết quả, chưa thực hiện hành động kết thúc. \\ \hline
+Ngoại lệ & Nguồn thay đổi hoặc không đủ căn cứ: không kết luận đơn đủ điều kiện đóng chỉ từ nhãn cũ. \\ \hline
+Hậu điều kiện & Người xử lý biết phần còn lại và vướng mắc; không tự sửa lượng đặt. \\ \hline
+Liên hệ & UC-M5-10 mở rộng khi cần quyết định xử lý thiếu; liên quan UC-06. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-10: Đóng thiếu theo thỏa thuận}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-10: Đóng thiếu theo thỏa thuận}\label{tab:spec-uc-m5-10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đóng thiếu theo thỏa thuận. \\ \hline
+Tác nhân & Cán bộ có thẩm quyền đóng thiếu PO. \\ \hline
+Kích hoạt & Chọn đóng thiếu sau khi đối chiếu tiến độ. \\ \hline
+Tiền điều kiện & PO thiếu hàng nhưng đủ điều kiện kết thúc theo thỏa thuận; không còn hàng lưu tạm hoặc vấn đề giao nhận chưa xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem lượng đặt, đã nhập, lượng hủy và giá trị tương ứng. \newline \textbf{2.} Nhập lý do, căn cứ/biên bản thỏa thuận và xác nhận. \newline \textbf{3.} Hệ thống kiểm tra lại điều kiện, lưu bản chụp đóng thiếu, người/thời điểm và trạng thái kết thúc. \\ \hline
+Luồng thay thế & Nếu chưa có thỏa thuận hoặc còn vướng mắc, hủy thao tác và tiếp tục xử lý hàng. \\ \hline
+Ngoại lệ & Thiếu căn cứ, còn đợt/vấn đề mở hoặc trạng thái đã đổi: từ chối đóng; không tạo tài sản để bù lượng thiếu. \\ \hline
+Hậu điều kiện & PO kết thúc đúng nhánh, giữ lượng đặt gốc và lượng nhập thực; không tự điều chỉnh tiền đã trả hay hợp đồng giấy. \\ \hline
+Liên hệ & Mở rộng UC-M5-09 theo điều kiện thiếu và có thỏa thuận; thuộc UC-06. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-11: Hoàn tất PO đủ hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-11: Hoàn tất PO đủ hàng}\label{tab:spec-uc-m5-11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Hoàn tất PO đủ hàng. \\ \hline
+Tác nhân & Cán bộ có thẩm quyền hoàn tất PO. \\ \hline
+Kích hoạt & Chọn hoàn tất PO đủ hàng. \\ \hline
+Tiền điều kiện & PO ở trạng thái cho kết thúc, đã nhập đủ từ nguồn hợp lệ và không còn vướng mắc theo quy tắc. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống đọc lại đơn và dữ liệu nhập theo các dòng nguồn. \newline \textbf{2.} Kiểm tra đủ lượng và điều kiện kết thúc hiện hành. \newline \textbf{3.} Ghi trạng thái hoàn tất cùng lịch sử và trả lại tiến độ mới. \\ \hline
+Luồng thay thế & Đơn đã hoàn tất được trả kết quả hiện hành mà không tạo thêm chứng từ. \\ \hline
+Ngoại lệ & Còn thiếu, còn vấn đề mở hoặc mất quyền: không hoàn tất, nêu phần cần xử lý. \\ \hline
+Hậu điều kiện & PO được kết thúc theo luồng đủ hàng; không làm phát sinh thanh toán ngoài dữ liệu đã ghi nhận. \\ \hline
+Liên hệ & Là nhánh đủ hàng của UC-06; khác nhánh đóng thiếu UC-M5-10. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M5-12: Từ chối ký hợp đồng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M5-12: Từ chối ký hợp đồng}\label{tab:spec-uc-m5-12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Từ chối ký hợp đồng. \\ \hline
+Tác nhân & Người dùng NCC đủ điều kiện của công ty trúng thầu. \\ \hline
+Kích hoạt & Chọn từ chối ký hợp đồng. \\ \hline
+Tiền điều kiện & Hợp đồng còn nháp, kết quả trúng thầu còn hiệu lực và chưa có phản hồi từ chối theo quy tắc. \\ \hline
+Luồng chính & \textbf{1.} Xem hợp đồng nháp và kết quả nguồn thuộc công ty. \newline \textbf{2.} Nhập lý do từ chối ký và xác nhận. \newline \textbf{3.} Hệ thống kiểm tra nguồn, quyền và trạng thái, lưu phản hồi để nội bộ xử lý theo thẩm quyền. \\ \hline
+Luồng thay thế & Hủy thao tác để tiếp tục đối chiếu hợp đồng mà không gửi phản hồi. \\ \hline
+Ngoại lệ & Hợp đồng đã ký, kết quả bị thu hồi, lý do trống hoặc sai công ty: không ghi phản hồi trái điều kiện. \\ \hline
+Hậu điều kiện & Có căn cứ NCC từ chối; không tự trao thầu cho công ty khác hoặc xóa kết quả lịch sử. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

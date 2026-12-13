@@ -1,0 +1,210 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-01: Quản lý gói thầu / HSMT}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-01: Quản lý gói thầu / HSMT}\label{tab:spec-uc-m4-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý gói thầu / HSMT. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền chuẩn bị gói thầu. \\ \hline
+Kích hoạt & Chọn tạo hoặc chỉnh sửa gói thầu và HSMT. \\ \hline
+Tiền điều kiện & Nguồn kế hoạch/nhu cầu hợp lệ theo luồng; có quyền và danh mục mặt hàng phù hợp. \\ \hline
+Luồng chính & \textbf{1.} Nhập tên, mô tả, thông tin thực hiện và chọn nguồn mua sắm. \newline \textbf{2.} Khai báo danh sách mặt hàng, số lượng, dự toán và yêu cầu liên quan. \newline \textbf{3.} Hệ thống kiểm tra dữ liệu và lưu hồ sơ để chuẩn bị công bố. \\ \hline
+Luồng thay thế & Chỉnh sửa bản nháp hoặc bổ sung tài liệu trước khi công bố. \\ \hline
+Ngoại lệ & Nguồn chưa đủ điều kiện, số lượng không hợp lệ hoặc gói đã bị khóa theo trạng thái: không lưu thay đổi sai. \\ \hline
+Hậu điều kiện & Có hồ sơ gói thầu với các dòng hàng và nguồn rõ ràng; chưa tự công bố ra cổng NCC. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-02: Tra cứu thông báo mời thầu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-02: Tra cứu thông báo mời thầu}\label{tab:spec-uc-m4-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu thông báo mời thầu. \\ \hline
+Tác nhân & Đại diện hoặc nhân viên NCC đủ điều kiện xem thông báo. \\ \hline
+Kích hoạt & Mở danh sách thông báo mời thầu hoặc chọn một thông báo. \\ \hline
+Tiền điều kiện & Có quyền sử dụng cổng doanh nghiệp và thông báo thuộc phạm vi được xem. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác định công ty và điều kiện truy cập. \newline \textbf{2.} Liệt kê thông báo được công bố; người dùng tìm và chọn gói phù hợp. \newline \textbf{3.} Hiển thị mặt hàng, yêu cầu tài liệu, hạn nộp và hành động có thể thực hiện. \\ \hline
+Luồng thay thế & Xem thông báo đã kết thúc trong phạm vi cho phép để tra cứu kết quả, không mở nộp mới. \\ \hline
+Ngoại lệ & Thông báo chưa công khai hoặc công ty không đủ điều kiện: không cung cấp tài liệu riêng không được phép. \\ \hline
+Hậu điều kiện & NCC có thông tin chính thức để chuẩn bị hồ sơ; thời hạn hiển thị không thay kiểm tra lúc nộp. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-03: Công bố / quản lý thông báo}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-03: Công bố / quản lý thông báo}\label{tab:spec-uc-m4-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Công bố / quản lý thông báo. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền quản lý thông báo mời thầu. \\ \hline
+Kích hoạt & Chọn công bố hoặc thao tác quản lý thông báo ở trạng thái được phép. \\ \hline
+Tiền điều kiện & Gói thầu hợp lệ; thông báo có nội dung và cửa sổ nhận hồ sơ đáp ứng quy tắc. \\ \hline
+Luồng chính & \textbf{1.} Kiểm tra nội dung công bố, thời điểm bắt đầu/kết thúc và các loại tài liệu yêu cầu. \newline \textbf{2.} Hệ thống đối chiếu thời gian, trạng thái gói và quyền người thao tác. \newline \textbf{3.} Lưu chuyển trạng thái, thời điểm công bố/đóng tương ứng và cung cấp thông báo trên cổng NCC. \\ \hline
+Luồng thay thế & Chỉnh thông tin hoặc kết thúc thông báo theo điều kiện của trạng thái hiện hành. \\ \hline
+Ngoại lệ & Khoảng thời gian sai, thay đổi không được phép khi đã có hồ sơ hoặc dữ liệu bị khóa: báo lý do và không cập nhật. \\ \hline
+Hậu điều kiện & Trạng thái công bố và khả năng tiếp nhận hồ sơ nhất quán, có lịch sử thao tác. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-04: Soạn / sửa hồ sơ dự thầu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-04: Soạn / sửa hồ sơ dự thầu}\label{tab:spec-uc-m4-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Soạn / sửa hồ sơ dự thầu. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên NCC được phép xử lý hồ sơ dự thầu. \\ \hline
+Kích hoạt & Chọn chuẩn bị hồ sơ hoặc sửa hồ sơ có thể chỉnh. \\ \hline
+Tiền điều kiện & Công ty đủ điều kiện; hồ sơ ở trạng thái cho phép soạn/sửa và cửa sổ nghiệp vụ chưa khóa. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải yêu cầu của gói và hồ sơ thuộc công ty. \newline \textbf{2.} Người dùng nhập báo giá, thời gian thực hiện và tải các tài liệu theo yêu cầu. \newline \textbf{3.} Kiểm tra nội dung, lưu hồ sơ nháp hoặc nội dung sửa theo trạng thái được phép. \\ \hline
+Luồng thay thế & Sau khi rút hợp lệ, hoàn thiện rồi nộp lại khi còn thời hạn. \\ \hline
+Ngoại lệ & Hồ sơ đã khóa, tài liệu sai hoặc sửa hồ sơ công ty khác: không ghi thay đổi. \\ \hline
+Hậu điều kiện & Có bản hồ sơ được lưu đúng công ty; lưu nháp không được tính là đã nộp chính thức. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-05: Sơ tuyển và so sánh báo giá}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-05: Sơ tuyển và so sánh báo giá}\label{tab:spec-uc-m4-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Sơ tuyển và so sánh báo giá. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền xem xét hồ sơ và báo giá. \\ \hline
+Kích hoạt & Mở danh sách tham gia và màn hình so sánh. \\ \hline
+Tiền điều kiện & Có các hồ sơ thuộc gói; quyền đọc tài liệu và thời điểm xem xét đáp ứng quy tắc. \\ \hline
+Luồng chính & \textbf{1.} Tải hồ sơ, báo giá theo dòng và tài liệu đủ điều kiện xem. \newline \textbf{2.} Ghi nhận sơ tuyển đạt/không đạt và căn cứ đối với hồ sơ được xử lý. \newline \textbf{3.} Đối chiếu các phương án theo giá, nội dung và điều kiện; chọn căn cứ để lập phương án kết quả. \\ \hline
+Luồng thay thế & Hồ sơ không đạt được lưu lý do và không đưa vào nguồn lựa chọn đủ điều kiện. \\ \hline
+Ngoại lệ & Thiếu căn cứ bắt buộc, sai quyền hoặc hồ sơ đang thay đổi: không ghi kết luận trên nguồn lỗi thời. \\ \hline
+Hậu điều kiện & Có kết quả sơ tuyển và bảng so sánh hỗ trợ lựa chọn; không tự chọn bên thắng từ thứ tự giá. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-06: Nộp hồ sơ dự thầu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-06: Nộp hồ sơ dự thầu}\label{tab:spec-uc-m4-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Nộp hồ sơ dự thầu. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên NCC được phép nộp hồ sơ. \\ \hline
+Kích hoạt & Người dùng bấm nộp hồ sơ dự thầu. \\ \hline
+Tiền điều kiện & Công ty đủ điều kiện, thông báo đang nhận hồ sơ, bản hồ sơ đáp ứng yêu cầu. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải hồ sơ hiện hành của công ty và gói thầu. \newline \textbf{2.} Kiểm tra nội dung, dòng báo giá, tài liệu, thời hạn và trạng thái. \newline \textbf{3.} Ghi nhận nộp cùng thời điểm và tài khoản thực hiện, trả kết quả cho NCC. \\ \hline
+Luồng thay thế & Nếu chưa đủ nội dung, quay về hoàn thiện hồ sơ trước khi nộp. \\ \hline
+Ngoại lệ & Hết hạn, tài khoản/công ty bị hạn chế hoặc hồ sơ bị khóa: không chuyển sang đã nộp. \\ \hline
+Hậu điều kiện & Có hồ sơ nộp chính thức đúng công ty và thời điểm; không nhân đôi khi gửi lại cùng thao tác. \\ \hline
+Liên hệ & Bao gồm UC-M4-08; thuộc quy trình UC-02 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-07: Lập / trình phương án kết quả}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-07: Lập / trình phương án kết quả}\label{tab:spec-uc-m4-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Lập / trình phương án kết quả. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền chuẩn bị phương án kết quả. \\ \hline
+Kích hoạt & Chọn lập hoặc trình phương án kết quả. \\ \hline
+Tiền điều kiện & Gói thầu đến giai đoạn xét kết quả; có hồ sơ đủ điều kiện lựa chọn. \\ \hline
+Luồng chính & \textbf{1.} Chọn hồ sơ đề xuất trúng thầu từ nguồn đủ điều kiện, xem giá và dòng hàng. \newline \textbf{2.} Nhập căn cứ lựa chọn, đối chiếu các phương án và hoàn thiện hồ sơ trình. \newline \textbf{3.} Hệ thống lưu phiên bản/căn cứ khi trình và chuyển đến Tài chính thẩm định. \\ \hline
+Luồng thay thế & Hoàn thiện phương án bị trả lại và trình lại theo trạng thái cho phép. \\ \hline
+Ngoại lệ & Hồ sơ không đạt sơ tuyển, giá hoặc nguồn thay đổi, sai phạm vi: không trình phương án không còn hợp lệ. \\ \hline
+Hậu điều kiện & Có phương án đang chờ xét duyệt; chưa có bên trúng thầu chính thức chỉ từ quyết định của người lập. \\ \hline
+Liên hệ & Là bước chuẩn bị của quy trình UC-03 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-08: Kiểm tra hồ sơ và hạn nộp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-08: Kiểm tra hồ sơ và hạn nộp}\label{tab:spec-uc-m4-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Kiểm tra hồ sơ và hạn nộp. \\ \hline
+Tác nhân & Người dùng NCC gửi hồ sơ; hệ thống thực hiện kiểm tra. \\ \hline
+Kích hoạt & UC-M4-06 thực hiện bước xác minh trước khi ghi nhận nộp. \\ \hline
+Tiền điều kiện & Có yêu cầu nộp hồ sơ cho một gói thầu xác định. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu danh tính công ty, điều kiện hoạt động và hồ sơ nguồn. \newline \textbf{2.} Kiểm tra dòng báo giá và các tài liệu yêu cầu. \newline \textbf{3.} So sánh thời điểm máy chủ với cửa sổ nhận hồ sơ và kiểm tra trạng thái khóa; trả kết quả cho thao tác nộp. \\ \hline
+Luồng thay thế & Thiếu thành phần có thể bổ sung thì trả thông tin cần hoàn thiện khi vẫn còn thời hạn. \\ \hline
+Ngoại lệ & Cửa sổ đã đóng dù màn hình mở từ trước, hoặc hồ sơ không thuộc công ty: dừng nộp. \\ \hline
+Hậu điều kiện & Chỉ hồ sơ đáp ứng đồng thời các điều kiện mới được tiếp tục ghi nhận nộp. \\ \hline
+Liên hệ & Được bao gồm trong UC-M4-06; không phải bước xác định bên thắng. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-09: Thẩm định phương án kết quả}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-09: Thẩm định phương án kết quả}\label{tab:spec-uc-m4-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Thẩm định phương án kết quả. \\ \hline
+Tác nhân & Người thẩm định Tài chính đúng đơn vị/chức danh. \\ \hline
+Kích hoạt & Mở phương án kết quả chờ thẩm định. \\ \hline
+Tiền điều kiện & Phương án đã trình và đang đến bước Tài chính; người xử lý khác người chuẩn bị. \\ \hline
+Luồng chính & \textbf{1.} Xem bảng so sánh, hồ sơ lựa chọn và căn cứ đã trình. \newline \textbf{2.} Kiểm tra tính phù hợp của phương án và ghi nhận xét. \newline \textbf{3.} Chấp thuận thẩm định; hệ thống kiểm tra phiên bản, lưu quyết định và chuyển cấp cuối. \\ \hline
+Luồng thay thế & Trả lại phương án kèm lý do để QLTS xử lý lại. \\ \hline
+Ngoại lệ & Dữ liệu căn cứ thay đổi, sai người/bước hoặc không đủ quyền: không chuyển cấp. \\ \hline
+Hậu điều kiện & Có quyết định thẩm định; chưa tự công bố kết quả trúng thầu hoặc tạo hợp đồng. \\ \hline
+Liên hệ & Thuộc quy trình UC-03 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-10: Rút hồ sơ dự thầu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-10: Rút hồ sơ dự thầu}\label{tab:spec-uc-m4-10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Rút hồ sơ dự thầu. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên NCC được phép rút hồ sơ. \\ \hline
+Kích hoạt & Chọn rút hồ sơ dự thầu. \\ \hline
+Tiền điều kiện & Hồ sơ thuộc công ty, đã nộp và còn đủ điều kiện rút trước khi khóa theo quy tắc. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải trạng thái và thời hạn hiện hành. \newline \textbf{2.} Người dùng nhập lý do theo yêu cầu và xác nhận rút. \newline \textbf{3.} Hệ thống kiểm tra lại, lưu trạng thái, thời điểm và tài khoản rút hồ sơ. \\ \hline
+Luồng thay thế & Nếu vẫn còn thời hạn, có thể hoàn thiện và nộp lại theo luồng cho phép. \\ \hline
+Ngoại lệ & Hết hạn, đã khóa xét kết quả hoặc hồ sơ không thuộc công ty: từ chối rút. \\ \hline
+Hậu điều kiện & Hồ sơ rút không được xem là hồ sơ đang nộp hợp lệ; lịch sử nộp/rút còn nguyên. \\ \hline
+Liên hệ & Là nhánh xử lý hồ sơ trong UC-02 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-11: Phê duyệt kết quả cuối}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-11: Phê duyệt kết quả cuối}\label{tab:spec-uc-m4-11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Phê duyệt kết quả cuối. \\ \hline
+Tác nhân & Ban Giám hiệu có quyền quyết định kết quả cuối. \\ \hline
+Kích hoạt & Mở phương án và chọn phê duyệt cuối. \\ \hline
+Tiền điều kiện & Phương án đã qua Tài chính, đúng cấp cuối, nguồn và phiên bản còn hiệu lực; bảo đảm phân tách người xử lý. \\ \hline
+Luồng chính & \textbf{1.} Xem căn cứ lựa chọn và nhận xét thẩm định. \newline \textbf{2.} Hệ thống kiểm tra lại quyền, bước, bản chụp nguồn và hồ sơ được chọn. \newline \textbf{3.} Ghi quyết định, trạng thái gói, kết quả các bên, hợp đồng nháp và lịch sử/sự kiện cần thiết trong cùng giao dịch. \\ \hline
+Luồng thay thế & Từ chối hoặc trả lại có căn cứ theo quyền của cấp quyết định. \\ \hline
+Ngoại lệ & Nguồn đã đổi, sai người/bước hoặc lỗi tạo hợp đồng: không ghi một phần kết quả; gửi lặp không tạo thêm hợp đồng. \\ \hline
+Hậu điều kiện & Kết quả chính thức và hợp đồng nháp nhất quán; gửi thông báo thực hiện theo cơ chế sau giao dịch. \\ \hline
+Liên hệ & Bao gồm UC-M4-12; là quyết định cuối của UC-03 ở Chương 3. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M4-12: Tạo hợp đồng nháp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M4-12: Tạo hợp đồng nháp}\label{tab:spec-uc-m4-12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tạo hợp đồng nháp. \\ \hline
+Tác nhân & Ban Giám hiệu thực hiện quyết định; hệ thống tạo hợp đồng. \\ \hline
+Kích hoạt & Quyết định kết quả cuối được ghi nhận trong giao dịch. \\ \hline
+Tiền điều kiện & Có kết quả được phê duyệt hợp lệ, nhà cung cấp và báo giá nguồn đủ điều kiện. \\ \hline
+Luồng chính & \textbf{1.} Lấy công ty, giá trị và các dòng hàng từ nguồn được duyệt. \newline \textbf{2.} Tạo hợp đồng nháp và bảng hàng theo các liên kết nguồn cần giữ. \newline \textbf{3.} Trả hợp đồng cho kết quả xử lý, kiểm soát để cùng quyết định không sinh bản trùng. \\ \hline
+Luồng thay thế & Yêu cầu lặp đúng cùng kết quả sử dụng lại hợp đồng đã hình thành thay vì tạo mới. \\ \hline
+Ngoại lệ & Nguồn giá/hàng không hợp lệ hoặc ghi hợp đồng thất bại: hoàn tác quyết định liên quan theo giao dịch. \\ \hline
+Hậu điều kiện & Có hợp đồng nháp để cán bộ hoàn thiện; chưa có ngày ký hoặc quyền giao hàng chỉ từ việc tạo nháp. \\ \hline
+Liên hệ & Được bao gồm trong UC-M4-11; đầu ra được xử lý tiếp tại nhóm hợp đồng. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

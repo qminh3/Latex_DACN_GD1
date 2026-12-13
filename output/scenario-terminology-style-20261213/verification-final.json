@@ -1,0 +1,62 @@
+{
+  "pages": 166,
+  "scenario_replacements": 27,
+  "protected_codes_unchanged": true,
+  "chapter4_prefix_unchanged": true,
+  "changed_sources": [
+    "Components\\main\\chuong_4.tex",
+    "Components\\main\\co_so_ly_thuyet.tex",
+    "Components\\main\\usecase_specs\\contract.tex",
+    "Components\\main\\usecase_specs\\lifecycle.tex",
+    "Components\\main\\usecase_specs\\planning.tex",
+    "Components\\main\\usecase_specs\\receiving.tex",
+    "Components\\main\\usecase_specs\\tender.tex",
+    "appendices\\dac_ta_usecase.tex",
+    "appendices\\doi_chieu_so_do.tex"
+  ],
+  "missing_labels": [],
+  "duplicate_labels": [],
+  "review_pages": [
+    21,
+    25,
+    35,
+    93,
+    95,
+    123,
+    126,
+    141,
+    155,
+    159
+  ],
+  "term_pages": {
+    "Cơ sở lý thuyết của đề tài tập trung": [
+      21
+    ],
+    "Mô hình phân lớp giúp phân định": [
+      25
+    ],
+    "Tiểu kết chương 2": [
+      35
+    ],
+    "Kiểm soát phiên bản và ngăn ghi nhận trùng": [
+      93
+    ],
+    "Làm mới phiên đăng nhập": [
+      93
+    ],
+    "Lựa chọn thiết kế và giới hạn áp dụng": [
+      95
+    ],
+    "Tám kịch bản KB-01": [
+      126
+    ],
+    "Các KB-01": [
+      123
+    ]
+  },
+  "erd_page": 80,
+  "erd_rotation": 90,
+  "warnings": [],
+  "published_pdf": "E:\\BCDATN\\main.pdf",
+  "published_pdf_sha256": "3b95377ef61e689fff01a98baf08830df1f86eb7d6f9ab928a26e297ed3b97e2"
+}

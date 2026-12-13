@@ -1,0 +1,51 @@
+{
+  "backup": "E:\\BCDATN\\backups\\chapter1-verified-statistics-20261212-135345",
+  "edited_files": [
+    "Components\\main\\Phần mở đầu.tex",
+    "references.bib"
+  ],
+  "verified_source": {
+    "url": "https://www.vietnamplus.vn/nam-2026-tong-chi-ngan-sach-cho-giao-duc-du-kien-tang-them-134000-ty-dong-post1057464.vnp",
+    "published": "2025-08-23",
+    "accessed": "2026-12-12",
+    "decision": "Retained 630000/134000 as historical forecast for all education, not actual spending or university-only funding"
+  },
+  "removed_unverified": [
+    "VNU 36%",
+    "75% survey",
+    "7-15 versus 2-5 days",
+    "ERP 500 million to 2 billion VND",
+    "hundreds of trillions in university fixed assets",
+    "individual universities thousands of billions",
+    "unsupported 50 million VND procurement split"
+  ],
+  "preserved_from_section_1_3_onwards": true,
+  "targeted_changes": [
+    "Các trường đại học công lập, với tư cách",
+    "Về cơ chế tài chính,",
+    "Tuy nhiên, trong bối cảnh số hóa toàn diện,",
+    "Remove attribution to unverified aggregate reports; present analysis scenarios",
+    "\t\\item \\textbf{Quản lý thủ công và thiếu đồng bộ:}",
+    "\t\\item \\textbf{Khó khăn trong kiểm soát ngân sách:}",
+    "\t\\item \\textbf{Quy trình mua sắm và đấu thầu chậm trễ",
+    "\t\\item \\textbf{Bảo trì và vận hành cơ sở vật chất thụ động",
+    "\t\\item \\textbf{Thiếu minh bạch và truy vết:}",
+    "Từ những hạn chế nêu trên có thể thấy rằng,",
+    "Theo khảo sát tổng hợp từ báo cáo của Bộ Giáo dục",
+    "Mặc dù trên thị trường đã tồn tại các hệ thống ERP"
+  ],
+  "full_pdf_pages": 155,
+  "chapter1_pdf_range": [
+    14,
+    23
+  ],
+  "verified_reference_pdf_pages": [
+    108
+  ],
+  "missing_references": 0,
+  "missing_citations": 0,
+  "duplicate_labels": 0,
+  "overfull_boxes": 0,
+  "missing_glyphs": 0,
+  "main_pdf_sha256": "15fd87cd1a93f9e8b0bafd49f1bb306d2d8ba95d2acd59e91d08619e296cb44d"
+}

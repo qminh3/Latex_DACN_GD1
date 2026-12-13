@@ -1,0 +1,20 @@
+--- Components/main/chuong_4_usecases.tex (before)
++++ Components/main/chuong_4_usecases.tex (after)
+@@ -8,7 +8,7 @@
+ 
+ Theo ký pháp UML, đường liên kết thể hiện tác nhân tham gia một mục tiêu; quan hệ \textit{include} chỉ hành vi được bao gồm bắt buộc, còn \textit{extend} biểu diễn hành vi bổ sung theo điều kiện \cite{omg-uml-251}. Các quan hệ này không mô tả thứ tự thời gian của toàn bộ quy trình. Ví dụ, doanh nghiệp nộp hồ sơ và cán bộ đánh giá hồ sơ là hai mục tiêu của hai nhóm người dùng, dù nghiệp vụ nộp phải diễn ra trước đánh giá.
+ 
+-Mỗi use case được mô tả bằng tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Toàn bộ 84 bảng đặc tả nằm tại Phụ lục~\ref{app:usecase-specifications}, gồm 9 chức năng dùng chung, 71 chức năng đã đặc tả trong các nhóm UC-M1--UC-M6 và 4 chức năng bổ sung của nhóm kiểm kê--đánh giá UC-M7. Các mã cũ được giữ nguyên; một mục tiêu tổng hợp trên hình có thể được làm rõ bằng nhiều bảng đặc tả. Phần tiếp nhận và phần sử dụng tài sản cùng thuộc UC-M6. Tám kịch bản UC-01--UC-08 tại Mục~\ref{sec:c3-use-cases} minh họa quy trình đi qua nhiều chức năng, giúp đặt các use case vào công việc thực tế.
++Mỗi use case được mô tả bằng tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Toàn bộ 84 bảng đặc tả nằm tại Phụ lục~\ref{app:usecase-specifications}, gồm 9 chức năng dùng chung, 71 chức năng đã đặc tả trong các nhóm UC-M1--UC-M6 và 4 chức năng bổ sung của nhóm kiểm kê--đánh giá UC-M7. Các mã cũ được giữ nguyên; một mục tiêu tổng hợp trên hình có thể được làm rõ bằng nhiều bảng đặc tả. Phần tiếp nhận và phần sử dụng tài sản cùng thuộc UC-M6. Bảng~\ref{tab:c3-scenario-summary} tại Mục~\ref{sec:c3-use-cases} tóm tắt tám kịch bản UC-01--UC-08 theo tác nhân và kết quả đầu ra. Các kịch bản kết nối nhiều chức năng, còn phụ lục đặc tả riêng từng use case.
+ 
+ \subsection{Sơ đồ use case tổng quan}
+ Hình~\ref{fig:ch4-uc-overview} thể hiện ranh giới hệ thống với hai nhóm sử dụng chính: cán bộ nội bộ và doanh nghiệp cung cấp hàng hóa. Cán bộ QLTS kết nối các bước từ danh mục, kế hoạch, đấu thầu đến tiếp nhận và quản lý tài sản. Tài chính và Ban Giám hiệu tham gia các quyết định theo tuyến duyệt tương ứng. SMTP và S3/MinIO là tác nhân hệ thống hỗ trợ thông báo và lưu trữ tệp, không phải người quyết định hồ sơ.
+@@ -241,7 +241,7 @@
+ 
+ \subsection{Liên kết sơ đồ với các kịch bản ở Chương 3}
+ \label{subsec:ch4-uc-trace}
+-Một kịch bản nghiệp vụ có thể liên quan đến nhiều use case. Chẳng hạn, UC-03 ở Chương 3 minh họa quá trình lập phương án, thẩm định, phê duyệt và tạo hợp đồng; phụ lục đặc tả riêng các mục tiêu tương ứng tại UC-M4-07, UC-M4-09, UC-M4-11 và UC-M4-12. Bảng~\ref{tab:ch4-uc-trace} giúp đối chiếu các kịch bản với sơ đồ của từng nhóm chức năng.
++Một kịch bản nghiệp vụ có thể liên quan đến nhiều use case. Chẳng hạn, UC-03 trong bảng tóm tắt ở Chương 3 có kết quả là quyết định lựa chọn và hợp đồng nháp. Các chức năng lập phương án, thẩm định, phê duyệt và tạo hợp đồng được đặc tả riêng tại UC-M4-07, UC-M4-09, UC-M4-11 và UC-M4-12 của phụ lục. Bảng~\ref{tab:ch4-uc-trace} giúp đối chiếu các kịch bản với sơ đồ của từng nhóm chức năng.
+ 
+ \begin{table}[H]\centering\small
+ \caption{Liên kết sơ đồ theo chức năng với UC-01--UC-08}

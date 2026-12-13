@@ -1,0 +1,66 @@
+--- before/chapter1
++++ after/chapter1
+@@ -5,32 +5,33 @@
+ Trong bối cảnh chuyển đổi số đang diễn ra mạnh mẽ trên toàn cầu, lĩnh vực giáo dục đại học cũng không nằm ngoài xu thế này. Tại Việt Nam, quá trình chuyển đổi số quốc gia đang được thúc đẩy theo Nghị quyết 52-NQ/TW \cite{nq-52-tw} của Bộ Chính trị và Chiến lược phát triển kinh tế -- xã hội giai đoạn 2021--2030, tầm nhìn đến năm 2045. Trong đó, giáo dục đại học giữ vai trò chiến lược trong việc cung cấp nguồn nhân lực chất lượng cao, phục vụ cho công cuộc công nghiệp hóa và hiện đại hóa đất nước.
+ 
+ 
+-Các trường đại học công lập, với tư cách là đơn vị sự nghiệp công lập, đang quản lý một khối lượng lớn tài sản công (TSC). Theo báo cáo của Bộ Giáo dục và Đào tạo giai đoạn 2023--2024\cite{bo-gddt-2024}, tổng giá trị tài sản cố định tại các cơ sở giáo dục đại học công lập ước tính đạt \textbf{hàng trăm nghìn tỷ đồng}. Các tài sản này bao gồm cơ sở hạ tầng (giảng đường, ký túc xá, phòng thí nghiệm), thiết bị giảng dạy, máy móc kỹ thuật, vật tư tiêu hao và nhiều loại tài sản cố định khác.
++Các trường đại học công lập quản lý nhiều loại tài sản phục vụ đào tạo và nghiên cứu, như giảng đường, phòng thí nghiệm, máy tính và thiết bị chuyên dùng. Trong phạm vi đề tài, nhóm tập trung vào thiết bị cần theo dõi theo từng hiện vật, với thông tin về mã tài sản, đơn vị sử dụng, vị trí, tình trạng và lịch sử xử lý.
+ 
+ 
+ Theo Luật Quản lý, sử dụng tài sản công số 15/2017/QH14 \cite{luat-qlts-2017} (được hợp nhất thành văn bản 97/VBHN-VPQH năm 2025), tài sản công tại các đơn vị sự nghiệp phải được quản lý chặt chẽ, minh bạch và hiệu quả, đồng thời tuân thủ đầy đủ các quy định về hình thành, sử dụng, bảo trì, thanh lý và báo cáo. Bên cạnh đó, Luật Đấu thầu số 22/2023/QH15 \cite{luat-dau-thau-2023} (hợp nhất văn bản 126/VBHN-VPQH năm 2025, sửa đổi bởi Luật số 90/2025/QH15) quy định rõ ràng về quy trình mua sắm và lựa chọn nhà thầu nhằm đảm bảo tính cạnh tranh, công bằng và tiết kiệm ngân sách nhà nước.
+ 
+ 
+-Về cơ chế tài chính, Nghị định số 60/2021/NĐ-CP \cite{nd-60-2021} (được sửa đổi, bổ sung bởi Nghị định 111/2025/NĐ-CP) đã phân loại các đơn vị sự nghiệp công lập theo \textbf{4 mức độ tự chủ tài chính}. Trong đó, nhiều trường đại học đã đạt mức tự chủ cao. Ví dụ, Đại học Quốc gia Hà Nội đạt khoảng \textbf{36\%} \cite{bo-gddt-2024} tự đảm bảo chi thường xuyên trong giai đoạn 2024--2025 và tiếp tục tăng trong các năm tiếp theo. Dự toán chi ngân sách nhà nước cho lĩnh vực giáo dục -- đào tạo năm 2026 dự kiến đạt khoảng \textbf{630.000 tỷ đồng}\cite{bo-tc-2026}, tăng thêm \textbf{134.000 tỷ đồng} so với năm 2025. Điều này đặt ra yêu cầu cấp thiết trong việc kiểm soát chi tiêu, tối ưu hóa sử dụng tài sản và vật tư nhằm tránh lãng phí.
+-
+-
+-Tuy nhiên, trong bối cảnh số hóa toàn diện, việc ứng dụng công nghệ thông tin vào quản lý tài sản công tại các trường đại học vẫn còn nhiều hạn chế. Phần lớn các đơn vị vẫn kết hợp giữa phương pháp quản lý thủ công (sổ sách, giấy tờ) và các công cụ rời rạc như Excel hoặc phần mềm kế toán riêng lẻ. Điều này dẫn đến tình trạng thiếu đồng bộ dữ liệu, khó truy vết lịch sử giao dịch và chưa đáp ứng được yêu cầu báo cáo theo thời gian thực từ các cơ quan quản lý nhà nước.
++Về cơ chế tài chính, Nghị định số 60/2021/NĐ-CP \cite{nd-60-2021} (được sửa đổi, bổ sung bởi Nghị định 111/2025/NĐ-CP) đã phân loại các đơn vị sự nghiệp công lập theo \textbf{4 mức độ tự chủ tài chính}. Cơ chế tự chủ đặt ra yêu cầu theo dõi nguồn kinh phí, kế hoạch mua sắm và việc sử dụng tài sản theo trách nhiệm của từng đơn vị.
++
++Bản tin VietnamPlus ngày 23/8/2025 dẫn phát biểu tại Hội nghị tổng kết năm học 2024--2025 cho biết chi giáo dục và đào tạo năm 2026 được dự kiến khoảng \textbf{630.000 tỷ đồng}, cao hơn khoảng \textbf{134.000 tỷ đồng} so với năm 2025 \cite{vietnamplus-giao-duc-2026-du-kien}. Con số này mô tả dự kiến ngân sách toàn ngành tại thời điểm công bố, được sử dụng làm bối cảnh về nguồn lực dành cho giáo dục.
++
++
++Trong công tác quản lý, thông tin tài sản và mua sắm được sử dụng bởi nhiều bộ phận. Khi danh sách thiết bị, hồ sơ đề xuất, chứng từ tiếp nhận và thông tin vị trí được lưu trên các tệp hoặc hệ thống riêng, việc tổng hợp và đối chiếu có thể mất nhiều thao tác. Bài toán của đề tài là liên kết các thông tin này để người phụ trách theo dõi được hồ sơ mua sắm và tài sản hình thành sau khi tiếp nhận.
+ 
+ 
+ \subsection{Thực trạng và các vấn đề phổ biến trong quản lý hiện tại}
+ 
+-Theo các nghiên cứu và báo cáo gần đây \cite{tap-chi-ktmt-2025,
+-	bao-nhan-dan-2025, bo-tc-2026} ( Tạp chí Kinh tế Môi trường 2025, Báo Nhân Dân 2025, và các khảo sát của Bộ Tài chính năm 2026), thực trạng quản lý TSC tại các trường đại học công lập vẫn tồn tại nhiều bất cập nghiêm trọng:
+-
+-\begin{itemize}
+-	\item \textbf{Quản lý thủ công và thiếu đồng bộ:} Nhiều trường vẫn sử dụng Excel hoặc phần mềm kế toán cơ bản để theo dõi tài sản, dẫn đến sai sót trong kiểm kê hàng năm, tồn kho ứ đọng vật tư tiêu hao (giấy A4, văn phòng phẩm, hóa chất thí nghiệm) hoặc thiết bị hỏng hóc không được phát hiện kịp thời. Một số trường có khối lượng TSC lên đến hàng nghìn tỷ đồng nhưng chưa có hệ thống số hóa vòng đời tài sản từ mua sắm đến thanh lý.
+-	\item \textbf{Khó khăn trong kiểm soát ngân sách:} Phân bổ ngân sách theo khoa/phòng ban thường dựa trên kế hoạch thủ công, không có cơ chế tự động trừ lùi và cảnh báo vượt hạn mức. Điều này dẫn đến tình trạng chi tiêu vượt ngân sách năm hoặc lãng phí nguồn lực.
+-	\item \textbf{Quy trình mua sắm và đấu thầu chậm trễ :} Mua sắm vật tư nhỏ (dưới 50 triệu VNĐ) và gói thầu lớn (>50 triệu VNĐ) vẫn phụ thuộc nhiều vào giấy tờ, không tích hợp kiểm tra ngân sách realtime, dễ vi phạm Luật Đấu thầu 2023 (sửa đổi 2025). Theo báo cáo của Bộ Tài chính năm 2026 \cite{bo-tc-2026}, một số trường còn gặp khó khăn trong việc lưu trữ hồ sơ đấu thầu và đánh giá nhà thầu.
+-	\item \textbf{Bảo trì và vận hành cơ sở vật chất thụ động :} Báo hỏng hóc thường được xử lý thủ công, thiếu kế hoạch bảo trì định kỳ, dẫn đến tài sản xuống cấp nhanh chóng. Kiểm kê tài sản hàng năm vẫn chủ yếu dựa vào lực lượng thủ công, dễ bỏ sót hoặc sai lệch.
+-	\item \textbf{Thiếu minh bạch và truy vết:}Lịch sử phê duyệt, điều chuyển, thanh lý tài sản không được lưu trữ đầy đủ, gây khó khăn cho công tác kiểm toán nhà nước và tự chủ tài chính.
+-\end{itemize}
+-
+-Từ những hạn chế nêu trên có thể thấy rằng, công tác quản lý tài sản công, kho vật tư và hoạt động mua sắm trong các trường đại học hiện nay đang tồn tại khoảng cách lớn giữa yêu cầu quản trị hiện đại và năng lực thực tế của hệ thống quản lý. Do đó, việc nghiên cứu và xây dựng một hệ thống phần mềm tích hợp phục vụ quản lý tài sản, kho vật tư và quy trình mua sắm là một hướng tiếp cận cần thiết và có ý nghĩa thực tiễn ca.
++Nhóm sử dụng các tình huống sau để phân tích yêu cầu quản lý tài sản và mua sắm khi thông tin được lưu rời rạc giữa các bộ phận:
++
++\begin{itemize}
++	\item \textbf{Quản lý thủ công và thiếu đồng bộ:} Khi danh sách thiết bị và chứng từ được lưu trên nhiều tệp, cán bộ phải đối chiếu lại tên hàng, số lượng, tình trạng và nơi sử dụng. Những thay đổi chưa được cập nhật đồng thời có thể làm thông tin giữa các bộ phận khác nhau.
++	\item \textbf{Khó khăn trong kiểm soát ngân sách:} Khi số liệu hạn mức và các đề xuất được theo dõi riêng, người phụ trách cần tổng hợp các hồ sơ đang xử lý để xác định phần kinh phí còn có thể sử dụng. Hệ thống cần hỗ trợ tra cứu và đối chiếu các thông tin liên quan.
++	\item \textbf{Khó theo dõi tiến độ mua sắm:} Một hồ sơ mua sắm đi qua các bước đề xuất, xem xét, lựa chọn nhà cung cấp và tiếp nhận. Nếu chứng từ và quyết định được lưu rời rạc, người dùng khó biết hồ sơ đang ở bước nào, ai phụ trách và thông tin nào cần bổ sung.
++	\item \textbf{Khó tổng hợp thông tin bảo trì:} Khi thông tin báo hỏng và kết quả sửa chữa được ghi trên các phiếu riêng, cán bộ khó tra cứu những lần xử lý trước của cùng một thiết bị để đánh giá tình trạng và lựa chọn cách xử lý tiếp theo.
++	\item \textbf{Khó tra cứu lịch sử xử lý:} Khi chứng từ cấp phát, thu hồi hoặc điều chuyển chưa liên kết với tài sản, người quản lý khó xác định thiết bị đã được bàn giao cho ai, chuyển đến đâu và căn cứ quyết định là hồ sơ nào.
++\end{itemize}
++
++Các tình huống trên cho thấy nhu cầu liên kết thông tin giữa mua sắm, tiếp nhận và quản lý tài sản. Vì vậy, đề tài tập trung xây dựng một hệ thống web để lưu hồ sơ theo quy trình, hỗ trợ tra cứu trạng thái và xác định nguồn hình thành của từng thiết bị.
+ 
+ \subsection{Căn cứ pháp lý và yêu cầu quản trị}
+ 
+@@ -60,9 +61,9 @@
+ 
+ Trong xu thế chuyển đổi số quốc gia theo Quyết định 749/QĐ-TTg \cite{qd-749-ttg}, việc số hóa quy trình quản lý nội bộ tại các trường đại học không chỉ là xu hướng mà còn là yêu cầu tất yếu.
+ 
+-Theo khảo sát tổng hợp từ báo cáo của Bộ Giáo dục và Đào tạo (2024) \cite{bo-gddt-2024} và Bộ Tài chính (2026) \cite{bo-tc-2026} về thực trạng quản lý tài sản công tại các cơ sở giáo dục đại học, hơn 75\% đơn vị cho rằng hệ thống quản lý hiện tại chưa đáp ứng nhu cầu quản trị tổng thể. Ngoài ra, thời gian xử lý một quy trình mua sắm trung bình kéo dài từ \textbf{7–15 ngà}y làm việc do phụ thuộc vào giấy tờ thủ công và quy trình phê duyệt tuần tự; trong khi với hệ thống số hóa, con số này có thể giảm xuống còn \textbf{2–5 ngày}.
+-
+-Mặc dù trên thị trường đã tồn tại các hệ thống ERP như MISA, SAP hay Oracle, chi phí triển khai trung bình dao động từ \textbf{500 triệu đến 2 tỷ đồng}, vượt quá khả năng của nhiều trường đại học công lập.
++Tính cần thiết của đề tài được xác định từ nhu cầu phối hợp giữa các bộ phận và theo dõi thông tin xuyên suốt các bước công việc. Chẳng hạn, khi một đơn vị đề xuất mua thiết bị, cán bộ cần biết hồ sơ đã được duyệt hay chưa, nhà cung cấp nào thực hiện, hàng đã được tiếp nhận đến đâu và thiết bị đang được sử dụng tại vị trí nào. Một hệ thống lưu trữ tập trung giúp hỗ trợ việc tra cứu và hạn chế nhập lại thông tin giữa các bước.
++
++Các phần mềm thương mại như MISA QLTS và SAP có thể được tham khảo khi xây dựng giải pháp. Chi phí áp dụng phụ thuộc vào phạm vi chức năng, số người dùng, hình thức triển khai và dịch vụ đi kèm. Trong phạm vi đồ án, nhóm lựa chọn hiện thực các chức năng phù hợp với bài toán quản lý thiết bị; việc so sánh các hệ thống liên quan được trình bày ở Chương 3.
+ 
+ Việc xây dựng hệ thống \textbf{UNIASSET} mang lại các lợi ích:
+ 

@@ -1,0 +1,133 @@
+\chapter{Hiện thực hệ thống}
+\label{chap:hien-thuc}
+
+\section{Phạm vi và căn cứ mô tả}
+Chương này giải thích cách các yêu cầu được tổ chức trong mã nguồn backend và frontend. Căn cứ gồm controller, lớp nghiệp vụ, model, migration, thành phần giao diện và bộ kiểm thử được liệt kê tại Phụ lục~\ref{app:data-source}. Các tên bảng được sử dụng để chỉ vị trí lưu trữ, không thay cho kết quả xác minh một database vận hành. Việc có mã chức năng và việc đã kiểm thử đầy đủ trên môi trường thật được phân biệt trong Chương~\ref{chap:kiem-thu}.
+
+\section{Tổ chức mã nguồn và truy cập dữ liệu}
+Backend đặt các nhóm route, controller và model trong cây \path{modules}; cấu hình và thành phần dùng chung nằm trong \path{config}. Các lớp xử lý hợp đồng, đơn hàng, tiếp nhận và theo dõi tiền được tổ chức thành các thành phần trong \path{config/lib}. Frontend có các route, mô-đun nghiệp vụ, hook truy vấn và thành phần dùng chung trong cây \path{src}.
+
+\begin{table}[H]
+\centering\small\caption{Các vị trí mã nguồn phục vụ luồng chính}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|X|}\hline
+\textbf{Trách nhiệm} & \textbf{Vị trí tiêu biểu} \\ \hline
+Đăng nhập và phiên & \path{modules/_default/auth/controller/auth.ts}; \path{config/lib/session.ts}; \path{config/lib/auth-refresh.ts}. \\ \hline
+Chính sách nội bộ & \path{config/lib/staff-policy.ts}; kiểm tra quyền theo route và nghiệp vụ. \\ \hline
+Kế hoạch, đấu thầu & \path{modules/md_procurement/procurement_plan}; \path{modules/md_bidding}; migration kết quả và báo giá theo dòng. \\ \hline
+Hợp đồng và PO & \path{modules/md_contract/contract/controller}; \path{config/lib/contract-execution-orders.ts}. \\ \hline
+Giao nhận & \path{config/lib/contract-execution-deliveries.ts}; \path{contract-execution-acceptance.ts}; \path{contract-execution-stock-release.ts}. \\ \hline
+Giao diện thực hiện & \path{src/modules/md-contract}; \path{src/modules/md-contract/execution/receiving-pipeline.tsx}. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{GenDB và mã tùy chỉnh}
+Script \path{scripts/regen.js} đọc cấu hình môi trường được chọn, gọi công cụ sinh và các bước hậu xử lý. Mã sinh có vùng bảo vệ cho phần tùy chỉnh. Quy trình sinh model cần được thực hiện trên lược đồ đúng phiên bản, có kiểm tra diff và kiểm tra kiểu dữ liệu; không thay thế migration hoặc tự bảo đảm logic nghiệp vụ còn đúng.
+
+Một số model chuyên biệt của hợp đồng được khai báo bằng Sequelize trong \path{contract-execution-models.ts}. Các thao tác mới có thể dùng ORM và truy vấn tham số hóa trong cùng transaction; chức năng theo quy ước cũ có thể gọi hàm SQL qua model. Cách tổ chức này phản ánh hiện thực hỗn hợp, không yêu cầu chuyển toàn bộ API sang một cách truy cập duy nhất.
+
+\section{Tài khoản, phiên và cổng doanh nghiệp}
+\subsection{Đăng nhập và làm mới phiên}
+Backend có luồng đăng nhập cho nhân sự nội bộ và nhà cung cấp; phiên chứa loại tài khoản cùng dữ liệu phục vụ phân quyền. Endpoint refresh thực hiện việc kiểm tra và luân phiên mã làm mới, lưu dữ liệu băm cùng họ phiên trong Redis. Khi đổi thông tin xác thực hoặc thu hồi phiên, việc dùng mã cũ phải bị từ chối theo cơ chế hiện hành.
+
+Frontend xử lý hết hạn trong lớp gọi API. Nhiều request cùng hết hạn được gom về một lần refresh, sau đó thử lại với mã mới. Các trường hợp đăng xuất, đăng nhập tài khoản khác hoặc phản hồi refresh đến chậm cần được phân biệt để tránh khôi phục danh tính cũ. Kiểm thử client mới chạy ở Chương 7 trực tiếp kiểm tra các nhánh này; nó không thay thế kiểm thử Redis và cookie trên trình duyệt thật.
+
+\subsection{Đăng ký tài khoản, hồ sơ và ngành hàng}
+API \path{/api/auth/supplier/register} tiếp nhận đăng ký doanh nghiệp. Các chức năng quản trị xử lý trạng thái tài khoản theo quyền. Hồ sơ công ty và tài khoản nhà cung cấp là hai đối tượng liên kết: thông tin pháp nhân, liên hệ và ngành hàng không được đọc như thuộc tính riêng của một tài khoản khi giao diện cần hiển thị công ty.
+
+Hồ sơ \path{supplier_registrations} phục vụ đăng ký nhóm hàng cung cấp. Xét duyệt tài khoản không đồng nghĩa tự cấp tất cả nhóm hàng, và duyệt nhóm hàng không thay thế bước chấp thuận tài khoản. Doanh nghiệp chỉ truy cập hồ sơ, hợp đồng và đơn hàng thuộc công ty của mình. Nhân viên doanh nghiệp được nộp/rút hồ sơ và phản hồi PO theo điều kiện đã xác định, thay vì mặc định giới hạn tất cả thao tác cho giám đốc.
+
+\section{Kế hoạch và lựa chọn nhà cung cấp}
+\subsection{Tổng hợp và phê duyệt kế hoạch}
+Controller kế hoạch có hai cấp duyệt, xác định người thẩm định từ đơn vị Tài chính và chức danh phù hợp, còn Ban Giám hiệu phê duyệt cuối. QLTS tổng hợp nhu cầu đã được xem xét và kiểm tra hạng mục, nguồn, số lượng cùng phương thức mua sắm. Các màn danh sách, chi tiết và lịch sử cần cùng sử dụng kết quả do máy chủ xác định, tránh hiển thị ba cấp theo bản thiết kế cũ.
+
+\subsection{Thông báo, hồ sơ và báo giá}
+Gói thầu lưu danh sách mặt hàng và dự toán; thông báo quy định cửa sổ nhận hồ sơ. Kiểm tra thời hạn dùng thời điểm có múi giờ, không lấy ngày thực hiện gói thầu thay cho hạn nộp. Báo giá theo mặt hàng là nguồn cho bảng hàng và giá hợp đồng khi hồ sơ được duyệt.
+
+Luồng tạo mới chỉ dùng đấu thầu. Các API RFQ đã ngừng tạo mới trong phiên bản hiện tại; dữ liệu lịch sử và phần tương thích được giữ theo migration. Không đưa màn hình RFQ cũ vào danh sách chức năng mới hoặc dùng việc còn cột lịch sử để kết luận tính năng đã mở lại.
+
+\subsection{Sơ tuyển và phương án kết quả}
+QLTS ghi sơ tuyển đạt/không đạt và lập phương án có căn cứ lựa chọn. Controller và hàm quản lý kết quả kiểm tra cấp, dữ liệu nguồn và revision. Tài chính thẩm định, Ban Giám hiệu phê duyệt sau; quyết định cuối tạo hợp đồng nháp cùng các thay đổi liên quan trong transaction.
+
+Kết quả đang trình không phải kết quả trúng thầu chính thức. Giao diện hiển thị bước chờ hiện tại và thao tác theo quyền được backend trả về. Tài liệu báo giá được truy cập theo phạm vi; không có cơ chế tự động trao thầu chỉ từ thứ tự tăng dần của giá.
+
+\section{Hợp đồng và đơn đặt hàng}
+\subsection{Kế thừa dữ liệu và ghi nhận ký}
+Hợp đồng từ kết quả được duyệt kế thừa doanh nghiệp và giá trị nguồn. Bảng hàng theo dòng giữ liên kết tới nguồn và thông tin định giá. Cán bộ kiểm tra thông tin giấy, hoàn thiện ngày và hạn giao trước khi ghi nhận ký. Đối với luồng đơn kế hoạch, ký và tạo PO nháp là một giao dịch; phát hành là hành động tách riêng.
+
+PO không bắt buộc một dòng tương ứng một thiết bị. Một dòng có thể đặt nhiều máy cùng loại, còn tài sản cá biệt chỉ xuất hiện khi nhập kho đủ điều kiện. Trang đơn độc lập được liên kết từ hợp đồng; dữ liệu nhận hàng tiếp tục dùng cùng ID để giữ chứng từ nguồn.
+
+\subsection{Các API thao tác chính}
+Bảng~\ref{tab:ch5-contract-api} ghi các đường dẫn tiêu biểu đã đối chiếu controller. Những đoạn có ký hiệu tham số biểu diễn ID của tài nguyên, không phải giá trị do client được phép tự thay để mở rộng quyền.
+
+\begin{table}[H]
+\centering\small\caption{Các API tiêu biểu của hợp đồng và PO}
+\label{tab:ch5-contract-api}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|X|p{3.4cm}|}\hline
+\textbf{HTTP} & \textbf{Đường dẫn} & \textbf{Ý nghĩa} \\ \hline
+POST & \path{/api/contract/:id/sign} & Ghi nhận ký theo điều kiện. \\ \hline
+GET/POST & \path{/api/contract/:id/purchase-orders} & Xem/tạo đơn theo luồng phù hợp. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/place} & Phát hành đơn. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/complete} & Hoàn tất đủ điều kiện. \\ \hline
+POST & \path{/api/contract/:id/purchase-orders/:orderId/close-short} & Đóng thiếu có thỏa thuận. \\ \hline
+GET & \path{/api/contract/:id/tracking} & Xem hai trục và dữ liệu đối chiếu. \\ \hline
+POST & \path{/api/contract/:id/tracking/payments} & Ghi khoản tiền thực trả ngoài hệ thống. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Đóng thiếu theo thỏa thuận}
+Lớp xử lý PO tính phần thiếu từ dữ liệu thực có, kiểm tra vướng mắc mở rồi lưu thông tin đóng thiếu vào hồ sơ đơn. Client yêu cầu người dùng nhập lý do và căn cứ thỏa thuận, hiển thị phần bị hủy để đối chiếu trước quyết định. Thao tác không sửa lượng đặt ban đầu hoặc tự điều chỉnh khoản tiền đã trả.
+
+\section{Hiện thực chuỗi tiếp nhận và hình thành tài sản}
+\subsection{Tiếp nhận và nghiệm thu}
+Đợt giao tham chiếu PO và các dòng nguồn. Tiếp nhận tạo hồ sơ lưu kho tạm; nghiệm thu có người được phân công, trạng thái, biên bản và các dòng số lượng đạt/không đạt. Phần đạt còn có thể nhập được xác định từ các kết quả có hiệu lực sau khi xét số đã sử dụng, đảo hoặc xử lý liên quan.
+
+Controller \path{execution_acceptance.ts} kiểm tra loại tài khoản, nhận ID theo ngữ cảnh và gọi lớp nghiệp vụ; việc xác nhận được tích hợp xử lý chứng từ theo điều kiện. Quyền đăng nhập chỉ là cửa vào route, không thay cho kiểm tra phân công và dữ liệu trong service.
+
+\subsection{Nhập chính thức và giữ nguồn gốc}
+Lớp \path{contract-execution-stock-release.ts} xử lý từ phần nghiệm thu hợp lệ sang phiếu nhập chính thức. Các bảng ánh xạ nối dòng nghiệm thu, dòng nhập và tài sản. Dữ liệu nguồn được bảo vệ để không dùng endpoint tạo phiếu nhập thông thường vượt qua chuỗi tiếp nhận của hợp đồng.
+
+Một phiếu nhập gồm phần thông tin chung và các dòng hàng. Với thiết bị định danh, hệ thống tạo đúng số tài sản của lượng nhập, gắn mã và liên kết nguồn. Khi gửi lại cùng yêu cầu, kết quả không được tăng thêm phiếu hoặc tài sản. Xung đột số lượng giữa hai người dùng phải được phát hiện trong phần giao dịch, không chỉ từ giá trị tối đa trên biểu mẫu.
+
+\subsection{Màn hình tiếp nhận thống nhất}
+Thành phần \path{receiving-pipeline.tsx} tổ chức thao tác theo đợt giao được chọn, kết hợp các phần tiếp nhận, nghiệm thu và nhập kho. Số lượng còn lại, lỗi và chứng từ xuất hiện trong cùng ngữ cảnh; màn hình đưa người dùng đến hành động tiếp theo. Những thông tin như vận chuyển có thể thu gọn khi tùy chọn, phù hợp với bàn giao thiết bị trực tiếp tại trường.
+
+Giao diện không được tự ghi nhận dữ liệu khi người dùng chỉ mở trang, đổi tab hoặc chọn đợt. Gợi ý mặc định chỉ điền biểu mẫu; hành động lưu/xác nhận phải do người dùng thực hiện rõ ràng. Các ca kiểm thử giao diện trong Chương 7 phân biệt hiển thị, gợi ý và tác dụng ghi.
+
+\section{Thanh toán, chứng từ và đối chiếu}
+\subsection{Ghi nhận tiền theo giấy}
+\path{contract-tracking.ts} cung cấp phần theo dõi giao hàng và lịch trả. Ghi tiền nhận loại khoản trả, số tiền, ngày thực trả, hạn và chứng từ theo điều kiện. Client gợi ý theo công nợ/khả năng ghi nhận, nhưng backend tiếp tục kiểm tra phạm vi và số tiền. Một khoản tạm ứng không bị cộng thêm lần thứ hai khi đối chiếu với hàng nhập.
+
+Những API kế toán chuyên sâu như đề nghị thanh toán, posting hay đối trừ ledger đã được đánh dấu ngừng sử dụng bằng xử lý trả lỗi 410. Chương hiện thực không trình bày chúng như chức năng phải đi qua để hoàn tất nhập hàng hoặc thanh toán đơn giản. Dữ liệu hoặc tên cấu trúc tương thích còn tồn tại không làm thay đổi ranh giới nghiệp vụ này.
+
+\subsection{Giá trị hàng nhập và thuế}
+Giá trị đối chiếu dựa trên phiếu nhập chính thức; lưu kho tạm và nghiệm thu chưa làm tăng giá trị nhập. Với giá có phân tách thuế, phân bổ qua các lần nhập phải giữ tổng tiền nguồn sau làm tròn. Bảng đối chiếu hiển thị tổng đã trả, nợ theo hàng nhập, tạm ứng còn dư và phần giá trị hợp đồng chưa trả như các chỉ số khác nhau.
+
+\subsection{Tệp chứng từ và thông báo}
+Các thành phần \path{contract-evidence-files.ts}, \path{contract-evidence.ts} và lưu trữ dùng chung kết hợp tệp với thao tác nghiệp vụ. Quyền truy cập và liên kết chứng từ được kiểm tra theo hồ sơ. Email có outbox và worker trong \path{business-email.ts}; vòng quét mặc định của mã hiện tại là 5 giây, có cơ chế claim để phối hợp nhiều tiến trình. Đây là mô tả mã nguồn, không phải xác nhận SMTP trên server đã gửi thành công.
+
+\section{Cấp phát, thu hồi, điều chuyển và sửa chữa}
+Các mô-đun tài sản xử lý hồ sơ cấp phát, bàn giao, thu hồi và điều chuyển theo tài sản cụ thể. Hồ sơ tham chiếu thiết bị, bên nhận/vị trí và các bước xử lý. Lịch sử sửa chữa, bảo trì và đánh giá được gắn với cùng tài sản để tra cứu sau thay đổi vị trí. Đây là phần nối tiếp mục tiêu quản lý tài sản, thay vì kết thúc luồng ngay khi nhà cung cấp đã giao hàng.
+
+Khi đánh giá một thiết bị, cần phân biệt tình trạng hiện tại với các lần đánh giá trước. Khi cấp phát hoặc thu hồi, cần giữ mã nguồn và xác nhận trách nhiệm. Việc có bảng cho một chức năng chỉ cho thấy cấu trúc hỗ trợ; mức độ đáp ứng các nhánh thực tế phải dựa trên bộ kiểm thử phù hợp.
+
+\section{Ví dụ dữ liệu minh họa liên thông}
+Ví dụ dưới đây dùng dữ liệu giả định để giải thích cách đối chiếu, không phải kết quả một lần chạy end-to-end mới. Hợp đồng đặt 10 máy, đơn giá gồm thuế một triệu đồng, tổng 10 triệu. Nhà trường tạm ứng 3 triệu; đợt đầu giao 6 máy, 5 đạt và đã nhập, 1 lỗi còn xử lý.
+
+\begin{table}[H]
+\centering\small\caption{Ví dụ minh họa số lượng và tiền theo hai trục}
+\begin{tabularx}{\textwidth}{|X|p{4.4cm}|}\hline
+\textbf{Chỉ số} & \textbf{Giá trị ở thời điểm minh họa} \\ \hline
+Đặt / thực nhận / đạt / đã nhập & 10 / 6 / 5 / 5 máy. \\ \hline
+Tài sản chính thức từ lần nhập & 5 tài sản, không phải 6 hoặc 10. \\ \hline
+Giá trị hàng nhập / tổng đã trả & 5 triệu / 3 triệu đồng. \\ \hline
+Nợ theo hàng nhập & 2 triệu đồng. \\ \hline
+Giá trị hợp đồng chưa trả & 7 triệu đồng; không đồng nhất với nợ hàng nhập. \\ \hline
+Điều kiện tiếp tục & Xử lý 1 máy lỗi và 4 máy chưa giao; các khoản trả tiếp tục theo giấy. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nếu sau đó nhập thêm 3 máy và hai bên thống nhất hủy 2 máy còn lại, PO có thể được xem xét đóng thiếu sau khi hết vướng mắc và có chứng từ hợp lệ. Lượng tài sản là 8; dữ liệu hợp đồng và khoản trả không được tự điều chỉnh như thể hai máy chưa giao đã nhập hoặc đã được hoàn tiền.
+
+\section*{Tiểu kết chương 5}
+\addcontentsline{toc}{section}{Tiểu kết chương 5}
+Hiện thực kết hợp các lớp nghiệp vụ TypeScript, ORM và hàm PostgreSQL, đồng thời tổ chức giao diện theo các công việc của nhà trường và doanh nghiệp. Các cấu trúc quan trọng cho dòng hàng, tiếp nhận và tài sản đã được nhận diện trong mã nguồn. Phần triển khai tiếp theo xác định điều kiện để những thành phần này hoạt động đồng bộ; Chương 7 công bố phạm vi kiểm chứng cùng những hạn chế còn lại.

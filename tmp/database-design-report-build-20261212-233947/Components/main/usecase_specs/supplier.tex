@@ -1,0 +1,188 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-01: Đăng ký doanh nghiệp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-01: Đăng ký doanh nghiệp}\label{tab:spec-uc-m2-01}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đăng ký doanh nghiệp. \\ \hline
+Tác nhân & Người đại diện doanh nghiệp chưa có tài khoản. \\ \hline
+Kích hoạt & Mở cổng doanh nghiệp và chọn đăng ký. \\ \hline
+Tiền điều kiện & Chưa có tài khoản trùng với danh tính đăng ký; có thông tin doanh nghiệp và liên hệ cần khai báo. \\ \hline
+Luồng chính & \textbf{1.} Nhập thông tin công ty và tài khoản theo biểu mẫu. \newline \textbf{2.} Hệ thống kiểm tra thông tin, sự trùng lặp và liên kết công ty phù hợp. \newline \textbf{3.} Ghi nhận đăng ký ở trạng thái cần xét duyệt và thông báo cách theo dõi kết quả. \\ \hline
+Luồng thay thế & Nếu đã có tài khoản, quay về đăng nhập thay vì tạo lại. \\ \hline
+Ngoại lệ & Email trùng, thông tin không hợp lệ hoặc lỗi ghi dữ liệu: không tạo đăng ký dở dang. \\ \hline
+Hậu điều kiện & Có đăng ký được lưu để xét duyệt; chưa tự cấp quyền tham gia mọi gói thầu. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-02: Duyệt / vô hiệu hóa tài khoản}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-02: Duyệt / vô hiệu hóa tài khoản}\label{tab:spec-uc-m2-02}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Duyệt / vô hiệu hóa tài khoản. \\ \hline
+Tác nhân & Cán bộ nội bộ có quyền quản lý tài khoản NCC. \\ \hline
+Kích hoạt & Chọn duyệt, từ chối hoặc vô hiệu hóa tài khoản. \\ \hline
+Tiền điều kiện & Tài khoản NCC tồn tại; người xử lý có quyền đối với quyết định tài khoản. \\ \hline
+Luồng chính & \textbf{1.} Xem tài khoản, công ty, vai trò và trạng thái hiện hành. \newline \textbf{2.} Chọn quyết định, nhập lý do khi cần và xác nhận. \newline \textbf{3.} Hệ thống kiểm tra quyền, điều kiện công ty và lưu trạng thái cùng người/thời điểm xử lý. \\ \hline
+Luồng thay thế & Từ chối đăng ký hoặc vô hiệu hóa tài khoản đang dùng theo quyền được cấp. \\ \hline
+Ngoại lệ & Không đủ quyền gán vai trò, công ty bị hạn chế hoặc dữ liệu đã đổi: từ chối quyết định không hợp lệ. \\ \hline
+Hậu điều kiện & Trạng thái tài khoản phản ánh quyết định; không đồng nghĩa đã cấp nhóm hàng cho công ty. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-03: Xem hồ sơ doanh nghiệp mình}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-03: Xem hồ sơ doanh nghiệp mình}\label{tab:spec-uc-m2-03}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xem hồ sơ doanh nghiệp mình. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên doanh nghiệp đã được duyệt. \\ \hline
+Kích hoạt & Mở trang hồ sơ doanh nghiệp. \\ \hline
+Tiền điều kiện & Phiên NCC hợp lệ và gắn với một công ty. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác định công ty từ phiên đăng nhập. \newline \textbf{2.} Tải thông tin pháp nhân, liên hệ và thông tin được phép xem. \newline \textbf{3.} Hiển thị hồ sơ cùng các thao tác phù hợp vai trò. \\ \hline
+Luồng thay thế & Chuyển sang chỉnh sửa nếu người dùng là giám đốc và được phép. \\ \hline
+Ngoại lệ & Phiên không hợp lệ hoặc yêu cầu công ty khác: từ chối, không sử dụng mã công ty từ giao diện thay danh tính phiên. \\ \hline
+Hậu điều kiện & Người dùng xem đúng hồ sơ công ty của mình; chưa làm thay đổi thông tin. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-04: Quản lý hồ sơ và blacklist}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-04: Quản lý hồ sơ và blacklist}\label{tab:spec-uc-m2-04}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý hồ sơ và blacklist. \\ \hline
+Tác nhân & Cán bộ nội bộ có quyền quản lý nhà cung cấp. \\ \hline
+Kích hoạt & Mở công ty cần quản lý từ danh sách nhà cung cấp. \\ \hline
+Tiền điều kiện & Có quyền đọc/ghi công ty tương ứng. \\ \hline
+Luồng chính & \textbf{1.} Xem thông tin pháp nhân, liên hệ, hoạt động và tình trạng hạn chế. \newline \textbf{2.} Cập nhật các trường được phép hoặc quyết định đưa vào/bỏ hạn chế kèm lý do theo chức năng. \newline \textbf{3.} Hệ thống kiểm tra và lưu thay đổi cùng lịch sử liên quan. \\ \hline
+Luồng thay thế & Chỉ tra cứu hoặc lọc theo trạng thái mà không thay đổi hồ sơ. \\ \hline
+Ngoại lệ & Thông tin định danh trùng, thiếu lý do hoặc không có quyền: giữ nguyên dữ liệu hiện hành. \\ \hline
+Hậu điều kiện & Hồ sơ công ty và điều kiện giao dịch được cập nhật; không xóa các hợp đồng lịch sử. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-05: Đăng ký nhóm hàng cung cấp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-05: Đăng ký nhóm hàng cung cấp}\label{tab:spec-uc-m2-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đăng ký nhóm hàng cung cấp. \\ \hline
+Tác nhân & Giám đốc hoặc nhân viên NCC được phép gửi đăng ký nhóm hàng. \\ \hline
+Kích hoạt & Chọn tạo hoặc hoàn thiện đơn đăng ký nhóm hàng. \\ \hline
+Tiền điều kiện & Công ty đủ điều kiện; có ít nhất một nhóm hàng hợp lệ để đăng ký. \\ \hline
+Luồng chính & \textbf{1.} Chọn các nhóm muốn cung cấp và nhập ghi chú cần thiết. \newline \textbf{2.} Hệ thống kiểm tra danh sách nhóm, công ty và tình trạng đăng ký. \newline \textbf{3.} Lưu hồ sơ và gửi xét duyệt theo trạng thái cho phép. \\ \hline
+Luồng thay thế & Lưu nháp hoặc chỉnh lại hồ sơ được trả về trước khi gửi. \\ \hline
+Ngoại lệ & Nhóm trùng, nhóm không hợp lệ hoặc hồ sơ không còn cho sửa: từ chối; không tự cấp nhóm khi mới gửi. \\ \hline
+Hậu điều kiện & Có đơn đăng ký gắn đúng công ty và trạng thái xử lý rõ ràng. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-06: Đánh giá nhà cung cấp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-06: Đánh giá nhà cung cấp}\label{tab:spec-uc-m2-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Đánh giá nhà cung cấp. \\ \hline
+Tác nhân & Cán bộ QLTS có quyền đánh giá NCC. \\ \hline
+Kích hoạt & Chọn đánh giá hoặc mở đánh giá hợp đồng đã có. \\ \hline
+Tiền điều kiện & Hợp đồng đủ điều kiện đánh giá: đã nhập đủ và xử lý xong vướng mắc theo quy tắc hiện hành. \\ \hline
+Luồng chính & \textbf{1.} Chọn đúng công ty và hợp đồng cần đánh giá. \newline \textbf{2.} Nhập điểm chất lượng, giá, giao hàng, dịch vụ cùng nhận xét. \newline \textbf{3.} Hệ thống kiểm tra thang điểm, quyền và điều kiện hợp đồng; lưu đánh giá và cập nhật tổng hợp. \\ \hline
+Luồng thay thế & Nếu đã có đánh giá, mở bản ghi để chỉnh sửa theo quyền và phiên bản. \\ \hline
+Ngoại lệ & Chưa đủ điều kiện bàn giao, điểm ngoài thang hoặc trùng đánh giá: không tạo bản ghi mới để tính điểm hai lần. \\ \hline
+Hậu điều kiện & Đánh giá gắn đúng hợp đồng, điểm tổng hợp và số lượt phản ánh các bản ghi có hiệu lực. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-07: Xem kết quả và điểm đánh giá}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-07: Xem kết quả và điểm đánh giá}\label{tab:spec-uc-m2-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xem kết quả và điểm đánh giá. \\ \hline
+Tác nhân & Người dùng NCC thuộc công ty được đánh giá. \\ \hline
+Kích hoạt & Mở phần kết quả đăng ký hoặc điểm đánh giá. \\ \hline
+Tiền điều kiện & Đã đăng nhập và chỉ đọc dữ liệu của công ty mình. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống xác định công ty từ phiên. \newline \textbf{2.} Tải trạng thái đăng ký, các đánh giá được phép xem và số liệu tổng hợp. \newline \textbf{3.} Hiển thị kết quả, thời điểm, nhận xét và mức xếp loại theo thang điểm. \\ \hline
+Luồng thay thế & Chưa có đánh giá thì hiển thị Chưa xếp loại; lọc theo kỳ/hợp đồng nếu màn hình hỗ trợ. \\ \hline
+Ngoại lệ & Không có quyền hoặc dùng mã công ty khác: không cung cấp kết quả ngoài phạm vi. \\ \hline
+Hậu điều kiện & NCC biết kết quả và các phản hồi liên quan; không tự sửa điểm do nội bộ ghi nhận. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-08: Duyệt đăng ký nhóm hàng}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-08: Duyệt đăng ký nhóm hàng}\label{tab:spec-uc-m2-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Duyệt đăng ký nhóm hàng. \\ \hline
+Tác nhân & Cán bộ có quyền xét duyệt đăng ký nhóm hàng. \\ \hline
+Kích hoạt & Mở đơn và chọn phê duyệt hoặc từ chối. \\ \hline
+Tiền điều kiện & Đơn đang chờ duyệt; công ty và nhóm đăng ký đủ điều kiện. \\ \hline
+Luồng chính & \textbf{1.} Đối chiếu thông tin công ty và nhóm hàng đã đăng ký. \newline \textbf{2.} Chọn quyết định và nhập lý do khi từ chối. \newline \textbf{3.} Hệ thống kiểm tra lại trạng thái; phê duyệt thì cấp nhóm hàng, lưu người/thời điểm xử lý và kết quả. \\ \hline
+Luồng thay thế & Từ chối đơn có lý do; công ty theo dõi để hoàn thiện hồ sơ theo luồng cho phép. \\ \hline
+Ngoại lệ & Đơn đã được xử lý, nhóm không còn hợp lệ hoặc mất quyền: không ghi đè quyết định. \\ \hline
+Hậu điều kiện & Đơn có kết quả nhất quán; chỉ đơn được duyệt mới làm phát sinh quyền nhóm hàng tương ứng. \\ \hline
+Liên hệ & Nhánh phê duyệt bao gồm UC-M2-10: Cấp nhóm hàng cho công ty. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-09: Cập nhật hồ sơ doanh nghiệp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-09: Cập nhật hồ sơ doanh nghiệp}\label{tab:spec-uc-m2-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Cập nhật hồ sơ doanh nghiệp. \\ \hline
+Tác nhân & Giám đốc doanh nghiệp. \\ \hline
+Kích hoạt & Chọn chỉnh sửa hồ sơ doanh nghiệp. \\ \hline
+Tiền điều kiện & Phiên NCC hợp lệ, có quyền cập nhật hồ sơ công ty mình. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống tải thông tin công ty hiện hành. \newline \textbf{2.} Giám đốc cập nhật các trường pháp nhân, liên hệ hoặc ngân hàng được cho phép. \newline \textbf{3.} Hệ thống kiểm tra dữ liệu và phạm vi, lưu và hiển thị hồ sơ sau cập nhật. \\ \hline
+Luồng thay thế & Chỉ sửa thông tin cá nhân theo chức năng hồ sơ tài khoản, không gửi thay đổi công ty. \\ \hline
+Ngoại lệ & Nhân viên gửi trường của công ty, thông tin trùng hoặc trường được bảo vệ: từ chối. \\ \hline
+Hậu điều kiện & Thông tin công ty được cập nhật đúng quyền; các hồ sơ đã chốt giữ căn cứ riêng nếu có. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-10: Cấp nhóm hàng cho công ty}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-10: Cấp nhóm hàng cho công ty}\label{tab:spec-uc-m2-10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Cấp nhóm hàng cho công ty. \\ \hline
+Tác nhân & Cán bộ xét duyệt đăng ký; hệ thống thực hiện cấp nhóm. \\ \hline
+Kích hoạt & Đơn đăng ký chuyển sang được phê duyệt. \\ \hline
+Tiền điều kiện & Có quyết định duyệt hợp lệ và danh sách nhóm đã được kiểm tra. \\ \hline
+Luồng chính & \textbf{1.} Lấy công ty và nhóm hàng từ đơn được duyệt. \newline \textbf{2.} Bổ sung liên kết công ty--nhóm hàng còn thiếu. \newline \textbf{3.} Lưu nhất quán với quyết định duyệt; liên kết đã có không được tạo trùng. \\ \hline
+Luồng thay thế & Nhóm đã được cấp trước đó được giữ một liên kết hợp lệ. \\ \hline
+Ngoại lệ & Lỗi ghi liên kết hoặc dữ liệu nguồn không hợp lệ: không để đơn báo duyệt thành công nhưng thiếu kết quả cấp nhóm. \\ \hline
+Hậu điều kiện & Công ty có các nhóm được duyệt, không được tự thêm nhóm ngoài đơn. \\ \hline
+Liên hệ & Được bao gồm trong nhánh phê duyệt của UC-M2-08. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-M2-11: Quản lý nhân viên công ty}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-M2-11: Quản lý nhân viên công ty}\label{tab:spec-uc-m2-11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý nhân viên công ty. \\ \hline
+Tác nhân & Giám đốc doanh nghiệp. \\ \hline
+Kích hoạt & Mở trang nhân viên và chọn thêm, sửa hoặc vô hiệu hóa. \\ \hline
+Tiền điều kiện & Có phiên giám đốc và quyền quản lý nhân viên của chính công ty. \\ \hline
+Luồng chính & \textbf{1.} Xem danh sách tài khoản thuộc công ty. \newline \textbf{2.} Nhập hoặc sửa thông tin nhân viên trong phạm vi trường được phép. \newline \textbf{3.} Hệ thống kiểm tra danh tính, vai trò và công ty; lưu kết quả quản lý. \\ \hline
+Luồng thay thế & Ngừng sử dụng tài khoản nhân viên khi không còn làm việc, giữ lịch sử hành động đã có. \\ \hline
+Ngoại lệ & Email trùng, chuyển nhân viên sang công ty khác hoặc thao tác ngoài quyền: từ chối. \\ \hline
+Hậu điều kiện & Tài khoản nhân viên được quản lý trong đúng công ty; không tự cấp vai trò nội bộ. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}

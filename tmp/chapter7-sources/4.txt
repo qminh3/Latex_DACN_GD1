@@ -1,0 +1,72 @@
+Kiểm thử frontend bằng Vitest
+Báo cáo này trình bày kiểm thử unit/component ở tầng frontend cho QTTB, không phải system test. Trong 103 test, có 71 route smoke test (kiểm tra nhanh route có thể nạp), 30 unit test cho logic và API adapter, cùng 2 functional component test. Các test cô lập API bằng mock (thay thế phụ thuộc thật bằng phản hồi giả lập); do đó không xác nhận backend hoặc database thật.
+6.x.1 Mục tiêu và phạm vi
+Mục tiêu là kiểm tra route frontend có thể được nạp và các logic cốt lõi phía Supplier xử lý đúng dữ liệu. Phạm vi route smoke test gồm các trang ở Bảng 6.x.1. Các unit test kiểm tra báo giá, lọc hợp đồng/đơn hàng, đánh giá nhà cung cấp và API adapter. Hai component test thao tác trên modal nộp hồ sơ Supplier.
+Bảng 6.x.1: Phạm vi route frontend được smoke test
+[BẢNG]
+Nhóm trang | Nội dung route được nạp
+Mua sắm | Yêu cầu mua sắm và kế hoạch mua sắm; danh sách, biên soạn và chi tiết kế hoạch.
+Hệ thống & Đối tác | Phòng ban, người dùng, quản lý nhà cung cấp, đăng ký nhóm hàng và đánh giá nhà cung cấp.
+Đấu thầu | Đấu thầu chính thức/đơn giản, thông báo và gói thầu, hồ sơ dự thầu, đánh giá, kết quả và phê duyệt.
+Kho | Đơn đặt hàng, phiếu nhập kho, nhu cầu cấp phát và quản lý cấp phát; có trang danh sách, tạo và chi tiết.
+Quản lý tài sản | Tra cứu/vị trí, cấp phát, thu hồi, cài đặt luân chuyển, yêu cầu cấp tài sản, luân chuyển, sửa chữa và đánh giá.
+Supplier | Trang giới thiệu, đăng ký, đăng nhập; toàn bộ route cổng Supplier: dashboard, đấu thầu/gói thầu, báo giá, hợp đồng, đơn hàng, hồ sơ, nhân viên, đăng ký nhóm hàng, đánh giá, bảo mật và thông báo.
+6.x.2 Công cụ và môi trường
+Bảng 6.x.2: Công cụ kiểm thử frontend
+[BẢNG]
+Thành phần | Công cụ / cấu hình | Vai trò
+Trình chạy test | Vitest 3.2.4, Vite | Nạp TypeScript/TSX và chạy test suite.
+Lệnh chạy | npm.cmd test -- --reporter=dot --maxWorkers=1 | Chạy toàn bộ test frontend từ script test trong package.json.
+Đối tượng kiểm thử | Route modules, hàm nghiệp vụ Supplier, portal API adapter và asset-lock helper | Kiểm tra cấu hình route, kết quả tính toán, endpoint và dữ liệu gửi.
+Giả lập | Mock Axios và hộp thoại OTP | Cô lập test khỏi backend và tài khoản Supplier thật.
+6.x.3 Kỹ thuật thiết kế test case
+Bảng 6.x.3: Kỹ thuật test frontend
+[BẢNG]
+Kỹ thuật | Cách áp dụng | Ví dụ
+Route smoke test | Import mỗi route module và xác nhận có export Route. | Nạp trang danh sách/chi tiết cho từng nhóm chức năng.
+Kiểm thử giá trị biên | Gửi quantity, đơn giá và VAT hợp lệ/không hợp lệ. | Chặn số lượng vượt gói thầu, giá dạng thập phân sai và VAT trên 100%.
+Kiểm thử API adapter | Giả lập Axios và xác nhận URL, query, body, header. | Nộp báo giá, xác nhận PO qua OTP, xóa tài liệu.
+Kiểm thử ngày và tổng hợp | Đối chiếu nhóm ngày theo múi giờ Việt Nam và dữ liệu ngày sai. | Tổng hợp điểm tín nhiệm theo tháng.
+6.x.4 Test case luồng chính Supplier
+Các test dưới đây kiểm tra các phần xử lý được gọi bởi trang Supplier. Test API dùng mock, do đó xác nhận request được dựng đúng nhưng không xác nhận phản hồi của backend thật.
+Bảng 6.x.4: Test logic và API trên cổng Supplier
+[BẢNG]
+Luồng | Tình huống kiểm tra | Kết quả mong đợi
+Hồ sơ dự thầu | Tính tiền trước thuế, VAT, tổng tiền; giới hạn quantity/thuế; tổng hợp nhiều dòng; tạo payload. | Tính tiền chính xác; loại dòng sai hoặc trùng; gửi payload đúng cấu trúc.
+Nộp hồ sơ | Gọi endpoint nộp báo giá của Supplier. | Gọi đúng POST endpoint và nhận phản hồi mock.
+Đơn hàng | Đọc danh sách với query; xác nhận tiếp nhận khi API trả yêu cầu OTP. | Giữ query và AbortSignal; gửi OTP đã trim trong x-portal-otp.
+Hồ sơ tài liệu | Xóa tài liệu kèm body lý do. | Gọi đúng DELETE endpoint và giữ body.
+Hợp đồng/đơn hàng | Nhận search state có UUID/tab hợp lệ hoặc dữ liệu sai định dạng. | Chấp nhận giá trị hợp lệ, bỏ giá trị sai.
+Đánh giá nhà cung cấp | Xếp loại điểm và tính xu hướng theo tháng. | Ánh xạ đúng ngưỡng; bỏ ngày không hợp lệ.
+6.x.5 Test case chi tiết
+Bảng 6.x.5: Test case chi tiết cho các chức năng Supplier
+[BẢNG]
+Mã TC | Chức năng / yêu cầu | Điều kiện tiên quyết | Bước thực hiện / dữ liệu vào | Kết quả mong đợi | Kết quả thực tế | Trạng thái
+TC-SUP-01 | Nộp hồ sơ dự thầu: giới hạn quantity theo số lượng gói thầu. | Gói thầu yêu cầu 3 sản phẩm. | Gửi quantity=4, unitPriceNet=100000, VAT=10%. | Từ chối dòng báo giá, không đưa vào tổng. | quoteLineAmounts trả null. | Passed
+TC-SUP-02 | Nộp hồ sơ dự thầu: kiểm tra VAT hợp lệ. | Dòng báo giá có quantity=1. | Gửi unitPriceNet=100000, VAT=100.01%. | Từ chối VAT vượt 100%. | quoteLineAmounts trả null. | Passed
+TC-SUP-03 | Nộp hồ sơ: bắt buộc nhập tổng giá chào. | Supplier đã mở modal; API mock. | Để trống tổng giá; bấm Lưu bản nháp. | Hiện validation; không gọi API; modal vẫn mở. | Thông báo validation hiện; API không gọi; modal không đóng. | Passed
+TC-SUP-04 | Nộp hồ sơ dự thầu chính thức. | Supplier hợp lệ; API mock trả bid-1. | Nhập 125000; bấm Nộp hồ sơ chính thức. | POST tạo hồ sơ rồi POST submit; báo thành công; callback và điều hướng chạy. | Hai POST đúng thứ tự; thông báo, callback, đóng modal và điều hướng được xác nhận. | Passed
+TC-SUP-05 | Xác nhận PO qua OTP: chặn mã rỗng. | API mock trả stepUpRequired=true. | Để trống mã OTP; xác nhận. | Hiện lại yêu cầu nhập OTP; không gọi lại request. | onOk từ chối với “Vui lòng nhập mã xác thực”; chỉ có request đầu tiên. | Passed
+TC-SUP-06 | Xác nhận PO qua OTP: gửi mã đã chuẩn hóa. | API mock yêu cầu step-up rồi chấp nhận OTP. | Nhập “ 123456 ”; xác nhận. | Gửi lại request kèm header x-portal-otp=123456. | Request lần hai có header OTP đã trim. | Passed
+6.x.6 Kết quả thực thi
+Lệnh npm.cmd test -- --reporter=dot --maxWorkers=1 được chạy trong dự án hcmussh-qttb-fe bằng Vitest 3.2.4. Kết quả theo từng file test được tổng hợp ở Bảng 6.x.6.
+Bảng 6.x.6: Kết quả Vitest theo file test
+[BẢNG]
+File test | Số test | Kết quả
+-page-route-smoke.test.ts | 71 | 71 Passed
+supplier-portal.test.ts | 15 | 15 Passed
+portal-client.test.ts | 5 | 5 Passed
+asset-lock.test.ts | 10 | 10 Passed
+submit-bid-modal.functional.test.tsx | 2 | 2 Passed
+Tổng cộng | 103 | 103 Passed, 0 Failed
+6.x.7 Functional component test luồng Supplier
+Bảng 6.x.7: Kết quả functional test luồng nộp hồ sơ Supplier
+[BẢNG]
+Mã TC | Thao tác giao diện | Kết quả thực tế
+TC-SUP-03: Thiếu giá | Bấm Lưu bản nháp khi tổng giá chào còn trống. | Validation xuất hiện; API không gọi; modal không đóng.
+TC-SUP-04: Nộp hồ sơ | Nhập tổng giá 125000 rồi bấm nộp chính thức. | Hai POST được gọi đúng thứ tự; thông báo thành công, callback và điều hướng chạy.
+Hai ca giao diện xác nhận validation chặn nộp khi thiếu tổng giá chào và luồng hợp lệ tạo hồ sơ rồi gọi nộp chính thức, hiện thông báo thành công, gọi callback và điều hướng tới danh sách hồ sơ. Đây là functional component test, chưa phải system test hoặc end-to-end test.
+6.x.8 Thảo luận, kết luận và giới hạn
+Lỗi chức năng phát hiện và sửa trong lượt kiểm thử này: không có. Các test mới xác nhận hành vi mong đợi; không phát sinh thay đổi sửa lỗi sản phẩm.
+103/103 test đạt trong phạm vi frontend và mock: 71 route smoke test, 30 unit test, 2 functional component test. Các route được chọn nạp được; các ca logic, API adapter và hai thao tác giao diện đã kiểm tra đều đạt.
+Coverage chưa được đo: lệnh Vitest này không bật coverage provider/reporter, vì vậy không có tỷ lệ dòng hoặc nhánh. Test Passed không biểu thị phần trăm mã được thực thi. Route smoke test không render mọi trang; API và BidQuoteFields được mock; không xác nhận trạng thái database hoặc hành vi trên trình duyệt thực. Chưa thực hiện system test nối giao diện, backend và database.

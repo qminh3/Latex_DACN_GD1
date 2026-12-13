@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -3,7 +3,7 @@
+ 
+ Phụ lục này tập hợp 84 đặc tả chi tiết cho các chức năng dùng chung và các mục tiêu trên bộ sơ đồ use case ở Mục~\ref{sec:ch4-usecases}. Mỗi bảng mô tả tác nhân, kích hoạt, tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ và hậu điều kiện. Mã use case được giữ nguyên để đối chiếu với các liên hệ giữa chức năng và với bảng truy vết trong báo cáo.
+ 
+-Các mã UC-C-01--UC-C-09 dành cho chức năng dùng chung, tổng quan, quản trị và email. UC-M7-01--UC-M7-04 bổ sung việc tổ chức đợt rà soát, đánh giá tài sản. Các mã UC-M1 đến UC-M6 thuộc sáu nhóm chức năng chính; tiếp nhận và sử dụng tài sản là hai phần của nhóm kho--tài sản. Tám kịch bản UC-01--UC-08 được tóm tắt theo tác nhân và kết quả tại Bảng~\ref{tab:c3-scenario-summary}, Mục~\ref{sec:c3-use-cases}. Các bảng trong phụ lục trình bày chi tiết từng use case tham gia các quy trình đó.
++Các mã UC-C-01--UC-C-09 dành cho chức năng dùng chung, tổng quan, quản trị và email. UC-M7-01--UC-M7-04 bổ sung việc tổ chức đợt rà soát, đánh giá tài sản. Các mã UC-M1 đến UC-M6 thuộc sáu nhóm chức năng chính; tiếp nhận và sử dụng tài sản là hai phần của nhóm kho--tài sản. Tám kịch bản KB-01--KB-08 được tóm tắt theo tác nhân và kết quả tại Bảng~\ref{tab:c3-scenario-summary}, Mục~\ref{sec:c3-use-cases}. Các bảng trong phụ lục trình bày chi tiết từng use case tham gia các quy trình đó.
+ 
+ \section{Chức năng dùng chung}
+ \label{sec:app-uc-common}

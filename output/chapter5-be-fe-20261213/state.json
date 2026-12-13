@@ -1,0 +1,16 @@
+{
+  "backup": "E:\\BCDATN\\backups\\chapter5-be-fe-20261213-143700",
+  "build": "E:\\BCDATN\\tmp\\chapter5-be-fe-build-20261213-143700",
+  "modified_source": "Components/main/chuong_5.tex",
+  "business_tail_marker": "\\section{Tài khoản, phiên và cổng doanh nghiệp}",
+  "source_files_reviewed": 35,
+  "code_snippets": 3,
+  "reference_repairs": [
+    "Components/main/chuong_4.tex",
+    "Components/main/chuong_4_database_design.tex"
+  ],
+  "reference_repair_detail": {
+    "chapter4": "Commented only the sentence pointing to the already commented-out figure.",
+    "database": "Renamed the first duplicated table label and its local reference; both existing tables remain."
+  }
+}

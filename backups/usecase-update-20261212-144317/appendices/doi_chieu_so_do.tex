@@ -1,0 +1,47 @@
+\chapter{Đối chiếu sơ đồ phân tích với hiện thực}
+\label{app:diagram-review}
+
+\section{Nguồn sơ đồ và cách sử dụng}
+Nhóm đã xây dựng sơ đồ use case tổng quan, năm sơ đồ theo mô-đun và tệp Draw.io gồm 15 trang ERD, kiến trúc và các góc nhìn dữ liệu. Những bản này phản ánh các giai đoạn phân tích khác nhau. Một số trang dùng tên thực thể dự kiến, kiểu định danh hoặc luồng duyệt của phương án ban đầu. Vì vậy, báo cáo phân biệt mô hình phân tích với mô hình vật lý và mô tả hành vi của phiên bản mã nguồn được đối chiếu.
+
+Các sơ đồ gốc được giữ nguyên trong bộ nguồn để bảo toàn quá trình thiết kế. Hình ở Chương 4 chỉ biểu diễn phần quan hệ cần giải thích cho luồng hiện tại. Số ``53 entity'' hoặc ``91 relationships'' trên một trang thiết kế là thông tin của chính mô hình đó, không được dùng như kết quả đếm bảng và khóa ngoại trên database vận hành.
+
+\section{Đối chiếu use case và trách nhiệm}
+\begin{table}[H]
+\centering\small\caption{Các khác biệt giữa sơ đồ use case ban đầu và đặc tả hiện tại}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|X|}\hline
+\textbf{Nội dung trong bản phân tích} & \textbf{Cách biểu diễn trong đặc tả hiện tại} \\ \hline
+Duyệt kế hoạch theo ba chức danh & QLTS chuẩn bị; Tài chính thẩm định cấp 1; BGH duyệt cấp 2. Đơn vị và loại hồ sơ quyết định thẩm quyền. \\ \hline
+Duyệt NCC và cấp tài khoản gộp chung & Tách đăng ký tài khoản doanh nghiệp khỏi đăng ký nhóm hàng cung cấp; không gán mặc định ba cấp cho cả hai. \\ \hline
+Tạo hợp đồng bao gồm tạo PO & Kết quả được duyệt tạo hợp đồng nháp. Ở luồng kế hoạch đấu thầu, ghi nhận ký tạo PO nháp; phát hành PO là thao tác riêng. \\ \hline
+Tạo phiếu nhập trực tiếp từ PO & PO là căn cứ đặt hàng; nhập chính thức sử dụng phần nghiệm thu đạt còn lại và hồ sơ lưu kho tạm đủ điều kiện. \\ \hline
+Chức danh thay thế phạm vi truy cập & Quyền thao tác kết hợp đơn vị, công ty, phân công và trạng thái. Admin không mặc nhiên có toàn bộ quyền nghiệp vụ. \\ \hline
+Đánh giá hoặc duyệt \textit{include} nộp hồ sơ & Nộp hồ sơ là mục tiêu của doanh nghiệp; đánh giá/duyệt là mục tiêu nội bộ ở thời điểm khác. Trình tự nghiệp vụ được mô tả bằng luồng và tiền điều kiện. \\ \hline
+Tồn kho và báo cáo NXT tổng quát & Phạm vi đồ án tập trung tài sản định danh và chứng từ biến động; không suy thành sổ kho vật tư tiêu hao đầy đủ. \\ \hline
+\end{tabularx}
+\end{table}
+
+Trong ký pháp UML, \textit{include} biểu diễn hành vi được bao gồm bắt buộc trong một use case; \textit{extend} biểu diễn hành vi bổ sung theo điều kiện tại điểm mở rộng \cite{omg-uml-251}. Hai quan hệ không được dùng thay cho mũi tên ``bước sau''. Đăng nhập thường được nêu như điều kiện trước của thao tác đã xác thực; hướng phân rã cụ thể phải thống nhất với mức chi tiết của sơ đồ. Các UC-01--UC-08 trong Chương 3 là căn cứ diễn giải hành vi của phạm vi được báo cáo.
+
+\clearpage
+\section{Ánh xạ tên và ranh giới dữ liệu}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{3.5cm}|p{8.8cm}|}
+\caption{Đối chiếu thực thể trong các bản ERD với mô hình được hiện thực}\label{tab:app-diagram-mapping}\\\hline
+\textbf{Bản phân tích/đề xuất} & \textbf{Đối chiếu hiện thực và cách diễn giải} \\ \hline\endfirsthead
+\multicolumn{2}{l}{Bảng~\thetable\ (tiếp theo)}\\\hline
+\textbf{Bản phân tích/đề xuất} & \textbf{Đối chiếu hiện thực và cách diễn giải} \\ \hline\endhead
+\hline\multicolumn{2}{r}{Còn tiếp ở trang sau}\\\endfoot\endlastfoot
+\texttt{user}, \texttt{roles}; khóa số hoặc \path{role_key} & Các model hiện tại dùng \texttt{users}, \texttt{roles} với ID UUID; \path{users.role_id} tham chiếu vai trò. Khóa nghiệp vụ \path{role_key} không thay ID của model. \\ \hline
+\path{supplier_company}, \path{supplier_account} & Tương ứng hai khái niệm doanh nghiệp và tài khoản; tên bảng hiện tại là \texttt{companies} và \texttt{suppliers}. Một công ty có thể có nhiều tài khoản. \\ \hline
+\path{supplier_registration_request} & Không ánh xạ mặc định sang \path{supplier_registrations}: bảng này lưu đơn đăng ký nhóm hàng. Đăng ký tài khoản là luồng xác thực riêng. \\ \hline
+\path{auth_sessions}; refresh lưu ở bảng người dùng & Dữ liệu làm mới phiên được quản lý trong Redis theo họ phiên. Cột tương thích hoặc ô trong bản phác thảo không đủ để kết luận đang dùng như kho phiên hiện hành. \\ \hline
+\path{purchase_request}, \path{tenders} & Các đối tượng tương ứng trong mã dùng \path{purchase_request_forms}, \texttt{biddings}; gói, thông báo, hồ sơ tham gia và báo giá có cấu trúc riêng. \\ \hline
+\path{purchase_order}, \path{order_item} & PO lưu ở \texttt{orders}; dòng thực hiện hợp đồng ở \path{contract_execution_order_items}. Không đề xuất thêm bảng chỉ vì tên trong sơ đồ khác tên trong model. \\ \hline
+\path{goods_receipt} gộp nhận và đạt & Hiện thực tách đợt giao, lưu kho tạm, nghiệm thu, lần nhập chính thức, phiếu nhập và ánh xạ nguồn tài sản. Quan hệ trọng tâm được thể hiện ở Hình~\ref{fig:ch4-erd-overview}. \\ \hline
+Hóa đơn và đối soát ba bên bắt buộc & Phạm vi hiện tại lưu chứng từ và theo dõi khoản thực trả theo hợp đồng giấy; giao nhận và thanh toán độc lập, không triển khai sổ kế toán đầy đủ. \\ \hline
+Các ô gắn nhãn NEW & Là đề xuất tại thời điểm thiết kế, không chứng minh đã có bảng hoặc cần tạo thêm bảng. Chỉ mô tả cấu trúc hiện có khi có căn cứ từ model/migration. \\ \hline
+\end{longtable}}
+
+Khi đọc ERD, cần phân biệt quan hệ khóa ngoại trực tiếp, quan hệ qua bảng dòng và liên kết nghiệp vụ được kiểm tra trong giao dịch. Cardinality một--nhiều ở mức lưu trữ cũng không thay thế điều kiện trạng thái. Ví dụ, một hợp đồng có thể liên kết nhiều đơn trong lược đồ tổng quát, trong khi luồng ký hợp đồng đấu thầu kế hoạch chỉ tạo một PO nháp theo quy tắc của luồng đó.
+

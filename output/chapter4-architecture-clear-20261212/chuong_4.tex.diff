@@ -1,0 +1,141 @@
+--- before
++++ after
+@@ -72,75 +72,75 @@
+ 
+ \section{Mô hình hệ thống đề xuất}
+ \label{sec:ch4-kien-truc}
+-
+ \subsection{Kiến trúc tổng thể}
+ \label{subsec:ch4-kien-truc-tong-the}
+-
+-UNIASSET dùng một backend duy nhất, chia thành các mô-đun theo nghiệp vụ (kiến trúc Modular Monolith). Mỗi loại dữ liệu được lưu ở một nơi riêng:
+-\begin{itemize}
+-	\item \textbf{PostgreSQL}: lưu dữ liệu nghiệp vụ dạng quan hệ;
+-	\item \textbf{Redis}: lưu phiên đăng nhập và token làm mới (refresh);
+-	\item \textbf{S3/MinIO}: lưu tệp đính kèm.
+-\end{itemize}
+-
+-Sơ đồ~\ref{fig:ch4-architecture} thể hiện các thành phần cần thiết cho phạm vi chính của đề tài. Các dịch vụ thông báo khác chỉ là kênh bổ sung và chỉ được tính khi đã cấu hình và kiểm chứng.
+-
+-\begin{figure}[H]\centering
+-	\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{Images/kientruc.png}
+-	\caption{Kiến trúc tổng thể và các dịch vụ hỗ trợ}
+-	\label{fig:ch4-architecture}
+-\end{figure}
+-
+-Hệ thống có hai cổng dùng chung một lớp nghiệp vụ: \textbf{cổng nội bộ} cho cán bộ nhà trường và \textbf{cổng doanh nghiệp} cho nhà cung cấp. Việc tách cổng giúp mỗi giao diện chỉ hiển thị đúng công việc của người dùng, còn việc kiểm soát quyền truy cập vẫn do backend thực hiện. Dữ liệu tài sản, ngân sách, gói thầu và hợp đồng được liên kết với nhau trong PostgreSQL. Socket.IO chỉ gửi thông báo bổ trợ; kết quả nghiệp vụ luôn lấy từ dữ liệu đã lưu.
+-
+-Hình~\ref{fig:ch4-component-architecture} mô tả chi tiết hơn cách backend phân chia trách nhiệm. Các hộp \emph{API}, \emph{nghiệp vụ} và \emph{truy cập dữ liệu} chỉ thể hiện sự phân chia về mặt logic, không phải các dịch vụ chạy riêng. Trong mã nguồn, có phần việc do controller và lớp xử lý TypeScript đảm nhận, có phần do model hoặc hàm SQL đảm nhận. Việc lưu tệp (S3/MinIO) và gửi email (SMTP) đều đi qua các thành phần dùng chung.
+-
+-\begin{figure}[H]\centering
+-	\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{Images/archi.png}
+-	\caption{Các mô-đun backend, lớp xử lý và thành phần dùng chung}
+-	\label{fig:ch4-component-architecture}
+-\end{figure}
+-
+-Trong sơ đồ này, các kết nối thông báo và push chỉ là điểm có thể tích hợp. Phạm vi chính của đề tài dùng thông báo trong ứng dụng và email nghiệp vụ; một dịch vụ có trong sơ đồ không có nghĩa mọi môi trường triển khai đều đã bật dịch vụ đó. Các thành phần dùng chung (xác thực, kiểm tra quyền, kết nối dữ liệu, lưu tệp, xử lý lỗi) giúp các mô-đun làm việc theo cùng một quy ước.
+-
+-\subsection{Ranh giới mô-đun}
+-
+-Bảng~\ref{tab:ch4-decisions} nêu bốn quyết định kiến trúc chính, lý do chọn và điều cần lưu ý khi áp dụng.
++UNIASSET gồm giao diện sử dụng trên trình duyệt, chương trình xử lý trên máy chủ và nơi lưu dữ liệu. Cán bộ nhà trường sử dụng cổng nội bộ; doanh nghiệp sử dụng cổng nhà cung cấp. Hai cổng kết nối đến cùng chương trình máy chủ, nhưng mỗi tài khoản chỉ được xem và xử lý dữ liệu trong phạm vi được giao.
++
++Khi người dùng xem đơn hàng, nộp hồ sơ hoặc xác nhận nhập kho, giao diện gửi yêu cầu đến máy chủ. Máy chủ kiểm tra tài khoản, quyền thao tác và tình trạng hồ sơ, sau đó xử lý và trả kết quả để giao diện hiển thị. Hình~\ref{fig:ch4-architecture} trình bày các thành phần tham gia quá trình này.
++
++\begin{figure}[H]\centering
++\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{Images/kientruc.png}
++\caption{Các thành phần chính của hệ thống UNIASSET}
++\label{fig:ch4-architecture}
++\end{figure}
++
++Thông tin được lưu theo từng loại:
++\begin{itemize}
++    \item \textbf{PostgreSQL:} lưu dữ liệu như tài khoản, sản phẩm, gói thầu, hợp đồng, phiếu nhập và tài sản.
++    \item \textbf{Redis:} lưu thông tin cần thiết để duy trì trạng thái đăng nhập và hỗ trợ làm mới phiên.
++    \item \textbf{S3/MinIO:} lưu các tệp như báo giá, biên bản, hợp đồng và hình ảnh. Cơ sở dữ liệu giữ thông tin để xác định tệp thuộc hồ sơ nào.
++\end{itemize}
++
++Các thông báo được hiển thị trên ứng dụng hoặc gửi qua email theo chức năng và cấu hình triển khai. Người dùng vẫn có thể tra cứu trạng thái hồ sơ đã lưu để biết kết quả xử lý.
++
++\subsection{Phân chia các nhóm chức năng}
++Chương trình máy chủ được chia thành các nhóm công việc như Bảng~\ref{tab:ch4-decisions}. Các nhóm này chạy trong cùng một ứng dụng và phối hợp xử lý dữ liệu liên quan. Cách tổ chức đó được gọi là \textit{Modular Monolith}, tức ứng dụng được chia thành các mô-đun chức năng.
+ 
+ \begin{table}[H]
+-	\centering\small\caption{Lý do lựa chọn và đánh đổi của các quyết định kiến trúc}
+-	\label{tab:ch4-decisions}
+-	\begin{tabularx}{\textwidth}{|p{2.8cm}|X|X|}\hline
+-		\textbf{Quyết định} & \textbf{Vì sao chọn} & \textbf{Điều cần lưu ý} \\ \hline
+-		Một backend chia mô-đun & Hồ sơ mua, nhập kho và tài sản nằm trong cùng một database nên xử lý được trong một giao dịch. & Các mô-đun dùng chung dữ liệu, nên phải quản lý sự phụ thuộc và phát hành đồng bộ. \\ \hline
+-		ORM kết hợp hàm SQL & Giữ được mã hiện có; thao tác đơn giản dùng ORM, truy vấn tổng hợp và giao dịch nghiệp vụ dùng SQL. & Quyền, kiểm tra dữ liệu và lỗi có thể nằm ở nhiều lớp, nên cần phân định rõ trách nhiệm và có kiểm thử tích hợp. \\ \hline
+-		Tách các mốc tiếp nhận & Phân biệt số lượng thực nhận, số đạt yêu cầu và số đã nhập kho; cho phép xử lý lỗi hoặc nhập kho nhiều lần. & Có thêm nhiều liên kết và điều kiện trạng thái; giao diện cần gom lại theo từng đợt giao hàng. \\ \hline
+-		Outbox cho email & Sự kiện email được lưu cùng quyết định nghiệp vụ; nếu SMTP lỗi thì hồ sơ đã chốt không bị hủy. & Cần một worker gửi thư, theo dõi trạng thái và xử lý trường hợp chưa rõ thư đã gửi hay chưa. \\ \hline
+-	\end{tabularx}
+-\end{table}
+-
+-Backend được chia theo các nhóm công việc sau: xác thực và tổ chức; ngân sách và nhu cầu; kế hoạch; doanh nghiệp; đấu thầu; hợp đồng và đơn đặt hàng; giao nhận; tài sản và vị trí; thông báo và báo cáo. Đây là cách chia để giải thích thiết kế, không có nghĩa mỗi nhóm chạy thành một tiến trình riêng hay tương ứng đúng một thư mục mã nguồn.
+-
+-Một nghiệp vụ có thể dùng dữ liệu của nhiều nhóm trong cùng một giao dịch. Ví dụ, khi nhập kho, hệ thống đọc nguồn hợp đồng và kết quả nghiệm thu, rồi ghi phiếu nhập, tài sản và liên kết nguồn. Dùng chung database giúp các bước này luôn nhất quán, nhưng đổi lại phải kiểm soát sự phụ thuộc giữa các nhóm và cập nhật migration đồng bộ.
+-
+-\subsection{Các lớp xử lý và thành phần chung}
+-
+-Bảng~\ref{tab:ch4-cac-lop-backend} cho biết mỗi thành phần trong backend đảm nhận việc gì.
++\centering\small
++\caption{Các nhóm chức năng và công việc phụ trách}
++\label{tab:ch4-decisions}
++\begin{tabularx}{\textwidth}{|p{3.7cm}|X|}\hline
++\textbf{Nhóm chức năng} & \textbf{Công việc phụ trách} \\ \hline
++Tài khoản và tổ chức & Đăng nhập, quản lý người dùng, phòng ban và quyền sử dụng. \\ \hline
++Ngân sách và kế hoạch & Ghi nhận nhu cầu, theo dõi ngân sách và tổng hợp kế hoạch mua sắm. \\ \hline
++Nhà cung cấp và đấu thầu & Quản lý doanh nghiệp, công bố gói thầu, tiếp nhận hồ sơ và xử lý kết quả lựa chọn. \\ \hline
++Hợp đồng và đơn đặt hàng & Hoàn thiện hợp đồng, quản lý PO và ghi nhận thanh toán theo hợp đồng giấy. \\ \hline
++Giao nhận và nhập kho & Ghi thực nhận, lưu kho tạm, nghiệm thu và nhập phần hàng đạt yêu cầu. \\ \hline
++Quản lý tài sản & Theo dõi thiết bị, vị trí, cấp phát, thu hồi, điều chuyển, đánh giá và sửa chữa. \\ \hline
++Thông báo và báo cáo & Gửi thông báo, lưu kết quả gửi và tổng hợp số liệu phục vụ tra cứu. \\ \hline
++\end{tabularx}
++\end{table}
++
++Ví dụ, nhóm nhập kho cần đọc thông tin PO, kết quả nghiệm thu và kho nhận, sau đó ghi phiếu nhập cùng danh sách tài sản. Vì các dữ liệu này được liên kết, người dùng có thể tra cứu một thiết bị để biết thiết bị đó được nhập theo đơn hàng và hợp đồng nào.
++
++Hình~\ref{fig:ch4-component-architecture} trình bày cách các nhóm chức năng và bộ phận xử lý được tổ chức bên trong chương trình máy chủ.
++
++\begin{figure}[H]\centering
++\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{Images/archi.png}
++\caption{Các nhóm chức năng và bộ phận xử lý của chương trình máy chủ}
++\label{fig:ch4-component-architecture}
++\end{figure}
++
++\subsection{Các bước xử lý một yêu cầu}
++Một yêu cầu từ giao diện được xử lý theo các bước ở Bảng~\ref{tab:ch4-cac-lop-backend}. Cách chia này giúp xác định phần nào nhận thông tin, phần nào kiểm tra nghiệp vụ và phần nào đọc hoặc ghi dữ liệu.
+ 
+ \begin{table}[H]
+-	\centering\small\caption{Phân công trách nhiệm trong backend}
+-	\label{tab:ch4-cac-lop-backend}
+-	\begin{tabularx}{\textwidth}{|p{3cm}|X|}\hline
+-		\textbf{Thành phần} & \textbf{Trách nhiệm} \\ \hline
+-		Route và middleware & Xác thực phiên, kiểm tra quyền truy cập chức năng và chuyển lỗi theo quy ước chung. \\ \hline
+-		Controller & Nhận tham số, kiểm tra cấu trúc yêu cầu và gọi thành phần nghiệp vụ. \\ \hline
+-		Dịch vụ nghiệp vụ / hàm SQL & Kiểm tra điều kiện hiện hành, khóa dữ liệu, cập nhật trạng thái và điều phối giao dịch. \\ \hline
+-		ORM và truy vấn & Ánh xạ dữ liệu, truy vấn có tham số hóa và thực hiện câu lệnh trong cùng một transaction. \\ \hline
+-		Thành phần dùng chung & Chính sách quyền, kiểm tra đầu vào, lỗi, tuần tự hóa dữ liệu, tệp, outbox và quản lý phiên. \\ \hline
+-	\end{tabularx}
+-\end{table}
+-
+-Mã nguồn hiện tại kết hợp ba loại thành phần: model sinh bằng GenDB, model khai báo riêng và các lớp xử lý trong \path{config/lib}. Vì vậy, thiết kế không cho rằng mọi controller đều đi qua một lớp Repository (hiện chưa có), cũng không bắt buộc mọi API phải gọi stored function. Vị trí cụ thể của từng thành phần được nêu ở Chương~\ref{chap:hien-thuc}.
++\centering\small
++\caption{Các bước xử lý yêu cầu từ người dùng}
++\label{tab:ch4-cac-lop-backend}
++\begin{tabularx}{\textwidth}{|p{3.7cm}|X|}\hline
++\textbf{Bước} & \textbf{Nội dung xử lý} \\ \hline
++1. Tiếp nhận yêu cầu & Nhận thông tin từ giao diện, xác định chức năng cần gọi và kiểm tra dữ liệu bắt buộc. \\ \hline
++2. Kiểm tra điều kiện & Kiểm tra người thao tác, quyền, phạm vi dữ liệu, trạng thái hồ sơ và điều kiện nghiệp vụ. \\ \hline
++3. Đọc hoặc ghi dữ liệu & Lấy thông tin cần dùng; với nghiệp vụ gồm nhiều bước ghi, lưu các thay đổi liên quan cùng nhau để có thể hủy khi xảy ra lỗi. \\ \hline
++4. Trả kết quả & Gửi kết quả về giao diện; nếu không thực hiện được thì nêu lý do và thông tin cần sửa. \\ \hline
++\end{tabularx}
++\end{table}
++
++Chẳng hạn, khi cán bộ xác nhận nhập kho phần hàng đã nghiệm thu đạt, máy chủ kiểm tra quyền và số lượng còn được nhập. Nếu hợp lệ, hệ thống lưu phiếu nhập và tạo tài sản tương ứng trong cùng một giao dịch cơ sở dữ liệu. Nếu một bước lưu thất bại, các thay đổi của lần xử lý đó được hủy để tránh tình trạng có phiếu nhập nhưng thiếu tài sản hoặc tạo thừa thiết bị.
++
++Đăng nhập, kiểm tra quyền, kết nối dữ liệu, lưu tệp và gửi thông báo là các chức năng dùng chung. Các nhóm chức năng cùng sử dụng những phần hỗ trợ này để xử lý thống nhất. Cách tổ chức mã nguồn và xây dựng các bộ phận xử lý được trình bày ở Chương~\ref{chap:hien-thuc}.
+ 
+ \input{Components/main/chuong_4_usecases}
+ 

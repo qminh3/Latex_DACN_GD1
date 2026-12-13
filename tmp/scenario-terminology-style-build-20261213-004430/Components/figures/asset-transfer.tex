@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,text width=8.5cm,minimum height=.85cm},arr/.style={->,thick}]
+\node[box] (a) at (0,0) {Chọn tài sản và xác định vị trí/bên nhận};
+\node[box] (b) at (0,-1.4) {Kiểm tra phạm vi, tình trạng và hồ sơ xung đột};
+\node[box] (c) at (0,-2.8) {Trình và duyệt theo quy trình của phiếu};
+\node[box] (d) at (0,-4.2) {Thực hiện bàn giao, xác nhận tiếp nhận};
+\node[box] (e) at (0,-5.6) {Cập nhật vị trí và lịch sử; giữ nguyên mã tài sản};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);
+\end{tikzpicture}

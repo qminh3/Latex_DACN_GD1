@@ -29,6 +29,7 @@
 \usepackage[table]{xcolor}
 \usepackage{caption, float}
 \usepackage{placeins}
+\usepackage{pdflscape}
 \usepackage[most]{tcolorbox}
 \usepackage{mdframed}
 \usepackage{fontawesome}
@@ -48,6 +49,9 @@
 \usepackage[backend=biber, style=numeric, sorting=none, language=english]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english}
 \usepackage{csquotes}
+\DeclareQuoteAlias{english}{vietnamese}
+\DeclareFieldFormat{urldate}{\mkbibparens{truy cập ngày\space
+    \mkdayzeros{\thefield{urlday}}/\mkmonthzeros{\thefield{urlmonth}}/\thefield{urlyear}}}
 \addbibresource{references.bib}
 
 
@@ -205,10 +209,12 @@
 		\begin{center}
 			\hspace{2.5cm}
 			\begin{tabular}{@{} l @{\hspace{6pt}} c @{\hspace{10pt}} p{9.5cm} @{}}
+				\fontsize{13pt}{16pt}\selectfont \textbf{HỘI ĐỒNG} & : &
+				\fontsize{13pt}{16pt}\selectfont Hội đồng 3L Khoa học Máy tính \\[8pt]
 				\fontsize{13pt}{16pt}\selectfont \textbf{GVHD} & : &
 				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
 					\fontsize{13pt}{16pt}\selectfont \textbf{GVPB} & : &
-				\fontsize{13pt}{16pt}\selectfont ThS. Nguyễn Thanh Tùng \\[12pt]
+				\fontsize{13pt}{16pt}\selectfont ThS. Trương Quỳnh Chi \\[12pt]
 				\multicolumn{3}{c}{\textbf{\large ————o0o————}}\\[8pt]
 				
 				\fontsize{13pt}{16pt}\selectfont \textbf{SVTH1} & : &
@@ -296,7 +302,6 @@
 	\input{appendices/Danh_muc_viet_tat}
 	\input{appendices/SWOT}
 	\input{appendices/nguon_doi_chieu}
-	\input{appendices/doi_chieu_so_do}
 	\input{appendices/dac_ta_usecase}
 	
 \end{document}

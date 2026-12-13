@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,text width=4.1cm,minimum height=1cm},arr/.style={->,thick}]
+\node[box] (staff) at (-3,0) {Cổng nội bộ\\React / TypeScript};
+\node[box] (supplier) at (3,0) {Cổng doanh nghiệp\\React / TypeScript};
+\node[box,text width=10.1cm,minimum height=1.7cm] (be) at (0,-2.3) {\textbf{Backend Express / TypeScript}\\Xác thực và quyền theo phạm vi\\Mô-đun nghiệp vụ, giao dịch, ORM và hàm SQL};
+\node[box,text width=3cm] (pg) at (-4.6,-5) {PostgreSQL\\Dữ liệu và ràng buộc};
+\node[box,text width=3cm] (redis) at (0,-5) {Redis\\Phiên và refresh};
+\node[box,text width=3cm] (files) at (4.6,-5) {S3 / MinIO\\Tệp nghiệp vụ};
+\node[box,text width=5.2cm] (mail) at (0,-7) {Worker email $\rightarrow$ SMTP\\Đọc sự kiện sau commit};
+\draw[arr] (staff)--node[left]{HTTPS / API}(be);
+\draw[arr] (supplier)--node[right]{HTTPS / API}(be);
+\draw[arr] (be)--(pg);\draw[arr] (be)--(redis);\draw[arr] (be)--(files);
+\draw[arr] (pg.south) |- (mail.west);
+\end{tikzpicture}

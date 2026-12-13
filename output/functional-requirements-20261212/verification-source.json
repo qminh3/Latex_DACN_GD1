@@ -1,0 +1,17 @@
+{
+  "functionalRequirementCount": 47,
+  "newRequirements": [
+    "FR-45",
+    "FR-46",
+    "FR-47"
+  ],
+  "changedSources": [
+    "Components/main/chuong_3.tex",
+    "Components/main/chuong_4.tex",
+    "Components/main/chuong_5.tex",
+    "Components/main/chuong_7.tex",
+    "Components/main/usecase_specs/contract.tex"
+  ],
+  "applicationChanged": false,
+  "databaseChanged": false
+}

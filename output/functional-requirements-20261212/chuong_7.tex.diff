@@ -1,0 +1,30 @@
+--- Components/main/chuong_7.tex (before)
++++ Components/main/chuong_7.tex (after)
+@@ -70,7 +70,7 @@
+ Refresh client & Gom lỗi đồng thời thành một lần refresh, thử lại có giới hạn; không refresh sai thông tin đăng nhập; không khôi phục danh tính cũ sau đăng xuất/đổi người dùng. \\ \hline
+ Điều hướng PO & Mở đúng trang đơn độc lập; đọc không tự ghi; phản hồi NCC tùy chọn và tách khỏi trạng thái đơn. \\ \hline
+ Đóng thiếu & Yêu cầu lý do/căn cứ, hiển thị lượng từ server và lịch sử cho bên chỉ xem. \\ \hline
+-Đối chiếu & Phân biệt nợ theo hàng nhập với giá trị hợp đồng chưa trả trong nội dung render. \\ \hline
++Đối chiếu ở phạm vi cũ & Phân biệt nợ theo hàng nhập với giá trị hợp đồng chưa trả trong nội dung render; không dùng kết quả này để xác nhận FR-42 đã được điều chỉnh. \\ \hline
+ Biểu mẫu tiếp nhận & Giới hạn đạt cộng không đạt theo phần còn lại; phần lỗi cần lý do; gợi ý không tự xác nhận nhập. \\ \hline
+ \end{tabularx}
+ \end{table}
+@@ -126,14 +126,16 @@
+ IT-02 & Hai doanh nghiệp nộp hồ sơ, hết hạn không sửa; sơ tuyển và phương án không lộ tài liệu ngoài quyền. & Hai phiên NCC và nội bộ. \\ \hline
+ IT-03 & Duyệt cuối tạo đúng một hợp đồng; chèn lỗi hoặc gửi lặp không chốt thầu một phần. & Database tạm, lỗi có chủ đích. \\ \hline
+ IT-04 & Ký tạo một PO nháp; phát hành mới thấy ở cổng NCC; đợt giao không bắt phản hồi đối với đúng luồng. & API và hai cổng UI. \\ \hline
+-IT-05 & Đặt 10, nhận 6, đạt 5; nhập 5 sinh đúng 5 tài sản và nguồn; nhập lặp/vượt bị chặn. & Giao dịch và giao diện. \\ \hline
++IT-05 & Đặt 10, nhận 6, đạt 5; nhập 5 sinh đúng 5 tài sản và nguồn; chặn nhập lặp/vượt và đối chiếu giá trị nhập qua nhiều đợt. & Giao dịch và giao diện. \\ \hline
+ IT-06 & Hai người đồng thời nhập phần đạt còn lại; không vượt lượng hoặc tạo trùng tài sản. & Kết nối độc lập có điều phối khóa. \\ \hline
+ IT-07 & Đặt 10, nhập 8, hủy thiếu 2 có căn cứ; còn vướng mắc phải chặn; không tự sửa hợp đồng/tiền. & Database và chứng từ thử. \\ \hline
+-IT-08 & Tạm ứng trước nhập, trả từng phần, hủy ghi nhận; đối chiếu đúng và thuế nhiều đợt giữ tổng. & Database thử, API thật. \\ \hline
++IT-08 & Ghi khoản đã trả theo hợp đồng giấy trước hoặc sau nhận hàng; trả từng phần, hủy có lý do, chống ghi lặp và xác định tiến độ theo ngày đến hạn. & Database thử, API thật. \\ \hline
+ IT-09 & Cấp phát, bàn giao, thu hồi/điều chuyển một tài sản giữ ID và cập nhật đúng vị trí, lịch sử. & Các vai trò tài sản. \\ \hline
+ IT-10 & Đăng nhập, hết hạn, refresh, đổi quyền/khóa tài khoản; phiên cũ không vượt quyền hiện hành. & Redis và cookie thật. \\ \hline
+ IT-11 & Upload/download đúng hồ sơ, sai quyền bị chặn; lỗi storage không tạo nghiệp vụ thiếu chứng từ. & S3/MinIO thử. \\ \hline
+ IT-12 & Quyết định commit có outbox; SMTP lỗi không đảo quyết định; worker ghi kết quả thật. & SMTP nhận thử và worker. \\ \hline
++IT-13 & Lập mẫu và đợt đánh giá; chọn tài sản, ghi điểm và minh chứng, tổng hợp và duyệt đúng quyền, trạng thái. & API, database và giao diện thử. \\ \hline
++IT-14 & Soạn, gửi và tra cứu email; kiểm tra người nhận, quyền gửi, trạng thái và lỗi SMTP. & Tài khoản thử và SMTP nhận thử. \\ \hline
+ \end{longtable}}
+ 
+ Mỗi ca cần lưu bước thực hiện, dữ liệu đầu, ID chứng từ tạo ra, phản hồi và đối chiếu sau thao tác. Kiểm thử đồng thời cần xác định thời điểm chờ khóa để tránh hai request tình cờ chạy tuần tự rồi được kết luận an toàn đồng thời. Sau khi chạy, trạng thái đạt hoặc không đạt phải thay cho trạng thái chưa thực hiện kèm minh chứng của chính phiên bản đó.

@@ -1,0 +1,12 @@
+\chapter*{\centering \Large \textbf{TÓM TẮT ĐỀ TÀI}}
+\addcontentsline{toc}{section}{Tóm tắt đề tài}
+
+\setstretch{1.3}
+
+UNIASSET là ứng dụng web hỗ trợ quản lý tài sản và mua sắm tích hợp trong trường đại học, nhằm khắc phục tình trạng dữ liệu phân tán và khó truy vết giữa các bộ phận. Hệ thống liên kết xuyên suốt quy trình từ lập nhu cầu, tổng hợp kế hoạch mua sắm, đấu thầu, hợp đồng, đơn đặt hàng (PO) đến chứng từ tiếp nhận và từng thiết bị hình thành sau nhập kho. Sau khi nhập kho chính thức, mỗi tài sản được quản lý theo mã định danh riêng gắn với vị trí, tình trạng và toàn bộ lịch sử cấp phát, thu hồi, điều chuyển, sửa chữa hoặc đánh giá.
+
+Ứng dụng cung cấp hai cổng giao diện dùng chung dữ liệu nghiệp vụ: cổng nội bộ dành cho cán bộ nhà trường và cổng nhà cung cấp dành cho doanh nghiệp. Người dùng thao tác theo đúng vai trò, đơn vị, doanh nghiệp và nhiệm vụ được giao. Trong quy trình tiếp nhận, hệ thống phân tách rõ số lượng thực nhận, số lượng nghiệm thu đạt và số lượng đã nhập kho chính thức để bảo đảm tính chính xác khi hình thành tài sản. Bên cạnh đó, tiến độ bàn giao hàng hóa được theo dõi độc lập với lịch và các khoản thanh toán ghi nhận theo hợp đồng giấy.
+
+Hệ thống được xây dựng bằng React, TypeScript, Node.js, Express và PostgreSQL. Backend được chia thành các mô-đun trong cùng một ứng dụng; Sequelize và công cụ GenDB hỗ trợ truy cập dữ liệu. Redis hỗ trợ quản lý phiên. MinIO lưu tài liệu nghiệp vụ qua API tương thích S3.
+
+Kết quả của đồ án là một hệ thống phần mềm hoàn chỉnh, được đóng gói và triển khai trên nền tảng web, đáp ứng các luồng nghiệp vụ trọng tâm từ lập kế hoạch mua sắm, lựa chọn nhà cung cấp, thực hiện hợp đồng đến quản lý vòng đời thiết bị trong trường đại học. Qua đó, UNIASSET góp phần chuẩn hóa quy trình phối hợp giữa các đơn vị nội bộ với nhà cung cấp và nâng cao khả năng truy vết nguồn gốc tài sản.

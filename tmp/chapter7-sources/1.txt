@@ -1,0 +1,301 @@
+Kiểm thử đơn vị/module phía Backend
+6.x.1 Mục tiêu và phạm vi
+Kiểm thử đơn vị/module được thực hiện trên mã nguồn backend qttb-be nhằm xác minh các quy tắc nghiệp vụ cốt lõi của hệ thống quản lý tài sản – thiết bị hoạt động đúng đặc tả, độc lập với cơ sở dữ liệu, Redis và các dịch vụ bên ngoài. Trọng tâm không đặt vào các thao tác CRUD đơn giản, mà vào các vùng rủi ro có thể gây sai lệch nghiêm trọng:
+Một tài sản bị đưa vào nhiều quy trình (cấp phát, thu hồi, luân chuyển, sửa chữa) cùng lúc.
+Người không đúng vai trò hoặc không đúng phòng ban thực hiện được thao tác duyệt, bàn giao, đấu thầu.
+Vi phạm nguyên tắc tách bạch nhiệm vụ: người lập và người duyệt là cùng một người.
+Sai lệch tiền tệ do làm tròn số thực khi tính thành tiền, phân bổ thanh toán.
+Nhập kho thủ công vượt qua luồng giao hàng – nghiệm thu của hợp đồng.
+Rò rỉ quyền giữa cổng nhân viên và cổng nhà cung cấp; mã xác thực hai lớp bị dùng lại.
+Tranh chấp ghi đồng thời và kẹt chéo (deadlock) khi nhiều người cùng xử lý một hồ sơ.
+Phạm vi gồm 20 bộ kiểm thử (test suite) thuộc 6 nhóm nghiệp vụ, được trình bày trong Bảng 6.x.1.
+Bảng 6.x.1: Phạm vi kiểm thử đơn vị/module theo nhóm nghiệp vụ
+[BẢNG]
+Nhóm nghiệp vụ | Bộ kiểm thử | Mã nguồn được kiểm thử | Trọng tâm
+Phân quyền và tài khoản | user-role-access, portal-access, supplier-session | modules/_default/user, modules/_default/auth, config/lib/session.ts, config/lib/account-access.ts, config/lib/supplier-access.ts | Cấp quyền Admin, ranh giới cổng nhân viên/nhà cung cấp, phiên đăng nhập cũ bị thu hồi quyền
+Bảo mật tài khoản nhà cung cấp | supplier-totp | config/lib/supplier-totp.ts | OTP theo RFC 6238, chống dùng lại mã, mã hóa khóa bí mật
+Quy trình duyệt và luân chuyển tài sản | asset-pipeline, internal-transfer-scope, item-workflow-guard, asset-lock | modules/md_asset/asset_pipeline, modules/md_asset/item_transfer, modules/md_asset/item, config/lib/asset-lock.ts | Người được giao mới được thực hiện bước, phạm vi phòng ban, khóa tài sản dùng chung
+Cấp phát tài sản | plan-asset-allocation, department-allocation-quota, allocation-item-ids, manual-receipt-access | config/lib/plan-asset-allocation.ts, config/lib/department-allocation-quota.ts, config/lib/allocation-item-ids.ts, config/lib/manual-receipt-access.ts | Cấp đúng theo kế hoạch, hạn mức phòng, chống nhập kho thủ công sai luồng
+Đấu thầu và hợp đồng | bidding-separation-of-duties, bidding-rules, contract-money, contract-execution-locks | config/lib/staff-policy.ts, config/lib/bidding-rules.ts, config/lib/contract-execution-money.ts, config/lib/contract-execution-locks.ts | Tách bạch QLTS – Tài chính – Ban giám đốc, thời hạn nộp thầu, tiền VND chính xác, thứ tự khóa
+Hạ tầng dùng chung | serializer2, request-data, redis-lock, postgres-error | config/lib/serializer, config/lib/request-data.ts, config/lib/redis-lock.ts, config/lib/postgres-error.ts | Kiểm tra dữ liệu đầu vào, khóa phân tán, ánh xạ lỗi nghiệp vụ từ PostgreSQL
+6.x.2 Công cụ và môi trường
+Bảng 6.x.2: Công cụ và môi trường kiểm thử
+[BẢNG]
+Thành phần | Công cụ / phiên bản | Vai trò
+Trình chạy test | Node.js Test Runner (node:test), Node.js v22.17.1 | Tổ chức test case, sub-test, báo cáo định dạng TAP
+Biên dịch TypeScript | tsx, typescript (transpileModule) | Nạp trực tiếp mã nguồn .ts vào test mà không cần build
+Kiểm tra kết quả | node:assert/strict | So sánh giá trị, kiểm tra ngoại lệ (assert.throws, assert.rejects)
+Cô lập phụ thuộc | Test double tự viết (fake app, fake model, fake Redis, fake DB) | Thay thế PostgreSQL, Redis, Firebase Storage, email
+Kiểm thử giao diện | Vitest 3 (hcmussh-qttb-fe, lệnh npm test) | Đã cấu hình, phục vụ vòng kiểm thử frontend tiếp theo
+Để cô lập đơn vị cần kiểm thử, mỗi bộ test nạp file mã nguồn qua một hàm load dùng chung (test/helpers/load-ts.cjs). Hàm này biên dịch file TypeScript và chỉ cung cấp những module phụ thuộc mà test khai báo. Nếu mã nguồn gọi một module chưa được giả lập, test dừng ngay với lỗi Unexpected import. Cơ chế này bảo đảm test không vô tình kết nối tới cơ sở dữ liệu hoặc dịch vụ thật.
+Toàn bộ test suite được chạy bằng lệnh trong Đoạn mã 6.x.1.
+[BẢNG]
+cd qttb-be / npx tsx --test test/*.test.ts test/*.test.cjs
+Đoạn mã 6.x.1: Lệnh chạy toàn bộ kiểm thử đơn vị/module backend
+Các test case được viết theo mẫu Arrange – Act – Assert. Đoạn mã 6.x.2 minh họa một test case kiểm tra khóa tài sản dùng chung.
+[BẢNG]
+test('an asset held by another workflow cannot enter a new one', async () => { /     // Arrange: tài sản "a" đang bị phiếu sửa chữa SC-001 khóa /     const f = fixture([row('a', 'REPAIR', 'repair-1', 'SC-001')]); /     // Act + Assert: đưa "a" vào quy trình mới phải bị từ chối với thông báo rõ ràng /     await assert.rejects(f.lock.assertAssetsUnlocked(['a']), (error) => { /         assert.ok(error instanceof errors.ValidationError); /         assert.match(error.message, /TS-a đang nằm trong phiếu sửa chữa SC-001/); /         return true; /     }); / });
+Đoạn mã 6.x.2: Test case kiểm tra tài sản đang bị khóa không được đưa vào quy trình khác
+6.x.3 Kỹ thuật thiết kế test case
+Bảng 6.x.3: Kỹ thuật thiết kế test case áp dụng
+[BẢNG]
+Kỹ thuật | Cách áp dụng | Ví dụ trong hệ thống
+Phân lớp tương đương (ECP) | Chia dữ liệu vào thành lớp hợp lệ / không hợp lệ, chọn đại diện mỗi lớp | Vai trò nhân viên / nhà cung cấp / không xác định; kiểu dữ liệu chuỗi, số, mảng, object
+Phân tích giá trị biên (BVA) | Kiểm tra ngay tại, trước và sau biên | Thời điểm bắt đầu và hạn nộp thầu (±1 ms); số lượng 0, 1, 1.000.000, 1.000.001; tiền tối đa 18 chữ số; cửa sổ OTP ±30 giây
+Bảng quyết định | Liệt kê tổ hợp điều kiện và hành động tương ứng | Vai trò × phòng ban → quyền lập thầu / xem xét / duyệt trúng thầu
+Kiểm thử chuyển trạng thái | Kiểm tra hành động hợp lệ ở từng trạng thái phiếu | Phiếu luân chuyển DRAFT → PENDING → PENDING_QLTS → APPROVED → IN_PROGRESS → COMPLETED
+Kiểm thử âm (negative testing) | Cố ý gửi dữ liệu sai, người sai, thứ tự sai | Admin tạo phiếu liên phòng; chuỗi '; DROP TABLE orders; -- làm ID khóa
+Kiểm thử theo vector chuẩn | Đối chiếu với bộ dữ liệu mẫu đã công bố | RFC 6238 Appendix B cho mã OTP; SHA-256 của "abc"
+6.x.4 Test case chi tiết theo nhóm nghiệp vụ
+Quy ước mã test case: UT-<NHÓM>-<SỐ>. Cột "KQ" ghi kết quả thực thi: P = Passed.
+a) Phân quyền và tài khoản
+Bảng 6.x.4: Test case phân quyền người dùng và cổng đăng nhập
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-ROLE-01 | Giám đốc gửi API trực tiếp để cấp quyền Admin cho người khác | Negative | Bị từ chối, không ghi DB | P
+UT-ROLE-02 | Giám đốc và Developer sửa hoặc xóa tài khoản Admin đang có | Negative | Bị từ chối | P
+UT-ROLE-03 | Gán Admin và đổi trưởng phòng | ECP | Chuyển cho hàm phân quyền ở DB quyết định | P
+UT-ROLE-04 | Gán vai trò đã ngừng hoạt động, không tồn tại hoặc ID sai | ECP | Bị từ chối trước khi ghi DB | P
+UT-ROLE-05 | Tạo tài khoản mới | ECP | Mặc định là Nhân viên, mật khẩu được băm bcrypt trước khi ghi | P
+UT-PORT-01..08 | Đăng nhập cổng nhân viên với từng vai trò trong STAFF_ROLES (8 vai trò) | Bảng quyết định | Đăng nhập được, nhận staff:login; chỉ Admin có thêm supplier:login; không vai trò nào tự có bidding:write chỉ nhờ chức vụ | P
+UT-PORT-09..10 | Đăng nhập cổng nhà cung cấp với partner_director, partner_employee | ECP | Chỉ nhận supplier:login, không gọi được API nhân viên | P
+UT-PORT-11..13 | Vai trò supplier, unknown và rỗng | Negative | Bị từ chối ở cả hai cổng | P
+UT-PORT-14 | Vai trò hoặc tài khoản đã khóa đăng nhập | Negative | Bị từ chối | P
+UT-PORT-15 | Nhà cung cấp chưa duyệt, bị từ chối, công ty ngừng hoạt động hoặc bị đưa vào danh sách đen | Bảng quyết định | Bị từ chối | P
+UT-PORT-16 | Quyền giả mạo lưu ở frontend, vai trò trộn nhân viên + nhà cung cấp | Negative | Frontend không cho vào cổng | P
+UT-PORT-17 | Phiên đăng nhập cũ khi vai trò đã bị đổi | Chuyển trạng thái | Phiên bị xóa, trả lỗi 403 | P
+UT-PORT-18 | Đăng nhập tab nhà cung cấp bằng tài khoản nhân viên | Bảng quyết định | Chỉ Admin được phép; sai mật khẩu trả 401 | P
+UT-SUP-01 | Danh sách vai trò nhân viên và nhà cung cấp | ECP | Hai danh sách không giao nhau | P
+UT-SUP-02 | Phiên nhà cung cấp hợp lệ | ECP | Trả đúng supplierId, companyId, roleKey | P
+UT-SUP-03 | Không có phiên | Negative | Lỗi 401 | P
+UT-SUP-04 | Tài khoản nhân viên, kể cả Admin, gọi API nhà cung cấp | Negative | Lỗi 403 | P
+UT-SUP-05 | Nhà cung cấp chưa gắn công ty hoặc thiếu mã nhà cung cấp | Negative | Lỗi 404 | P
+UT-SUP-06 | Không có vai trò, vai trò sai, hai vai trò cùng lúc | ECP | Lỗi 403 | P
+UT-SUP-07 | Xác định giám đốc doanh nghiệp | Bảng quyết định | Chỉ phiên đầy đủ với partner_director là giám đốc | P
+b) Bảo mật xác thực hai lớp nhà cung cấp
+Bảng 6.x.5: Test case mã OTP và mã hóa khóa bí mật
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-OTP-01 | Mã hóa / giải mã Base32 | Vector chuẩn | Khớp chuỗi GEZDGNBVGY3TQOJQ... của RFC; ký tự lạ bị từ chối | P
+UT-OTP-02 | Sinh mã tại t = 59, 1111111109, 1234567890, 2000000000 | Vector chuẩn | Lần lượt 94287082, 07081804, 89005924, 69279037 | P
+UT-OTP-03 | Mã ở cửa sổ hiện tại, trước 30 s, sau 30 s, trước 60 s | BVA | Ba cửa sổ đầu được chấp nhận, cửa sổ trước 60 s bị từ chối | P
+UT-OTP-04 | Dùng lại mã vừa xác thực | Negative | Bị từ chối (chống replay) | P
+UT-OTP-05 | Mã rỗng, 5 chữ số, 7 chữ số, có chữ, có khoảng trắng | ECP | Bị từ chối | P
+UT-OTP-06 | Mã hóa khóa bí mật bằng AES-256-GCM gắn với chủ sở hữu | ECP | Giải mã được đúng chủ; sai chủ hoặc sai khóa đều lỗi; mỗi lần mã hóa cho kết quả khác nhau | P
+UT-OTP-07 | Dữ liệu bị sửa, sai định dạng phiên bản, khóa cấu hình sai | Negative | Lỗi, không trả dữ liệu | P
+UT-OTP-08 | Băm token và độ dài khóa mới | Vector chuẩn | SHA-256 đúng chuẩn; khóa mới 160 bit | P
+c) Quy trình duyệt và luân chuyển tài sản
+Bảng 6.x.6: Test case quy trình duyệt theo nút (asset pipeline)
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-PIPE-01 | Mọi thao tác thay đổi dữ liệu được gắn đúng nút quy trình | Kiểm tra cấu hình | Không thao tác nào nằm ngoài quy trình | P
+UT-PIPE-02 | Cấu hình có người giao rỗng, nút không tồn tại, ID sai | Negative | Bị từ chối | P
+UT-PIPE-03 | Hồ sơ cũ khi cấu hình đã đổi phiên bản | Chuyển trạng thái | Dùng phiên bản đã "đóng băng" lúc tạo hồ sơ | P
+UT-PIPE-04 | Admin thực hiện nút đã giao đích danh cho người khác | Negative | Bị từ chối | P
+UT-PIPE-05 | Người được chọn thuộc phòng khác ở nút gắn phòng ban | Negative | Bị từ chối | P
+UT-PIPE-06 | Tài khoản bị khóa nhưng còn phiên đăng nhập | Negative | Mất quyền thực hiện ngay | P
+UT-PIPE-07 | Hồ sơ cũ chưa gắn quy trình | Chuyển trạng thái | Không tự nhận người được giao mới | P
+UT-PIPE-08 | Chế độ kế thừa quyền | Negative | Không bỏ qua kiểm tra vai trò gốc | P
+UT-PIPE-09 | Thao tác ủy quyền bị lỗi giữa chừng | Negative | Giữ phiên thật, dọn ngữ cảnh ủy quyền | P
+UT-PIPE-10 | Nút bị từ chối quyền | Negative | Không gọi xử lý nghiệp vụ | P
+UT-PIPE-11 | Thiếu migration quy trình | Tương thích | Chạy theo cách cũ, không làm hỏng giao dịch kho | P
+UT-PIPE-12 | Hồ sơ mới | Chuyển trạng thái | Gắn đúng phiên bản đã được phân quyền trước khi tạo | P
+UT-PIPE-13 | Cấp phát tập trung | Bảng quyết định | Người nhận phải thuộc phòng nhận | P
+UT-PIPE-14..15 | Các nút của phiếu luân chuyển nội bộ với người phòng khác | Negative | Bị từ chối | P
+UT-PIPE-16 | Đổi người xử lý đề xuất | Chuyển trạng thái | Dùng nút người duyệt hiện tại, không dùng nút người tạo | P
+UT-PIPE-17 | Route có giao dịch | Tích hợp module | Ghi snapshot và nhật ký trước khi trả phản hồi | P
+UT-PIPE-18 | Lỗi nghiệp vụ trong route có giao dịch | Negative | Rollback, không trả thành công giả | P
+Bảng 6.x.7: Test case luân chuyển tài sản nội bộ phòng ban
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-TRF-01 | Lịch sử duyệt gộp bước trưởng phòng và bước QLTS | ECP | Đủ 2 dòng, đúng người và thời điểm; không sửa bản ghi cũ | P
+UT-TRF-02 | Lịch sử khi QLTS chưa quyết định | Chuyển trạng thái | Hiện WAITING / PENDING / SKIPPED, không tự ghi "đã duyệt" | P
+UT-TRF-03 | Admin tạo phiếu chuyển giữa hai phòng | Negative | Bị từ chối | P
+UT-TRF-04 | Admin thêm tài sản cùng phòng vào nháp | ECP | Thành công | P
+UT-TRF-05 | Thêm tài sản phòng khác vào nháp | Negative | Bị từ chối trước khi giữ tài sản | P
+UT-TRF-06 | Nơi nhận thuộc phòng khác | Negative | Bị từ chối trước khi thêm tài sản | P
+UT-TRF-07 | Gán nhân viên QLTS làm người xử lý phiếu của phòng khác | Negative | Bị từ chối | P
+UT-TRF-08 | Người xử lý cùng phòng bắt đầu phiếu | ECP | Thành công | P
+UT-TRF-09 | Nhân viên được giao và nhân viên không liên quan xem phiếu chờ QLTS | Bảng quyết định | Chỉ người được giao thấy | P
+UT-TRF-10 | Nhân viên được giao bắt đầu bàn giao phiếu đã duyệt | Chuyển trạng thái | Thành công, không đổi người được giao | P
+UT-TRF-11 | Hoàn tất phiếu | Chuyển trạng thái | Chỉ hoàn tất khi mọi tài sản đã xác nhận chuyển | P
+UT-TRF-12 | Đánh giá từng tài sản | ECP + Negative | Kiểm tra trạng thái, phạm vi, dữ liệu; lưu đúng người đánh giá | P
+UT-TRF-13 | Ảnh đánh giá | ECP | Gắn vào đúng lần đánh giá, hiện cùng đánh giá mới nhất | P
+UT-TRF-14 | Đổi phòng QLTS trong cấu hình Admin | Chuyển trạng thái | Phòng mới có quyền toàn cục, phòng cũ mất quyền | P
+UT-TRF-15 | Phòng khác đọc phiếu dù là người yêu cầu / người xử lý | Negative | Bị từ chối | P
+UT-TRF-16 | Bộ lọc phòng ban | Negative | Không mở rộng được phạm vi; QLTS lọc được mọi phòng | P
+UT-TRF-17 | Lãnh đạo ngoài QLTS duyệt phiếu phòng khác | Negative | Bị từ chối | P
+UT-TRF-18 | QLTS xem danh sách sau khi duyệt | ECP | Xem được, không thấy nháp riêng | P
+UT-TRF-19..21 | Bắt đầu / gửi / nhận khi chưa có QLTS duyệt | Chuyển trạng thái | Bị từ chối | P
+UT-TRF-22 | Tài sản đã ở sẵn nơi nhận | Negative | Không được thêm vào phiếu | P
+UT-TRF-23 | Lưu nháp có chọn người xử lý, lưu từng phần | ECP | Giữ người xử lý | P
+UT-TRF-24 | Phiếu chờ duyệt lưu / xóa người xử lý đề xuất | Chuyển trạng thái | Không đổi trạng thái duyệt | P
+UT-TRF-25 | Phòng vật tư được cấu hình duyệt | ECP | Duyệt được, không đổi người xử lý của phòng đề xuất | P
+UT-TRF-26 | Trưởng phòng đổi người xử lý khi xem xét | ECP | Đổi được, phiếu không tự chuyển sang đã duyệt | P
+UT-TRF-27 | Người xử lý ngoài phòng; người không phải chủ phiếu đổi người xử lý | Negative | Bị từ chối | P
+UT-TRF-28 | Tài sản rời khỏi phòng sau khi duyệt | Negative | Bàn giao bị chặn | P
+UT-TRF-29..30 | Nơi nhận bị chuyển sang phòng khác sau khi duyệt | Negative | Gửi / nhận bị chặn | P
+Bảng 6.x.8: Test case chặn thay đổi tài sản ngoài quy trình
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-GRD-01 | Gọi API chuyển trực tiếp kiểu cũ, kể cả Admin | Negative | Bị từ chối, không ghi DB | P
+UT-GRD-02 | Sửa hồ sơ để đổi phòng, đổi kho, xóa vị trí, đổi trạng thái | ECP | Bị từ chối trước khi ghi | P
+UT-GRD-03 | Sửa thông tin hành chính (mã vạch, mô tả, vị trí kệ) | ECP | Thành công, không đổi vị trí hay trạng thái | P
+UT-GRD-04..06 | Xóa hồ sơ khi tài sản đang trong phiếu cấp phát / thu hồi / luân chuyển | Bảng quyết định | Bị từ chối | P
+UT-GRD-07 | Xóa hồ sơ khi không có quy trình nào mở | ECP | Thành công | P
+UT-GRD-08 | Tạo phiếu từ nhu cầu kho | Tích hợp module | Tạo nháp và gắn quy trình trong cùng giao dịch; yêu cầu liên phòng bị chặn trước khi giữ tài sản | P
+Bảng 6.x.9: Test case khóa tài sản dùng chung
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-LOCK-01 | Nhãn của 9 loại khóa (luân chuyển, cấp phát, thu hồi, sửa chữa, đánh giá...) | ECP | Loại nào cũng có nhãn dễ hiểu; loại lạ hiện "quy trình khác" | P
+UT-LOCK-02 | Danh sách ID rỗng hoặc toàn giá trị trống | BVA | Không truy vấn DB | P
+UT-LOCK-03 | Đọc khóa với ID trùng | ECP | Chỉ đọc khóa chưa nhả; ID trùng gửi 1 lần | P
+UT-LOCK-04 | Đưa tài sản đang sửa chữa vào quy trình mới | Negative | Bị từ chối, thông báo nêu mã tài sản và mã phiếu | P
+UT-LOCK-05 | Sửa lại chính phiếu đang giữ khóa | ECP | Không tự chặn; phiếu khác vẫn bị chặn | P
+UT-LOCK-06 | Bỏ qua một loại khóa (sửa chữa tạo từ kết quả đánh giá) | Bảng quyết định | Chỉ bỏ qua loại được chỉ định | P
+UT-LOCK-07 | 7 tài sản cùng bị khóa | BVA | Thông báo nêu 5 tài sản, ghi "và 2 tài sản khác" | P
+UT-LOCK-08 | Đọc khóa khi đang mở giao dịch | Tích hợp module | Dùng giao dịch hiện tại; giao dịch truyền vào được ưu tiên | P
+d) Cấp phát tài sản
+Bảng 6.x.10: Test case cấp phát và nhập kho
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-ALC-01 | Tài sản mua cho phòng A/B chuyển chung khi chưa bàn giao qua PRF | Negative | Bị chặn, phải bàn giao theo PRF trước | P
+UT-ALC-02 | Tài sản do riêng QLTS chốt mua | ECP | Được chuyển chung | P
+UT-ALC-03 | Mặt hàng mua chung cho QLTS và phòng khác | Bảng quyết định | Vẫn phải đi theo PRF | P
+UT-ALC-04 | Sau khi phòng xác nhận nhận qua PRF | Chuyển trạng thái | Luân chuyển bình thường | P
+UT-ALC-05 | Cấp tài sản cùng sản phẩm nhưng nhập từ kế hoạch khác | Negative | Bị chặn | P
+UT-ALC-06 | Cấp tài sản nhập từ đúng dòng kế hoạch | ECP | Được chấp nhận | P
+UT-QUO-01 | Tính chỗ đã dùng của hạn mức phòng | ECP | Trừ số đã nhận, đang giao, đang giữ | P
+UT-QUO-02 | Hủy đợt nháp | Chuyển trạng thái | Trả lại chỗ trong hạn mức | P
+UT-QUO-03 | Dữ liệu đã vượt hạn mức | BVA | Không trả số âm | P
+UT-IDS-01 | Danh sách tài sản hợp lệ | ECP | Giữ nguyên số lượng | P
+UT-IDS-02 | Tài sản trùng, kể cả sau khi cắt khoảng trắng | Negative | Bị từ chối | P
+UT-IDS-03 | Danh sách rỗng hoặc có phần tử sai | BVA | Bị từ chối | P
+UT-RCV-01 | Nhập kho thủ công cho PO thường | ECP | Cho phép; truy vấn dùng tham số và giao dịch hiện tại | P
+UT-RCV-02 | Nhập kho thủ công cho PO theo hợp đồng | Negative | Lỗi 409, kèm đường dẫn tới luồng giao hàng – nghiệm thu | P
+UT-RCV-03 | Hợp đồng lịch sử | Negative | Chỉ cho tra cứu | P
+UT-RCV-04 | Đơn hàng không tồn tại | Negative | Lỗi 404 | P
+UT-RCV-05 | Mã đơn thiếu hoặc không phải UUID | ECP | Bị từ chối trước khi đọc DB | P
+e) Đấu thầu và hợp đồng
+Bảng 6.x.11: Bảng quyết định quyền đấu thầu (tách bạch nhiệm vụ)
+[BẢNG]
+Vai trò \ Phòng ban | QLTS (P-QT-CSVC) | Tài chính (P-TC) | Phòng khác
+Nhân viên | Lập thầu | Không có | Không có
+Trưởng bộ phận / Trưởng phòng | Lập thầu | Xem xét | Không có
+Ban giám đốc | Xem xét + Duyệt trúng thầu (không lập thầu) | Xem xét + Duyệt trúng thầu | Xem xét + Duyệt trúng thầu
+CEO | Không có | Không có | Không có
+Admin / Dev | Lập thầu | Không có | Không có
+Bảng 6.x.12: Test case đấu thầu và tiền hợp đồng
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-BID-01 | Nhận diện phòng QLTS | ECP | Chỉ phòng đang hoạt động, chưa xóa | P
+UT-BID-02 | Nhân viên / lãnh đạo QLTS | Bảng quyết định | Lập thầu được, không duyệt trúng thầu | P
+UT-BID-03 | Lãnh đạo Tài chính | Bảng quyết định | Chỉ xem xét | P
+UT-BID-04 | Ban giám đốc, kể cả khi được xếp vào QLTS | Bảng quyết định | Duyệt trúng thầu, không lập thầu | P
+UT-BID-05 | Chỉ có chức vụ, không thuộc phòng phù hợp | Negative | Không có quyền đấu thầu | P
+UT-BID-06 | Phòng ngừng hoạt động hoặc đã xóa | Negative | Không có quyền | P
+UT-BID-07 | Quyền nghiệp vụ chung | ECP | Không chứa quyền đấu thầu | P
+UT-BRL-01 | Định dạng thời gian thông báo mời thầu | ECP | Bắt buộc ISO 8601 có múi giờ; ngày 30/02, giờ 24 bị từ chối | P
+UT-BRL-02 | Hạn nộp trước thời điểm bắt đầu | BVA | Bị từ chối; bằng nhau được chấp nhận | P
+UT-BRL-03 | Thời điểm nộp tại biên bắt đầu và hạn nộp (±1 ms) | BVA | Tính cả hai mốc; ngoài biên bị đóng | P
+UT-BRL-04 | Thông báo chưa công bố, thiếu hoặc sai hạn nộp | Negative | Đóng (fail closed) | P
+UT-BRL-05 | Điều kiện SQL lọc thông báo đang mở | ECP | Tương đương hàm kiểm tra trong mã | P
+UT-BRL-06 | Giá chào thầu / giá trúng thầu | ECP + BVA | Phải dương, làm tròn đúng đến xu; 0, âm, chữ, 1e5 bị từ chối | P
+UT-MON-01 | Số tiền VND | ECP + BVA | Chỉ nhận số nguyên không âm tối đa 18 chữ số | P
+UT-MON-02 | Số JS vượt giới hạn an toàn | Negative | Bị từ chối | P
+UT-MON-03 | Cộng tiền | ECP | Chính xác tuyệt đối, vượt giới hạn bị từ chối | P
+UT-MON-04 | Đọc numeric(18,2) từ DB | ECP | 1000.00 đọc thành 1000; 1000.50 bị từ chối | P
+UT-MON-05 | Thành tiền = đơn giá × số lượng | BVA | Làm tròn nửa lên một lần trên cả dòng | P
+UT-MON-06 | Số lượng 0, âm, lẻ, 1.000.001 | BVA | Bị từ chối | P
+UT-MON-07 | Đơn giá | BVA | Tối đa 4 chữ số thập phân, bỏ số 0 thừa | P
+UT-MON-08 | Làm tròn phân số tiền | BVA | Nửa lên; mẫu số 0 hoặc tử âm bị từ chối | P
+UT-MON-09 | Phân bổ 100 đồng cho 3 phần bằng nhau | ECP | 34 / 33 / 33, tổng đúng 100 | P
+UT-MON-10 | Phần dư khi phân bổ | ECP | Ưu tiên phần dư lớn nhất | P
+UT-MON-11 | Phân bổ rỗng, ID trùng, trọng số 0 | Negative | Bị từ chối | P
+UT-CLK-01 | ID khóa hợp đồng | ECP + Negative | Bắt buộc UUID; chặn chuỗi '; DROP TABLE orders; -- | P
+UT-CLK-02 | Khóa nhiều bảng cùng lúc | Kiểm tra thứ tự | Luôn khóa theo thứ tự cố định, ID tăng dần, FOR UPDATE | P
+UT-CLK-03 | Bảng hồ sơ thực hiện hợp đồng | ECP | Khóa theo đúng cột khóa riêng | P
+UT-CLK-04 | ID sai trong danh sách khóa | Negative | Dừng trước khi chạy SQL | P
+UT-CLK-05 | Gặp deadlock (40P01) / lỗi tuần tự hóa (40001) | Chuyển trạng thái | Tự thử lại, mức cô lập READ COMMITTED | P
+UT-CLK-06 | Lỗi lặp quá 3 lần | BVA | Dừng thử lại, ném lỗi | P
+UT-CLK-07 | Lỗi nghiệp vụ hoặc trùng khóa (23505) | Negative | Không thử lại | P
+f) Hạ tầng dùng chung
+Bảng 6.x.13: Test case kiểm tra dữ liệu đầu vào, khóa Redis và lỗi cơ sở dữ liệu
+[BẢNG]
+Mã TC | Mô tả | Kỹ thuật | Kết quả mong đợi | KQ
+UT-SER-01..105 | Bộ serializer: chuỗi, số nguyên, số thực, boolean, mảng, object lồng nhau; ma trận bắt buộc × nhiều giá trị; chế độ strict / soft | ECP + BVA | Ép kiểu, kiểm tra min/max, độ dài, pattern, báo đúng loại lỗi | P
+UT-REQ-01 | Body request | ECP | Phải là object; null, mảng, chuỗi bị từ chối | P
+UT-REQ-02 | Chuỗi tùy chọn | ECP | Cắt khoảng trắng; rỗng coi là không có; kiểu khác bị từ chối | P
+UT-REQ-03 | Độ dài chuỗi tiếng Việt và emoji | BVA | Tính theo ký tự, không theo byte | P
+UT-REQ-04 | Chuỗi bắt buộc | Negative | Rỗng bị từ chối | P
+UT-REQ-05 | Giá trị số | ECP | Hữu hạn; Infinity, NaN, chữ bị từ chối | P
+UT-REQ-06 | Xóa trường văn bản | ECP | Ghi NULL vào DB | P
+UT-REQ-07 | Mật khẩu | BVA | Giữ khoảng trắng; kiểm tra độ dài tối thiểu và 72 byte UTF-8 | P
+UT-RDS-01 | Lấy khóa Redis khi khóa trống | ECP | Có token riêng; nhả khóa thì xóa | P
+UT-RDS-02 | Người thứ hai lấy khóa đang bị giữ | Negative | Chờ rồi nhận lỗi 423 | P
+UT-RDS-03 | Người giữ nhả khóa khi người khác đang chờ | Chuyển trạng thái | Người chờ lấy được khóa | P
+UT-RDS-04 | Người giữ cũ nhả hoặc gia hạn khóa của người mới | Negative | Không ảnh hưởng khóa mới | P
+UT-RDS-05 | Công việc trong khóa bị lỗi | Negative | Khóa vẫn được nhả | P
+UT-RDS-06 | Redis chưa sẵn sàng | Negative | Từ chối ghi, lỗi 503 | P
+UT-RDS-07 | Lỗi khi nhả khóa | Negative | Không che lỗi nghiệp vụ chính | P
+UT-PGE-01 | Mã lỗi nghiệp vụ P0400, P0401, P0403, P0404, P0409 từ hàm DB | Bảng quyết định | Đổi thành lỗi 400 / 401 / 403 / 404 / 409, giữ nguyên thông báo | P
+UT-PGE-02 | Lỗi DB khác (23505, 40P01, P0500) | ECP | Giữ nguyên lỗi gốc | P
+UT-PGE-03 | Lỗi không phải của DB | Negative | Giữ nguyên lỗi gốc | P
+6.x.5 Kết quả thực thi
+Toàn bộ test suite được chạy bằng lệnh ở Đoạn mã 6.x.1. Kết quả tổng hợp được trình bày trong Bảng 6.x.14.
+Bảng 6.x.14: Kết quả kiểm thử đơn vị/module backend
+[BẢNG]
+STT | Bộ kiểm thử | Nhóm nghiệp vụ | Số test | Passed | Failed
+1 | user-role-access.test.cjs | Phân quyền và tài khoản | 5 | 5 | 0
+2 | portal-access.test.cjs | Phân quyền và tài khoản | 19 | 19 | 0
+3 | supplier-session.test.cjs | Phân quyền và tài khoản | 7 | 7 | 0
+4 | supplier-totp.test.cjs | Bảo mật nhà cung cấp | 8 | 8 | 0
+5 | asset-pipeline.test.cjs | Duyệt và luân chuyển | 18 | 18 | 0
+6 | internal-transfer-scope.test.cjs | Duyệt và luân chuyển | 30 | 30 | 0
+7 | item-workflow-guard.test.cjs | Duyệt và luân chuyển | 8 | 8 | 0
+8 | asset-lock.test.cjs | Duyệt và luân chuyển | 8 | 8 | 0
+9 | plan-asset-allocation.test.cjs | Cấp phát tài sản | 6 | 6 | 0
+10 | department-allocation-quota.test.ts | Cấp phát tài sản | 3 | 3 | 0
+11 | allocation-item-ids.test.ts | Cấp phát tài sản | 3 | 3 | 0
+12 | manual-receipt-access.test.cjs | Cấp phát tài sản | 5 | 5 | 0
+13 | bidding-separation-of-duties.test.cjs | Đấu thầu và hợp đồng | 7 | 7 | 0
+14 | bidding-rules.test.cjs | Đấu thầu và hợp đồng | 6 | 6 | 0
+15 | contract-money.test.cjs | Đấu thầu và hợp đồng | 11 | 11 | 0
+16 | contract-execution-locks.test.cjs | Đấu thầu và hợp đồng | 7 | 7 | 0
+17 | serializer2.test.ts | Hạ tầng dùng chung | 105 | 105 | 0
+18 | request-data.test.cjs | Hạ tầng dùng chung | 7 | 7 | 0
+19 | redis-lock.test.cjs | Hạ tầng dùng chung | 7 | 7 | 0
+20 | postgres-error.test.cjs | Hạ tầng dùng chung | 3 | 3 | 0
+ | Tổng |  | 273 | 273 | 0
+Kết quả thu gọn theo nhóm nghiệp vụ được trình bày trong Bảng 6.x.15.
+Bảng 6.x.15: Kết quả theo nhóm nghiệp vụ
+[BẢNG]
+Nhóm nghiệp vụ | Số bộ kiểm thử | Số test | Tỷ lệ đạt
+Phân quyền và tài khoản | 3 | 31 | 100%
+Bảo mật nhà cung cấp | 1 | 8 | 100%
+Quy trình duyệt và luân chuyển tài sản | 4 | 64 | 100%
+Cấp phát tài sản | 4 | 17 | 100%
+Đấu thầu và hợp đồng | 4 | 31 | 100%
+Hạ tầng dùng chung | 4 | 122 | 100%
+Tổng | 20 | 273 | 100%
+6.x.6 Thảo luận
+Lỗi phát hiện trong quá trình kiểm thử. Ở lần chạy đầu tiên, 37 trên 179 test của bộ kiểm thử ban đầu bị lỗi (tỷ lệ đạt 79%). Phân tích cho thấy các lỗi không đến từ nghiệp vụ sai, mà do test chưa được cập nhật theo các thay đổi kiến trúc của mã nguồn:
+[BẢNG]
+Bộ kiểm thử | Số test lỗi | Nguyên nhân | Cách xử lý
+internal-transfer-scope | 28 | Controller luân chuyển bổ sung phụ thuộc mới (khóa tài sản dùng chung, linh kiện đi kèm, lưu trữ file); test chưa giả lập nên nạp Firebase Storage thật | Bổ sung test double cho các phụ thuộc mới
+item-workflow-guard | 8 | Cơ chế chặn xóa hồ sơ đổi từ truy vấn từng loại phiếu sang bảng khóa chung asset_locks | Viết lại test double theo cơ chế khóa mới
+portal-access | 1 (19 sub-test) | Thiếu file helper giả lập refresh token; quy tắc quyền ghi đấu thầu đổi từ "theo chức vụ" sang "theo phòng QLTS" | Bổ sung helper; cập nhật kỳ vọng theo quy tắc tách bạch nhiệm vụ mới
+Phát hiện này cho thấy bộ kiểm thử có vai trò như một lớp hồi quy (regression): khi kiến trúc thay đổi, test lỗi ngay và buộc nhóm xác nhận lại quy tắc nghiệp vụ. Sau khi cập nhật và bổ sung 11 bộ kiểm thử mới, toàn bộ 273 test đều đạt.
+Giá trị của kết quả. Các bộ kiểm thử bao phủ trực tiếp những điểm kiểm soát nội bộ quan trọng của hệ thống:
+Tách bạch nhiệm vụ: người lập thầu, người xem xét và người duyệt trúng thầu luôn khác nhau; Ban giám đốc không thể tự lập thầu ngay cả khi được xếp vào phòng QLTS.
+Mỗi tài sản tại một thời điểm chỉ nằm trong một quy trình, nhờ bảng khóa chung và kiểm tra sớm ở tầng ứng dụng.
+Không có đường tắt: sửa hồ sơ hoặc gọi API cũ không thể thay đổi vị trí hay trạng thái tài sản; PO theo hợp đồng không thể nhập kho thủ công.
+Tiền tệ được tính bằng số nguyên lớn (BigInt), không phát sinh sai số làm tròn; phân bổ luôn cộng lại đúng bằng tổng.
+Cơ chế chống tranh chấp: khóa Redis có token riêng, khóa DB theo thứ tự cố định và tự thử lại khi gặp deadlock.
+Mã OTP được đối chiếu với vector chuẩn RFC 6238, đảm bảo tương thích với các ứng dụng xác thực phổ biến.
+Giới hạn. Kết quả trên cần được hiểu đúng phạm vi:
+Đây là kiểm thử đơn vị/module với test double; các truy vấn SQL và hàm PL/pgSQL (ví dụ trf_confirm_receive) chưa được kiểm thử trên PostgreSQL thật trong bộ này.
+Chưa đo độ bao phủ mã (code coverage) bằng công cụ, nên chưa có số liệu phần trăm dòng / nhánh được thực thi.
+Phía frontend đã cấu hình Vitest nhưng chưa có test case; kiểm thử giao diện được đưa vào vòng kiểm thử tiếp theo.
+Các luồng hợp đồng lớn (giao hàng, nghiệm thu, thanh toán, hóa đơn) mới được kiểm thử ở các hàm nền tảng (tiền tệ, khóa), chưa kiểm thử từng bước nghiệp vụ.
+Hướng mở rộng gồm: đo coverage bằng c8 hoặc --experimental-test-coverage của Node.js, bổ sung kiểm thử tích hợp với PostgreSQL cho các hàm lưu trữ, và viết test Vitest cho các hàm phân quyền hiển thị menu, kiểm tra form ở frontend.

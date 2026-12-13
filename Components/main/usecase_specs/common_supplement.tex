@@ -1,0 +1,85 @@
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-05: Xem tổng quan và mở phân hệ}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-05: Xem tổng quan và mở phân hệ}\label{tab:spec-uc-c-05}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Xem tổng quan và mở phân hệ. \\ \hline
+Tác nhân & Nhân viên nội bộ. \\ \hline
+Kích hoạt & Người dùng mở trang tổng quan. \\ \hline
+Tiền điều kiện & Có phiên nội bộ hợp lệ. \\ \hline
+Luồng chính & \textbf{1.} Hệ thống lấy số liệu tóm tắt, biểu đồ và đơn gần đây. \newline \textbf{2.} Người dùng xem số liệu và chọn liên kết đến đối tượng cần xử lý. \newline \textbf{3.} Phân hệ đích kiểm tra quyền trước khi hiển thị hồ sơ. \\ \hline
+Luồng thay thế & Chưa có dữ liệu thì hiển thị trạng thái rỗng; người dùng có thể tải lại. \\ \hline
+Ngoại lệ & Phiên hết hạn hoặc dịch vụ lỗi: thông báo; không hiển thị lỗi như số liệu hợp lệ. \\ \hline
+Hậu điều kiện & Người dùng xem được số liệu ở lần tải và mở phân hệ theo quyền. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-06: Soạn và gửi email thông báo}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-06: Soạn và gửi email thông báo}\label{tab:spec-uc-c-06}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Soạn và gửi email thông báo. \\ \hline
+Tác nhân & Người dùng có quyền gửi email. \\ \hline
+Kích hoạt & Người dùng chọn soạn thông báo. \\ \hline
+Tiền điều kiện & Có phiên hợp lệ, quyền gửi và cấu hình thư phù hợp. \\ \hline
+Luồng chính & \textbf{1.} Chọn người nhận, nhập tiêu đề và nội dung. \newline \textbf{2.} Hệ thống kiểm tra địa chỉ, nội dung bắt buộc và quyền gửi. \newline \textbf{3.} Gửi thư qua dịch vụ email và lưu kết quả để tra cứu. \\ \hline
+Luồng thay thế & Có thể chọn mẫu được cung cấp hoặc gửi nội dung tự soạn. \\ \hline
+Ngoại lệ & Thiếu người nhận, nội dung không hợp lệ hoặc SMTP lỗi: hiển thị kết quả tương ứng. \\ \hline
+Hậu điều kiện & Có kết quả gửi hoặc lỗi; việc gửi thư không tự thay đổi hồ sơ nghiệp vụ. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-07: Quản lý phòng ban và đơn vị}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-07: Quản lý phòng ban và đơn vị}\label{tab:spec-uc-c-07}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý phòng ban và đơn vị. \\ \hline
+Tác nhân & Quản trị viên có quyền quản lý đơn vị. \\ \hline
+Kích hoạt & Người dùng mở danh sách phòng ban. \\ \hline
+Tiền điều kiện & Có phiên hợp lệ và quyền thao tác phù hợp. \\ \hline
+Luồng chính & \textbf{1.} Tra cứu đơn vị và xem thông tin hiện hành. \newline \textbf{2.} Nhập hoặc cập nhật mã, tên và thông tin đơn vị được phép chỉnh. \newline \textbf{3.} Hệ thống kiểm tra dữ liệu và lưu thay đổi. \\ \hline
+Luồng thay thế & Chỉ xem thông tin khi không cần cập nhật. \\ \hline
+Ngoại lệ & Trùng mã, thiếu thông tin hoặc có dữ liệu tham chiếu ngăn thao tác: từ chối và nêu lý do. \\ \hline
+Hậu điều kiện & Thông tin đơn vị được lưu hoặc giữ nguyên nếu bị từ chối. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-08: Quản lý cấu hình được cung cấp}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-08: Quản lý cấu hình được cung cấp}\label{tab:spec-uc-c-08}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Quản lý cấu hình được cung cấp. \\ \hline
+Tác nhân & Quản trị viên hoặc cán bộ có quyền cấu hình tương ứng. \\ \hline
+Kích hoạt & Người dùng mở trang cấu hình. \\ \hline
+Tiền điều kiện & Có quyền trên loại cấu hình cần thay đổi. \\ \hline
+Luồng chính & \textbf{1.} Chọn nhóm cấu hình như tiêu chí đánh giá, tham số hoặc email. \newline \textbf{2.} Xem giá trị hiện hành và cập nhật trường được phép. \newline \textbf{3.} Hệ thống kiểm tra, lưu và hiển thị kết quả. \\ \hline
+Luồng thay thế & Chỉ tra cứu hoặc kiểm tra kết nối khi có chức năng tương ứng. \\ \hline
+Ngoại lệ & Giá trị không hợp lệ, thiếu quyền hoặc lỗi kết nối: thông báo theo kết quả kiểm tra. \\ \hline
+Hậu điều kiện & Cấu hình hợp lệ được lưu; thông tin bí mật không được đưa vào báo cáo. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\textwidth}
+\subsubsection*{Đặc tả UC-C-09: Tra cứu lịch sử gửi email}
+{\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.12}\captionsetup{hypcap=false}
+\captionof{table}{Đặc tả UC-C-09: Tra cứu lịch sử gửi email}\label{tab:spec-uc-c-09}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Thành phần} & \textbf{Nội dung} \\ \hline
+Mục tiêu & Tra cứu lịch sử gửi email. \\ \hline
+Tác nhân & Người dùng có quyền tra cứu email. \\ \hline
+Kích hoạt & Người dùng mở danh sách email. \\ \hline
+Tiền điều kiện & Có phiên hợp lệ và quyền xem lịch sử. \\ \hline
+Luồng chính & \textbf{1.} Tìm thư theo các bộ lọc được cung cấp. \newline \textbf{2.} Chọn thư để xem người nhận, nội dung, thời điểm và trạng thái gửi. \newline \textbf{3.} Đọc thông tin lỗi nếu có để xác định cách xử lý. \\ \hline
+Luồng thay thế & Không có thư phù hợp thì hiển thị danh sách rỗng. \\ \hline
+Ngoại lệ & Thư không tồn tại hoặc không thuộc phạm vi xem: từ chối truy cập. \\ \hline
+Hậu điều kiện & Người dùng biết kết quả gửi đã lưu; kết quả này không xác nhận người nhận đã đọc thư. \\ \hline
+\end{tabularx}}
+\end{minipage}\par\addvspace{8pt}
+
