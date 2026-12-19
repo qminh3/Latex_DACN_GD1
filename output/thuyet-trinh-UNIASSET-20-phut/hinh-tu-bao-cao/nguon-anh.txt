@@ -1,0 +1,11 @@
+﻿Ảnh trích nguyên từ báo cáo HK261-DATN-036_2212019_2211850_2210986.pdf. Trang dưới đây là thứ tự trang PDF, không phải số trang in.
+
+logo-Bach-khoa.png: 3508×2481, trang PDF 104.
+tong-quan-noi-bo.png: 1920×2176, trang PDF 104.
+chi-tiet-PO.png: 1650×797, trang PDF 106.
+danh-sach-phieu-nhap.png: 1024×583, trang PDF 107.
+tra-cuu-tai-san.png: 1024×640, trang PDF 107.
+tong-quan-NCC.png: 1280×720, trang PDF 109.
+
+Đề xuất: slide 13 dùng tra-cuu-tai-san.png; slide 14 dùng hai ảnh tong-quan-noi-bo.png và tong-quan-NCC.png; slide 12/demo có thể dùng chi-tiet-PO.png và danh-sach-phieu-nhap.png.
+Chỉ dùng ảnh trong phạm vi đã xác nhận: theo dõi đấu thầu và ghi nhận kết quả bên ngoài. Các ảnh là nguồn minh họa từ báo cáo, không phải ảnh chụp kiểm tra lại website ngày 15/12/2026.

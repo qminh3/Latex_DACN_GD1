@@ -31,25 +31,6 @@ Sơ đồ tập trung vào các thực thể nghiệp vụ chính ở mức khá
 \clearpage
 
 \subsection{Các nhóm thực thể và ý nghĩa}
-Bảng~\ref{tab:ch4-module-database-initial} chia các thực thể trên hình thành tám nhóm để dễ theo dõi. Cách chia theo dữ liệu có thể khác cách chia mô-đun xử lý; một quy trình thường sử dụng bảng thuộc nhiều nhóm.
-
-\begin{table}[H]\centering\small
-	\caption{Các nhóm thực thể trên ERD tổng quan}
-	\label{tab:ch4-module-database-initial}
-	\begin{tabularx}{\textwidth}{|p{3.0cm}|X|}\hline
-		\textbf{Nhóm} & \textbf{Thực thể và trách nhiệm} \\ \hline
-		Tổ chức và phân quyền & \texttt{roles}, \texttt{users}, \texttt{departments}: vai trò, tài khoản nội bộ và đơn vị. \\ \hline
-		Cơ sở và vị trí & \texttt{facilities}, \texttt{buildings}, \texttt{rooms}, \texttt{warehouses}: địa điểm và nơi lưu giữ. \\ \hline
-		Danh mục và tài sản & \texttt{categories}, \texttt{products}, \texttt{items}: loại sản phẩm, mặt hàng và thiết bị cá biệt. \\ \hline
-		Đề xuất và kế hoạch & \path{purchase_request_forms}, \path{proposal_items}, \path{procurement_plans}, \path{procurement_plan_items}: đầu phiếu và dòng hàng. \\ \hline
-		Doanh nghiệp và mua sắm & \texttt{companies}, \texttt{suppliers}, \texttt{biddings}, \path{bidding_participants}, \texttt{contracts}, \texttt{orders}: chủ thể cung cấp, hồ sơ tham gia, hợp đồng và PO. \\ \hline
-		Nhập và kiểm tra & \path{warehouse_receipts}, \path{warehouse_receipt_items}, \path{warehouse_receipt_inspection_units}: phiếu, dòng nhập và góc nhìn kiểm tra từng thiết bị. \\ \hline
-		Cấp phát và luân chuyển & \path{asset_transfer_requests}, \path{transfer_request_groups}, \path{item_requests}: nhu cầu, phiếu nhóm và dòng tài sản xử lý. \\ \hline
-		Đánh giá và bảo trì & \path{item_evaluations}, \path{item_repair_requests}, \texttt{maintenances}: tình trạng, yêu cầu sửa và công việc thực hiện. \\ \hline
-	\end{tabularx}
-\end{table}
-
-\subsection{Các nhóm thực thể và ý nghĩa}
 Bảng~\ref{tab:ch4-module-database} chia các thực thể trên hình thành tám nhóm để thuận tiện theo dõi. Cách chia theo dữ liệu có thể khác cách chia mô-đun xử lý; một quy trình nghiệp vụ thường sử dụng bảng thuộc nhiều nhóm.
 
 \begin{table}[H]\centering\small
@@ -144,7 +125,6 @@ hỗ trợ được lược bỏ để làm rõ cấu trúc tổng thể. Đư�
 	\resizebox{\textwidth}{!}{\input{Components/figures/erd-receiving}}
 	\caption{Quan hệ rút gọn của hợp đồng, PO và tiếp nhận }
 	\label{fig:ch4-erd-receiving}
-	\label{fig:ch4-erd-overview}
 \end{figure}
 
 Sơ đồ trình bày các quan hệ dữ liệu chính của quy trình tiếp nhận

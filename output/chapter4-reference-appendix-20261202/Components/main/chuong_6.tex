@@ -27,38 +27,75 @@ Khi người dùng mở tên miền chính, Nginx trả các tệp HTML, JavaScr
 		Hệ điều hành & Ubuntu 24.04.5 LTS, nhân Linux 6.8.0-151 theo báo cáo triển khai. \\
 		Môi trường container & Docker 29.1.3 và Docker Compose 2.40.3. Ba dịch vụ ứng dụng có chính sách khởi động lại \texttt{unless-stopped}. \\
 		Giao diện và proxy & React và Vite tạo thư mục \texttt{dist}. Nginx 1.27 phục vụ thư mục này với quyền chỉ đọc và chuyển tiếp yêu cầu đến backend. \\
-		Xử lý nghiệp vụ & Node.js 22 chạy mã Express đã biên dịch bằng lệnh \texttt{node build/main.js}. Container backend được giới hạn bộ nhớ ở mức \texttt{450m}. \\
+		Xử lý nghiệp vụ & Container chạy trên image \texttt{node:22-alpine}, thực thi mã Express đã biên dịch bằng lệnh \texttt{node build/main.js} và giới hạn bộ nhớ ở mức \texttt{450m}. \\
 		Redis & Redis 7 lưu dữ liệu trên volume riêng. Backend kết nối bằng tên dịch vụ \texttt{redis} trong mạng Compose. \\
 		\bottomrule\end{tabularx}\end{table}
 
-\noindent\begin{minipage}{\linewidth}
-\setlength{\parindent}{1.5em}
-Trong cấu hình Compose, Nginx đọc trực tiếp thư mục bản build của frontend. Container backend nạp cấu hình riêng, chạy mã đã biên dịch và kết nối với Redis qua tên dịch vụ. Đoạn trích dưới đây thể hiện các thiết lập liên quan trong hai dịch vụ.
+Trong cấu hình Compose, Nginx đọc trực tiếp thư mục bản đóng gói của frontend; container backend nạp cấu hình riêng, chạy mã đã biên dịch và kết nối với Redis qua tên dịch vụ. Cấu hình reverse proxy, chuyển hướng HTTPS và định tuyến lưu lượng cho frontend lẫn backend được trình bày trong Đoạn mã~\ref{lst:ch6-nginx}.
 
-\begin{Verbatim}[fontsize=\small,breaklines=true]
-services:
-  be:
-    image: node:22-alpine
-    working_dir: /app
-    volumes:
-      - ./qttb-be:/app
-    env_file:
-      - ./qttb-be/.env
-    environment:
-      - PORT=4000
-    command: node build/main.js
-    mem_limit: 450m
-    depends_on:
-      - redis
-  nginx:
-    image: nginx:1.27-alpine
-    ports:
-      - '80:80'
-      - '443:443'
-    volumes:
-      - ./qttb-fe/dist:/usr/share/nginx/html:ro
-\end{Verbatim}
-\end{minipage}
+\begin{lstlisting}[language=nginx, caption={Cấu hình Nginx reverse proxy và chứng chỉ SSL trên VPS ứng dụng}, label={lst:ch6-nginx}]
+	server {
+		listen 80;
+		server_name uniasset.info.vn www.uniasset.info.vn api.uniasset.info.vn;
+		
+		location /.well-known/acme-challenge/ {
+			root /var/www/certbot;
+		}
+		
+		location / {
+			return 301 https://$host$request_uri;
+		}
+	}
+	
+	server {
+		listen 443 ssl;
+		http2 on;
+		server_name www.uniasset.info.vn;
+		
+		ssl_certificate     /etc/letsencrypt/live/uniasset.info.vn/fullchain.pem;
+		ssl_certificate_key /etc/letsencrypt/live/uniasset.info.vn/privkey.pem;
+		
+		return 301 https://uniasset.info.vn$request_uri;
+	}
+	
+	# Frontend
+	server {
+		listen 443 ssl;
+		http2 on;
+		server_name uniasset.info.vn;
+		
+		ssl_certificate     /etc/letsencrypt/live/uniasset.info.vn/fullchain.pem;
+		ssl_certificate_key /etc/letsencrypt/live/uniasset.info.vn/privkey.pem;
+		
+		location / {
+			root /usr/share/nginx/html;
+			index index.html;
+			try_files $uri $uri/ /index.html;
+		}
+	}
+	
+	# Backend API
+	server {
+		listen 443 ssl;
+		http2 on;
+		server_name api.uniasset.info.vn;
+		client_max_body_size 20M;
+		
+		ssl_certificate     /etc/letsencrypt/live/uniasset.info.vn/fullchain.pem;
+		ssl_certificate_key /etc/letsencrypt/live/uniasset.info.vn/privkey.pem;
+		
+		location / {
+			proxy_pass http://be:4000;
+			proxy_http_version 1.1;
+			proxy_set_header Upgrade $http_upgrade;
+			proxy_set_header Connection "upgrade";
+			proxy_set_header Host $host;
+			proxy_set_header X-Real-IP $remote_addr;
+			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+			proxy_set_header X-Forwarded-Proto $scheme;
+		}
+	}
+\end{lstlisting}
 
 \section{Tên miền, HTTPS và truy cập dịch vụ}
 
@@ -69,7 +106,8 @@ Các bản ghi DNS loại A được chia thành hai nhóm theo máy chủ đíc
 	\label{tab:ch6-domains}
 	\begin{tabularx}{\linewidth}{@{}p{4.4cm}p{3.1cm}X@{}}\toprule
 		\textbf{Tên miền} & \textbf{Máy chủ đích} & \textbf{Chức năng} \\ \midrule
-		\nolinkurl{uniasset.info.vn} & VPS ứng dụng & Phục vụ giao diện nội bộ và cổng nhà cung cấp. \\
+		\nolinkurl{uniasset.info.vn} & VPS ứng dụng & Phục vụ giao diện nội bộ. \\
+		\nolinkurl{supplier.uniasset.info.vn} & VPS ứng dụng & Cổng doanh nghiệp, giới thiệu thông tin và truy cập các chức năng dành cho nhà cung cấp. \\
 		\nolinkurl{www.uniasset.info.vn} & VPS ứng dụng & Chuyển hướng về tên miền chính. \\
 		\nolinkurl{api.uniasset.info.vn} & VPS ứng dụng & Nhận yêu cầu API và chuyển tiếp kết nối Socket.IO. \\
 		\nolinkurl{s3.uniasset.info.vn} & Máy chủ phụ trợ & Cung cấp giao diện S3 cho việc tải lên và tải xuống tệp. \\
@@ -105,24 +143,37 @@ Máy chủ ảo (VPS) có khoảng 1 GB RAM. Khi thử build frontend trực ti�
 \begin{figure}[htbp]\centering
 	\begin{tikzpicture}[font=\small,b/.style={draw,rounded corners,align=center,text width=10.4cm,minimum height=.66cm}]
 		\node[b] (a) at (0,0) {Chọn phiên bản và đặt địa chỉ API của hệ thống};
-		\node[b] (b) at (0,-1.05) {Build frontend và backend trên máy tính của nhóm};
-		\node[b] (c) at (0,-2.1) {Nén và chuyển các tệp lên VPS};
-		\node[b] (d) at (0,-3.15) {Cập nhật giao diện và khởi động lại dịch vụ đã thay đổi};
-		\node[b] (e) at (0,-4.2) {Kiểm tra đăng nhập, tệp đính kèm và thư thử nghiệm};
-		\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+		\node[b] (b) at (0,-1.05) {Kiểm tra mã nguồn (Lint/Type-check) và chạy kiểm thử tự động};
+		\node[b] (c) at (0,-2.1) {Build frontend và backend trên máy tính của nhóm};
+		\node[b] (d) at (0,-3.15) {Nén và chuyển các tệp lên VPS};
+		\node[b] (e) at (0,-4.2) {Cập nhật giao diện và khởi động lại dịch vụ đã thay đổi};
+		\node[b] (f) at (0,-5.25) {Kiểm thử sau triển khai (đăng nhập, tệp đính kèm và thư thử nghiệm)};
+		\draw[->] (a)--(b);
+		\draw[->] (b)--(c);
+		\draw[->] (c)--(d);
+		\draw[->] (d)--(e);
+		\draw[->] (e)--(f);
 	\end{tikzpicture}
 	\caption{Quy trình đưa phiên bản mới lên máy chủ}
 	\label{fig:ch6-release}
 \end{figure}
-
 \begin{enumerate}
 	\item \textbf{Chuẩn bị cấu hình.} Chọn phiên bản giao diện và dịch vụ xử lý nghiệp vụ tương thích. Đặt địa chỉ API đang triển khai trong tệp \texttt{.env.production} để giao diện gửi yêu cầu đến đúng máy chủ.
-	\item \textbf{Build.} Đây là bước tạo các tệp dùng để chạy ứng dụng từ mã nguồn. Trên máy tính của nhóm, dùng \texttt{npm run build} để tạo các tệp giao diện trong thư mục \texttt{dist}. Kiểm tra địa chỉ API trong gói đã tạo, vì Vite đưa giá trị này vào các tệp ngay khi đóng gói. Đối với backend, nhóm biên dịch mã TypeScript thành JavaScript, sửa đường dẫn nhập mô-đun bằng \texttt{tsc-alias} và lưu kết quả trong thư mục \texttt{build}.
-	\item \textbf{Cập nhật trên VPS.} Nén các tệp, gửi lên VPS qua SCP (công cụ sao chép tệp qua SSH) và giải nén vào thư mục của ứng dụng. Nginx đọc các tệp giao diện mới trực tiếp từ \texttt{dist}. Khi cập nhật backend, nhóm cài thêm thư viện nếu danh sách phụ thuộc thay đổi, sau đó khởi động lại container bằng lệnh \texttt{docker compose restart be}.
-	\item \textbf{Kiểm tra phiên bản mới.} Xem trạng thái container và nhật ký kết nối. Thử đăng nhập, tải tệp và gửi thư nghiệm thu theo Bảng~\ref{tab:ch6-checks}.
+	
+	\item \textbf{Kiểm tra mã nguồn và kiểm thử tự động (Testing).} Trước khi đóng gói phát hành, nhóm thực hiện kiểm tra chất lượng mã nguồn (linting, kiểm tra kiểu dữ liệu tĩnh với TypeScript) và chạy các bộ kiểm thử đơn vị (unit test) cũng như kiểm thử tích hợp API (integration test) đối với các luồng nghiệp vụ trọng yếu, bao gồm xác thực người dùng, quản lý kế hoạch mua sắm, hợp đồng và thanh toán. Quy trình chỉ tiếp tục sang bước đóng gói khi toàn bộ các ca kiểm thử đều đạt yêu cầu, giúp ngăn chặn lỗi hồi quy (regression) xuất hiện trên môi trường vận hành.
+	
+	\item \textbf{Build.} Đây là bước tạo các tệp dùng để chạy ứng dụng từ mã nguồn. Trên máy tính của nhóm, sử dụng lệnh \texttt{npm run build} để tạo các tệp giao diện trong thư mục \texttt{dist}. Kiểm tra địa chỉ API trong gói đã tạo, vì Vite đưa giá trị này vào các tệp ngay khi đóng gói. Đối với backend, nhóm biên dịch mã TypeScript thành JavaScript, sửa đường dẫn nhập mô-đun bằng \texttt{tsc-alias} và lưu kết quả trong thư mục \texttt{build}.
+	
+	\item \textbf{Cập nhật trên VPS.} Nén các tệp, gửi lên VPS qua SCP (công cụ sao chép tệp qua SSH) và giải nén vào thư mục của ứng dụng. Nginx đọc các tệp giao diện mới trực tiếp từ \texttt{dist}. Khi cập nhật backend, nhóm cài đặt bổ sung thư viện nếu danh sách phụ thuộc thay đổi, sau đó khởi động lại container bằng lệnh \texttt{docker compose restart be}.
+	
+	\item \textbf{Kiểm thử sau triển khai (Smoke Test).} Kiểm tra trạng thái container và nhật ký kết nối để đảm bảo dịch vụ khởi động ổn định. Thực hiện kiểm thử đầu cuối (end-to-end) các chức năng cốt lõi, bao gồm đăng nhập, tải tệp đính kèm lên hệ thống lưu trữ S3 và gửi thư nghiệm thu qua SMTP theo Bảng~\ref{tab:ch6-checks}.
 \end{enumerate}
 
-Nhóm chạy tệp lệnh PowerShell \texttt{deploy.ps1} trên máy tính dùng để đóng gói. Các chế độ \texttt{fe}, \texttt{be} và \texttt{all} lần lượt cập nhật giao diện, backend hoặc cả hai. Tùy chọn \texttt{-Install} dùng để cài lại thư viện. Tệp lệnh dừng nếu bước build thất bại hoặc gói giao diện vẫn trỏ đến địa chỉ dùng khi lập trình.
+Nhóm sử dụng tệp lệnh PowerShell (\href{https://drive.google.com/file/d/1iqR3wLHqNV3GV96JH9qs5pqz3Dr4YZrK/view?usp=sharing}{\texttt{deploy.ps1}}) 
+trên máy tính dùng để đóng gói. Các chế độ 
+\texttt{fe}, \texttt{be} và \texttt{all} 
+lần lượt thực hiện cập nhật giao diện, backend hoặc cả hai. 
+Tùy chọn \texttt{-Install} cho phép cài đặt lại các thư viện cần thiết. Tệp lệnh tự động dừng khi quá trình build thất bại hoặc khi gói giao diện vẫn tham chiếu đến địa chỉ máy chủ được sử dụng trong môi trường phát triển.
 
 Kho mã cũng có cấu hình kiểm tra phiên bản bằng GitLab CI. Khi chạy tác vụ kiểm tra, người thực hiện cung cấp gói mã nguồn, checksum để xác minh tính toàn vẹn của gói và tệp cấu hình môi trường. GitLab CI lưu kết quả để nhóm biết gói nào đã được kiểm tra. Nhóm thực hiện việc đưa ứng dụng lên VPS bằng tệp lệnh PowerShell.
 
@@ -158,7 +209,7 @@ Các sự cố trong Bảng~\ref{tab:ch6-incidents} đã được nhóm ghi nh�
 		Giao diện gọi API cục bộ & Địa chỉ phát triển được đóng vào gói Vite. & Sửa \texttt{VITE\_APP\_URL} trong cấu hình phát hành, build lại và kiểm tra gói. \\
 		TypeScript báo thiếu \texttt{./models} & Máy tính thực hiện bước build còn thiếu các mô hình được sinh tự động. & Biên dịch ở môi trường đã có mô hình rồi chuyển bản build. \\
 		Cài thư viện gặp lỗi 404 & Môi trường chạy không lấy được gói riêng dùng để sinh mô hình. & Tách gói sinh mã khỏi danh sách phụ thuộc cài trên máy chủ. \\
-		Backend báo thiếu Express & Thư viện chạy ứng dụng chưa được cài. & Cài phụ thuộc trong container Node.js 22. \\
+		Backend báo thiếu Express & Thư viện chạy ứng dụng chưa được cài. & Cài phụ thuộc trong container Node.js 22 alpine . \\
 		Nginx không tìm thấy \texttt{be} & Backend dừng do lỗi khi khởi động. & Khắc phục backend, sau đó khởi động lại các dịch vụ. \\
 		Backend bị từ chối kết nối Redis & Cấu hình dùng địa chỉ loopback hoặc IP ngoài container. & Đặt \texttt{REDIS\_HOST} bằng tên dịch vụ \texttt{redis}. \\
 		Trang trắng, tệp tĩnh trả 403 & Tiến trình Nginx thiếu quyền đọc thư mục đã chuyển qua SCP. & Giải nén gói và cấp quyền đọc tệp, quyền đi qua thư mục cho Nginx. \\

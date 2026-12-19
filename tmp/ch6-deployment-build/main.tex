@@ -6,7 +6,53 @@
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setdefaultlanguage{vietnamese}
+\usepackage{listings}
+\usepackage{xcolor}
 
+% Đổi tiêu đề mặc định "Listing" thành "Đoạn mã"
+\renewcommand{\lstlistingname}{Đoạn mã}
+
+% Bảng màu giống trong ảnh mẫu
+\definecolor{codebg}{rgb}{0.96, 0.96, 0.94}      % Nền kem nhạt
+\definecolor{codekw}{rgb}{0.80, 0.13, 0.45}      % Từ khóa (hồng đậm)
+\definecolor{codestr}{rgb}{0.75, 0.15, 0.15}     % Chuỗi / tham số (đỏ nâu)
+\definecolor{codecomment}{rgb}{0.38, 0.48, 0.38} % Ghi chú (xanh rêu nhạt)
+\definecolor{codenum}{rgb}{0.55, 0.55, 0.55}     % Số dòng (xám)
+
+% Định nghĩa từ khóa cho cấu hình Nginx
+\lstdefinelanguage{nginx}{
+	morekeywords={server, listen, http2, server_name, ssl_certificate,
+		ssl_certificate_key, location, root, index, try_files,
+		return, client_max_body_size, proxy_pass,
+		proxy_http_version, proxy_set_header},
+	sensitive=true,
+	morecomment=[l]{\#},
+	morestring=[b]"
+}
+
+% Thiết lập hiển thị khung mã nguồn
+\lstset{
+	backgroundcolor=\color{codebg},
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{codekw}\bfseries,
+	stringstyle=\color{codestr},
+	commentstyle=\color{codecomment}\itshape,
+	numberstyle=\tiny\color{codenum},
+	numbers=left,
+	numbersep=8pt,
+	frame=single,
+	rulecolor=\color{black!60},
+	framerule=0.6pt,
+	xleftmargin=12pt,
+	framexleftmargin=6pt,
+	framexrightmargin=6pt,
+	framextopmargin=4pt,
+	framexbottommargin=4pt,
+	captionpos=b,
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=4
+}
 \setmainfont{Times New Roman}[
   Scale=1.0,
   Ligatures=TeX

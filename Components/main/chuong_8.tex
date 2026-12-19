@@ -82,16 +82,16 @@ Trước khi phát hành, nhóm rà soát cấu hình theo từng môi trường
 
 \subsection{Hướng phát triển}
 
-Bảng~\ref{tab:ch8-next} tập trung vào những việc giúp kiểm chứng các luồng đang có và hỗ trợ cán bộ quản lý thiết bị trong quá trình sử dụng.
+Trong giai đoạn tiếp theo, phạm vi kiểm chứng cần bổ sung tập trung vào các kịch bản tạo mới toàn chuỗi nghiệp vụ, kiểm soát quyền ghi, xử lý tranh chấp khi nhập kho, kiểm thử theo dõi thanh toán trên API thật, các dịch vụ hỗ trợ (lưu trữ tệp, gửi thư điện tử) và đo hiệu năng theo tải. Về mặt chức năng, nhóm đề xuất phát triển thêm quy trình báo mất và xử lý tài sản, đồng thời mở rộng nghiệp vụ kiểm kê bằng mã QR hoặc mã vạch. Các hạng mục hoàn thiện cụ thể được tổng hợp tại Bảng~\ref{tab:ch8-next}.
 
 \begin{table}[H]\centering\small
 	\caption{Các hướng phát triển của UNIASSET}
 	\label{tab:ch8-next}
 	\begin{tabularx}{\linewidth}{@{}p{3.6cm}X@{}}\toprule
 		\textbf{Hướng phát triển} & \textbf{Công việc đề xuất} \\ \midrule
-		Kiểm thử toàn quy trình & Xây dựng môi trường kiểm thử E2E riêng và tự động khởi tạo, làm sạch dữ liệu kiểm thử. Kiểm tra quy trình mua sắm đến cấp phát với nhiều vai trò, bao gồm trường hợp từ chối, giao từng phần và đóng đơn theo thỏa thuận hủy phần giao thiếu. \\
-		Hiệu năng và tính nhất quán & Đo thời gian phản hồi và tỷ lệ lỗi khi nhiều người dùng thao tác. Kiểm tra các tình huống tranh chấp số lượng, gửi yêu cầu lặp và hoàn tác giao dịch nhập kho. \\
-		Vòng đời tài sản & Hoàn thiện theo dõi bảo hành, bảo dưỡng và hiệu chuẩn. Mở rộng tra cứu tại nơi kiểm kê bằng mã QR hoặc mã vạch và tổng hợp lịch sử theo từng thiết bị. \\
+		Kiểm thử toàn quy trình & Xây dựng môi trường kiểm thử E2E riêng và tự động khởi tạo, làm sạch dữ liệu kiểm thử. Kiểm tra kịch bản tạo mới toàn chuỗi từ yêu cầu mua sắm đến cấp phát với nhiều vai trò, bao gồm kiểm soát quyền ghi, kiểm thử thanh toán trên API thật, dịch vụ hỗ trợ cùng các trường hợp từ chối, giao từng phần và đóng đơn theo thỏa thuận hủy phần giao thiếu. \\
+		Hiệu năng và tính nhất quán & Đo thời gian phản hồi và tỷ lệ lỗi theo các mức tải khi nhiều người dùng thao tác đồng thời. Kiểm tra các tình huống tranh chấp số lượng khi nhập kho, gửi yêu cầu lặp và hoàn tác giao dịch. \\
+		Vòng đời tài sản & Bổ sung quy trình báo mất và xử lý tài sản; hoàn thiện theo dõi bảo hành, bảo dưỡng và hiệu chuẩn. Mở rộng nghiệp vụ kiểm kê và tra cứu lịch sử theo từng thiết bị bằng mã QR hoặc mã vạch. \\
 		Trải nghiệm người dùng & Cải thiện danh sách hồ sơ cần xử lý theo vai trò, tìm kiếm, bộ lọc và xuất báo cáo. Tối ưu màn hình kiểm kê và bàn giao trên thiết bị di động. \\
 		Vận hành và an toàn dữ liệu & Bổ sung môi trường thử nghiệm trước phát hành, sao lưu PostgreSQL và MinIO, diễn tập phục hồi, giám sát lỗi và rà soát quyền đối với thao tác quan trọng. \\
 		\bottomrule

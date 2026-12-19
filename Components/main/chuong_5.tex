@@ -45,14 +45,22 @@ PostgreSQL lưu các hồ sơ và quan hệ giữa chúng. Chẳng hạn, khóa 
 Redis lưu dữ liệu có thời hạn phục vụ phiên đăng nhập. Khi người dùng làm mới phiên, BE kiểm tra thông tin đã lưu trước khi cấp token truy cập mới. Cấu hình kết nối của PostgreSQL và Redis được đọc từ biến môi trường.
 
 \subsection{Lưu trữ tệp tương thích S3}
+\label{subsec:ch5-storage-s3}
 
-Khi người dùng tải lên báo giá hoặc biên bản, BE kiểm tra tệp và ghi nội dung vào kho lưu trữ đối tượng. Cơ sở dữ liệu lưu khóa tệp và thông tin hồ sơ liên quan. Khi người dùng mở tài liệu, BE kiểm tra quyền trên hồ sơ trước khi cấp liên kết tải có thời hạn. Thành phần \path{config/lib/storage.ts} sử dụng API S3 để kết nối đến kho tệp.
+Các tài liệu nghiệp vụ như hồ sơ mời thầu, báo giá, hợp đồng và biên bản tiếp nhận được lưu trữ tách biệt khỏi cơ sở dữ liệu quan hệ thông qua kho lưu trữ đối tượng tương thích giao thức S3. Thành phần \path{config/lib/storage.ts} ở tầng máy chủ đảm nhiệm việc kết nối, ghi tệp, đọc dữ liệu và cấp liên kết tải tệp dựa trên cấu hình môi trường.
 
-Cấu hình Docker Compose hiện tại đặt tên dịch vụ là \texttt{minio} và chạy RustFS. Cả RustFS và MinIO cung cấp giao diện S3 để BE thực hiện các thao tác lưu, đọc và cấp liên kết tải tệp theo cấu hình của môi trường.
+Khi người dùng tải lên tài liệu, backend kiểm tra định dạng, dung lượng và quyền thao tác trên hồ sơ trước khi lưu nội dung tệp vào kho đối tượng; cơ sở dữ liệu chỉ lưu khóa định danh tệp (object key) cùng thông tin liên kết với hồ sơ nghiệp vụ tương ứng. Ở chiều truy xuất, khi người dùng yêu cầu mở tài liệu, máy chủ kiểm tra lại quyền truy cập đối với hồ sơ nguồn trước khi tạo liên kết tải tạm thời (Presigned URL). Trong cấu hình triển khai bằng Docker Compose, dịch vụ lưu trữ (định danh là \texttt{minio}) sử dụng \textbf{RustFS} cung cấp giao diện chuẩn S3, giúp backend giao tiếp đồng nhất mà không phụ thuộc vào một nhà cung cấp đám mây cố định.
+
+Cách tổ chức lưu trữ này đáp ứng ba yêu cầu trọng tâm về an toàn và vận hành hệ thống:
+\begin{itemize}
+	\item \textbf{Tự chủ hạ tầng dữ liệu (Data Sovereignty):} Toàn bộ tệp chứng từ được lưu trữ trực tiếp trên máy chủ riêng của hệ thống thay vì phụ thuộc vào các dịch vụ đám mây bên thứ ba như AWS hay Google Cloud.
+	\item \textbf{Kiểm soát truy cập tập trung qua Backend:} Kho lưu trữ (bucket) được thiết lập ở chế độ riêng tư (Private); thông tin xác thực (Access Key và Secret Key) chỉ lưu tại tầng máy chủ và không cấp phát xuống phía client. Mọi thao tác ghi hoặc xóa tệp đều phải đi qua lớp xác thực và phân quyền của backend, còn quyền tải tệp chỉ được cấp thông qua Presigned URL có thời hạn hiệu lực ngắn.
+	\item \textbf{Cô lập mạng lưu trữ (Network Isolation):} Luồng giao tiếp giữa backend và dịch vụ RustFS/MinIO được định tuyến qua mạng nội bộ (Docker network, địa chỉ IP riêng hoặc kênh kết nối riêng giữa các máy chủ), tránh mở cổng truy cập trực tiếp dịch vụ lưu trữ ra Internet công cộng.
+\end{itemize}
 
 \subsection{Kiểm tra email bằng Mailpit}
 
-Khi chức năng gửi email được cấu hình cho môi trường phát triển, BE dùng Nodemailer để gửi thư qua SMTP đến Mailpit. Hộp thư Web của Mailpit cho phép kiểm tra tiêu đề, nội dung và người nhận của các thư nghiệp vụ, chẳng hạn thông báo kết quả đấu thầu. Cấu hình SMTP dùng khi đưa hệ thống vào vận hành được trình bày tại Chương~\ref{chap:trien-khai}.
+Trong môi trường phát triển và kiểm thử, hệ thống sử dụng Mailpit làm máy chủ SMTP giả lập (mock SMTP server) nhằm cô lập luồng gửi thư và tránh phát tán email ra các địa chỉ thật bên ngoài. Cụ thể, dịch vụ Backend (BE) sử dụng thư viện Nodemailer để kết nối và đẩy thư đến Mailpit thông qua giao thức SMTP (cổng 1025). Toàn bộ thư đi đều được giữ lại và hiển thị trực quan trên giao diện hộp thư Web của Mailpit (mail.uniasset.info.vn), cho phép nhóm phát triển kiểm tra chi tiết tiêu đề, bố cục HTML, tệp đính kèm và địa chỉ người nhận của các email nghiệp vụ (như thông báo kết quả đấu thầu, xác nhận bàn giao tài sản hoặc cấp tài khoản). Cấu hình chuyển đổi sang dịch vụ SMTP thực tế khi đưa hệ thống vào vận hành chính thức được trình bày chi tiết tại Chương~\ref{chap:trien-khai}.
 
 \section{Hiện thực các phân hệ máy chủ (BE)}
 \label{sec:ch5-backend}
@@ -88,26 +96,26 @@ Dữ liệu phòng ban và địa điểm phục vụ những công việc khác
 Hồ sơ công ty lưu thông tin pháp nhân và liên hệ. Mỗi tài khoản thuộc công ty có một vai trò để thực hiện công việc được giao. Khi một doanh nghiệp bổ sung nhóm hàng, hồ sơ đăng ký ngành hàng được gửi và xét duyệt riêng. Nhân sự nội bộ có thể tra cứu trạng thái của doanh nghiệp, tài khoản và ngành hàng từ các hồ sơ tương ứng.
 
 \subsection{Ngân sách và kế hoạch mua sắm}
-Dữ liệu ngân sách được tổ chức theo năm tài chính, quý và đơn vị. Khi lập kế hoạch, cán bộ quản lý tài sản chọn các yêu cầu đủ điều kiện để tổng hợp mặt hàng và số lượng. BE lưu liên kết với từng yêu cầu ban đầu để cán bộ biết một dòng kế hoạch được tổng hợp từ những đơn vị nào. Trong giai đoạn chuẩn bị, cán bộ có thể gửi nội dung để đơn vị đối chiếu và hoàn thiện giá dự kiến.
+Dữ liệu ngân sách được quản lý tập trung theo mô hình quỹ nguồn lực  không phụ thuộc vào năm tài chính hay quý. Mỗi khoản kinh phí khi khởi tạo được gắn định danh người tạo , tên nguồn, mô tả  và thời điểm bắt đầu hiệu lực đóng vai trò như thẻ phân loại để truy vết. Khi thực hiện giải ngân hoặc phân bổ cho các hạng mục mua sắm, hệ thống lưu lại liên kết trực tiếp với nguồn vốn tương ứng, giúp cán bộ dễ dàng đối soát nguồn gốc dòng tiền cũng như theo dõi thời gian đã giải ngân kể từ lúc cấp vốn.
+Khi lập kế hoạch mua sắm, cán bộ quản lý tài sản chọn các yêu cầu đủ điều kiện để tổng hợp mặt hàng và số lượng. BE lưu liên kết với từng yêu cầu ban đầu để cán bộ biết một dòng kế hoạch được tổng hợp từ những đơn vị nào. Trong giai đoạn chuẩn bị, cán bộ có thể gửi nội dung để đơn vị đối chiếu và hoàn thiện giá dự kiến.   Phòng Tài chính thẩm định kế hoạch trước khi Ban Giám hiệu phê duyệt. BE kiểm tra cấp duyệt và quyền của tài khoản ở mỗi bước, đồng thời lưu lịch sử để cán bộ theo dõi hồ sơ đã chuyển đến đâu. Kế hoạch được duyệt cung cấp dữ liệu đầu vào khi lập gói thầu
 
-Phòng Tài chính thẩm định kế hoạch trước khi Ban Giám hiệu phê duyệt. BE kiểm tra cấp duyệt và quyền của tài khoản ở mỗi bước, đồng thời lưu lịch sử để cán bộ theo dõi hồ sơ đã chuyển đến đâu. Kế hoạch được duyệt cung cấp dữ liệu đầu vào khi lập gói thầu.
-
-\subsection{Đấu thầu và lựa chọn nhà cung cấp}
+\subsection{ Quản lý thông tin đấu thầu và kết quả lựa chọn nhà cung cấp}
 \label{subsec:ch5-be-bidding}
 
-Cán bộ lập gói thầu cùng danh mục hàng hóa, sau đó công bố thông báo mời thầu với thời gian nhận hồ sơ và tài liệu liên quan. Nhà cung cấp chuẩn bị báo giá theo từng mặt hàng. Lớp \path{supplier-bid-workflow.ts} xử lý lưu nháp, nộp và rút hồ sơ. Khi nộp, BE kiểm tra thời hạn nhận hồ sơ, số lượng chào và tính lại tổng giá từ các dòng hàng. Hồ sơ nộp chính thức trở thành căn cứ để cán bộ sơ tuyển và so sánh giá.
+Toàn bộ quy trình tổ chức mời thầu, tiếp nhận hồ sơ dự thầu và đánh giá xếp hạng nhà cung cấp đều được thực hiện độc lập trên Hệ thống mạng đấu thầu quốc gia theo quy định của Nhà nước. Hệ thống không trực tiếp tổ chức đấu thầu trực tuyến mà đóng vai trò quản lý hồ sơ theo dõi nội bộ, ghi nhận biến động danh sách nhà thầu tham gia và tiếp nhận kết quả trúng thầu để phục vụ quy trình ký kết hợp đồng
 
-Cán bộ quản lý tài sản lập phương án lựa chọn từ kết quả đánh giá. BE kiểm tra trạng thái hồ sơ và cấp xử lý khi tiếp nhận phương án. Phòng Tài chính thẩm định, sau đó Ban Giám hiệu phê duyệt. Nếu hồ sơ được trả lại, người phụ trách sửa và trình lại theo bước tương ứng. Khi cấp cuối chấp thuận, BE cập nhật kết quả trúng thầu và tạo hợp đồng nháp trong cùng một giao dịch. Hợp đồng giữ liên kết với gói thầu, doanh nghiệp trúng thầu và dữ liệu giá để cán bộ tiếp tục hoàn thiện.
+Cụ thể, từ kế hoạch mua sắm đã được phê duyệt, cán bộ quản lý tài sản khởi tạo bản ghi gói thầu trên hệ thống cùng danh mục hàng hóa tương ứng để theo dõi tiến độ. Trong quá trình đấu thầu diễn ra trên cổng thông tin Nhà nước, cán bộ cập nhật danh sách các doanh nghiệp đăng ký tham gia cũng như ghi nhận trạng thái rút hồ sơ (biến động vào/ra thầu) của từng đơn vị nhằm phục vụ công tác lưu trữ và đối soát thông tin.
+Khi có thông báo kết quả lựa chọn nhà thầu chính thức từ bên ngoài, cán bộ thực hiện chọn đơn vị trúng thầu trên hệ thống và lập tờ trình đề xuất phê duyệt kết quả. Dịch vụ Backend (BE) kiểm tra tính hợp lệ của trạng thái gói thầu và phân quyền người xử lý trước khi chuyển hồ sơ qua Phòng Tài chính thẩm định và trình Ban Giám hiệu phê duyệt. Trường hợp hồ sơ bị trả lại do sai sót thông tin, cán bộ chỉnh sửa và trình duyệt lại theo đúng trình tự. Ngay sau khi Ban Giám hiệu chấp thuận, BE thực hiện giao dịch (transaction) cập nhật trạng thái trúng thầu cho doanh nghiệp được chọn, đồng thời tự động khởi tạo bản hợp đồng nháp giữ nguyên liên kết với gói thầu và danh mục hàng hóa để chuyển sang giai đoạn hoàn thiện hợp đồng.
 
 \subsection{Hợp đồng, đơn đặt hàng và thanh toán}
-\label{subsec:ch5-be-contract}
+\label{subsec:ch5-be-contract} 
+\label{subsec:c5-paper-payments}
 
-Cán bộ đối chiếu phạm vi cung cấp và ghi nhận ngày ký theo hợp đồng giấy. Khi lập PO, BE kiểm tra số lượng còn lại của hợp đồng và đề xuất mua sắm đã duyệt. PO nháp giữ chỗ số lượng, còn thao tác phát hành khóa các dòng hàng và gửi đơn để nhà cung cấp xác nhận. Khi đã nhập đủ hàng và xử lý xong các vướng mắc, cán bộ có thể hoàn tất PO. Trường hợp hai bên thống nhất hủy phần giao thiếu, hệ thống lưu riêng lượng thiếu, lý do và chứng từ thỏa thuận, đồng thời giữ số lượng đặt ban đầu.
+Sau khi bản hợp đồng nháp được tạo ra, cán bộ quản lý tiến hành đối chiếu phạm vi cung cấp và cập nhật ngày ký chính thức dựa trên hợp đồng giấy đã ký kết. Từ dữ liệu hợp đồng này, cán bộ có thể khởi tạo các đơn đặt hàng (PO); khi đó, Backend (BE) sẽ tự động kiểm tra định mức số lượng còn lại của hợp đồng cũng như đối chiếu với đề xuất mua sắm đã duyệt. Ở trạng thái nháp, PO chỉ tạm giữ chỗ số lượng; khi thực hiện thao tác phát hành, hệ thống sẽ khóa dữ liệu các dòng hàng và gửi thông báo để nhà cung cấp xác nhận. Sau khi hàng hóa được nhập đủ và các vấn đề phát sinh được xử lý xong, cán bộ có thể đóng hoàn tất PO. Trong trường hợp hai bên thống nhất hủy phần hàng giao thiếu, hệ thống vẫn bảo toàn số lượng đặt ban đầu để phục vụ đối soát, đồng thời lưu tách biệt phần số lượng thiếu kèm lý do và chứng từ thỏa thuận.
 
-\phantomsection\label{subsec:c5-paper-payments}
-Cán bộ lập mốc thanh toán theo hợp đồng giấy và lưu số tiền, ngày thực trả cùng chứng từ sau khi chuyển tiền bên ngoài. Khi trả một phần, hệ thống giữ số tiền còn lại của mốc. Nhà cung cấp xem riêng tiến độ bàn giao và tiến độ thanh toán của công ty mình.
+Song song với quá trình giao nhận, cán bộ thiết lập các mốc thanh toán bám sát điều khoản trên hợp đồng giấy, sau đó cập nhật số tiền thực trả, ngày giao dịch và chứng từ đính kèm mỗi khi hoàn tất chuyển khoản bên ngoài. Nếu một đợt chỉ thanh toán một phần, hệ thống tự động ghi nhận và theo dõi phần dư nợ còn lại của mốc đó. Về phía đối tác, nhà cung cấp được cấp quyền truy cập để theo dõi độc lập tiến độ bàn giao và lịch sử thanh toán thuộc phạm vi hợp đồng của mình.
 
-Khi ghi nhận mốc thanh toán cuối, backend kiểm tra hợp đồng đã được xác nhận hoàn tất bàn giao và các vấn đề về giao hàng, nghiệm thu, nhập kho đã được xử lý. Cơ sở dữ liệu áp dụng cùng điều kiện khi khoản mới làm tổng tiền đã trả đạt giá trị hợp đồng trong luồng theo dõi theo giấy. Hệ thống còn trình bày số liệu đối chiếu giữa giá trị hàng nhập và số tiền đã ghi nhận. Số tiền và hạn của từng mốc vẫn được lấy theo thỏa thuận trên hợp đồng giấy. Đây là giới hạn của bản hiện thực so với mục tiêu theo dõi độc lập trong FR-42.
+Tại bước ghi nhận mốc thanh toán cuối cùng, lớp xử lý Backend sẽ kiểm tra điều kiện tiên quyết là hợp đồng phải được xác nhận hoàn tất bàn giao và không còn vướng mắc tồn đọng nào ở khâu giao hàng, nghiệm thu hay nhập kho. Ràng buộc tương tự cũng được áp dụng ở tầng cơ sở dữ liệu ngay khi một khoản chi mới làm tổng số tiền đã thanh toán chạm mức giá trị hợp đồng. Ngoài ra, hệ thống còn cung cấp bảng đối chiếu trực quan giữa tổng giá trị hàng hóa thực nhập và tổng số tiền đã giải ngân. Tuy nhiên, do giá trị và thời hạn từng đợt thanh toán hiện vẫn phụ thuộc vào việc nhập liệu theo thỏa thuận trên hợp đồng giấy, đây là điểm giới hạn của phiên bản hiện thực so với mục tiêu tự động hóa và theo dõi độc lập được đặt ra trong yêu cầu FR-42.
 
 \subsection{Tiếp nhận, nghiệm thu và nhập kho}
 \label{subsec:ch5-be-receiving}
@@ -132,10 +140,15 @@ BE ghi phiếu nhập, các dòng hàng, tài sản và lịch sử nhập trong
 Ví dụ, nhà trường nhận sáu thiết bị và xác nhận năm thiết bị đạt nghiệm thu. Khi nhập toàn bộ phần đạt, hệ thống tạo năm bản ghi tài sản từ dòng hàng tương ứng. Thiết bị còn lại được theo dõi trong hồ sơ xử lý hàng không đạt. Mỗi tài sản mới có mã riêng và liên kết về dòng phiếu nhập để đối chiếu nguồn gốc.
 
 \subsection{Sử dụng tài sản, chứng từ và thông báo}
+\label{subsec:ch5-assets-documents-notifications}
 
-Sau nhập kho, các hồ sơ cấp phát, thu hồi và điều chuyển tham chiếu từng tài sản cụ thể. Khi phiếu hoàn tất, hệ thống cập nhật vị trí hoặc thông tin bàn giao theo nghiệp vụ và lưu lịch sử theo mã thiết bị. Đối với kiểm kê và đánh giá, hệ thống lưu điểm, kết luận và minh chứng theo từng lần thực hiện. Đối với sửa chữa, hồ sơ ghi tình trạng hư hỏng, tiến độ xử lý, kết quả và chi phí thực tế.
+Sau nhập kho, các hồ sơ cấp phát, thu hồi và điều chuyển tham chiếu từng tài sản cụ thể. Khi phiếu hoàn tất, hệ thống cập nhật vị trí hoặc thông tin bàn giao theo nghiệp vụ và lưu lịch sử theo mã thiết bị. Trình tự xử lý chung được minh họa ở Hình~\ref{fig:ch4-flow-transfer}. Tác nhân, điều kiện và các bước lập phiếu, phê duyệt, xác nhận bàn giao được đặc tả tại Mục~\ref{sec:app-uc-lifecycle}.
 
-Chứng từ được lưu trong kho tệp và liên kết với hồ sơ trong cơ sở dữ liệu. Khi người dùng tải biên bản hoặc tài liệu dự thầu, BE kiểm tra quyền trên hồ sơ trước khi cấp liên kết tải. Với email nghiệp vụ, sự kiện được đưa vào hàng đợi để tiến trình nền xử lý sau khi thay đổi trạng thái được ghi. Kết quả gửi được lưu để cán bộ tra cứu khi cần.
+Đối với kiểm kê và đánh giá, hệ thống lưu điểm, kết luận và minh chứng theo từng lần thực hiện. Các thao tác lập đợt, ghi kết quả và duyệt đợt đánh giá được trình bày tại Mục~\ref{sec:app-uc-inventory}. Đối với sửa chữa, hồ sơ ghi tình trạng hư hỏng, tiến độ xử lý, kết quả và chi phí thực tế. Thao tác báo hỏng, đề nghị và xử lý sửa chữa được mô tả trong Bảng~\ref{tab:spec-uc-m6-15} và Bảng~\ref{tab:spec-uc-m6-16}.
+
+Chứng từ được lưu trong kho tệp và liên kết với hồ sơ trong cơ sở dữ liệu. Khi người dùng tải biên bản hoặc tài liệu dự thầu, BE kiểm tra quyền trên hồ sơ trước khi cấp liên kết tải. Quy trình lưu và tra cứu chứng từ được trình bày trong Bảng~\ref{tab:spec-uc-c-04}.
+
+Với email nghiệp vụ, sự kiện được đưa vào hàng đợi để tiến trình nền xử lý sau khi thay đổi trạng thái được ghi. Kết quả gửi được lưu để cán bộ tra cứu khi cần. Cơ chế xử lý hàng đợi được giải thích tại Mục~\ref{subsec:ch4-notification-worker}. Thao tác soạn, gửi và tra cứu lịch sử email được đặc tả trong Bảng~\ref{tab:spec-uc-c-06} và Bảng~\ref{tab:spec-uc-c-09}.
 
 \FloatBarrier
 
@@ -197,11 +210,25 @@ Trang đăng nhập có hai thẻ \textit{Nội bộ} và \textit{Doanh nghiệp
 \subsection{Giao diện cổng quản trị nội bộ}
 \label{subsec:ch5-fe-admin}
 
-Cổng nội bộ sử dụng thanh điều hướng theo nhóm nghiệp vụ. Trang \textit{Báo cáo ngân sách và tài sản} cho phép chọn năm để xem tình hình sử dụng ngân sách và chi phí sửa chữa đã ghi nhận. Nhóm \textit{Hệ thống và Đối tác} tập hợp các trang phòng ban, người dùng và nhà cung cấp. Từ danh sách, cán bộ mở hồ sơ để xem thông tin công ty, tài khoản hoặc đăng ký ngành hàng.
+Cổng nội bộ sử dụng thanh điều hướng theo nhóm nghiệp vụ. Trang \textit{Tổng quan ngân sách và tài sản} (Hình~\ref{fig:ch5-dashboard}) cho phép chọn năm để theo dõi tổng quan tài chính, danh sách yêu cầu đang chờ duyệt, số lượng hồ sơ theo từng nghiệp vụ, biểu đồ chi thực tế và chi phí sửa chữa đã ghi nhận. Nhóm \textit{Hệ thống và Đối tác} tập hợp các trang phòng ban, người dùng và nhà cung cấp. Từ danh sách, cán bộ mở hồ sơ để xem thông tin công ty, tài khoản hoặc đăng ký ngành hàng.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth,height=.54\textheight,keepaspectratio]{Images/dashboard.png}
+	\caption{Màn hình tổng quan ngân sách và tài sản trên cổng quản trị nội bộ}
+	\label{fig:ch5-dashboard}
+\end{figure}
 
 \subsubsection*{Mua sắm, đấu thầu và phê duyệt}
 
-Nhân sự các đơn vị lập yêu cầu mua sắm theo mặt hàng và số lượng. Cán bộ quản lý tài sản mở kế hoạch để chọn nguồn, đối chiếu các dòng tổng hợp và xem phản hồi của đơn vị. Khi hồ sơ được trình, người thẩm định hoặc phê duyệt xem nội dung và thực hiện thao tác của cấp mình. Trạng thái và lịch sử giúp người lập xác định hồ sơ đang chờ ở bước nào hoặc cần bổ sung nội dung gì.
+Nhân sự các đơn vị lập yêu cầu mua sắm theo mặt hàng và số lượng (Hình~\ref{fig:ch5-yeu-cau-mua-sam}). Cán bộ quản lý tài sản mở kế hoạch để chọn nguồn, đối chiếu các dòng tổng hợp và xem phản hồi của đơn vị. Khi hồ sơ được trình, người thẩm định hoặc phê duyệt xem nội dung và thực hiện thao tác của cấp mình. Trạng thái và lịch sử giúp người lập xác định hồ sơ đang chờ ở bước nào hoặc cần bổ sung nội dung gì.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{Images/Chuong5/noi-bo-yeu-cau-mua-sam.png}
+	\caption{Màn hình danh sách yêu cầu mua sắm trên cổng quản trị nội bộ}
+	\label{fig:ch5-yeu-cau-mua-sam}
+\end{figure}
 
 Trong phân hệ đấu thầu, màn hình \textit{Hồ sơ và kết quả thầu} tập hợp các gói có hồ sơ đã nhận. Mỗi dòng cho biết số hồ sơ, kết quả sơ tuyển và trạng thái lựa chọn nhà thầu. Từ Hình~\ref{fig:ch5-bid-results}, có thể thấy giao diện đưa cán bộ đến chức năng \textit{Xử lý hồ sơ} khi kết quả chưa chốt và \textit{Xem kết quả} khi quyết định đã được ghi nhận. Khi mở chi tiết, cán bộ có thể đối chiếu giá, tài liệu đã nộp và căn cứ lựa chọn.
 
@@ -225,13 +252,29 @@ Trang chi tiết PO liên kết mặt hàng với các bước tiếp nhận, ng
 	\label{fig:ch5-noi-bo-po}
 \end{figure}
 
+Trong phân hệ \textit{Kho}, màn hình \textit{Phiếu nhập kho} (Hình~\ref{fig:ch5-phieu-nhap-kho}) tổng hợp các phiếu nhập theo hình thức mua lẻ hoặc mua đấu thầu, gắn trực tiếp với đơn đặt hàng và nhà cung cấp nguồn. Tại phân hệ \textit{Quản lí tài sản}, màn hình \textit{Tra cứu tài sản} (Hình~\ref{fig:ch5-tra-cuu-tai-san}) tổ chức cây phân cấp hai tầng theo danh mục và địa điểm lưu trữ, hỗ trợ tìm nhanh thiết bị theo mã vạch, trạng thái sử dụng và lịch sử xử lý.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{Images/Chuong5/noi-bo-phieu-nhap-kho.png}
+	\caption{Màn hình danh sách phiếu nhập kho trong phân hệ Kho}
+	\label{fig:ch5-phieu-nhap-kho}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{Images/Chuong5/noi-bo-tra-cuu-tai-san.png}
+	\caption{Màn hình tra cứu tài sản theo danh mục và vị trí lưu trữ}
+	\label{fig:ch5-tra-cuu-tai-san}
+\end{figure}
+
 \subsection{Giao diện cổng nhà cung cấp}
 \label{subsec:ch5-fe-supplier}
 
 \subsubsection{Trang công khai dành cho nhà cung cấp}
 \label{subsec:ch5-public-supplier}
 
-Trang \href{https://uniasset.info.vn/supplier}{\nolinkurl{uniasset.info.vn/supplier}} là điểm truy cập dành cho doanh nghiệp trước khi đăng nhập. Trang giới thiệu các chức năng của cổng, quy trình xét duyệt hồ sơ và những thông tin doanh nghiệp cần chuẩn bị. Doanh nghiệp mới có thể mở biểu mẫu \textit{Đăng ký nhà cung cấp}. Doanh nghiệp đã được cấp tài khoản có thể chọn \textit{Đăng nhập cổng đối tác} để mở đúng thẻ đăng nhập doanh nghiệp.
+Trang \href{https://supplier.uniasset.info.vn}{\nolinkurl{supplier.uniasset.info.vn}} là điểm truy cập dành cho doanh nghiệp trước khi đăng nhập. Trang giới thiệu các chức năng của cổng, quy trình xét duyệt hồ sơ và những thông tin doanh nghiệp cần chuẩn bị. Doanh nghiệp mới có thể mở biểu mẫu \textit{Đăng ký nhà cung cấp}. Doanh nghiệp đã được cấp tài khoản có thể chọn \textit{Đăng nhập cổng đối tác} để mở đúng thẻ đăng nhập doanh nghiệp.
 
 Trong mã nguồn hiện tại, frontend gọi \path{GET /api/public/supplier-tenders} để hiển thị thông báo mời thầu đang nhận hồ sơ. Doanh nghiệp có thể tìm theo mã hoặc tên và lọc theo loại gói thầu. Danh sách công khai cung cấp các thông tin như mã, tên và hạn nộp. Việc tải tài liệu thầu và nộp hồ sơ được thực hiện trong cổng nhà cung cấp sau khi đăng nhập bằng tài khoản có quyền. Ảnh chụp ở Hình~\ref{fig:ch5-supplier-public} minh họa điểm vào của cổng và biểu mẫu đăng ký trên website triển khai.
 

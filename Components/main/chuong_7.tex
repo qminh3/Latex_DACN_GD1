@@ -1,15 +1,15 @@
 \chapter{Kiểm thử và đánh giá hệ thống}
 \label{chap:kiem-thu}
 
-Chương này trình bày kết quả kiểm thử UNIASSET ở bốn tầng gồm kiểm thử đơn vị phía máy chủ, kiểm thử thành phần giao diện, kiểm thử tích hợp và kiểm thử đầu cuối. Kết quả được đối chiếu với các yêu cầu ở Chương~\ref{chap:phan-tich-yeu-cau}, tập trung vào quyền truy cập, tính chính xác của dữ liệu và chuỗi hồ sơ từ mua sắm đến quản lý tài sản.
+Chương này trình bày kết quả kiểm thử đơn vị, thành phần giao diện, tích hợp và đầu cuối của UNIASSET. Kết quả được đối chiếu với yêu cầu ở Chương~\ref{chap:phan-tich-yeu-cau}, tập trung vào phân quyền, tính chính xác của dữ liệu và liên kết hồ sơ mua sắm -- tài sản.
 
 \section{Chiến lược và môi trường kiểm thử}
 
 \subsection{Mục tiêu và phương pháp}
 
-Kiểm thử đơn vị xác minh các quy tắc hẹp như thời hạn nộp hồ sơ, phân bổ tiền và điều kiện phân quyền. Kiểm thử tích hợp kiểm tra sự phối hợp giữa phần xử lý yêu cầu, model và PostgreSQL, bao gồm dữ liệu được ghi sau thao tác và dữ liệu còn lại sau lỗi. Kiểm thử đầu cuối dùng trình duyệt để xác nhận điều hướng, màn hình và những thao tác có thể thực hiện qua frontend và backend đang chạy.
+Kiểm thử đơn vị xác minh quy tắc nghiệp vụ; kiểm thử tích hợp đối chiếu trạng thái và dữ liệu giữa phần xử lý yêu cầu, mô hình dữ liệu và PostgreSQL. Kiểm thử đầu cuối xác nhận điều hướng và thao tác trên trình duyệt với frontend, backend đang chạy.
 
-Trường hợp kiểm thử được xây dựng theo trình tự chuẩn bị dữ liệu, thực hiện thao tác và đối chiếu kết quả. Các giá trị ngay trước, tại và sau hạn nộp được dùng để kiểm tra ranh giới thời gian. Với quyền thao tác, cùng một hành động được đặt vào các tổ hợp vai trò, đơn vị và trạng thái hồ sơ khác nhau. Trong kiểm thử giao dịch, kết quả được kiểm tra bằng trạng thái phiếu và tài sản sau thao tác, kể cả khi yêu cầu bị từ chối.
+Mỗi trường hợp kiểm thử gồm chuẩn bị dữ liệu, thực hiện thao tác và đối chiếu kết quả. Nhóm kiểm tra các giá trị biên, tổ hợp vai trò -- đơn vị -- trạng thái hồ sơ và dữ liệu còn lại sau khi yêu cầu bị từ chối.
 
 \subsection{Công cụ, môi trường và dữ liệu}
 \begin{table}[H]
@@ -25,7 +25,7 @@ Tích hợp backend & Yarn, \texttt{tsx}, Sequelize, c8 & PostgreSQL thật. D�
 \end{tabularx}
 \end{table}
 
-Bộ kiểm thử tài sản trên trình duyệt tập trung vào đọc và điều hướng trên dữ liệu dùng chung. Kịch bản mua sắm đến cấp phát dùng hồ sơ mẫu đã có và thực hiện thêm bước tạo rồi hủy phiếu cấp phát nháp. Hai nhóm được trình bày riêng để phân biệt mức kiểm chứng.
+Bộ E2E tài sản kiểm tra đọc và điều hướng; kịch bản mua sắm đến cấp phát đối chiếu hồ sơ mẫu và tạo, hủy phiếu cấp phát nháp. Hai nhóm được báo cáo riêng theo phạm vi.
 
 \section{Tổng hợp kết quả}
 \label{sec:ch7-summary}
@@ -47,30 +47,18 @@ Phép rà soát truy cập & 1/1 kịch bản đạt, khoảng 2{,}1 phút & M�
 \end{tabularx}
 \end{table}
 
-Phụ lục~\ref{app:data-source} ghi bản mã đối chiếu, lệnh và nguồn minh chứng cho các lượt chạy. Hai tài liệu E2E cùng ghi kết quả của bộ 10 kịch bản quản lý tài sản ngày 13/12/2026. Tài liệu mở rộng bổ sung một kịch bản mua sắm đến cấp phát. Hai tài liệu tích hợp cùng ghi lại một bộ 12 nhóm có mã. Kết quả Vitest 100/100 trong bản tổng hợp tích hợp được giữ như một mốc riêng. Bản kiểm thử frontend cập nhật ghi 103/103 sau khi có thêm một trường hợp kiểm tra lớp gọi API và hai trường hợp thao tác trên biểu mẫu.
+Phụ lục~\ref{app:data-source} ghi bản mã đối chiếu, lệnh và nguồn minh chứng. Các tài liệu trùng bộ E2E 10 kịch bản hoặc bộ tích hợp 12 nhóm chỉ được tính một lần. Mốc Vitest 100/100 được giữ để đối chiếu với bản cập nhật 103/103, bổ sung một trường hợp kiểm tra lớp gọi API và hai trường hợp thao tác biểu mẫu.
 
 \section{Kiểm thử đơn vị phía máy chủ}
 
 \subsection{Mục tiêu và phạm vi}
 
-Kiểm thử đơn vị/module được thực hiện trên mã nguồn backend qttb-be nhằm xác minh các quy tắc nghiệp vụ cốt lõi của hệ thống quản lý tài sản – thiết bị hoạt động đúng đặc tả, độc lập với cơ sở dữ liệu, Redis và các dịch vụ bên ngoài. Trọng tâm không đặt vào các thao tác CRUD đơn giản, mà vào các vùng rủi ro có thể gây sai lệch nghiêm trọng:
+Kiểm thử đơn vị trên backend \texttt{qttb-be} xác minh các quy tắc nghiệp vụ bằng phụ thuộc giả lập. Các rủi ro trọng tâm gồm:
 
 \begin{itemize}
-
-\item Một tài sản bị đưa vào nhiều quy trình (cấp phát, thu hồi, luân chuyển, sửa chữa) cùng lúc.
-
-\item Người không đúng vai trò hoặc không đúng phòng ban thực hiện được thao tác duyệt, bàn giao, đấu thầu.
-
-\item Vi phạm nguyên tắc tách bạch nhiệm vụ: người lập và người duyệt là cùng một người.
-
-\item Sai lệch tiền tệ do làm tròn số thực khi tính thành tiền, phân bổ thanh toán.
-
-\item Nhập kho thủ công vượt qua luồng giao hàng – nghiệm thu của hợp đồng.
-
-\item Rò rỉ quyền giữa cổng nội bộ và cổng nhà cung cấp; mã xác thực hai lớp bị dùng lại.
-
-\item Tranh chấp ghi đồng thời và kẹt chéo (deadlock) khi nhiều người cùng xử lý một hồ sơ.
-
+\item Tài sản tham gia nhiều quy trình cùng lúc; tranh chấp ghi đồng thời và deadlock.
+\item Sai vai trò, phòng ban hoặc nhiệm vụ; rò rỉ quyền giữa hai cổng và dùng lại mã xác thực.
+\item Sai số tính tiền và phân bổ; nhập kho thủ công bỏ qua giao nhận -- nghiệm thu.
 \end{itemize}
 
 Phạm vi gồm 20 bộ kiểm thử (test suite) thuộc 6 nhóm nghiệp vụ, được trình bày trong Bảng~\ref{tab:ch7-src-1-12}.
@@ -116,7 +104,7 @@ Kiểm thử giao diện & Vitest 3 (\nolinkurl{hcmussh-qttb-fe}, lệnh npm tes
 \end{longtable}
 \endgroup
 
-Để cô lập đơn vị cần kiểm thử, mỗi bộ kiểm thử nạp tệp mã nguồn qua một hàm load dùng chung (\nolinkurl{test/helpers/load-ts.cjs}). Hàm này biên dịch tệp TypeScript và chỉ cung cấp những module phụ thuộc mà bộ kiểm thử khai báo. Nếu mã nguồn gọi một module chưa được giả lập, kiểm thử dừng ngay với lỗi Unexpected import. Cơ chế này bảo đảm kiểm thử không vô tình kết nối tới cơ sở dữ liệu hoặc dịch vụ thật.
+Hàm \nolinkurl{test/helpers/load-ts.cjs} biên dịch TypeScript và chỉ nạp các phụ thuộc đã khai báo giả lập. Phụ thuộc chưa được khai báo gây lỗi \texttt{Unexpected import}, ngăn bộ kiểm thử kết nối ngoài ý muốn tới dịch vụ thật.
 
 Chạy toàn bộ các tệp kiểm thử từ thư mục dự án bằng lệnh sau.
 
@@ -125,7 +113,7 @@ cd qttb-be
 npx tsx --test test/*.test.ts test/*.test.cjs
 \end{Verbatim}
 
-Ví dụ sau minh họa ba bước chuẩn bị dữ liệu, thực hiện thao tác và kiểm tra kết quả. Tài sản đang nằm trong phiếu sửa chữa phải bị chặn khi đưa vào quy trình khác.
+Ví dụ dưới đây kiểm tra việc từ chối tài sản đang bị khóa bởi phiếu sửa chữa khi đưa vào quy trình mới.
 
 \begin{Verbatim}[breaklines=true,fontsize=\small]
 test('an asset held by another workflow cannot enter a new one', async () => {
@@ -539,7 +527,7 @@ Tổng & 20 & 273 & 100\% \\
 
 \subsection{Thảo luận}
 
-Lỗi phát hiện trong quá trình kiểm thử. Ở lần chạy đầu tiên, 37 trên 179 trường hợp kiểm thử của bộ kiểm thử ban đầu bị lỗi (tỷ lệ đạt 79\%). Phân tích cho thấy các lỗi không đến từ nghiệp vụ sai, mà do bộ kiểm thử chưa được cập nhật theo các thay đổi kiến trúc của mã nguồn:
+Lần chạy đầu ghi nhận 37/179 trường hợp lỗi, tỷ lệ đạt 79\%. Nguyên nhân được xác định là bộ kiểm thử chưa cập nhật theo thay đổi kiến trúc, như Bảng~\ref{tab:ch7-src-1-63} trình bày.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -552,55 +540,32 @@ Lỗi phát hiện trong quá trình kiểm thử. Ở lần chạy đầu tiên
 \textbf{Bộ kiểm thử} & \textbf{Số trường hợp lỗi} & \textbf{Nguyên nhân} & \textbf{Cách xử lý} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{internal-transfer-scope} & 28 & Controller luân chuyển bổ sung phụ thuộc mới (khóa tài sản dùng chung, linh kiện đi kèm, lưu trữ tệp qua mô-đun S3/MinIO); bộ kiểm thử chưa giả lập nên nạp mô-đun lưu trữ thật & Bổ sung test double cho các phụ thuộc mới \\
-\nolinkurl{item-workflow-guard} & 8 & Cơ chế chặn xóa hồ sơ đổi từ truy vấn từng loại phiếu sang bảng khóa chung \nolinkurl{asset_locks} & Viết lại test double theo cơ chế khóa mới \\
+\nolinkurl{internal-transfer-scope} & 28 & Controller luân chuyển bổ sung phụ thuộc mới (khóa tài sản dùng chung, linh kiện đi kèm, lưu trữ tệp qua mô-đun S3/MinIO); bộ kiểm thử chưa giả lập nên nạp mô-đun lưu trữ thật & Bổ sung đối tượng giả lập (test double) cho các phụ thuộc mới \\
+\nolinkurl{item-workflow-guard} & 8 & Cơ chế chặn xóa hồ sơ đổi từ truy vấn từng loại phiếu sang bảng khóa chung \nolinkurl{asset_locks} & Viết lại đối tượng giả lập theo cơ chế khóa mới \\
 \nolinkurl{portal-access} & 1 (19 \nolinkurl{sub-test}) & Thiếu tệp hỗ trợ (helper) giả lập refresh token; quy tắc quyền ghi đấu thầu đổi từ "theo chức vụ" sang "theo phòng QLTS" & Bổ sung helper; cập nhật kỳ vọng theo quy tắc tách bạch nhiệm vụ mới \\
 \end{longtable}
 \endgroup
 
-Phát hiện này cho thấy bộ kiểm thử có vai trò như một lớp hồi quy (regression): khi kiến trúc thay đổi, kiểm thử báo lỗi ngay và buộc nhóm xác nhận lại quy tắc nghiệp vụ. Sau khi cập nhật và bổ sung 11 bộ kiểm thử mới, toàn bộ 273 trường hợp kiểm thử đều đạt.
+Sau khi cập nhật phụ thuộc giả lập và bổ sung 11 bộ kiểm thử, toàn bộ 273 trường hợp đạt. Các lỗi ban đầu cho thấy cần duy trì bộ kiểm thử khi kiến trúc thay đổi.
 
-Giá trị của kết quả. Các bộ kiểm thử bao phủ trực tiếp những điểm kiểm soát nội bộ quan trọng của hệ thống:
+Trong phạm vi giả lập, kết quả xác nhận các quy tắc tách bạch nhiệm vụ, khóa tài sản, ngăn cập nhật ngoài quy trình, tính tiền bằng BigInt và xác thực OTP theo RFC~6238. Các phép thử khóa Redis và thứ tự khóa cơ sở dữ liệu kiểm tra điều kiện xử lý tranh chấp ở mức đơn vị.
 
-\begin{itemize}
-
-\item Tách bạch nhiệm vụ: người lập thầu, người xem xét và người duyệt trúng thầu luôn khác nhau; Ban Giám hiệu không thể tự lập thầu ngay cả khi được xếp vào phòng QLTS.
-
-\item Mỗi tài sản tại một thời điểm chỉ nằm trong một quy trình, nhờ bảng khóa chung và kiểm tra sớm ở tầng ứng dụng.
-
-\item Không có đường tắt: sửa hồ sơ hoặc gọi API cũ không thể thay đổi vị trí hay trạng thái tài sản; PO theo hợp đồng không thể nhập kho thủ công.
-
-\item Tiền tệ được tính bằng số nguyên lớn (BigInt), không phát sinh sai số làm tròn; phân bổ luôn cộng lại đúng bằng tổng.
-
-\item Cơ chế chống tranh chấp: khóa Redis có token riêng, khóa DB theo thứ tự cố định và tự thử lại khi gặp \nolinkurl{deadlock}.
-
-\item Mã OTP được đối chiếu với vector chuẩn RFC 6238, đảm bảo tương thích với các ứng dụng xác thực phổ biến.
-
-\end{itemize}
-
-Giới hạn. Kết quả trên cần được hiểu đúng phạm vi:
+Giới hạn của bộ kiểm thử đơn vị:
 
 \begin{itemize}
-
-\item Đây là kiểm thử đơn vị/module với test double; các truy vấn SQL và hàm \nolinkurl{PL/pgSQL} (ví dụ \nolinkurl{trf_confirm_receive}) chưa được kiểm thử trên PostgreSQL thật trong bộ này.
-
-\item Chưa đo độ bao phủ mã (code coverage) bằng công cụ, nên chưa có số liệu phần trăm dòng / nhánh được thực thi.
-
-\item Tại thời điểm lập báo cáo đơn vị backend, giao diện mới được cấu hình Vitest. Hai lần kiểm thử giao diện tiếp theo ghi nhận lần lượt 100 và 103 trường hợp đạt.
-
-\item Các luồng hợp đồng lớn (giao hàng, nghiệm thu, thanh toán, hóa đơn) mới được kiểm thử ở các hàm nền tảng (tiền tệ, khóa), chưa kiểm thử từng bước nghiệp vụ.
-
+\item Phụ thuộc được giả lập; SQL và hàm PL/pgSQL chưa được chạy trên PostgreSQL thật trong bộ này.
+\item Chưa đo độ bao phủ mã của bộ đơn vị; luồng hợp đồng mới được kiểm tra ở các hàm tiền tệ và khóa.
 \end{itemize}
 
-Hướng mở rộng gồm: đo coverage bằng c8 hoặc \nolinkurl{--experimental-test-coverage} của Node.js, bổ sung kiểm thử tích hợp với PostgreSQL cho các hàm lưu trữ, và viết kiểm thử Vitest cho các hàm phân quyền hiển thị menu, kiểm tra form ở \nolinkurl{frontend}.
+Cần đo độ bao phủ của bộ đơn vị và bổ sung kiểm thử trên PostgreSQL thật cho các hàm lưu trữ, giao nhận và thanh toán.
 
 \section{Kiểm thử tích hợp với PostgreSQL}
 
-Bộ kiểm thử tích hợp theo dõi việc duyệt và bàn giao, xử lý từ chối, tạo yêu cầu cấp tài sản, luân chuyển và ngăn xử lý lặp cùng một yêu cầu. Đợt này cũng ghi nhận kết quả kiểm thử frontend \nolinkurl{hcmussh-qttb-fe}. Backend được kiểm tra qua các luồng tài sản kết nối controller, model và PostgreSQL thật; dữ liệu fixture được rollback sau khi chạy. Frontend được smoke test các route theo nhóm chức năng và kiểm tra logic chính trên cổng nhà cung cấp bằng Vitest. Trọng tâm là trạng thái hồ sơ, quyền thao tác, thay đổi dữ liệu sau thao tác và dữ liệu gửi tới API.
+Bộ tích hợp kiểm tra các luồng tài sản qua phần xử lý yêu cầu, mô hình dữ liệu và PostgreSQL thật. Dữ liệu thử được tạo trong giao dịch và rollback sau khi chạy. Đợt báo cáo này cũng ghi nhận mốc kiểm thử frontend ban đầu bằng Vitest.
 
 \subsection{Mục tiêu và phạm vi}
 
-Mục tiêu là kiểm tra thay đổi dữ liệu sau thao tác ở nhiều tầng, không chỉ xác nhận API trả phản hồi thành công. Mỗi luồng được đối chiếu với trạng thái phiếu, trạng thái tài sản, dòng chi tiết và bản ghi đánh giá tương ứng. Phạm vi tích hợp tập trung vào các module \nolinkurl{md_asset} trong Bảng~\ref{tab:ch7-src-5-5}.
+Mỗi luồng được đối chiếu trạng thái phiếu, tài sản, dòng chi tiết và bản ghi đánh giá sau thao tác. Phạm vi tập trung vào các mô-đun \nolinkurl{md_asset} trong Bảng~\ref{tab:ch7-src-5-5}.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -643,7 +608,7 @@ Công cụ chạy kiểm thử frontend & Vitest 3.2.4, npm.cmd test & Smoke tes
 \end{longtable}
 \endgroup
 
-Lệnh tạo báo cáo tích hợp theo phạm vi luồng tài sản là \nolinkurl{yarn test:asset-movement:coverage}. Báo cáo HTML được ghi vào \nolinkurl{coverage/asset-movement}. Lệnh \nolinkurl{yarn test:md-asset:coverage} chạy test suite trên toàn bộ mã nguồn \nolinkurl{md_asset} và ghi kết quả vào \nolinkurl{coverage/md-asset}; hai phạm vi này được báo cáo riêng vì phạm vi tệp được đo độ bao phủ khác nhau.
+Lệnh \nolinkurl{yarn test:asset-movement:coverage} xuất báo cáo vào \nolinkurl{coverage/asset-movement}; lệnh \nolinkurl{yarn test:md-asset:coverage} xuất vào \nolinkurl{coverage/md-asset}. Hai kết quả được tách riêng do tập tệp đo độ bao phủ khác nhau.
 
 \subsection{Kỹ thuật thiết kế trường hợp kiểm thử}
 
@@ -691,11 +656,11 @@ Bảng~\ref{tab:ch7-integration} liệt kê các nhóm kiểm thử có mã đư
 \end{longtable}
 \endgroup
 
-Ngoài các nhóm có mã trên, suite còn chạy chuỗi cấp phát và thu hồi có duyệt nhiều vai trò, kiểm tra quyền đề xuất tài sản theo phân công, đồng ý yêu cầu cấp tài sản rồi tạo allocation, và luân chuyển nội bộ qua duyệt trưởng phòng, QLTS, bàn giao và từ chối khi nhận. Tất cả fixture được tạo trong giao dịch kiểm thử và rollback khi kết thúc.
+Ngoài các nhóm có mã, bộ thử còn kiểm tra cấp phát, thu hồi và luân chuyển qua nhiều vai trò; quyền đề xuất; tạo phiếu cấp phát từ yêu cầu đã duyệt; bàn giao và từ chối nhận. Dữ liệu thử được rollback khi kết thúc.
 
 \subsection{Kết quả thực thi và độ bao phủ mã}
 
-Các log có mã trong suite ghi nhận 12 nhóm kiểm thử đạt: \nolinkurl{INT-MODEL-01}, \nolinkurl{INT-HISTORY-01}, \nolinkurl{INT-ALLOC-01} đến \nolinkurl{INT-ALLOC-06}, \nolinkurl{INT-RECALL-01}, \nolinkurl{INT-DEMAND-01}, \nolinkurl{INT-MODEL-02} và \nolinkurl{INT-TRANSFER-01}. Đây là số nhóm được gắn mã, không phải tổng số assertion trong toàn bộ suite.
+Bảng~\ref{tab:ch7-integration} ghi nhận 12 nhóm có mã đạt; đây là số nhóm kiểm thử, không phải tổng số phép xác nhận trong bộ thử.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -708,12 +673,12 @@ Các log có mã trong suite ghi nhận 12 nhóm kiểm thử đạt: \nolinkurl
 \textbf{Phạm vi báo cáo} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} & \textbf{Lines} \\ \midrule
 \endhead
 \bottomrule\endfoot
-Luồng \nolinkurl{asset-movement} và các module liên quan & 62.21\% (5,589/8,983) & 54.20\% (805/1,485) & 75.80\% (260/343) & 62.21\% (5,589/8,983) \\
-Toàn bộ mã nguồn \nolinkurl{md_asset} & 37.71\% (5,313/14,087) & 53.79\% (779/1,448) & 67.74\% (273/403) & 37.71\% (5,313/14,087) \\
+Luồng \nolinkurl{asset-movement} và các module liên quan & 62,21\% (5,589/8,983) & 54,20\% (805/1,485) & 75,80\% (260/343) & 62,21\% (5,589/8,983) \\
+Toàn bộ mã nguồn \nolinkurl{md_asset} & 37,71\% (5,313/14,087) & 53,79\% (779/1,448) & 67,74\% (273/403) & 37,71\% (5,313/14,087) \\
 \end{longtable}
 \endgroup
 
-Báo cáo theo luồng \nolinkurl{asset-movement} có include một số model liên quan thuộc \nolinkurl{_default}, vì vậy số tổng hợp 62.21\% không đại diện riêng cho toàn bộ \nolinkurl{md_asset}. Bảng~\ref{tab:ch7-src-5-24} trích tỷ lệ dòng của các module \nolinkurl{md_asset} xuất hiện trong báo cáo luồng.
+Phạm vi \nolinkurl{asset-movement} gồm một số mô hình thuộc \nolinkurl{_default}; tỷ lệ tổng hợp 62,21\% không đại diện cho toàn bộ \nolinkurl{md_asset}. Bảng~\ref{tab:ch7-src-5-24} trình bày độ bao phủ dòng của các mô-đun liên quan.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -726,94 +691,26 @@ Báo cáo theo luồng \nolinkurl{asset-movement} có include một số model l
 \textbf{Module} & \textbf{Lines} & \textbf{Đánh giá} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{asset_movement} & 82.95\% & Trên ngưỡng 50\% \\
-\nolinkurl{asset_allocation/controller} & 80.58\% & Trên ngưỡng 50\% \\
-\nolinkurl{asset_pipeline} & 79.92\% & Trên ngưỡng 50\% \\
-\nolinkurl{asset_recall/controller} & 74.29\% & Trên ngưỡng 50\% \\
-\nolinkurl{asset_transfer_request/controller} & 51.27\% & Vừa trên ngưỡng 50\% \\
-\nolinkurl{asset_transfer_request/model} & 30.74\% & Cần bổ sung kiểm thử \\
+\nolinkurl{asset_movement} & 82,95\% & Trên ngưỡng 50\% \\
+\nolinkurl{asset_allocation/controller} & 80,58\% & Trên ngưỡng 50\% \\
+\nolinkurl{asset_pipeline} & 79,92\% & Trên ngưỡng 50\% \\
+\nolinkurl{asset_recall/controller} & 74,29\% & Trên ngưỡng 50\% \\
+\nolinkurl{asset_transfer_request/controller} & 51,27\% & Vừa trên ngưỡng 50\% \\
+\nolinkurl{asset_transfer_request/model} & 30,74\% & Cần bổ sung kiểm thử \\
 \nolinkurl{item_transfer} & 100\% & Đạt trong phạm vi đã include \\
-\nolinkurl{transfer_request_group/model} & 36.25\% & Cần bổ sung kiểm thử \\
+\nolinkurl{transfer_request_group/model} & 36,25\% & Cần bổ sung kiểm thử \\
 \end{longtable}
 \endgroup
-
-\subsection{Lượt kiểm thử giao diện ban đầu theo nhóm trang}
-
-Bộ kiểm thử frontend chạy bằng Vitest 3.2.4. Smoke test dùng Vite để nạp từng route module trong các nhóm được chọn và xác nhận module xuất Route của TanStack Router. Kiểm thử luồng nhà cung cấp kiểm tra các hàm nghiệp vụ và adapter API bằng dữ liệu giả lập; không gửi request đến backend thật.
-
-\begingroup\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.720\linewidth-2\tabcolsep\relax}}
-\caption{Phạm vi smoke test các trang frontend}\label{tab:ch7-src-5-28}\\
-\toprule
-\textbf{Nhóm trang} & \textbf{Route và nội dung được smoke test} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Nhóm trang} & \textbf{Route và nội dung được smoke test} \\ \midrule
-\endhead
-\bottomrule\endfoot
-Mua sắm & Yêu cầu mua sắm và kế hoạch mua sắm; danh sách, biên soạn và chi tiết kế hoạch. \\
-Hệ thống \& Đối tác & Phòng ban, người dùng, quản lý nhà cung cấp, đăng ký nhóm hàng và đánh giá nhà cung cấp. \\
-Đấu thầu & Đấu thầu chính thức/đơn giản, thông báo và gói thầu, hồ sơ dự thầu, đánh giá, kết quả và phê duyệt. \\
-Kho & Đơn đặt hàng, phiếu nhập kho, nhu cầu cấp phát và quản lý cấp phát; gồm trang danh sách, tạo và chi tiết. \\
-Quản lý tài sản & Tra cứu/vị trí, cấp phát, thu hồi, cài đặt luân chuyển, yêu cầu cấp tài sản, luân chuyển, sửa chữa và đánh giá. \\
-Supplier & Trang giới thiệu, đăng ký, đăng nhập; toàn bộ route cổng nhà cung cấp: dashboard, đấu thầu/gói thầu, báo giá, hợp đồng, đơn hàng, hồ sơ, nhân viên, đăng ký nhóm hàng, đánh giá, bảo mật và thông báo. \\
-\end{longtable}
-\endgroup
-
-Bảng~\ref{tab:ch7-src-5-31} tổng hợp kiểm thử nghiệp vụ chính của \nolinkurl{Supplier}. Bộ kiểm thử gồm kiểm tra hàm xử lý dữ liệu và yêu cầu HTTP; request được mock để không phụ thuộc tài khoản hoặc dữ liệu \nolinkurl{backend}.
-
-\begingroup\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.330\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.390\linewidth-2\tabcolsep\relax}}
-\caption{Kiểm thử các luồng chính trên cổng nhà cung cấp}\label{tab:ch7-src-5-31}\\
-\toprule
-\textbf{Luồng} & \textbf{Nội dung kiểm thử} & \textbf{Kết quả mong đợi} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Luồng} & \textbf{Nội dung kiểm thử} & \textbf{Kết quả mong đợi} \\ \midrule
-\endhead
-\bottomrule\endfoot
-Hồ sơ dự thầu & Tính tiền trước thuế, VAT, tổng tiền; giới hạn số lượng/thuế; tạo payload và gọi endpoint nộp thầu. & Tổng tiền chính xác; dữ liệu không hợp lệ bị loại; gửi đúng API. \\
-Đơn hàng & API đọc dữ liệu theo bộ lọc; xác nhận tiếp nhận khi hệ thống yêu cầu OTP. & Giữ query và AbortSignal; OTP được cắt khoảng trắng và gửi trong header. \\
-Hồ sơ tài liệu & Xóa tài liệu có body lý do. & Gọi đúng endpoint DELETE và giữ body yêu cầu. \\
-Hợp đồng và đơn hàng & Đọc deep link bằng UUID hợp lệ; loại bỏ ID và tab không hợp lệ. & Search state chỉ nhận giá trị đúng định dạng. \\
-Đánh giá nhà cung cấp & Xếp loại theo điểm/số lần đánh giá; nhóm điểm theo tháng Việt Nam. & Mốc điểm ánh xạ đúng; dữ liệu ngày sai bị bỏ qua. \\
-\end{longtable}
-\endgroup
-
-\begingroup\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.160\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.240\linewidth-2\tabcolsep\relax}}
-\caption{Kết quả chạy Vitest frontend}\label{tab:ch7-src-5-33}\\
-\toprule
-\textbf{Tệp kiểm thử} & \textbf{Số trường hợp} & \textbf{Kết quả} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Tệp kiểm thử} & \textbf{Số trường hợp} & \textbf{Kết quả} \\ \midrule
-\endhead
-\bottomrule\endfoot
-\nolinkurl{-page-route-smoke.test.ts} & 71 & 71 Đạt \\
-\nolinkurl{supplier-portal.test.ts} & 15 & 15 Đạt \\
-\nolinkurl{portal-client.test.ts} & 4 & 4 Đạt \\
-\nolinkurl{asset-lock.test.ts} & 10 & 10 Đạt \\
-Tổng cộng & 100 & 100 Đạt, 0 Lỗi \\
-\end{longtable}
-\endgroup
-
-Lệnh chạy: \nolinkurl{npm.cmd test -- --reporter=dot}. Kết quả tại lần chạy ngày \nolinkurl{13/12/2026}: 4 tệp kiểm thử với 100 trường hợp đều đạt, không có trường hợp lỗi; thời gian chạy 33,26 giây.
-
-Giới hạn: smoke test nạp module route và kiểm tra export Route, chưa mount component để xác nhận hiển thị hoặc thao tác trên trình duyệt. Adapter HTTP Supplier được mock nên kết quả xác nhận logic phía frontend, không xác nhận tương thích với backend đang chạy.
 
 \subsection{Thảo luận}
 
-Kết quả cho thấy các luồng chính đã có kiểm thử tích hợp qua controller, model và PostgreSQL; báo cáo c8 xác nhận nhiều vùng xử lý đạt trên 50\%. Hai model còn dưới ngưỡng là \nolinkurl{asset_transfer_request/model} (30.74\%) và \nolinkurl{transfer_request_group/model} (36.25\%). Do đó, mục tiêu đưa mọi dòng module trên 50\% chưa đạt. Cần bổ sung các nhánh nghiệp vụ còn thiếu của hai model này rồi chạy lại báo cáo để xác nhận.
+Hai mô hình có độ bao phủ dòng dưới 50\% là \nolinkurl{asset_transfer_request/model} (30,74\%) và \nolinkurl{transfer_request_group/model} (36,25\%). Vì vậy, mục tiêu đưa mọi mô-đun trong phạm vi đo vượt 50\% chưa đạt.
 
-Kết quả phải được diễn giải theo đúng phạm vi. Báo cáo \nolinkurl{asset-movement} chỉ đo các tệp được chọn bằng tùy chọn include; báo cáo \nolinkurl{md-asset} đo toàn bộ source \nolinkurl{md_asset} nên tỷ lệ thấp hơn do chứa thêm nhiều module chưa nằm trong integration suite này. Coverage phản ánh mã được thực thi, không tự chứng minh rằng mọi hành vi đều đúng; các assertion về trạng thái, quyền và dữ liệu sau thao tác là bằng chứng nghiệp vụ đi kèm.
+Báo cáo \nolinkurl{asset-movement} đo tập tệp được chọn, còn \nolinkurl{md-asset} đo toàn bộ phân hệ nên có tỷ lệ thấp hơn. Độ bao phủ phản ánh mã đã chạy; kết luận nghiệp vụ còn dựa trên các phép xác nhận về trạng thái, quyền và dữ liệu.
 
-Giới hạn hiện tại gồm: chưa có kiểm thử tải trong báo cáo này; các luồng ngoài phạm vi asset movement chưa được đại diện đầy đủ; và mức coverage theo từng model cho thấy còn nhánh chưa chạy. Hướng mở rộng là thêm test cho quyết định review/đóng yêu cầu, tạo hoặc bổ sung phiếu điều chuyển và các nhánh hủy/cấp phát của transfer request group, sau đó đối chiếu lại cả coverage lẫn trạng thái dữ liệu sau mỗi thao tác. Phía frontend hiện đã có 100 trường hợp kiểm thử Vitest; smoke test xác nhận route module được nạp và có cấu hình TanStack Route, nhưng chưa render từng trang trong trình duyệt. Các lời gọi API trong kiểm thử phân hệ nhà cung cấp được giả lập nên chưa thay thế kiểm thử \nolinkurl{end-to-end} với backend thật.
+Cần bổ sung các nhánh xét duyệt, đóng yêu cầu, thêm dòng điều chuyển và hủy/cấp phát của hai mô hình trên. Báo cáo chưa có kiểm thử tải và chưa đại diện đầy đủ cho các luồng ngoài phạm vi tài sản.
 
-Hình~\ref{fig:ch7-c8} minh họa phạm vi đo luồng tài sản, gồm một số model liên quan trong nhóm \path{_default}. Tỷ lệ dòng của \path{asset_movement} là 82{,}95\%. Hai model còn thấp là \path{asset_transfer_request/model} với 30{,}74\% và \path{transfer_request_group/model} với 36{,}25\%. Kết quả cho thấy cần bổ sung trường hợp kiểm thử cho các nhánh đóng yêu cầu, bổ sung dòng điều chuyển và hủy hồ sơ.
+Hình~\ref{fig:ch7-c8} minh họa báo cáo luồng tài sản; riêng mô-đun \path{asset_movement} đạt độ bao phủ dòng 82{,}95\%.
 
 \begin{figure}[H]
 	\centering
@@ -824,13 +721,13 @@ Hình~\ref{fig:ch7-c8} minh họa phạm vi đo luồng tài sản, gồm một 
 
 \section{Kiểm thử giao diện và chức năng bằng Vitest}
 
-Lượt kiểm thử giao diện cập nhật gồm năm tệp. Kết quả dưới đây được đối chiếu với mốc 100 trường hợp ở lần kiểm thử trước.
+Lượt Vitest cập nhật gồm năm tệp (103/103 trường hợp đạt), được đối chiếu với mốc ban đầu ngày 13/12/2026 gồm bốn tệp đạt 100/100 trường hợp trong 33,26 giây (71 trường hợp nạp route trang, 15 của \nolinkurl{supplier-portal}, 4 của \nolinkurl{portal-client} và 10 của \nolinkurl{asset-lock}). Phiên bản cập nhật bổ sung thêm một trường hợp ở lớp gọi API và hai trường hợp thao tác thành phần biểu mẫu.
 
-Mục này trình bày kiểm thử \nolinkurl{unit/component} ở tầng frontend cho UNIASSET, không phải system test. Trong 103 trường hợp kiểm thử, có 71 route smoke test (kiểm tra nhanh route có thể nạp), 30 unit test cho logic và API adapter, cùng 2 functional component test. Các trường hợp kiểm thử cô lập API bằng mock (thay thế phụ thuộc thật bằng phản hồi giả lập); do đó không xác nhận backend hoặc database thật.
+Bộ thử gồm 71 trường hợp nạp mô-đun trang, 30 trường hợp đơn vị cho logic và lớp gọi API, cùng 2 trường hợp thao tác thành phần giao diện. API được giả lập nên kết quả chỉ phản ánh phạm vi frontend.
 
 \subsection{Mục tiêu và phạm vi}
 
-Mục tiêu là kiểm tra route frontend có thể được nạp và các logic cốt lõi phía nhà cung cấp xử lý đúng dữ liệu. Phạm vi route smoke test gồm các trang ở Bảng~\ref{tab:ch7-src-4-5}. Các unit test kiểm tra báo giá, lọc hợp đồng/đơn hàng, đánh giá nhà cung cấp và API \nolinkurl{adapter}. Hai component test thao tác trên modal nộp hồ sơ \nolinkurl{Supplier}.
+Phạm vi gồm các nhóm trang trong Bảng~\ref{tab:ch7-src-4-5}, logic báo giá, lọc hợp đồng/đơn hàng, đánh giá nhà cung cấp, lớp gọi API và biểu mẫu nộp hồ sơ.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -894,7 +791,7 @@ Kiểm thử ngày và tổng hợp & Đối chiếu nhóm ngày theo múi giờ
 
 \subsection{Trường hợp kiểm thử các chức năng chính của nhà cung cấp}
 
-Các trường hợp kiểm thử dưới đây kiểm tra các phần xử lý được gọi bởi trang \nolinkurl{Supplier}. Kiểm thử API sử dụng dữ liệu giả lập, do đó xác nhận request được dựng đúng nhưng không xác nhận phản hồi của backend thật.
+Các trường hợp dưới đây đối chiếu logic nhà cung cấp và nội dung yêu cầu gửi tới API giả lập.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -908,8 +805,8 @@ Các trường hợp kiểm thử dưới đây kiểm tra các phần xử lý 
 \endhead
 \bottomrule\endfoot
 Hồ sơ dự thầu & Tính tiền trước thuế, VAT, tổng tiền; giới hạn \nolinkurl{quantity/thu}ế; tổng hợp nhiều dòng; tạo \nolinkurl{payload}. & Tính tiền chính xác; loại dòng sai hoặc trùng; gửi payload đúng cấu trúc. \\
-Nộp hồ sơ & Gọi endpoint nộp báo giá của \nolinkurl{Supplier}. & Gọi đúng POST endpoint và nhận phản hồi mock. \\
-Đơn hàng & Đọc danh sách với query; xác nhận tiếp nhận khi API trả yêu cầu OTP. & Giữ query và AbortSignal; gửi OTP đã trim trong \nolinkurl{x-portal-otp}. \\
+Nộp hồ sơ & Gọi endpoint nộp báo giá của \nolinkurl{Supplier}. & Gọi đúng POST endpoint và nhận phản hồi giả lập. \\
+Đơn hàng & Đọc danh sách với query; xác nhận tiếp nhận khi API trả yêu cầu OTP. & Giữ query và AbortSignal; gửi OTP đã loại bỏ khoảng trắng trong \nolinkurl{x-portal-otp}. \\
 Hồ sơ tài liệu & Xóa tài liệu kèm body lý do. & Gọi đúng DELETE endpoint và giữ body. \\
 Hợp đồng/đơn hàng & Nhận search state có \nolinkurl{UUID/tab} hợp lệ hoặc dữ liệu sai định dạng. & Chấp nhận giá trị hợp lệ, bỏ giá trị sai. \\
 Đánh giá nhà cung cấp & Xếp loại điểm và tính xu hướng theo tháng. & Ánh xạ đúng ngưỡng; bỏ ngày không hợp lệ. \\
@@ -921,7 +818,7 @@ Hợp đồng/đơn hàng & Nhận search state có \nolinkurl{UUID/tab} hợp l
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.150\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.330\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.270\linewidth-2\tabcolsep\relax}}
-\caption{Trường hợp kiểm thử chi tiết cho các chức năng của nhà cung cấp}\label{tab:ch7-src-4-18}\label{tab:ch7-concrete}\\
+\caption{Trường hợp kiểm thử chi tiết cho các chức năng của nhà cung cấp}\label{tab:ch7-src-4-18}\\
 \toprule
 \textbf{Mã kiểm thử} & \textbf{Yêu cầu và điều kiện} & \textbf{Thao tác và kết quả mong đợi} & \textbf{Kết quả quan sát} \\ \midrule
 \endfirsthead
@@ -929,12 +826,12 @@ Hợp đồng/đơn hàng & Nhận search state có \nolinkurl{UUID/tab} hợp l
 \textbf{Mã kiểm thử} & \textbf{Yêu cầu và điều kiện} & \textbf{Thao tác và kết quả mong đợi} & \textbf{Kết quả quan sát} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{TC-SUP-01} & Nộp hồ sơ dự thầu: giới hạn quantity theo số lượng gói thầu.\newline Điều kiện: Gói thầu yêu cầu 3 sản phẩm. & Gửi \nolinkurl{quantity=4}, \nolinkurl{unitPriceNet=100000}, VAT=10\%.\newline Mong đợi: Từ chối dòng báo giá, không đưa vào tổng. & quoteLineAmounts trả null.\newline Trạng thái: Passed \\
-\nolinkurl{TC-SUP-02} & Nộp hồ sơ dự thầu: kiểm tra VAT hợp lệ.\newline Điều kiện: Dòng báo giá có \nolinkurl{quantity=1}. & Gửi \nolinkurl{unitPriceNet=100000}, \nolinkurl{VAT=100.01}\%.\newline Mong đợi: Từ chối VAT vượt 100\%. & quoteLineAmounts trả null.\newline Trạng thái: Passed \\
-\nolinkurl{TC-SUP-03} & Nộp hồ sơ: bắt buộc nhập tổng giá chào.\newline Điều kiện: Supplier đã mở modal; API mock. & Để trống tổng giá; bấm Lưu bản nháp.\newline Mong đợi: Hiện validation; không gọi API; modal vẫn mở. & Thông báo validation hiện; API không gọi; modal không đóng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-SUP-04} & Nộp hồ sơ dự thầu chính thức.\newline Điều kiện: Supplier hợp lệ; API mock trả bid-1. & Nhập 125000; bấm Nộp hồ sơ chính thức.\newline Mong đợi: POST tạo hồ sơ rồi POST submit; báo thành công; callback và điều hướng chạy. & Hai POST đúng thứ tự; thông báo, callback, đóng modal và điều hướng được xác nhận.\newline Trạng thái: Passed \\
-\nolinkurl{TC-SUP-05} & Xác nhận PO qua OTP: chặn mã rỗng.\newline Điều kiện: API mock trả \nolinkurl{stepUpRequired=true}. & Để trống mã OTP; xác nhận.\newline Mong đợi: Hiện lại yêu cầu nhập OTP; không gọi lại \nolinkurl{request}. & onOk từ chối với “Vui lòng nhập mã xác thực”; chỉ có request đầu tiên.\newline Trạng thái: Passed \\
-\nolinkurl{TC-SUP-06} & Xác nhận PO qua OTP: gửi mã đã chuẩn hóa.\newline Điều kiện: API mock yêu cầu step-up rồi chấp nhận OTP. & Nhập “ 123456 ”; xác nhận.\newline Mong đợi: Gửi lại request kèm header \nolinkurl{x-portal-otp=123456}. & Request lần hai có header OTP đã trim.\newline Trạng thái: Passed \\
+\nolinkurl{TC-SUP-01} & Nộp hồ sơ dự thầu: giới hạn quantity theo số lượng gói thầu.\newline Điều kiện: Gói thầu yêu cầu 3 sản phẩm. & Gửi \nolinkurl{quantity=4}, \nolinkurl{unitPriceNet=100000}, VAT=10\%.\newline Mong đợi: Từ chối dòng báo giá, không đưa vào tổng. & quoteLineAmounts trả null.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-SUP-02} & Nộp hồ sơ dự thầu: kiểm tra VAT hợp lệ.\newline Điều kiện: Dòng báo giá có \nolinkurl{quantity=1}. & Gửi \nolinkurl{unitPriceNet=100000}, \nolinkurl{VAT=100,01}\%.\newline Mong đợi: Từ chối VAT vượt 100\%. & quoteLineAmounts trả null.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-SUP-03} & Nộp hồ sơ: bắt buộc nhập tổng giá chào.\newline Điều kiện: Supplier đã mở hộp thoại; API giả lập. & Để trống tổng giá; bấm Lưu bản nháp.\newline Mong đợi: Hiển thị thông báo kiểm tra hợp lệ; không gọi API; hộp thoại vẫn mở. & Thông báo kiểm tra hợp lệ hiển thị; API không gọi; hộp thoại không đóng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-SUP-04} & Nộp hồ sơ dự thầu chính thức.\newline Điều kiện: Supplier hợp lệ; API giả lập trả bid-1. & Nhập 125000; bấm Nộp hồ sơ chính thức.\newline Mong đợi: POST tạo hồ sơ rồi POST submit; báo thành công; callback và điều hướng chạy. & Hai POST đúng thứ tự; thông báo, callback, đóng hộp thoại và điều hướng được xác nhận.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-SUP-05} & Xác nhận PO qua OTP: chặn mã rỗng.\newline Điều kiện: API giả lập trả \nolinkurl{stepUpRequired=true}. & Để trống mã OTP; xác nhận.\newline Mong đợi: Hiển thị lại yêu cầu nhập OTP; không gọi lại \nolinkurl{request}. & onOk từ chối với “Vui lòng nhập mã xác thực”; chỉ có request đầu tiên.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-SUP-06} & Xác nhận PO qua OTP: gửi mã đã chuẩn hóa.\newline Điều kiện: API giả lập yêu cầu xác thực bổ sung (step-up) rồi chấp nhận OTP. & Nhập “ 123456 ”; xác nhận.\newline Mong đợi: Gửi lại request kèm header \nolinkurl{x-portal-otp=123456}. & Request lần hai có header OTP đã loại bỏ khoảng trắng thừa.\newline Trạng thái: Đạt \\
 \end{longtable}
 \endgroup
 
@@ -955,7 +852,7 @@ Lệnh npm.cmd test -- \nolinkurl{--reporter=dot} \nolinkurl{--maxWorkers=1} đ�
 \bottomrule\endfoot
 \nolinkurl{-page-route-smoke.test.ts} & 71 & 71 Đạt \\
 \nolinkurl{supplier-portal.test.ts} & 15 & 15 Đạt \\
-\nolinkurl{portal-client.test.ts} & 5 & 5 Passed \\
+\nolinkurl{portal-client.test.ts} & 5 & 5 Đạt \\
 \nolinkurl{asset-lock.test.ts} & 10 & 10 Đạt \\
 \nolinkurl{submit-bid-modal.functional.test.tsx} & 2 & 2 Đạt \\
 Tổng cộng & 103 & 103 Đạt, 0 Lỗi \\
@@ -980,25 +877,25 @@ Tổng cộng & 103 & 103 Đạt, 0 Lỗi \\
 \end{longtable}
 \endgroup
 
-Hai trường hợp kiểm thử giao diện xác nhận validation chặn nộp khi thiếu tổng giá chào và luồng hợp lệ tạo hồ sơ rồi gọi nộp chính thức, hiện thông báo thành công, gọi callback và điều hướng tới danh sách hồ sơ. Đây là functional component test, chưa phải system test hoặc \nolinkurl{end-to-end} test.
+Hai trường hợp xác nhận biểu mẫu chặn nộp khi thiếu tổng giá chào; khi hợp lệ, hệ thống tạo và nộp hồ sơ, thông báo thành công rồi điều hướng tới danh sách.
 
 \subsection{Thảo luận, kết luận và giới hạn}
 
-Lỗi chức năng phát hiện và sửa trong lượt kiểm thử này: không có. Các trường hợp kiểm thử mới xác nhận hành vi mong đợi; không phát sinh thay đổi sửa lỗi sản phẩm.
+Lượt chạy không phát hiện lỗi chức năng và không phát sinh thay đổi sửa lỗi sản phẩm.
 
-103/103 trường hợp kiểm thử đạt trong phạm vi frontend và mock: 71 route smoke test, 30 unit test, 2 functional component test. Các route được chọn nạp được; các ca logic, API adapter và hai thao tác giao diện đã kiểm tra đều đạt.
+Kết quả 103/103 trường hợp đạt xác nhận các hành vi đã kiểm tra trong phạm vi frontend với phụ thuộc giả lập.
 
-Coverage chưa được đo: lệnh Vitest này không bật coverage \nolinkurl{provider/reporter}, vì vậy không có tỷ lệ dòng hoặc nhánh. Kết quả đạt không biểu thị phần trăm mã được thực thi. Route smoke test không render mọi trang; API và BidQuoteFields được mock; không xác nhận trạng thái database hoặc hành vi trên trình duyệt thực. Chưa thực hiện system test nối giao diện, backend và \nolinkurl{database}.
+Lệnh chạy chưa bật đo độ bao phủ. Việc nạp mô-đun không xác nhận hiển thị mọi trang; API và thành phần nhập báo giá được giả lập nên chưa kiểm chứng dữ liệu thật hoặc hành vi toàn hệ thống.
 
 \section{Kiểm thử đầu cuối trên trình duyệt}
 
-Mục này trình bày kết quả kiểm thử \nolinkurl{end-to-end} (E2E) cho khu vực Quản lý tài sản của hệ thống UNIASSET, chạy trên trình duyệt Chromium với frontend Vite và backend qttb-be đang hoạt động, kết nối PostgreSQL và Redis. Bộ kiểm thử gồm 10 kịch bản: 2 kiểm tra công khai (chặn truy cập và trang đăng nhập) và 8 kiểm tra sau khi đăng nhập bằng tài khoản quản trị. Kết quả lần chạy này: 10/10 kịch bản đạt, 0 thất bại, 0 bỏ qua; tổng thời gian 36,5 giây với 2 tiến trình chạy song song. Phạm vi của bộ 10 kịch bản chỉ gồm Quản lý tài sản; chức năng nhà cung cấp không thuộc báo cáo này.
+Bộ E2E quản lý tài sản chạy trên Chromium với frontend Vite, backend \texttt{qttb-be}, PostgreSQL và Redis. Phạm vi gồm hai kịch bản công khai và tám kịch bản sau đăng nhập quản trị; không bao gồm cổng nhà cung cấp.
 
 \subsection{Mục tiêu và phạm vi}
 
-Mục tiêu là xác nhận người dùng cuối có thể đăng nhập và sử dụng đúng các màn hình quản lý tài sản, đồng thời các URL cũ vẫn chuyển hướng đúng sau khi hệ thống đổi cấu trúc điều hướng. Khác với kiểm thử \nolinkurl{unit/component}, mỗi kịch bản E2E mở trình duyệt thật, gọi API thật và kiểm tra nội dung hiển thị nên xác nhận được sự phối hợp giữa frontend, backend và cơ sở dữ liệu.
+Bộ thử xác nhận đăng nhập, nội dung chính của màn hình quản lý tài sản và chuyển hướng URL cũ. Trình duyệt gọi API thật để kiểm tra sự phối hợp giữa giao diện và backend.
 
-Do sử dụng cơ sở dữ liệu dùng chung, nhóm 10 kịch bản quản lý tài sản chỉ đọc dữ liệu, điều hướng và kiểm tra thành phần hiển thị. Các thao tác ghi được kiểm tra riêng theo phạm vi của từng bộ kiểm thử.
+Do dùng cơ sở dữ liệu chung, 10 kịch bản chỉ đọc và điều hướng; các thao tác ghi được kiểm tra riêng.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -1023,7 +920,7 @@ Cài đặt pipeline & \nolinkurl{/user/config/asset-movement} & Trang cấu hì
 
 \subsection{Công cụ và môi trường}
 
-Bộ kiểm thử đặt trong thư mục \nolinkurl{hcmussh-qttb-fe/e2e}, cấu hình tại \nolinkurl{playwright.config.ts}. Playwright tự khởi động Vite máy chủ phát triển nếu cổng 3000 chưa có tiến trình; backend phải được chạy riêng vì cần PostgreSQL và Redis.
+Bộ thử nằm trong \nolinkurl{hcmussh-qttb-fe/e2e}, cấu hình tại \nolinkurl{playwright.config.ts}. Playwright khởi động Vite khi cổng 3000 chưa được sử dụng; backend, PostgreSQL và Redis phải chạy sẵn.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -1060,7 +957,7 @@ Báo cáo & \nolinkurl{playwright-report/index.html}, \nolinkurl{junit.xml}, \no
 \textbf{Kỹ thuật} & \textbf{Cách áp dụng} & \textbf{Ví dụ} \\ \midrule
 \endhead
 \bottomrule\endfoot
-Kiểm thử đầu-cuối thật & Không mock API; trình duyệt gọi backend và cơ sở dữ liệu thật. & Đăng nhập bằng form, mở danh sách phiếu luân chuyển. \\
+Kiểm thử đầu-cuối thật & Không giả lập API; trình duyệt gọi backend và cơ sở dữ liệu thật. & Đăng nhập bằng form, mở danh sách phiếu luân chuyển. \\
 Định vị theo vai trò và nhãn & Dùng getByRole, getByPlaceholder, getByText thay cho \nolinkurl{CSS/XPath}. & getByRole('columnheader', \{ name: 'Mã phiếu' \}). \\
 Kiểm tra điều hướng & Đối chiếu URL sau chuyển hướng và tiêu đề trang. & Mở \nolinkurl{/user/asset-recall} phải có tiêu đề Thu hồi tài sản. \\
 Cô lập trạng thái & Mỗi kịch bản có phiên trình duyệt riêng; đăng nhập lại trong \nolinkurl{beforeEach}. & Token lưu trong localStorage sau khi đăng nhập. \\
@@ -1071,7 +968,7 @@ Chẩn đoán khi lỗi & Chụp ảnh khi thất bại, ghi trace ở lần ch�
 
 \subsection{Trường hợp kiểm thử chi tiết}
 
-Kí hiệu \nolinkurl{TC-E2E-01} đến \nolinkurl{TC-E2E-02} là nhóm công khai, không cần đăng nhập; \nolinkurl{TC-E2E-03} đến \nolinkurl{TC-E2E-10} chạy sau khi đăng nhập bằng tài khoản quản trị.
+Ký hiệu \nolinkurl{TC-E2E-01} đến \nolinkurl{TC-E2E-02} là nhóm công khai, không cần đăng nhập; \nolinkurl{TC-E2E-03} đến \nolinkurl{TC-E2E-10} chạy sau khi đăng nhập bằng tài khoản quản trị.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -1084,22 +981,22 @@ Kí hiệu \nolinkurl{TC-E2E-01} đến \nolinkurl{TC-E2E-02} là nhóm công kh
 \textbf{Mã kiểm thử} & \textbf{Yêu cầu và điều kiện} & \textbf{Thao tác và kết quả mong đợi} & \textbf{Kết quả quan sát} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{TC-E2E-01} & Chặn truy cập khu vực tài sản khi chưa đăng nhập.\newline Điều kiện: Chưa có token. & Mở \nolinkurl{/user/asset-location}.\newline Mong đợi: Chuyển về /login kèm \nolinkurl{redirect=/user/asset-location}; form đăng nhập hiển thị. & Đúng URL và form hiển thị.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-02} & Trang đăng nhập nội bộ và bộ chọn tài khoản thử nghiệm.\newline Điều kiện: Mở /login. & Kiểm tra placeholder Email nội bộ, Mật khẩu; mở Chọn tài khoản.\newline Mong đợi: Đủ trường, nút Đăng nhập và danh sách có Quản trị hệ thống. & Hiển thị đầy đủ.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-03} & Mở Tra cứu tài sản từ menu điều hướng.\newline Điều kiện: Đã đăng nhập admin. & Mở Quản lý tài sản \(\rightarrow\) Tra cứu tài sản.\newline Mong đợi: URL \nolinkurl{/user/asset-location}; tiêu đề Tra cứu tài sản. & Điều hướng và tiêu đề đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-04} & Tra cứu tài sản hiển thị cây và ô tìm kiếm.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-location}.\newline Mong đợi: Có Cây tra cứu và placeholder tìm theo mã tài sản, tên, model, phòng. & Hiển thị đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-05} & URL cũ \nolinkurl{/user/asset-search} chuyển hướng.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-search}.\newline Mong đợi: Chuyển sang \nolinkurl{/user/asset-location}; tiêu đề Tra cứu tài sản. & Chuyển hướng đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-06} & Danh sách Phiếu luân chuyển tài sản.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/item-transfer?view=internal}.\newline Mong đợi: Tiêu đề Phiếu luân chuyển tài sản; cột Mã phiếu và Trạng thái. & Bảng hiển thị đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-07} & Danh sách Phiếu sửa chữa tài sản.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/item-repair-request}.\newline Mong đợi: Có Danh sách phiếu sửa chữa và nút Đề xuất sửa chữa. & Hiển thị đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-08} & Cấp phát tài sản từ URL cũ.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-allocation}.\newline Mong đợi: Chuyển sang chế độ allocation; tiêu đề Cấp phát tài sản; ô tìm mã phiếu. & Chuyển hướng và tiêu đề đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-09} & Thu hồi tài sản từ URL cũ.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-recall}.\newline Mong đợi: Chuyển sang chế độ recall; tiêu đề Thu hồi tài sản. & Chuyển hướng và tiêu đề đúng.\newline Trạng thái: Passed \\
-\nolinkurl{TC-E2E-10} & Cài đặt pipeline vận hành tài sản.\newline Điều kiện: Đăng nhập admin. & Mở \nolinkurl{/user/config/asset-movement}.\newline Mong đợi: Tiêu đề Cài đặt pipeline vận hành tài sản; mục Phòng ban quản lý vật tư. & Hiển thị đúng.\newline Trạng thái: Passed \\
+\nolinkurl{TC-E2E-01} & Chặn truy cập khu vực tài sản khi chưa đăng nhập.\newline Điều kiện: Chưa có token. & Mở \nolinkurl{/user/asset-location}.\newline Mong đợi: Chuyển về /login kèm \nolinkurl{redirect=/user/asset-location}; form đăng nhập hiển thị. & Đúng URL và form hiển thị.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-02} & Trang đăng nhập nội bộ và bộ chọn tài khoản thử nghiệm.\newline Điều kiện: Mở /login. & Kiểm tra placeholder Email nội bộ, Mật khẩu; mở Chọn tài khoản.\newline Mong đợi: Đủ trường, nút Đăng nhập và danh sách có Quản trị hệ thống. & Hiển thị đầy đủ.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-03} & Mở Tra cứu tài sản từ menu điều hướng.\newline Điều kiện: Đã đăng nhập admin. & Mở Quản lý tài sản \(\rightarrow\) Tra cứu tài sản.\newline Mong đợi: URL \nolinkurl{/user/asset-location}; tiêu đề Tra cứu tài sản. & Điều hướng và tiêu đề đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-04} & Tra cứu tài sản hiển thị cây và ô tìm kiếm.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-location}.\newline Mong đợi: Có Cây tra cứu và placeholder tìm theo mã tài sản, tên, model, phòng. & Hiển thị đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-05} & URL cũ \nolinkurl{/user/asset-search} chuyển hướng.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-search}.\newline Mong đợi: Chuyển sang \nolinkurl{/user/asset-location}; tiêu đề Tra cứu tài sản. & Chuyển hướng đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-06} & Danh sách Phiếu luân chuyển tài sản.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/item-transfer?view=internal}.\newline Mong đợi: Tiêu đề Phiếu luân chuyển tài sản; cột Mã phiếu và Trạng thái. & Bảng hiển thị đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-07} & Danh sách Phiếu sửa chữa tài sản.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/item-repair-request}.\newline Mong đợi: Có Danh sách phiếu sửa chữa và nút Đề xuất sửa chữa. & Hiển thị đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-08} & Cấp phát tài sản từ URL cũ.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-allocation}.\newline Mong đợi: Chuyển sang chế độ allocation; tiêu đề Cấp phát tài sản; ô tìm mã phiếu. & Chuyển hướng và tiêu đề đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-09} & Thu hồi tài sản từ URL cũ.\newline Điều kiện: Đã đăng nhập. & Mở \nolinkurl{/user/asset-recall}.\newline Mong đợi: Chuyển sang chế độ recall; tiêu đề Thu hồi tài sản. & Chuyển hướng và tiêu đề đúng.\newline Trạng thái: Đạt \\
+\nolinkurl{TC-E2E-10} & Cài đặt pipeline vận hành tài sản.\newline Điều kiện: Đăng nhập admin. & Mở \nolinkurl{/user/config/asset-movement}.\newline Mong đợi: Tiêu đề Cài đặt pipeline vận hành tài sản; mục Phòng ban quản lý vật tư. & Hiển thị đúng.\newline Trạng thái: Đạt \\
 \end{longtable}
 \endgroup
 
 \subsection{Kết quả thực thi}
 
-Lệnh npm run test:e2e chạy 10 kịch bản trên Chromium với 2 worker, hoàn tất trong 36,5 giây. Toàn bộ 10 kịch bản đạt; không có kịch bản thất bại, không có kịch bản thiếu ổn định (flaky). Kết quả được lưu tự động vào thư mục \nolinkurl{playwright-report} dưới dạng HTML, JUnit XML và JSON; ảnh chụp từng màn hình nằm trong \nolinkurl{playwright-report/screenshots}.
+Lệnh \nolinkurl{npm run test:e2e} chạy 10 kịch bản với hai tiến trình song song, hoàn tất trong 36,5 giây; tất cả đạt, không thất bại, bỏ qua hoặc thiếu ổn định. Báo cáo HTML, JUnit XML, JSON và ảnh chụp được lưu trong \nolinkurl{playwright-report}.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -1112,89 +1009,110 @@ Lệnh npm run test:e2e chạy 10 kịch bản trên Chromium với 2 worker, ho
 \textbf{Tệp kiểm thử} & \textbf{Số trường hợp} & \textbf{Kết quả} & \textbf{Thời gian (giây)} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{asset-management.public.e2e.ts} & 2 & 2 Đạt & 9.2 \\
-\nolinkurl{asset-management.auth.e2e.ts} & 8 & 8 Đạt & 32.7 \\
+\nolinkurl{asset-management.public.e2e.ts} & 2 & 2 Đạt & 9,2 \\
+\nolinkurl{asset-management.auth.e2e.ts} & 8 & 8 Đạt & 32,7 \\
 Tổng cộng & 10 & 10 Đạt & 36,5 (toàn bộ lượt chạy) \\
 \end{longtable}
 \endgroup
 
 \subsection{Minh chứng giao diện}
 
-Các ảnh dưới đây được chụp tự động bởi Playwright khi chạy bộ kiểm thử trên môi trường thật.
+Các ảnh dưới đây được chụp tự động bởi Playwright khi chạy bộ kiểm thử trên môi trường thật, được sắp xếp thành từng cặp theo trình tự điều hướng và thao tác.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-dang-nhap.png}
-\caption{Trang đăng nhập nội bộ trong môi trường kiểm thử}\label{fig:ch7-pw-1}
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-dang-nhap.png}\par
+	\small (a) Trang đăng nhập nội bộ trong môi trường kiểm thử
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-dieu-huong.png}\par
+	\small (b) Thanh điều hướng tài sản sau khi đăng nhập
+\end{minipage}
+\caption{Minh chứng Playwright: đăng nhập nội bộ và điều hướng tài sản}\label{fig:ch7-pw-1}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-dieu-huong.png}
-\caption{Thanh điều hướng tài sản sau khi đăng nhập}\label{fig:ch7-pw-2}
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-tra-cuu-tai-san.png}\par
+	\small (a) Màn hình Tra cứu tài sản
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-luan-chuyen.png}\par
+	\small (b) Danh sách Phiếu luân chuyển tài sản
+\end{minipage}
+\caption{Minh chứng Playwright: tra cứu và danh sách phiếu luân chuyển tài sản}\label{fig:ch7-playwright}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-tra-cuu-tai-san.png}
-\caption{Màn hình Tra cứu tài sản}\label{fig:ch7-playwright}
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-sua-chua.png}\par
+	\small (a) Danh sách Phiếu sửa chữa tài sản
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-cap-phat.png}\par
+	\small (b) Màn hình Cấp phát tài sản
+\end{minipage}
+\caption{Minh chứng Playwright: phiếu sửa chữa và màn hình cấp phát tài sản}\label{fig:ch7-pw-3}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-luan-chuyen.png}
-\caption{Danh sách Phiếu luân chuyển tài sản}\label{fig:ch7-pw-4}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-sua-chua.png}
-\caption{Danh sách Phiếu sửa chữa tài sản}\label{fig:ch7-pw-5}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-cap-phat.png}
-\caption{Màn hình Cấp phát tài sản}\label{fig:ch7-pw-6}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-thu-hoi.png}
-\caption{Màn hình Thu hồi tài sản}\label{fig:ch7-pw-7}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{Images/Chuong7/playwright-cau-hinh.png}
-\caption{Cài đặt pipeline vận hành tài sản}\label{fig:ch7-pw-8}
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-thu-hoi.png}\par
+	\small (a) Màn hình Thu hồi tài sản
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+	\centering
+	\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Images/Chuong7/playwright-cau-hinh.png}\par
+	\small (b) Cài đặt pipeline vận hành tài sản
+\end{minipage}
+\caption{Minh chứng Playwright: màn hình thu hồi và cài đặt pipeline vận hành tài sản}\label{fig:ch7-pw-4}
 \end{figure}
 
 \FloatBarrier
 
 \subsection{Kết luận và giới hạn}
 
-Không phát hiện lỗi chức năng trong lượt kiểm thử này. Các màn hình quản lý tài sản hiển thị đúng tiêu đề, đúng thành phần chính; các URL cũ (\nolinkurl{/user/asset-search}, \nolinkurl{/user/asset-allocation}, \nolinkurl{/user/asset-recall}) chuyển hướng chính xác sang cấu trúc mới; tài khoản quản trị truy cập được trang cài đặt \nolinkurl{pipeline}.
+Các màn hình hiển thị đúng thành phần đã kiểm tra; URL cũ chuyển hướng đúng và tài khoản quản trị mở được trang cấu hình quy trình tài sản.
 
-Giới hạn: bộ kiểm thử chỉ chạy trên Chromium, chưa phủ Firefox và WebKit; phụ thuộc backend, PostgreSQL và Redis nên nếu backend chưa chạy thì 8 kịch bản sau đăng nhập tự động bị bỏ qua. Bộ kiểm thử dừng ở mức đọc và điều hướng, chưa tạo dữ liệu thật để tránh ảnh hưởng cơ sở dữ liệu dùng chung. Chưa đo độ phủ theo dòng/nhánh vì Playwright không cung cấp coverage mã nguồn; kiểm thử E2E bổ sung cho unit test chứ không thay thế.
+Bộ thử chỉ chạy trên Chromium và chưa đo độ bao phủ mã. Nếu thiếu backend, tám kịch bản sau đăng nhập được tự động bỏ qua. Lượt chạy này chỉ kiểm tra đọc và điều hướng trên dữ liệu dùng chung.
 
-Hướng mở rộng: bổ sung \nolinkurl{Firefox/WebKit} và viewport di động; tạo cơ sở dữ liệu seed riêng cho kiểm thử để có thể kiểm thử luồng lập phiếu, gửi duyệt và thu hồi \nolinkurl{end-to-end}; tích hợp JUnit XML vào pipeline CI để chặn hồi quy.
+Cần bổ sung Firefox/WebKit, màn hình di động và cơ sở dữ liệu thử nghiệm (seed) riêng để kiểm thử thao tác ghi; tích hợp báo cáo JUnit XML vào CI.
 
 \subsection{Lệnh chạy và tệp báo cáo}
 
-cd qttb-be   \(\rightarrow\) npm run dev   (bật backend, cần PostgreSQL và Redis)
+Để khởi chạy backend (khi PostgreSQL và Redis đã hoạt động) và thực thi kiểm thử E2E trên \nolinkurl{hcmussh-qttb-fe}, các lệnh tương ứng gồm: chạy máy chủ backend (\texttt{npm run dev}), chạy bộ E2E (\texttt{npm run test:e2e}), mở báo cáo HTML (\texttt{npm run test:e2e:report}), chạy kèm giao diện trình duyệt (\texttt{npm run test:e2e:headed}) và cài đặt Chromium lần đầu (\texttt{npm run test:e2e:install}).
 
-cd \nolinkurl{hcmussh-qttb-fe}   \(\rightarrow\) npm run test:e2e   (chạy 10 kịch bản E2E)
+\begin{lstlisting}[
+	language=bash,
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	numbers=none
+	]
+	# 1. Khoi chay backend (tu thu muc qttb-be)
+	npm run dev
 
-npm run test:e2e:report   (mở báo cáo HTML)
-
-npm run test:e2e:headed   (xem trình duyệt chạy thật)
-
-npm run test:e2e:install  (cài Chromium cho Playwright, chỉ cần một lần)
+	# 2. Cai dat Chromium (chi can mot lan) va chay E2E (tu thu muc hcmussh-qttb-fe)
+	npm run test:e2e:install
+	npm run test:e2e
+	npm run test:e2e:headed
+	npm run test:e2e:report
+\end{lstlisting}
 
 \subsection{Luồng mua sắm đến cấp phát}
 
-Ngày \nolinkurl{13/12/2026}, Playwright chạy thêm một kịch bản E2E cho chuỗi yêu cầu mua sắm \(\rightarrow\) kế hoạch \(\rightarrow\) đấu thầu \(\rightarrow\) hợp đồng \(\rightarrow\) nhập kho \(\rightarrow\) cấp phát. Kết quả: 1/1 kịch bản đạt trong 16,4 giây. Kịch bản đăng nhập bằng tài khoản Trưởng phòng QTCSVC, kiểm tra các bản ghi liên kết qua API thật, mở từng trang nghiệp vụ trên Chromium và thao tác tạo phiếu cấp phát trên giao diện.
+Ngày 13/12/2026, kịch bản mua sắm đến cấp phát đạt 1/1 trong 16,4 giây. Tài khoản Trưởng phòng Quản trị cơ sở vật chất (QTCSVC) đối chiếu hồ sơ mẫu qua API thật, mở các trang nghiệp vụ trên Chromium và tạo phiếu cấp phát nháp. Các bước được trình bày trong Bảng~\ref{tab:ch7-e2e-procurement}.
 
 \begingroup\small
 \setlength{\tabcolsep}{3pt}
@@ -1207,39 +1125,52 @@ Ngày \nolinkurl{13/12/2026}, Playwright chạy thêm một kịch bản E2E cho
 \textbf{Mã TC} & \textbf{Bước nghiệp vụ} & \textbf{Dữ liệu và kết quả thực tế} & \textbf{Trạng thái} \\ \midrule
 \endhead
 \bottomrule\endfoot
-\nolinkurl{TC-E2E-PROC-01.1} & Yêu cầu mua sắm & \nolinkurl{PRF-2026-0007} được tham chiếu từ dòng kế hoạch theo phòng ban. & Passed \\
-\nolinkurl{TC-E2E-PROC-01.2} & Kế hoạch & \nolinkurl{KHMS-2026-0008} ở trạng thái approved; trang chi tiết hiển thị đúng mã kế hoạch. & Passed \\
-\nolinkurl{TC-E2E-PROC-01.3} & Đấu thầu & \nolinkurl{BID-2026-0023} liên kết đúng kế hoạch và ở trạng thái \nolinkurl{AWARDED}. & Passed \\
-\nolinkurl{TC-E2E-PROC-01.4} & Hợp đồng & \texttt{HĐ-2026-00013} liên kết với gói thầu, trạng thái COMPLETED; trang chi tiết mở được. & Passed \\
-\nolinkurl{TC-E2E-PROC-01.5} & Nhập kho & \nolinkurl{PO-2026-00013} có phiếu nhập kho đã xác nhận; trang đơn mua và phiếu nhập hiển thị đúng. & Passed \\
-\nolinkurl{TC-E2E-PROC-01.6} & Cấp phát & Tạo nháp cấp phát từ giao diện, chọn phòng nhận, kho và tài sản; xác nhận phiếu nháp được tạo rồi hủy để giải phóng tài sản. & Passed \\
+\nolinkurl{TC-E2E-PROC-01.1} & Yêu cầu mua sắm & \nolinkurl{PRF-2026-0007} được tham chiếu từ dòng kế hoạch theo phòng ban. & Đạt \\
+\nolinkurl{TC-E2E-PROC-01.2} & Kế hoạch & \nolinkurl{KHMS-2026-0008} ở trạng thái approved; trang chi tiết hiển thị đúng mã kế hoạch. & Đạt \\
+\nolinkurl{TC-E2E-PROC-01.3} & Đấu thầu & \nolinkurl{BID-2026-0023} liên kết đúng kế hoạch và ở trạng thái \nolinkurl{AWARDED}. & Đạt \\
+\nolinkurl{TC-E2E-PROC-01.4} & Hợp đồng & \texttt{HĐ-2026-00013} liên kết với gói thầu, trạng thái COMPLETED; trang chi tiết mở được. & Đạt \\
+\nolinkurl{TC-E2E-PROC-01.5} & Nhập kho & \nolinkurl{PO-2026-00013} có phiếu nhập kho đã xác nhận; trang đơn mua và phiếu nhập hiển thị đúng. & Đạt \\
+\nolinkurl{TC-E2E-PROC-01.6} & Cấp phát & Tạo nháp cấp phát từ giao diện, chọn phòng nhận, kho và tài sản; xác nhận phiếu nháp được tạo rồi hủy để giải phóng tài sản. & Đạt \\
 \end{longtable}
 \endgroup
 
 \subsubsection*{Môi trường và lệnh chạy}
 
-Frontend: Vite tại \nolinkurl{http://localhost:3000}; backend: \nolinkurl{http://127.0.0.1:7021}; trình duyệt: \nolinkurl{Chromium}. Tệp kiểm thử: \nolinkurl{hcmussh-qttb-fe/e2e/procurement-to-allocation.e2e.ts}.
+Môi trường kiểm thử được cấu hình như sau:
+\begin{itemize}
+	\item \textbf{Frontend:} Vite, chạy tại \nolinkurl{http://localhost:3000}.
+	\item \textbf{Backend:} Chạy tại \nolinkurl{http://127.0.0.1:7021}.
+	\item \textbf{Trình duyệt:} Chromium.
+	\item \textbf{Tệp kiểm thử:} \nolinkurl{hcmussh-qttb-fe/e2e/procurement-to-allocation.e2e.ts}.
+\end{itemize}
 
-\begin{Verbatim}[breaklines=true,fontsize=\small]
-$env:E2E_MANAGE_SERVER='0'
-npx.cmd playwright test e2e/procurement-to-allocation.e2e.ts --reporter=line
-\end{Verbatim}
+\begin{lstlisting}[
+	language=bash,
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	numbers=none,
+	caption={Lệnh thực thi kiểm thử Playwright}
+	]
+	$env:E2E_MANAGE_SERVER='0'
+	npx.cmd playwright test e2e/procurement-to-allocation.e2e.ts --reporter=line
+\end{lstlisting}
 
 \subsubsection*{Giới hạn và dữ liệu phát sinh}
 
-Các hồ sơ PRF, kế hoạch, gói thầu, hợp đồng, đơn mua và phiếu nhập kho là dữ liệu mẫu đã có sẵn; kịch bản xác nhận quan hệ giữa chúng, không tạo mới toàn bộ chuỗi từ đầu. Kịch bản có tạo hai phiếu nháp cấp phát thử mang lý do PW-E2E, mã \nolinkurl{CP-2026-00002} và \nolinkurl{CP-2026-00003}, sau đó hủy cả hai để giải phóng tài sản. Các bản ghi đã hủy còn trong lịch sử cơ sở dữ liệu; không còn giữ tài sản ở trạng thái nháp.
+Chuỗi từ yêu cầu mua sắm đến phiếu nhập kho sử dụng dữ liệu mẫu có sẵn. Hai phiếu cấp phát nháp \nolinkurl{CP-2026-00002} và \nolinkurl{CP-2026-00003}, lý do PW-E2E, được tạo rồi hủy để giải phóng tài sản; lịch sử hủy vẫn được lưu.
 
-Kết luận bổ sung: luồng liên kết đến bước cấp phát chạy đạt trên dữ liệu mẫu. Để kiểm thử tạo mới toàn bộ quy trình một cách lặp lại, cần môi trường E2E có dữ liệu seed riêng và tài khoản cho các bước duyệt mua sắm, đấu thầu, hợp đồng và nhập kho.
+Kết quả xác nhận liên kết hồ sơ và thao tác cấp phát nháp. Kiểm thử tạo mới toàn chuỗi cần dữ liệu thử nghiệm (seed) riêng và tài khoản cho từng cấp duyệt.
 
 \subsection{Rà soát truy cập theo vai trò}
 
-Ảnh báo cáo HTML ghi nhận kịch bản \texttt{probe access matrix} đạt trên Chromium trong khoảng 2{,}1 phút. Kịch bản này duyệt qua nhiều tuyến trang của mua sắm, đấu thầu, hợp đồng, kho và cấp phát khi đăng nhập bằng các tài khoản nội bộ khác nhau. Đây là kịch bản rà soát điều hướng. Phép xác nhận trong ảnh chưa đủ để kết luận mọi cặp vai trò và tuyến trang đều khớp với ma trận quyền, hoặc mọi API ghi dữ liệu đều từ chối đúng yêu cầu ngoài phạm vi.
+Kịch bản \texttt{probe access matrix} đạt trên Chromium trong khoảng 2{,}1 phút, rà soát điều hướng qua các nhóm trang với nhiều tài khoản nội bộ. Mã nguồn kịch bản và các tệp báo cáo kiểm thử được lưu tại kho \href{https://github.com/TieuHungHua/testing-qttb}{\texttt{testing-qttb}}. Minh chứng này chưa đủ xác nhận toàn bộ ma trận quyền hoặc quyền ghi trên mọi API.
 
 \section{Đối chiếu yêu cầu và đánh giá kết quả}
 
 \subsection{Mức kiểm chứng của các luồng chính}
 
-Bảng~\ref{tab:ch7-remaining} đối chiếu phạm vi đã có minh chứng với các tình huống cần kiểm chứng thêm. Cùng một nghiệp vụ có thể được kiểm tra ở nhiều tầng. Chẳng hạn, một phiếu nhập đã xác nhận có thể mở được từ PO trong Playwright, còn việc tạo phiếu và tài sản một cách nhất quán cần phép thử ghi trên cơ sở dữ liệu.
+Bảng~\ref{tab:ch7-remaining} đối chiếu các luồng đã có minh chứng và nội dung cần kiểm chứng thêm. Việc mở hồ sơ có sẵn được phân biệt với kiểm thử tạo mới và cập nhật dữ liệu.
 
 \begin{table}[H]
 \centering\small
@@ -1274,12 +1205,49 @@ NFR-09, 10 Phục hồi và dịch vụ hỗ trợ & Chưa có kết quả diễ
 \end{tabularx}
 \end{table}
 
-Minh chứng về chuỗi hồ sơ liên kết phục vụ RQ1. Kết quả phân quyền và rà soát truy cập hỗ trợ RQ2 trong những vai trò đã thử. Đối với RQ3, đã đối chiếu được liên kết từ đơn đến phiếu nhập có sẵn, còn các tình huống nhập từng phần, tranh chấp và hình thành tài sản cần chạy thêm. Bộ trường hợp kiểm thử về quyền, chống lặp và hoàn tác cung cấp căn cứ cho RQ4, đồng thời xác định các bước kiểm thử tích hợp và đầu cuối cần bổ sung.
+Liên kết hồ sơ mẫu cung cấp minh chứng cho RQ1; kiểm tra phân quyền hỗ trợ RQ2 trong phạm vi vai trò đã thử. RQ3 còn cần kiểm thử nhập từng phần, tranh chấp và tạo tài sản. Các trường hợp kiểm tra quyền, chống lặp và hoàn tác hỗ trợ RQ4.
 
-Kết quả của các bộ trên cần được đọc cùng phạm vi và môi trường được ghi trong từng báo cáo. Đợt kiểm tra chọn lọc ngày 01/12/2026 là một lần chạy riêng trên Windows với Node.js 24.11.1. Hai kiểm tra TypeScript đạt. Runner báo 25 mục đạt và 4 mục thất bại, gồm ba trường hợp lỗi nạp phụ thuộc và một nhóm cha. Các báo cáo sau cung cấp minh chứng cho những bộ thử được mô tả ở chương này. Chưa có đối chiếu xác nhận ba trường hợp gặp lỗi nạp trong lần chạy cũ đã được chạy lại theo cùng điều kiện.
+Lần kiểm tra chọn lọc ngày 01/12/2026 trên Windows, Node.js 24.11.1 là lượt riêng: hai kiểm tra TypeScript đạt, runner ghi 25 mục đạt và 4 mục thất bại (ba lỗi nạp phụ thuộc và một nhóm cha). Chưa có minh chứng chạy lại ba trường hợp lỗi theo cùng điều kiện; kết quả này được phân biệt với các bộ thử nêu trên.
+
+\subsection{Đối chiếu với các hệ thống đã khảo sát}
+\label{subsec:ch7-benchmark-compare}
+
+Mục~\ref{sec:c3-he-thong-lien-quan} đã khảo sát bốn hệ thống gAMSPro 4.0, MISA QLTS, SINNOVA-EAM và SAP S/4HANA dựa trên tài liệu công khai. Mục này đối chiếu phạm vi UNIASSET đã có minh chứng ở Chương~\ref{chap:kiem-thu} với những nội dung các hệ thống đó được mô tả (Bảng~\ref{tab:ch7-benchmark-compare}). Nhóm không kiểm thử trực tiếp các sản phẩm thương mại, nên dấu ``chưa xác minh'' chỉ có nghĩa là nhóm chưa đủ tài liệu để kết luận, không có nghĩa là sản phẩm không hỗ trợ. Phần đối chiếu này vì vậy không dùng để xếp hạng hay khẳng định UNIASSET vượt trội.
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu UNIASSET với các hệ thống khảo sát}
+\label{tab:ch7-benchmark-compare}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{5.0cm}|X|}\hline
+\textbf{Nội dung} & \textbf{UNIASSET (minh chứng hiện có)} & \textbf{Các hệ thống khảo sát (theo tài liệu công khai)} \\ \hline
+Truy vết từ tài sản về phiếu nhập, PO và hồ sơ mua sắm & Có. Đã đối chiếu trên hồ sơ mẫu (RQ1). & Có mô tả liên kết mua sắm, nhập kho và tài sản ở mức chung. \\ \hline
+Phân quyền theo vai trò, đơn vị và nhiệm vụ & Có. Đã thử các vai trò chọn lọc, cần mở rộng sang toàn bộ API (RQ2). & Chưa xác minh. \\ \hline
+Cổng nhà cung cấp riêng & Có. & Chưa xác minh. \\ \hline
+Ngân sách theo năm, đơn vị và kiểm tra hạn mức & Có. Mới kiểm thử ở mức mô-đun, chưa có phép thử đồng thời trên kết nối độc lập. & gAMSPro mô tả kế hoạch và ngân sách; chi tiết chưa xác minh. \\ \hline
+Theo dõi thanh toán & Một phần. Theo dõi theo hợp đồng giấy, chưa chuyển tiền hay hạch toán (FR-42 chưa đạt trọn). & SAP mô tả kế toán tài sản và hóa đơn. \\ \hline
+Kiểm kê, tem nhãn, thanh lý, hao mòn & Chưa có. Đánh giá theo đợt chỉ là rà soát danh sách và tình trạng; QR/mã vạch nằm ở hướng phát triển. & MISA QLTS và SINNOVA-EAM có mô tả. \\ \hline
+Báo mất, xử lý mất tài sản & Chưa có. & Chưa rõ trong tài liệu khảo sát. \\ \hline
+Giải quyết tranh chấp giữa các đơn vị & Chưa có cơ chế phân xử; chỉ lưu lịch sử và chứng cứ. & Chưa xác minh. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Đánh giá theo ba vấn đề quản lý}
+
+\textbf{Tranh chấp giữa các khoa.} UNIASSET không có quy trình khiếu nại hay phân xử. Hệ thống chỉ giảm nguyên nhân phát sinh tranh chấp bằng ba cách: phân quyền theo đơn vị và nhiệm vụ (BR-01, BR-02); ngân sách theo đơn vị có kiểm tra hạn mức (BR-07); và mọi quyết định duyệt, từ chối, điều chuyển đều lưu người, thời điểm và lý do (BR-04, FR-28). Khi có bất đồng, các bên có chứng cứ để đối chiếu. Cần lưu ý từ ``tranh chấp'' trong các mục ``tranh chấp nhập kho'' ở Chương~\ref{chap:kiem-thu} và Chương~\ref{chap:ket-luan} có nghĩa kỹ thuật là xung đột ghi đồng thời, không phải tranh chấp nghiệp vụ giữa các khoa.
+
+\textbf{Mất cắp tài sản.} UNIASSET chưa có trạng thái mất hoặc thất lạc, chưa có quy trình báo mất, xác minh và xử lý, và chưa hỗ trợ ghi giảm hay thanh lý. Hệ thống chỉ hỗ trợ truy vết trách nhiệm: mỗi tài sản có mã riêng, vị trí, bên đang giữ và lịch sử cấp phát, thu hồi, điều chuyển, nên khi mất thiết bị có thể xác định người giữ gần nhất. Đây là nội dung nhóm đề xuất phát triển tiếp, gồm kiểm kê bằng QR hoặc mã vạch và quy trình xử lý mất tài sản.
+
+\textbf{Quản lý tiền.} UNIASSET là công cụ theo dõi, không phải hệ thống tài chính. Hệ thống quản lý ngân sách và hạn mức theo đơn vị, giá trị hàng nhập theo phần nhập chính thức, lịch thanh toán, số đã trả, số còn lại và chứng từ; đồng thời chặn ghi trùng khoản tiền (BR-05, BR-18). Chuyển tiền, kết nối ngân hàng hoặc kho bạc, hạch toán, thuế, hóa đơn điện tử và khấu hao nằm ngoài phạm vi (Mục~\ref{subsec:c1-out-of-scope}). Số tiền và hạn của từng mốc vẫn lấy từ hợp đồng giấy (Mục~\ref{subsec:ch5-be-contract}). Về kiểm chứng, IT-08 mới có kiểm thử đơn vị cho tính tiền và phân bổ; trả từng phần, hủy khoản và chống ghi lặp trên API thật cần chạy thêm (Bảng~\ref{tab:ch7-remaining}).
+
+\subsubsection*{Kết luận mục}
+
+Giá trị của UNIASSET nằm ở liên kết hồ sơ từ mua sắm đến từng thiết bị, phân quyền theo nhiệm vụ và lưu lịch sử quyết định. Ở các mảng kiểm kê, thanh lý, hao mòn, hạch toán và xử lý mất tài sản, các hệ thống thương mại được mô tả đầy đủ hơn, và đây là hướng phát triển của đề tài.
 
 \section*{Tiểu kết Chương 7}
 \phantomsection
 \addcontentsline{toc}{section}{Tiểu kết Chương 7}
 
-Các báo cáo kiểm thử ghi nhận kết quả đạt của bộ đơn vị backend, bộ Vitest, các nhóm tích hợp tài sản và các kịch bản Playwright được mô tả. Kiểm thử tích hợp đối chiếu trạng thái trên PostgreSQL, còn kịch bản đầu cuối từ mua sắm đến cấp phát xác nhận quan hệ giữa các hồ sơ mẫu và thao tác lập phiếu nháp. Phạm vi cần bổ sung tập trung vào tạo mới toàn chuỗi, quyền ghi, tranh chấp khi nhập kho, dịch vụ hỗ trợ và đo hiệu năng theo tải.
+
+Các báo cáo kiểm thử ghi nhận kết quả đạt của bộ đơn vị backend, bộ Vitest, các nhóm tích hợp tài sản và các kịch bản Playwright được mô tả. Kiểm thử tích hợp đối chiếu trạng thái trên PostgreSQL, còn kịch bản đầu cuối từ mua sắm đến cấp phát xác nhận quan hệ giữa các hồ sơ mẫu và thao tác lập phiếu nháp.
+
+Khi đối chiếu với các hệ thống đã khảo sát ở Chương 3, UNIASSET có minh chứng ở các nội dung liên kết hồ sơ từ mua sắm đến từng thiết bị, phân quyền theo đơn vị và nhiệm vụ, cổng nhà cung cấp riêng và lưu lịch sử quyết định. Hệ thống chỉ giảm nguyên nhân phát sinh bất đồng giữa các đơn vị bằng chứng cứ và lịch sử, chưa có cơ chế phân xử. Hệ thống hỗ trợ truy vết người giữ tài sản nhưng chưa có quy trình xử lý mất tài sản. Phần tiền dừng ở mức theo dõi ngân sách và thanh toán theo hợp đồng giấy. Kiểm kê bằng mã vạch, thanh lý, hao mòn và hạch toán là những mảng các hệ thống thương mại được mô tả đầy đủ hơn. Phần đối chiếu dựa trên tài liệu công khai, không phải kiểm thử trực tiếp các sản phẩm, nên không dùng để xếp hạng.

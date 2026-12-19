@@ -1,0 +1,188 @@
+﻿SLIDE 01 — UNIASSET
+PHẦN: Mở đầu
+• Hệ thống quản lý tài sản và mua sắm tích hợp cho trường đại học
+• Đồ án tốt nghiệp — Ngành Khoa học Máy tính
+• Chắng Quang Minh — 2212019
+• Lê Nguyễn Tường Linh — 2211850
+• Hoàng Minh Hiếu — 2210986
+• GVHD: ThS. Nguyễn Thanh Tùng
+
+
+SLIDE 02 — NỘI DUNG TRÌNH BÀY
+PHẦN: Mục lục
+• 1. Tổng quan đề tài
+• 2. Khảo sát hệ thống liên quan
+• 3. Phân tích yêu cầu
+• 4. Công nghệ sử dụng
+• 5. Thiết kế hệ thống
+• 6. Hiện thực và demo
+• 7. Đánh giá hệ thống
+• 8. Lợi ích thực tế & tổng kết
+
+
+SLIDE 03 — BÀI TOÁN ĐẶT RA
+PHẦN: 1. Tổng quan đề tài
+• Hồ sơ mua sắm đi qua nhiều bộ phận và nhiều bước phê duyệt.
+• Khó đối chiếu nhu cầu, hợp đồng, hàng đã nhận và thiết bị đang sử dụng.
+• Giao hàng nhiều đợt cần phân biệt thực nhận, nghiệm thu đạt và nhập kho.
+• Cần tra cứu vị trí, tình trạng và lịch sử của từng tài sản.
+
+
+SLIDE 04 — MỤC TIÊU VÀ PHẠM VI
+PHẦN: 1. Tổng quan đề tài
+• Liên kết hồ sơ từ nhu cầu mua sắm đến tài sản.
+• Quản lý từng thiết bị theo mã, vị trí, tình trạng và lịch sử.
+• Phân quyền theo vai trò, đơn vị và nhiệm vụ.
+• Cung cấp cổng nội bộ và cổng nhà cung cấp.
+• Đấu thầu: theo dõi gói thầu và ghi nhận kết quả thực hiện bên ngoài.
+• Thanh toán: theo dõi theo hợp đồng giấy và chứng từ thực trả.
+
+
+SLIDE 05 — KHẢO SÁT VÀ ĐỊNH HƯỚNG
+PHẦN: 2. Khảo sát hệ thống liên quan
+Hệ thống tham khảo | Trọng tâm theo tài liệu công khai
+gAMSPro 4.0 | Mua sắm và tài sản
+MISA QLTS | Quản lý tài sản công
+SINNOVA-EAM | Vòng đời tài sản và bảo trì
+SAP S/4HANA | Quản trị doanh nghiệp tích hợp
+• Định hướng UNIASSET: liên kết hồ sơ, thể hiện rõ trạng thái và truy vết từng thiết bị.
+
+
+SLIDE 06 — NGƯỜI DÙNG VÀ CHỨC NĂNG
+PHẦN: 3. Phân tích yêu cầu
+Nhóm người dùng | Công việc chính
+Nhân sự đơn vị và trưởng đơn vị | Lập nhu cầu, xem xét và tra cứu
+Cán bộ quản lý tài sản (QLTS) | Kế hoạch, hợp đồng, đơn đặt hàng (PO), tiếp nhận và tài sản
+Phòng Tài chính và Ban Giám hiệu | Thẩm định, phê duyệt theo cấp
+Quản trị hệ thống | Tài khoản, tổ chức và cấu hình
+Nhà cung cấp | Hồ sơ doanh nghiệp, hợp đồng, PO và giao nhận
+
+
+SLIDE 07 — QUY TRÌNH NGHIỆP VỤ TỔNG THỂ
+PHẦN: 3. Phân tích yêu cầu
+• Nhu cầu → Kế hoạch được duyệt
+• Theo dõi gói thầu và ghi nhận kết quả bên ngoài
+• Phê duyệt kết quả → Hợp đồng nháp → Hoàn thiện hợp đồng
+• PO → Giao nhận → Nghiệm thu → Nhập kho
+• Tài sản → Cấp phát, thu hồi, điều chuyển, sửa chữa
+
+
+SLIDE 08 — YÊU CẦU PHI CHỨC NĂNG
+PHẦN: 3. Phân tích yêu cầu
+• Kiểm soát quyền theo vai trò và phạm vi dữ liệu.
+• Giữ nhất quán số lượng và liên kết nguồn khi cập nhật hồ sơ.
+• Hạn chế tạo trùng khi người dùng gửi lại yêu cầu.
+• Giao diện thể hiện trạng thái và công việc tiếp theo.
+• Tổ chức mã theo mô-đun để thuận tiện bảo trì.
+
+
+SLIDE 09 — CÔNG NGHỆ VÀ VAI TRÒ
+PHẦN: 4. Công nghệ sử dụng
+Thành phần | Công nghệ | Vai trò
+Frontend | React, TypeScript, Vite, Ant Design | Giao diện và biểu mẫu
+Backend | Node.js, Express, TypeScript | API và quy tắc nghiệp vụ
+Dữ liệu | PostgreSQL, Sequelize, GenDB | Lưu trữ và truy cập dữ liệu
+Hỗ trợ | Redis, MinIO, Mailpit | Phiên, tệp và thư thử nghiệm
+Triển khai | Docker Compose, Nginx | Quản lý dịch vụ và HTTPS
+
+
+SLIDE 10 — KIẾN TRÚC HỆ THỐNG
+PHẦN: 5. Thiết kế hệ thống
+• Hai cổng React kết nối cùng backend qua API.
+• Backend Node.js/Express tổ chức theo Modular Monolith.
+• Các mô-đun dùng chung PostgreSQL và các thành phần hạ tầng.
+• Redis hỗ trợ phiên và cơ chế phối hợp; MinIO lưu chứng từ.
+• Tách chức năng theo mô-đun để thuận tiện phát triển và bảo trì.
+
+
+SLIDE 11 — MÔ HÌNH DỮ LIỆU
+PHẦN: 5. Thiết kế hệ thống
+• Danh mục sản phẩm mô tả loại hàng; tài sản mô tả từng thiết bị thực tế.
+• Nhu cầu và kế hoạch liên kết với nguồn vốn, gói thầu và hợp đồng.
+• Hợp đồng → PO → Đợt giao → Nghiệm thu → Phiếu nhập → Tài sản.
+• Các hồ sơ cấp phát, thu hồi, điều chuyển và sửa chữa tham chiếu mã tài sản.
+
+
+SLIDE 12 — PHÂN QUYỀN VÀ PHÊ DUYỆT
+PHẦN: 5. Thiết kế hệ thống
+• Quyền thao tác phụ thuộc vai trò, đơn vị, doanh nghiệp và nhiệm vụ.
+• Kế hoạch và kết quả: QLTS chuẩn bị → Tài chính thẩm định → Ban Giám hiệu phê duyệt.
+• Người chuẩn bị, thẩm định và phê duyệt kết quả được phân tách.
+• Nghiệm thu yêu cầu phân công còn hiệu lực.
+• Nhà cung cấp chỉ xem dữ liệu của công ty mình.
+
+
+SLIDE 13 — TIẾP NHẬN VÀ HÌNH THÀNH TÀI SẢN
+PHẦN: 5. Thiết kế hệ thống
+• Phân biệt: thực nhận — nghiệm thu đạt — đã nhập chính thức.
+• Chỉ phần hàng đạt còn lại được nhập kho và tạo tài sản.
+• Phiếu nhập, tài sản và liên kết nguồn được ghi trong cùng transaction.
+• Gửi lại cùng mã yêu cầu và nội dung không tạo trùng kết quả.
+• Đóng PO thiếu hàng theo thỏa thuận: lưu phần hủy, lý do và chứng từ.
+
+
+SLIDE 14 — HIỆN THỰC BACKEND VÀ FRONTEND
+PHẦN: 6. Hiện thực và demo
+Thành phần | Nội dung hiện thực
+Backend theo mô-đun | Tài khoản, danh mục, nhà cung cấp, kế hoạch, hợp đồng, PO và tài sản
+Ghi nhận kết quả bên ngoài | Theo dõi gói thầu; phê duyệt kết quả và tạo hợp đồng nháp
+Tầng dữ liệu | PostgreSQL, Sequelize; GenDB sinh model theo Database-first
+Frontend | Hai cổng; biểu mẫu, danh sách và thao tác theo quyền
+• Phiếu nhập, tài sản và liên kết nguồn được lưu cùng transaction.
+
+
+SLIDE 15 — HAI CỔNG GIAO DIỆN
+PHẦN: 6. Hiện thực và demo
+Cổng nội bộ | Cổng nhà cung cấp
+uniasset.info.vn | supplier.uniasset.info.vn
+Kế hoạch, hợp đồng và PO | Hồ sơ doanh nghiệp và hợp đồng
+Tiếp nhận, nghiệm thu và nhập kho | Xác nhận PO, theo dõi giao nhận
+Quản lý và tra cứu tài sản | Theo dõi các khoản thanh toán đã ghi nhận
+
+
+SLIDE 16 — TRIỂN KHAI HỆ THỐNG
+PHẦN: 6. Hiện thực và demo
+• VPS ứng dụng: frontend, backend, PostgreSQL và Redis.
+• Nginx phục vụ frontend và chuyển tiếp API qua HTTPS.
+• Máy chủ phụ trợ: MinIO và Mailpit chạy bằng Docker.
+• Build tại máy cá nhân, chuyển gói lên VPS để cập nhật.
+• Mailpit dùng nhận thư thử nghiệm trong môi trường trình diễn.
+
+
+SLIDE 17 — DEMO QUY TRÌNH NGHIỆP VỤ
+PHẦN: 6. Hiện thực và demo
+• Gói thầu và kết quả đã được ghi nhận từ bên ngoài.
+• Hợp đồng → PO → Đợt giao và kết quả nghiệm thu.
+• Nhập chính thức phần đạt → Tra cứu tài sản và hồ sơ nguồn.
+• Cấp phát thiết bị → Xem vị trí và lịch sử.
+• Cổng nhà cung cấp → Xem hợp đồng, PO và tiến độ.
+
+
+SLIDE 18 — KẾT QUẢ KIỂM THỬ
+PHẦN: 7. Đánh giá hệ thống
+Tầng kiểm thử | Kết quả | Phạm vi
+Đơn vị backend | 273/273 đạt | 20 bộ, phụ thuộc giả lập
+Frontend Vitest | 103/103 đạt | Nạp mô-đun, logic, thành phần giao diện
+Tích hợp PostgreSQL | 12 nhóm có mã đạt | Luồng tài sản và trạng thái dữ liệu
+E2E tài sản | 10/10 đạt — 36,5 giây | Đọc, điều hướng và đăng nhập
+E2E mua sắm → cấp phát | 1/1 đạt — 16,4 giây | Hồ sơ mẫu; tạo và hủy phiếu nháp
+• Thời lượng E2E là thời gian chạy kịch bản; chưa có kết quả kiểm thử tải.
+
+
+SLIDE 19 — LỢI ÍCH VÀ HƯỚNG HOÀN THIỆN
+PHẦN: 8. Lợi ích thực tế & tổng kết
+Lợi ích trong phạm vi đồ án | Nội dung cần hoàn thiện
+Tập trung và liên kết hồ sơ mua sắm | Kiểm thử tạo mới toàn chuỗi với nhiều vai trò
+Truy nguồn và lịch sử từng thiết bị | Mở rộng kiểm kê và xử lý tài sản
+Theo dõi trạng thái và công việc theo quyền | Đo hiệu năng, kiểm tra đồng thời và phục hồi
+• Đã có bản trình diễn và minh chứng kiểm thử theo phạm vi.
+• Chưa có số đo định lượng mức giảm thời gian hoặc sai sót.
+
+
+SLIDE 20 — TỔNG KẾT
+PHẦN: 8. Lợi ích thực tế & tổng kết
+• UNIASSET liên kết hồ sơ mua sắm với từng tài sản.
+• Hai cổng hỗ trợ nhà trường và nhà cung cấp theo quyền.
+• Hướng tiếp theo: mở rộng kiểm chứng và hoàn thiện vận hành.
+• Nhóm xin cảm ơn và lắng nghe câu hỏi.
+

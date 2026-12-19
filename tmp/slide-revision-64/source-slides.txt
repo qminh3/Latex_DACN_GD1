@@ -1,0 +1,757 @@
+
+=== PAGE 1 ===
+Đại học Quốc gia thành phố Hồ Chí Minh
+Trường Đại học BáchKhoa -KhoaKhoa học vàKỹ thuật Máy tính
+BBááoo ccááoo ĐĐồồáánnttốốttnngghhiiệệpp
+HỆ THỐNG QUẢN LÝ TÀI SẢN VÀ MUA SẮM
+TÍCH HỢP CHO TRƯỜNG ĐẠI HỌC
+HHỆỆ TTHHỐỐNNGG QQUUẢẢNN LLÝÝ TTÀÀII SSẢẢNN VVÀÀ MMUUAA SSẮẮMM
+TTÍÍCCHH HHỢỢPP CCHHOO TTRRƯƯỜỜNNGG ĐĐẠẠII HHỌỌCC
+Ngành : Khoa học máy tính
+HĐ :Hội đồng 3L Khoa học Máy tính
+GVHD : ThS. Nguyễn Thanh Tùng
+SVTH 1 : Chắng Quang Minh - 2212019
+SVTH 2 :Hoàng Minh Hiếu - 2210986
+Tp. Hồ Chí Minh, tháng 12 năm 2026
+SVTH 3 : Lê Nguyễn Tường Linh - 2211850
+1
+
+=== PAGE 2 ===
+Nội dung
+2
+1 Tổng quan đề tài
+Khảo sát hệ thống 2 liên quan
+3 Phân tích yêu cầu
+4 Công nghệ sử dụng
+Thiết kế hệ thống
+Hiện thực và demo
+Đánh giá hệ thống
+Lợi ích thực tế &
+tổng kết
+5
+6
+7
+8
+
+=== PAGE 3 ===
+TỔNG QUAN ĐỀ TÀI
+3
+
+=== PAGE 4 ===
+Bối cảnh nghiên cứu
+Trong bối cảnh Chuyển đổi số quốc gia và Nghị
+định 60/2021 về tự chủ tài chính, các trường đại học
+đối mặt với áp lực quản lý tài sản công khổng lồ:
+Giá trị tài sản công ước tính hàng trăm nghìn tỷ
+đồng
+Yêu cầu tuân thủ Luật Đấu thầu 2023 và Luật
+Quản lý Tài sản công
+Sự rời rạc giữa quy trình mua sắm và kế toán tài
+chính.
+I
+4
+
+=== PAGE 5 ===
+Thực trạng hiện tại
+Thông tin quản lý rời rạc giữa các bộ phận
+Quản lý Thủ công
+Hơn 75% đơn vị dùng Excel,
+hồ sơ giấy luân chuyển
+chậm ( 7-15 ngày ), dễ sai sót
+và mất mát dữ liệu
+Ngân sách rời rạc
+Thiếu cơ chế tự động “ trừ
+lùi “ ngân sách real-time,
+dẫn đến tình trạng chi vượt
+hạn mức năm
+Thiếu Minh bạch
+Khó truy vết lịch sử phê
+duyệt, đánh giá năng lực
+nhà thầu không có tiêu
+chuẩn định lượng
+I
+5
+
+=== PAGE 6 ===
+Quy mô Tài sản công
+Hệ thống CNTT
+630K
+Tỷ đồng ngân sách GD năm 2026 [1]
+Áp lực từ sự tăng trưởng
+Tổng giá trị tài sản cố định tại các trường ĐH công
+lập ước tính hàng trăm nghìn tỷ đồng, bao gồm
+Cơ sở hạ tầng
+Thiết bị PTN Vật tư tiêu hao
+Nguồn :
+[1] Năm 2026, tổng chi ngân sách cho giáo dục dự kiến tăng thêm 134.000 tỷ đồng. https://www.vietnamplus.vn/nam￾2026-tong-chi-ngan-sach-cho-giao-duc-du-kien-tang-them-134000-ty-dong-post1057464.vnp
+I
+6
+
+=== PAGE 7 ===
+Căn cứ pháp lý cốt lõi
+Luật Quản lý Tài sản công
+Số 15/2017/QH14: Quy định chặt chẽ về hình thành,
+sử dụng, bảo trì và thanh lý tài sản
+Luật Đấu thầu 2023
+Số 22/2023/QH15: Yêu cầu tính cạnh tranh, công
+bằng và minh bạch trong mua sắm công
+I
+7
+
+=== PAGE 8 ===
+Mục tiêu nghiên cứu tổng quát
+Số hóa và Chuẩn hóa
+Xây dựng hệ thống quản lý tích hợp trên nền tảng Web
+nhằm hỗ trợ toàn diện các quy trình nội bộ: Ngân sách -
+Mua sắm - Kho - Tài sản
+Tăng minh bạch Giảm thủ công Tối ưu Ngân sách
+I
+8
+
+=== PAGE 9 ===
+Mục tiêu chức năng cụ thể
+Phân hệ Ngân sách
+Kiểm soát ngân sách real-time,
+tự động trừ hạn mức khi PR
+được duyệt
+I
+Phân hệ Đấu thầu
+Quản lý toàn bộ vòng đời đấu
+thầu theo Luật 2023 và hồ sơ
+nhà thầu
+Phân hệ Kho & Tài sản
+Theo dõi vòng đời và quản lý
+nhập - xuất - tồn
+9
+
+=== PAGE 10 ===
+I Phạm vi nghiên cứu
+Đối tượng và Quy mô
+Nghiệp vụ: Toàn bộ vòng đời tài sản cố định
+(TSCĐ) và công cụ lao động (CCLD).
+Cổng truy cập:
+Cổng nội bộ: Dành cho cán bộ, nhân viên
+trường.
+Cổng doanh nghiệp: Dành cho nhà thầu
+tham gia đấu thầu.
+* Hệ thống tập trung vào nghiệp vụ quản trị, không thay thế phần mềm kế toán chuyên biệt
+10
+
+=== PAGE 11 ===
+KHẢO SÁT HỆ THỐNG
+LIÊN QUAN
+KHẢO SÁT HỆ THỐNG
+LIÊN QUAN
+11
+
+=== PAGE 12 ===
+I Khảo sát: Giải pháp Nội địa
+gAMSPro 4.0 (GSOFT)
+Ưu điểm: Quản lý TSCĐ tốt theo chuẩn Việt Nam.
+Hạn chế: Không hỗ trợ kiểm soát ngân sách real￾time; quy trình đấu thầu còn sơ sài.
+Ưu điểm: Quản lý TSCĐ tốt theo chuẩn Việt Nam.
+Hạn chế: Không hỗ trợ kiểm soát ngân sách real￾time; quy trình đấu thầu còn sơ sài.
+Hạn chế: Không hỗ trợ kiểm soát ngân sách real￾time; quy trình đấu thầu còn sơ sài.
+MISA QLTS
+Ưu điểm: Tích hợp sâu với kế toán Mimosa
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+Ưu điểm: Tích hợp sâu với kế toán Mimosa
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+12
+
+=== PAGE 13 ===
+I Khảo sát: Giải pháp Quốc tế
+SAP S/4HANA & SINNOVA
+Chi phí: 500 triệu - 2 tỷ VNĐ (vượt ngân sách
+nhiều trường).
+Pháp lý: Chưa bản địa hóa hoàn toàn theo Luật
+Đấu thầu 2023 của Việt Nam.
+Độ phức tạp: Đòi hỏi đội ngũ vận hành chuyên
+sâu.
+Các hệ thống ERP/EAM quốc tế mang lại hiệu
+năng cực cao nhưng gặp rào cản lớn:
+13
+
+=== PAGE 14 ===
+I Đặc điểm Nghiệp vụ Đại học
+Đặc thù Môi trường Đại học
+Phân cấp rộng: Tài sản nằm rải rác tại các
+Khoa/Phòng/Lab.
+Đa dạng danh mục: Từ hóa chất (vật tư tiêu
+hao) đến BĐS và thiết bị nghiên cứu tỷ đồng.
+Chuỗi phê duyệt phức tạp: Phụ thuộc vào
+ngưỡng giá trị và thẩm quyền từng cấp.
+14
+
+=== PAGE 15 ===
+So sánh tổng hợp (GAP Analysis)
+Tiêu chí gAMSPro MISA QLTS SAP ERP UNIASSET
+Ngân sách Real-time
+Đấu thầu Luật 2023 Cơ bản Hạn chế Cần tùy chỉnh Chuyên sâu
+Chi phí triển khai Trung bình Trung bình Rất cao Tối ưu
+Portal Nhà thầu Không Không Có Có sẵn
+I
+15
+
+=== PAGE 16 ===
+Khoảng trống Nghiên cứu (GAP) I
+Thị trường hiện đang thiếu một giải pháp Tầm trung
+(Mid-range):
+Kết nối "Nhu cầu mua sắm" trực tiếp với "Số
+dư ngân sách".
+Workflow phê duyệt linh động theo cấp bậc
+phòng ban thực tế.
+Đảm bảo tính pháp lý đặc thù của Việt Nam
+với mức chi phí đại học công lập có thể tiếp
+cận.
+16
+
+=== PAGE 17 ===
+IGiải pháp: Lấp đầy Khoảng trống
+UNIASSET giải quyết GAP bằng cách:
+Liên kết chặt chẽ: Đơn hàng (PO) chỉ được tạo khi
+Ngân sách (Budget) còn đủ.
+Supplier Portal: Minh bạch hóa quy trình đấu thầu,
+giảm rủi ro vi phạm Luật Đấu thầu.
+Audit Trail: Ghi lại dấu vết mọi thay đổi giá
+trị/trạng thái tài sản
+17
+
+=== PAGE 18 ===
+MÔ HÌNH HÓA HỆ
+THỐNG
+MÔ HÌNH HÓA HỆ
+THỐNG
+18
+
+=== PAGE 19 ===
+I Yêu cầu chức năng
+19
+Tác nhân hệ thống : Khối nội bộ
+Ban Giám Hiệu Cấp L1 / L2 / L3 Nhân viên
+Phê duyệt chiến lược, ngân
+sách cấp trường và các gói
+thầu quy mô lớn.
+Phê duyệt theo thẩm quyền:
+Quản lý (L1) → Trưởng bộ
+phận (L2) → Giám đốc
+phòng ban (L3)
+Khởi tạo nhu cầu mua sắm,
+đề xuất điều chuyển hoặc
+báo hỏng tài sản.
+
+=== PAGE 20 ===
+I Yêu cầu chức năng
+20
+Tác nhân hệ thống : Khối Doanh nghiệp
+Đối tượng tham gia bên ngoài
+Hệ thống mở rộng kết nối với các đối tác cung
+ứng thông qua Portal chuyên biệt:
+Giám đốc công ty liên kết: Quản lý hồ sơ
+năng lực, ký kết hợp đồng điện tử.
+Nhân viên công ty: Nộp hồ sơ dự thầu, cập
+nhật tiến độ giao hàng và thông tin sản phẩm.
+"UNIASSET không chỉ là phần mềm nội bộ, mà là nền tảng kết
+nối chuỗi cung ứng."
+
+=== PAGE 21 ===
+I Quản lý Hàng hóa và Tài sản
+21
+Mục đích & Kết quả
+Số hóa toàn bộ danh mục tài sản của trường đại học.
+Chuẩn hóa: Đồng bộ dữ liệu hàng hóa trên toàn
+hệ thống.
+Tập trung: Theo dõi vòng đời tài sản (Mua mới
+→ Cấp phát → Bảo trì → Thanh lý).
+Hiệu quả: Giảm thất thoát và sai sót trong công
+tác kiểm kê hàng năm.
+
+=== PAGE 22 ===
+I Quản lý Nhà cung cấp
+22
+Kết quả đạt được
+Đánh giá nhà cung cấp hiệu quả
+Tăng tính minh bạch
+Hỗ trợ Supplier Portal
+Mục đích
+Quản lý tập trung thông tin
+nhà cung cấp
+Hỗ trợ quy trình đấu thầu
+minh bạch
+Người tham gia
+Bộ phận mua sắm
+Nhà cung cấp
+Admin
+Giải quyết vấn đề
+✔ Hồ sơ NCC phân tán
+✔ Khó đánh giá năng lực nhà thầu
+✔ Quy trình đăng ký thủ công
+
+=== PAGE 23 ===
+I Quản lý kế hoạch mua sắm
+23
+Kết quả đạt được
+Kiểm soát ngân sách realtime
+Rút ngắn thời gian phê duyệt
+Minh bạch quy trình
+Mục đích
+Quản lý ngân sách và kế hoạch
+mua sắm
+Tự động hóa quy trình phê
+duyệt
+Người tham gia
+Nhân viên
+L1 / L2 / L3
+Ban Giám Hiệu
+Giải quyết vấn đề
+✔ Vượt ngân sách
+✔ Phê duyệt chậm
+✔ Theo dõi kế hoạch khó khăn
+
+=== PAGE 24 ===
+I Quản lý quá trình mua sắm
+24
+Kết quả đạt được
+Theo dõi tiến độ mua sắm tập
+trung
+Quản lý PO và hợp đồng hiệu
+quả
+Tăng tính minh bạch đấu thầu
+Mục đích
+Quản lý toàn bộ quy trình mua
+sắm
+Theo dõi đấu thầu và hợp
+đồng
+Người tham gia
+Bộ phận mua sắm
+Nhà cung cấp
+Ban lãnh đạo
+Giải quyết vấn đề
+✔ Quy trình giấy tờ phức tạp
+✔ Khó theo dõi hợp đồng
+✔ Thiếu tracking tiến độ
+
+=== PAGE 25 ===
+I Quản lý vật tư trong kho
+25
+Kết quả đạt được
+Giảm thất thoát vật tư
+Theo dõi tồn kho chính xác
+Tự động hóa báo cáo kho
+Mục đích
+Kiểm soát nhập – xuất – tồn
+kho
+Theo dõi luồng vật tư realtime
+Người tham gia
+Nhân viên kho
+Nhân viên
+Quản lý
+Giải quyết vấn đề
+✔ Tồn kho không chính xác
+✔ Kiểm kê thủ công
+✔ Thiếu lịch sử giao dịch
+PO
+↓
+Nhập kho
+↓
+Tồn kho
+↓
+Xuất kho
+↓
+Bàn giao tài sản
+↓
+Bảo trì
+↓
+Thanh lý
+
+=== PAGE 26 ===
+THIẾT KẾ HỆ THỐNG
+26
+
+=== PAGE 27 ===
+Tech stack
+Lựa chọn kiến trúc hệ thống
+Tiêu chí MVC (Lựa chọn) SOA Event-Driven
+Mục tiêu Tách biệt Logic, Data & View Chia nhỏ dịch vụ Xử lý dựa trên sự kiện
+Độ phức tạp Trung bình, dễ quản lý Cao (Microservices) Rất cao
+Chi phí Thấp - Tối ưu Cao Rất cao
+Khả năng mở rộng Tốt ưu ( phù hợp với đồ án) Rất tốt Rất tốt
+27
+I
+
+=== PAGE 28 ===
+Tech stack
+Lý do lựa chọn kiến trúc MVC
+28
+I
+Đặc điểm hệ thống
+Hệ thống đa module
+Tác vụ CRUD dày đặc
+Đa dạng vai trò người dùng
+ƯU THẾ CỦA MÔ
+HÌNH MVC
+Tách biệt tầng xử lý (Separation of
+Concerns)
+Tối ưu vận hành
+Phù hợp phạm vi đề tài
+
+=== PAGE 29 ===
+Tech stack
+Kiến trúc hệ thống
+29
+I
+
+=== PAGE 30 ===
+Chúng ta nên xây dựng nền tảng trên kiến trúc nào?
+Để đáp ứng trọn vẹn các kỳ
+vọng phức tạp này từ phía
+người dùng lẫn quản trị. Chúng
+em sẽ sử dụng nền tản kiến
+trúc phổ biến hiện nay là mô
+hình client-service
+30
+
+=== PAGE 31 ===
+CÔNG NGHỆ HIỆN THỰC
+31
+
+=== PAGE 32 ===
+Hệ thống được thiết kế theo mô hình Frontend - Backend -
+Database, hỗ trợ mở rộng, bảo trì và tích hợp các nghiệp vụ
+quản lý tài sản, mua sắm, đấu thầu và kho.
+Frontend
+Backend
+Database
+Công nghệ
+hỗ trợ
+32
+
+=== PAGE 33 ===
+Frontend
+Ant Design: xây dựng giao diện quản trị đồng nhất
+React Router DOM: điều hướng theo vai trò người dùng
+Axios: kết nối RESTful API với Backend
+RBAC UI: ẩn/hiện chức năng theo quyền
+Hệ thống gồm 2 cổng giao diện
+Cán bộ nhà
+trường
+Nhà cung cấp
+I
+Frontend được xây dựng dưới
+dạng Single Page Application
+
+=== PAGE 34 ===
+Backend
+Controller: tiếp nhận request, validate dữ liệu, xác
+thực người dùng
+Model Layer: truy xuất PostgreSQL thông qua
+Sequelize
+RESTful API: kết nối rõ ràng giữa Frontend và Backend
+Middleware: xử lý xác thực, phân quyền, lỗi và phân
+trang
+I
+Backend được chia theo từng module nghiệp vụ, giúp dễ mở rộng và bảo
+trì.
+chia theo từng module nghiệp vụ
+Service Layer: xử lý logic các nghiệp vụ: phê duyệt,
+ngân sách, đấu thầu, nhập kho
+
+=== PAGE 35 ===
+TIẾN ĐỘ HIỆN THỰC
+33
+
+=== PAGE 36 ===
+I Tổng quan tiến độ
+34
+Hoàn thành phân
+tích yêu cầu và
+thiết kế hệ thống
+Thiết kế cơ sở dữ liệu
+PostgreSQL
+Xây dựng kiến trúc
+Frontend - Backend -
+Database
+Phát triển nền tảng
+Backend API và giao
+diện Frontend
+Triển khai môi trường
+chạy demo bằng
+Docker Compose
+Hoàn thành cơ bản
+các module nghiệp
+vụ chính của hệ
+thống
+
+=== PAGE 37 ===
+ITIẾN ĐỘ HIỆN THỰC – MODULE 1 & 2
+35
+Module 1 – Hàng hóa
+Module 2 – Nhà cung cấp
+Quản lý nhóm hàng, loại hàng và sản phẩm nhất định.
+Quản lý hồ sơ và thông tin nhà cung cấp.
+Quản lý danh mục hàng hóa và đơn vị tính.
+Hỗ trợ quy trình duyệt và đánh giá định kỳ nhà cung cấp
+theo từng nhóm hàng hóa cung cấp.
+Cung cấp dữ liệu đầu vào cho các nghiệp vụ mua sắm,
+đấu thầu và quản lý kho.
+Hỗ trợ Supplier Portal phục vụ hoạt động đấu thầu và
+tương tác với nhà cung cấp.
+
+=== PAGE 38 ===
+I TIẾN ĐỘ HIỆN THỰC – MODULE 3
+36
+Quản lý ngân sách theo năm và đơn vị sử dụng.
+Lập kế hoạch mua sắm hằng năm tự động.
+Tổng hợp và phê duyệt kế hoạch theo nhiều cấp.
+Kiểm soát ngân sách nghiêm ngặt trước khi thực hiện
+đấu thầu.
+Ngân sách & Kế hoạch mua sắm
+Tối ưu hóa nguồn lực tài chính thông qua
+quy trình lập kế hoạch số hóa.
+Trạng thái : Đang triển khai
+
+=== PAGE 39 ===
+ITIẾN ĐỘ HIỆN THỰC – MODULE 4 & 5
+37
+Module 4 – Đấu thầu, Hợp đồng & PO
+Module 5 – Kho & Tài sản
+Tự động hóa quy trình tạo và quản lý các gói thầu.
+Quản lý chính xác quy trình Nhập – Xuất – Tồn kho.
+Số hóa hồ sơ mời thầu và quản lý hồ sơ dự thầu trực tuyến.
+Ghi nhận và theo dõi tài sản cố định sau khi hoàn tất nhập
+kho.
+Quản lý chặt chẽ vòng đời hợp đồng và đơn đặt hàng
+(Purchase Order – PO).
+Tự động tổng hợp và xuất báo cáo Nhập – Xuất – Tồn
+hàng hóa.
+
+=== PAGE 40 ===
+KẾ HOẠCH THỰC HIỆN
+ĐỒ ÁN
+KẾ HOẠCH THỰC HIỆN
+ĐỒ ÁN
+38
+
+=== PAGE 41 ===
+Kế Hoạch Thực Hiện Đồ Án
+39
+
+=== PAGE 42 ===
+Rủi ro Hướng xử lý
+Workflow đấu thầu phức tạp Áp dụng state machine và unit test
+Database dễ lệch model Đồng bộ schema bằng GenDB
+Sai logic phân quyền/phê duyệt Kiểm thử theo từng role và workflow
+Notification lỗi hoặc trùng Ghi log và retry email tự động
+Khối lượng chức năng lớn Ưu tiên chức năng quan trọng trước
+Rủi Ro Và Hướng Xử Lý
+40
+
+=== PAGE 43 ===
+THỬ NGHIỆM
+41
+
+=== PAGE 44 ===
+IGiao diện đăng nhập
+42
+Nội bộ
+
+=== PAGE 45 ===
+IGiao diện đăng nhập
+43
+Hướng doanh nghiệp
+
+=== PAGE 46 ===
+I Giao diện đăng kí
+44
+Dành cho doanh nghiệp - B1
+
+=== PAGE 47 ===
+I Giao diện đăng kí
+45
+Dành cho doanh nghiệp - B2
+
+=== PAGE 48 ===
+I Giao diện đăng kí
+46
+Dành cho doanh nghiệp - B3
+
+=== PAGE 49 ===
+I Tổng quan
+47
+Quản lý phòng ban/đơn vị
+
+=== PAGE 50 ===
+I T
+ổ
+n
+g
+q
+u
+a
+n
+Q
+u
+ả
+n
+l
+ý
+n
+g
+ư
+ờ
+i
+d
+ù
+n
+g
+(
+p
+h
+ầ
+n
+p
+h
+ụ
+n
+h
+ằ
+m
+đ
+á
+p
+ứ
+n
+g
+đ
+ề
+t
+à
+i
+)
+Q
+u
+ả
+n
+l
+ý
+n
+g
+ư
+ờ
+i
+d
+ù
+n
+g
+(
+p
+h
+ầ
+n
+p
+h
+ụ
+n
+h
+ằ
+m
+đ
+á
+p
+ứ
+n
+g
+đ
+ề
+t
+à
+i
+)
+
+=== PAGE 51 ===
+I Tổng quan
+48
+Quản lý doanh mục tài sản
+
+=== PAGE 52 ===
+I Tổng quan
+49
+Quản lý doanh mục tài sản
+
+=== PAGE 53 ===
+I Tổng quan
+50
+Quản lý nhà cung cấp
+
+=== PAGE 54 ===
+I Tổng quan
+51
+Quản lý nhà cung cấp
+Quản lí nhân viên
+của nhà cung cấp
+
+=== PAGE 55 ===
+I Tổng quan
+52
+Quản lý nhà cung cấp
+Quản lý nhóm
+hàng của NCC
+
+=== PAGE 56 ===
+I Tổng quan
+53
+Quản lý nhà cung cấp
+Đánh giá nhà
+cung cấp
+
+=== PAGE 57 ===
+I Tổng quan
+54
+Quản lý ngân sách
+
+=== PAGE 58 ===
+I Tổng quan
+55
+Quản lý ngân sách
+
+=== PAGE 59 ===
+I Tổng quan
+56
+Quản lý gói thầu
+
+=== PAGE 60 ===
+I Tổng quan
+57
+Quản lý kho
+
+=== PAGE 61 ===
+I Tổng quan
+58
+UI của doanh nghiệp
+
+=== PAGE 62 ===
+TỔNG KẾT
+59
+
+=== PAGE 63 ===
+I Tài liệu tham khảo
+60
+[1] Năm 2026, tổng chi ngân sách cho giáo dục dự kiến tăng thêm 134.000 tỷ đồng.
+https://www.vietnamplus.vn/nam-2026-tong-chi-ngan-sach-cho-giao-duc-du-kien-tang-them-134000-
+ty-dong-post1057464.vnp
+Tài liệu dùng để minh họa slide
+Tài liệu tham khảo chính
+[1]Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Luật Quản lý, sử dụng tài sản công số
+15/2017/QH14
+[2]Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Luật Đấu thầu số 22/2023/QH15, Hà Nội, 2023
+[3]Chính phủ nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Nghị định số 60/2021/NĐ-CP quy định cơ chế tự
+chủ tài chính của đơn vị sự nghiệp công lập, Hà Nội, 2021
+
+=== PAGE 64 ===
+Cảm ơn
+Thầy Cô và các bạn đã lắng nghe
+61

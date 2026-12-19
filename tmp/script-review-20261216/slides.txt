@@ -1,0 +1,614 @@
+=== PAGE 1 ===
+Đại học Quốc gia thành phố Hồ Chí Minh
+Trường Đại học BáchKhoa -KhoaKhoa học vàKỹ thuật Máy tính
+BBááoo ccááoo ĐĐồồáánnttốốttnngghhiiệệpp
+HỆ THỐNG QUẢN LÝ TÀI SẢN VÀ MUA SẮM
+TÍCH HỢP CHO TRƯỜNG ĐẠI HỌC
+HHỆỆ TTHHỐỐNNGG QQUUẢẢNN LLÝÝ TTÀÀII SSẢẢNN VVÀÀ MMUUAA SSẮẮMM
+TTÍÍCCHH HHỢỢPP CCHHOO TTRRƯƯỜỜNNGG ĐĐẠẠII HHỌỌCC
+Ngành : Khoa học máy tính
+HĐ :Hội đồng 3L Khoa học Máy tính
+GVHD : ThS. Nguyễn Thanh Tùng
+SVTH 1 : Chắng Quang Minh - 2212019
+SVTH 2 :Hoàng Minh Hiếu - 2210986
+Tp. Hồ Chí Minh, tháng 12 năm 2026
+SVTH 3 : Lê Nguyễn Tường Linh - 2211850
+1
+
+=== PAGE 2 ===
+Nội dung
+2
+1 Tổng quan đề tài
+Khảo sát hệ thống 2 liên quan
+3 Phân tích yêu cầu
+4 Công nghệ sử dụng
+Thiết kế hệ thống
+Hiện thực hệ thống
+Đánh giá hệ thống
+Lợi ích thực tế &
+tổng kết
+5
+6
+7
+8
+
+=== PAGE 3 ===
+TỔNG QUAN ĐỀ TÀI
+3
+
+=== PAGE 4 ===
+Bối cảnh nghiên cứu
+Trường đại học quản lý nhiều thiết bị phân tán ở
+nhiều đơn vị, trong khi mua sắm và quản lý tài sản
+chịu quy định pháp lý riêng:
+Thiết bị phân tán ở nhiều khoa, phòng ban, phòng
+thí nghiệm.
+Hồ sơ mua sắm đi qua nhiều bước, nhiều cấp
+duyệt.
+Sự rời rạc giữa quy trình mua sắm và kế toán tài
+chính.
+I
+4
+
+=== PAGE 5 ===
+Thực trạng hiện tại
+Thông tin quản lý rời rạc giữa các bộ phận
+Khó tổng hợp thông
+tin
+Hồ sơ lưu trên nhiều bảng
+tính và giấy tờ, khó tổng hợp
+và đối chiếu giữa các bộ
+phận
+Ngân sách rời rạc
+Nguồn vốn và hồ sơ mua
+sắm thiếu liên kết, khó đối
+chiếu phần đã phân bổ
+Thiếu Minh bạch
+Khó truy vết lịch sử phê
+duyệt, đánh giá năng lực
+nhà thầu không có tiêu
+chuẩn định lượng
+I
+5
+
+=== PAGE 6 ===
+Quy mô Tài sản công
+Hệ thống CNTT
+630.000 tỷ đồng
+Chi giáo dục và đào tạo năm 2026 (dự
+kiến), tăng khoảng 134.000 tỷ đồng so với
+2025 [1]
+Áp lực từ sự tăng trưởng
+Tổng giá trị tài sản cố định tại các trường ĐH công
+lập ước tính hàng trăm nghìn tỷ đồng, bao gồm
+Cơ sở hạ tầng
+Thiết bị PTN Vật tư tiêu hao
+Nguồn :
+[1] VietnamPlus, 23/8/2025 https://www.vietnamplus.vn/nam-2026-tong-chi-ngan-sach-cho-giao-duc-du-kien-tang-them￾134000-ty-dong-post1057464.vnp
+I
+6
+
+=== PAGE 7 ===
+Mục tiêu nghiên cứu tổng quát
+Số hóa và Chuẩn hóa
+Xây dựng ứng dụng web để cán bộ theo dõi hồ sơ, tiến độ
+xử lý và từng thiết bị trên cùng một hệ thống: Ngân sách -
+Mua sắm - Kho - Tài sản
+Tập trung hồ sơ Theo dõi tiến độ Truy vết tài sản
+I
+7
+
+=== PAGE 8 ===
+Mục tiêu chức năng cụ thể
+Nguồn vốn và kế hoạch
+Ghi nhận nguồn kinh phí, tổng
+hợp nhu cầu và phê duyệt kế
+hoạch.
+I
+Mua sắm và hợp đồng
+Theo dõi gói thầu, tiếp nhận
+hồ sơ dự thầu,; hoàn thiện hợp
+đồng và phát hành đơn đặt
+hàng
+Tiếp nhận và tài sản
+Theo dõi vòng đời và quản lý
+nhập - xuất - tồn
+8
+
+=== PAGE 9 ===
+I Phạm vi nghiên cứu
+Đối tượng và Quy mô
+Nghiệp vụ: Vòng đời thiết bị, từ mua sắm đến cấp
+phát và sử dụng.
+Cổng truy cập:
+Cổng nội bộ: Dành cho cán bộ, nhân viên
+trường.
+Cổng nhà cung cấp: Doanh nghiệp tham gia
+dự thầu, theo dõi hợp đồng, đơn hàng, giao
+nhận.
+* Hệ thống tập trung vào nghiệp vụ quản trị, không thay thế phần mềm kế toán chuyên biệt
+9
+
+=== PAGE 10 ===
+KHẢO SÁT HỆ THỐNG
+LIÊN QUAN
+KHẢO SÁT HỆ THỐNG
+LIÊN QUAN
+10
+
+=== PAGE 11 ===
+I Khảo sát: Giải pháp Nội địa
+gAMSPro 4.0 (GSOFT)
+Ưu điểm: Liên kết mua sắm với quản lý tài sản trên
+cùng hệ thống: từ kế hoạch, hợp đồng, PO đến tiếp
+nhận, điều chuyển, bảo trì.
+Hạn chế: Phạm vi rộng hơn đồ án; tài liệu công khai
+chưa đủ để xác nhận mô hình quyền và tuyến duyệt
+theo yêu cầu riêng.
+Ưu điểm: Liên kết mua sắm với quản lý tài sản trên
+cùng hệ thống: từ kế hoạch, hợp đồng, PO đến tiếp
+nhận, điều chuyển, bảo trì.
+Ưu điểm: Liên kết mua sắm với quản lý tài sản trên
+cùng hệ thống: từ kế hoạch, hợp đồng, PO đến tiếp
+nhận, điều chuyển, bảo trì.
+Hạn chế: Phạm vi rộng hơn đồ án; tài liệu công khai
+chưa đủ để xác nhận mô hình quyền và tuyến duyệt
+theo yêu cầu riêng.
+Hạn chế: Phạm vi rộng hơn đồ án; tài liệu công khai
+chưa đủ để xác nhận mô hình quyền và tuyến duyệt
+theo yêu cầu riêng.
+MISA QLTS
+Ưu điểm: Tích hợp sâu với kế toán Mimosa
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+Ưu điểm: Tích hợp sâu với kế toán Mimosa
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+Hạn chế: Phụ thuộc hoàn toàn hệ sinh thái MISA;
+Workflow phê duyệt khó tùy chỉnh theo đặc thù ĐH.
+11
+
+=== PAGE 12 ===
+I Khảo sát: Giải pháp Quốc tế
+SAP S/4HANA & SINNOVA
+Chi phí: Là sản phẩm thương mại, cần chi phí
+bản quyền và triển khai; mức cụ thể phụ thuộc
+từng đơn vị.
+Pháp lý: Chưa bản địa hóa hoàn toàn theo Luật
+Đấu thầu 2023 của Việt Nam.
+Độ phức tạp: Đòi hỏi đội ngũ vận hành chuyên
+sâu.
+Các hệ thống ERP/EAM quốc tế mang lại hiệu
+năng cực cao nhưng gặp rào cản lớn:
+12
+
+=== PAGE 13 ===
+I Đặc điểm Nghiệp vụ Đại học
+Đặc thù Môi trường Đại học
+Phân cấp rộng: Tài sản nằm rải rác tại các
+Khoa/Phòng/Lab.
+Nhiều bên phối hợp: đơn vị sử dụng, quản
+lý tài sản, Tài chính và Ban Giám hiệu.
+Chuỗi phê duyệt phức tạp: Phụ thuộc vào
+ngưỡng giá trị và thẩm quyền từng cấp.
+Sau mua sắm: tiếp tục cấp phát, thu hồi,
+điều chuyển và sửa chữa.
+13
+
+=== PAGE 14 ===
+So sánh tổng hợp (GAP Analysis)
+Tiêu chí gAMSPro MISA QLTS SAP ERP UNIASSET
+Ngân sách Real-time
+Đấu thầu Luật 2023 Cơ bản Hạn chế Cần tùy chỉnh Chuyên sâu
+Chi phí triển khai Trung bình Trung bình Rất cao Tối ưu
+Portal Nhà thầu Không Không Có Có sẵn
+I
+14
+
+=== PAGE 15 ===
+Khoảng trống Nghiên cứu (GAP) I
+Thị trường hiện đang thiếu một giải pháp Tầm trung
+(Mid-range):
+Kết nối "Nhu cầu mua sắm" trực tiếp với "Số
+dư ngân sách".
+Workflow phê duyệt linh động theo cấp bậc
+phòng ban thực tế.
+Đảm bảo tính pháp lý đặc thù của Việt Nam
+với mức chi phí đại học công lập có thể tiếp
+cận.
+15
+
+=== PAGE 16 ===
+IGiải pháp: Lấp đầy Khoảng trống
+UNIASSET giải quyết GAP bằng cách:
+Liên kết xuyên suốt : Nối nhu cầu, kế hoạch, ngân
+sách trên cùng hệ thống.
+Phê duyệt theo thẩm quyền: Quy trình theo loại
+hồ sơ và vai trò.
+Cổng nhà cung cấp riêng: Doanh nghiệp chỉ xem
+và xử lý dữ liệu của công ty mình.
+16
+
+=== PAGE 17 ===
+PHÂN TÍCH YÊU CẦU
+17
+
+=== PAGE 18 ===
+18
+Giới thiệu giải pháp - UNIASSET
+Kiến trúc Modular
+Monolith
+Dịch vụ hỗ trợ
+(Redis, MinIO,
+Mailpit)
+Kiểm soát nghiệp
+vụ Phân quyền và
+phê duyệt
+Hai cổng dùng
+chung dữ liệu
+Hệ thống quản lý tài sản và mua sắm
+tích hợp cho trường đại học.
+
+=== PAGE 19 ===
+Cán bộ nhà trường
+I Yêu cầu chức năng
+19
+Nhà cung cấp
+Mua sắm: Ngân sách, nhu cầu, kế
+hoạch, kết quả chọn nhà cung cấp.
+Hợp đồng & giao nhận: Hợp đồng,
+PO, tiếp nhận, nghiệm thu, nhập kho.
+Tài sản: Cấp phát, thu hồi, điều
+chuyển, sửa chữa, đánh giá.
+Quản trị: Tài khoản, đơn vị, danh
+mục, lịch sử xử lý.
+Hồ sơ doanh nghiệp: Thông tin, tài
+liệu, thành viên, nhóm hàng.
+Hợp đồng & đơn hàng: Theo dõi hợp
+đồng, phản hồi PO.
+Giao nhận: Cập nhật tiến độ, chứng
+từ, xem kết quả tiếp nhận.
+Thanh toán: Theo dõi lịch và khoản
+đã trả theo hợp đồng giấy.
+Phạm vi thao tác: theo vai trò, đơn vị, doanh nghiệp và nhiệm vụ được giao.
+
+=== PAGE 20 ===
+Yêu cầu phi chức năng
+I
+20
+Hiệu năng và nhất quán Xác thực và phân quyền Sử dụng và vận hành
+Tra cứu: Hỗ trợ tìm kiếm,
+lọc và phân trang theo
+dữ liệu.
+Xử lý đồng thời: Không
+làm vượt số lượng hoặc
+tạo trùng tài sản.
+Giao dịch: Các cập nhật
+liên quan cùng được
+lưu hoặc hoàn tác khi
+có lỗi.
+Phiên đăng nhập: Kiểm
+soát phiên hợp lệ, làm mới
+và thu hồi theo điều kiện.
+Phạm vi dữ liệu: Ngăn truy
+cập ngoài đơn vị, doanh
+nghiệp và nhiệm vụ.
+Truy vết: Lưu người thực
+hiện, thời điểm, quyết định
+và chứng từ.
+Giao diện: Tiếng Việt,
+trạng thái rõ ràng, thông
+báo lỗi dễ hiểu.
+Bảo trì: Tổ chức theo
+mô-đun, quản lý thay
+đổi theo phiên bản.
+Phục hồi: Có phương án
+sao lưu, khôi phục dữ
+liệu và xử lý lỗi dịch vụ
+hỗ trợ.
+
+=== PAGE 21 ===
+CÔNG NGHỆ HIỆN THỰC
+21
+
+=== PAGE 22 ===
+Hệ thống được thiết kế theo mô hình Frontend - Backend -
+Database, hỗ trợ mở rộng, bảo trì và tích hợp các nghiệp vụ
+quản lý tài sản, mua sắm, đấu thầu và kho.
+Frontend
+Backend
+Database
+Công nghệ
+hỗ trợ
+22
+
+=== PAGE 23 ===
+Frontend
+Ant Design: xây dựng giao diện quản trị đồng nhất
+React Router DOM: điều hướng theo vai trò người dùng
+Axios: kết nối RESTful API với Backend
+RBAC UI: ẩn/hiện chức năng theo quyền
+Hệ thống gồm 2 cổng giao diện
+Cán bộ nhà
+trường
+Nhà cung cấp
+I
+Frontend được xây dựng dưới
+dạng Single Page Application
+
+=== PAGE 24 ===
+Backend
+Controller: tiếp nhận request, validate dữ liệu, xác
+thực người dùng
+Model Layer: truy xuất PostgreSQL thông qua
+Sequelize
+RESTful API: kết nối rõ ràng giữa Frontend và Backend
+Middleware: xử lý xác thực, phân quyền, lỗi và phân
+trang
+I
+Backend được chia theo từng module nghiệp vụ, giúp dễ mở rộng và bảo
+trì.
+chia theo từng module nghiệp vụ
+Service Layer: xử lý logic các nghiệp vụ: phê duyệt,
+ngân sách, đấu thầu, nhập kho
+
+=== PAGE 25 ===
+THIẾT KẾ HỆ THỐNG
+23
+
+=== PAGE 26 ===
+Tech stack
+Lựa chọn kiến trúc hệ thống
+Tiêu chí MVC (Lựa chọn) SOA Event-Driven
+Mục tiêu Tách biệt Logic, Data & View Chia nhỏ dịch vụ Xử lý dựa trên sự kiện
+Độ phức tạp Trung bình, dễ quản lý Cao (Microservices) Rất cao
+Chi phí Thấp - Tối ưu Cao Rất cao
+Khả năng mở rộng Tốt ưu ( phù hợp với đồ án) Rất tốt Rất tốt
+24
+I
+
+=== PAGE 27 ===
+Tech stack
+Lý do lựa chọn kiến trúc MVC
+25
+I
+Đặc điểm hệ thống
+Hệ thống đa module
+Tác vụ CRUD dày đặc
+Đa dạng vai trò người dùng
+ƯU THẾ CỦA MÔ
+HÌNH MVC
+Tách biệt tầng xử lý (Separation of
+Concerns)
+Tối ưu vận hành
+Phù hợp phạm vi đề tài
+
+=== PAGE 28 ===
+Tech stack
+Kiến trúc hệ thống
+26
+I
+
+=== PAGE 29 ===
+Chúng ta nên xây dựng nền tảng trên kiến trúc nào?
+Để đáp ứng trọn vẹn các kỳ
+vọng phức tạp này từ phía
+người dùng lẫn quản trị. Chúng
+em sẽ sử dụng nền tản kiến
+trúc phổ biến hiện nay là mô
+hình client-service
+27
+
+=== PAGE 30 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+28
+I
+
+=== PAGE 31 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+29
+I
+
+=== PAGE 32 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+30
+I
+
+=== PAGE 33 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+31
+I
+
+=== PAGE 34 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+32
+I
+
+=== PAGE 35 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+33
+I
+
+=== PAGE 36 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+34
+I
+
+=== PAGE 37 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+35
+I
+
+=== PAGE 38 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+36
+I
+
+=== PAGE 39 ===
+Tech
+Lư
+s
+ợ
+t
+c
+ac
+đ
+k
+ồ use-case cho hệ thống
+37
+I
+
+=== PAGE 40 ===
+L
+T
+ư
+e
+ợ
+c
+c
+h
+đ
+s
+ồ
+ta
+c
+c
+ơ
+k
+sở dữ liệu của hệ thống
+38
+
+=== PAGE 41 ===
+T
+Thiết 
+ech s
+k
+ta
+ế
+c
+k
+k
+iến trúc của hệ thống
+39
+
+=== PAGE 42 ===
+HIỆN THỰC HỆ
+THỐNG
+HIỆN THỰC HỆ
+THỐNG
+40
+
+=== PAGE 43 ===
+Tech stack
+Lựa chọn kiến trúc hệ thống
+Tiêu chí MVC (Lựa chọn) SOA Event-Driven
+Mục tiêu Tách biệt Logic, Data & View Chia nhỏ dịch vụ Xử lý dựa trên sự kiện
+Độ phức tạp Trung bình, dễ quản lý Cao (Microservices) Rất cao
+Chi phí Thấp - Tối ưu Cao Rất cao
+Khả năng mở rộng Tốt ưu ( phù hợp với đồ án) Rất tốt Rất tốt
+41
+I
+
+=== PAGE 44 ===
+TỔNG KẾT
+42
+
+=== PAGE 45 ===
+I Tài liệu tham khảo
+43
+[1] Năm 2026, tổng chi ngân sách cho giáo dục dự kiến tăng thêm 134.000 tỷ đồng.
+https://www.vietnamplus.vn/nam-2026-tong-chi-ngan-sach-cho-giao-duc-du-kien-tang-them-134000-
+ty-dong-post1057464.vnp
+Tài liệu dùng để minh họa slide
+Tài liệu tham khảo chính
+[1]Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Luật Quản lý, sử dụng tài sản công số
+15/2017/QH14
+[2]Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Luật Đấu thầu số 22/2023/QH15, Hà Nội, 2023
+[3]Chính phủ nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, Nghị định số 60/2021/NĐ-CP quy định cơ chế tự
+chủ tài chính của đơn vị sự nghiệp công lập, Hà Nội, 2021
+
+=== PAGE 46 ===
+Cảm ơn
+Thầy Cô và các bạn đã lắng nghe
+44

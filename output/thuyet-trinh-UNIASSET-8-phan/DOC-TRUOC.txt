@@ -1,0 +1,18 @@
+﻿BỘ NỘI DUNG UNIASSET THEO ĐÚNG 8 PHẦN
+
+20 slide chính và 6 slide dự phòng.
+Thời lượng: 19 phút, trong đó demo 5 phút; còn 1 phút dự phòng.
+Slide 1: bìa. Slide 2: mục lục.
+1. Tổng quan đề tài: slide 3–4.
+2. Khảo sát hệ thống liên quan: slide 5.
+3. Phân tích yêu cầu: slide 6–8.
+4. Công nghệ sử dụng: slide 9.
+5. Thiết kế hệ thống: slide 10–13.
+6. Hiện thực và demo: slide 14–17.
+7. Đánh giá hệ thống: slide 18.
+8. Lợi ích thực tế & tổng kết: slide 19–20.
+
+Tệp Word gồm nội dung, lời nói gợi ý, bố cục, thời gian và căn cứ. Tệp TXT chỉ chứa chữ đưa vào Canva; tệp MD là bản đầy đủ dưới dạng văn bản. Thư mục ảnh chứa ảnh trích từ PDF báo cáo.
+
+Đấu thầu: chỉ theo dõi gói thầu và ghi nhận kết quả thực hiện bên ngoài.
+Bản này thay bố cục bộ nội dung trước, không thay đổi báo cáo LaTeX hoặc thiết kế Canva hiện có.

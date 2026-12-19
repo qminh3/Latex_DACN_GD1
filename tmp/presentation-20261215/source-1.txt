@@ -1,0 +1,579 @@
+
+
+=== PAGE 1 ===
+XÂY DỰNG HỆ THỐNG QUẢN LÝ
+CHO DỊCH VỤ CHĂM SÓC SẮC ĐẸP
+VÀ KINH DOANH MỸ PHẨM
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+Mã số đề tài:
+HK252-DATN-099
+Sinh viên thực hiện:
+Nguyễn Bá Việt Quang - 2212741
+Phạm Thanh Phong - 2212564
+Hội đồng:
+Chủ tịch: PGS. TS. Võ Thị Ngọc Châu
+Thư ký: ThS. Vũ Ngọc Tú
+Ủy viên: ThS. Trương Quỳnh Chi
+Giảng viên hướng dẫn:
+Th.S Trương Quỳnh Chi
+1
+
+=== PAGE 2 ===
+Giới thiệu đề tài
+Khảo sát hệ thống
+liên quan
+Phân tích yêu cầu
+Công nghệ sử dụng
+Thiết kế hệ thống
+Hiện thực và demo
+Đánh giá hệ thống
+Lợi ích thực tế &
+Tổng kết
+Nội dung
+2
+
+=== PAGE 3 ===
+1. GIỚI THIỆU ĐỀ TÀI
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+3
+
+=== PAGE 4 ===
+1.1. Tổng quan và tiềm
+năng thị trường
+Quy mô thị trường Việt Nam: 2.5 tỷ USD (2024)
+=> 3.2 tỷ USD (2030) (Nguồn: MarkNtel Advisors).
+Xu hướng tiêu dùng trực tuyến: Thương mại điện
+tử chiếm ưu thế vượt trội, dẫn dắt bởi thế hệ Gen Z
+và Millennials.
+Sự trỗi dậy mạnh mẽ của các nhãn hàng SME theo
+mô hình D2C nội địa và cửa hàng đa thương hiệu.
+Nhu cầu cốt lõi của thị trường:
+Đòi hỏi tính minh bạch về thông tin, thành phần
+sản phẩm.
+Yêu cầu khắt khe về trải nghiệm mua sắm liền
+mạch, tốc độ phản hồi giao diện tức thì và độ
+chính xác của các chương trình khuyến mãi.
+4
+
+=== PAGE 5 ===
+1.2. Thực trạng hiện tại
+SME phụ thuộc vào sàn
+trung gian hoặc các hệ
+thống Monolith cũ.
+Áp lực cấu hình và tính toán
+giá khuyến mãi động theo
+thời gian thực rất dễ gây sai
+lệch số liệu kế toán.
+Quản lý danh mục hàng
+hóa đa phân loại sản
+phẩm phức tạp.
+5
+Hạn chế hạ tầng & chi phí Lỗ hổng vận hành Rủi ro nhất quán dữ liệu
+Không đủ ngân sách đầu
+tư hệ thống ERP Enterprise
+hay đội ngũ kỹ thuật
+chuyên trách.
+Quy trình xử lý nghiệp vụ
+hoàn trả đơn hàng một phần
+hoàn toàn thủ công, dễ bị
+trục lợi.
+Dễ gây sai sót kho, rò rỉ
+đơn hàng và mất nhất
+quán dữ liệu khi API của
+các đối tác ngoại vi gặp
+sự cố mạng.
+
+=== PAGE 6 ===
+1.3. Giải pháp
+đề xuất
+Hệ thống quản lý kinh doanh sản
+phẩm về chăm sóc sắc đẹp →
+BKEUTY
+Tối ưu cho SME: Nền tảng số hóa
+gọn nhẹ dành riêng cho các cửa
+hàng mỹ phẩm đa thương hiệu.
+Kiến trúc Microservices: Chia nhỏ
+hệ thống giúp cô lập lỗi, tiết kiệm
+chi phí, tránh sập website.
+Tích hợp AI Chatbot 24/7: Tự động
+tư vấn theo nhu cầu khách hàng và
+gợi ý sản phẩm thực tế trong kho.
+Tự động hóa khép kín: Tự động hóa
+100% từ khâu chốt đơn, quét mã QR
+(SePay) đến giao hàng (GHN).
+6
+
+=== PAGE 7 ===
+2. KHẢO SÁT HỆ
+THỐNG LIÊN QUAN
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+7
+
+=== PAGE 8 ===
+Chủ đề
+Chiến lược &
+Mô hình lõi
+Mô hình O2O tích hợp: Kết
+hợp chuỗi cửa hàng, website
+TMĐT và dịch vụ phòng khám
+da liễu/Spa.
+Lõi ERP tập trung (Oracle
+NetSuite): Quản trị chuỗi
+cung ứng và dữ liệu tài chính
+quy mô lớn.
+Chiến lược O+O tiên phong:
+Tích hợp liền mạch không
+gian số trực tuyến và cửa
+hàng trực tiếp.
+Hạ tầng kỹ thuật
+& Quản trị (CRM)
+Hạ tầng vi dịch vụ: Đảm bảo
+chịu tải cao và xử lý lịch hẹn
+trực tuyến thời gian thực.
+CRM bài bản: Thu thập hành
+vi đa kênh qua chương trình
+thẻ thành viên Orange Card.
+CRM đám mây toàn cầu: Tự
+động phân tích hành vi và
+phân phối mã giảm giá độc
+quyền.
+Vận hành &
+Trải nghiệm bổ trợ
+Logistics nội bộ (Hasaki 2H):
+Giao hàng siêu tốc dưới 2 giờ
+nhờ mạng lưới kho bãi tự vận
+hành.
+Đối soát tài chính số: Tự
+động hóa hóa đơn kế toán với
+bên thứ ba.
+Tương tác thực tế ảo (AR):
+Trang điểm thử thời gian thực
+qua tính năng Virtual Try-On.
+8
+
+=== PAGE 9 ===
+2.2. Giải pháp tối ưu cho SME
+9
+Apache Kafka: Cô lập giữa các module; bảo vệ các luồng module quan trọng
+được thông suốt khi lưu lượng truy cập tăng đột biến.
+Saga Choreography: Tự động kích hoạt giao dịch bù trừ (hoàn kho, trả voucher)
+khi API đối tác (SePay, GHN) rớt mạng.
+Snapshot Pattern: Lưu trữ lại trạng thái phân loại sản phẩm lúc đặt hàng;
+đảm bảo dữ liệu hóa đơn bất biến.
+Gemini AI & Redis Cache: Trợ lý tư vấn sản phẩm liên tục 24/7; tối ưu hóa chi
+phí Token gọi API (FinOps).
+Định hướng SaaS Multi-tenant: Kiến trúc phân rã độc lập theo domain, chia sẻ
+hạ tầng cho nhiều cửa hàng, giảm thiểu chi phí dài hạn.
+
+=== PAGE 10 ===
+3. PHÂN TÍCH YÊU CẦU
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+10
+
+=== PAGE 11 ===
+Nền tảng
+Microservices
+Dịch vụ Phụ trợ
+(AI Advisor, Redis
+Cache)
+Điều phối Saga
+Choreography
+Quản trị tập
+trung và định
+hướng SaaS
+3.1. Giới thiệu giải pháp -BKEUTY
+Hệ thống quản lý dịch vụ chăm sóc sắc
+đẹp và kinh doanh mỹ phẩm tối ưu cho
+doanh nghiệp SME tăng trưởng.
+11
+
+=== PAGE 12 ===
+Quản lý giỏ hàng thông minh: Đồng bộ
+LocalStorage và Database.
+Mua sắm linh hoạt: tra cứu theo cấu
+trúc phân loại sản phẩm.
+Thanh toán & Vận chuyển: Tự động hóa
+luồng đơn hàng và thanh toán (SePay,
+GHN).
+Chức năng phụ trợ: AI Chatbot hỗ trợ
+giải đáp thông tin và tìm kiếm sản
+phẩm.
+Khách hàng
+Quản lý danh mục: Cấu hình và kiểm
+soát vòng đời phân loại sản phẩm động.
+Quản lý khuyến mãi: Cấu hình, phân
+loại và tự động hóa tính giá khuyến mãi.
+Quản lý đơn hàng: Quản lý, tự động hóa
+quy trình vận đơn và quy trình hoàn trả
+đơn.
+Phân tích kinh doanh: Dashboard thống
+kê doanh thu chi tiết đa dạng.
+Quản trị viên
+3.2. Yêu cầu chức năng
+12
+Bảo mật & Phân quyền: Xác thực tập trung Single Sign-On (SSO) qua Keycloak
+
+=== PAGE 13 ===
+Độ trễ API nghiệp vụ: Cam kết
+dưới 1 giây cho các tác vụ cốt lõi
+(Đặt hàng, Khuyến mãi).
+Độ trễ phản hồi AI: Tối đa 5 giây
+cho tác vụ sinh văn bản từ LLM.
+Tải thực nghiệm: Vận hành ổn
+định từ 50 đến 100 CCU, tỷ lệ lỗi
+phản hồi dưới 1%.
+Tối ưu hóa luồng đọc: Tỷ lệ đáp
+ứng (Hit-rate) của Redis Cache
+đạt trên 60%.
+Hiệu năng & Chịu tải
+3.3. Yêu cầu phi chức năng
+Mức đáp ứng hạ tầng: Cam kết
+SLA đạt 99.5%, tự động Health
+Check mỗi 30 giây qua Discovery
+Service.
+Nhất quán sau cùng: Độ trễ
+truyền tin và đồng bộ liên dịch vụ
+dưới 2 giây qua Apache Kafka.
+Sẵn sàng & Nhất quán
+Đóng gói kiến trúc: Đóng gói
+độc lập 100% các dịch vụ bằng
+Docker Container.
+An toàn lưu trữ: Tuân thủ triệt
+để nguyên tắc Database-per￾service để cô lập vùng ảnh
+hưởng dữ liệu.
+Mở rộng & Vận hành
+13
+
+=== PAGE 14 ===
+4. CÔNG NGHỆ SỬ DỤNG
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+14
+
+=== PAGE 15 ===
+4.1. Công nghệ sử dụng
+15
+
+=== PAGE 16 ===
+Tiêu chí Giải pháp cân nhắc Giải pháp lựa chọn
+Kiến trúc hệ thống
+Monolithic (Nguyên khối)
+Triển khai nhanh ban đầu.
+Dễ sập nghẽn dây chuyền toàn bộ
+hệ thống khi một module quá tải.
+Microservices
+Cô lập hoàn toàn lỗi của từng service
+riêng biệt.
+Bảo vệ các luồng module quan trọng
+được thông suốt khi lưu lượng truy cập
+tăng đột biến thông qua auto-scaling
+Phát triển Frontend
+Next.js
+Tối ưu SEO nhờ SSR (Server-Side
+Rendering).
+Tạo áp lực xử lý Render phức tạp
+lên tài nguyên máy chủ trung tâm
+của SME.
+React + Vite (SPA thuần túy)
+Tối ưu tốc độ phản hồi UI tức thì.
+Xử lý giao diện ở phía trình duyệt
+Client.
+Bù trừ SEO bằng thẻ Meta động qua
+Nginx Dynamic Rendering.
+16
+4.2. Lựa chọn giải pháp
+
+=== PAGE 17 ===
+Tiêu chí Giải pháp cân nhắc Giải pháp lựa chọn
+Truyền tin phân tán
+RabbitMQ
+Nhẹ, độ trễ thấp.
+Thông điệp bị xóa ngay sau khi tiêu
+thụ (rủi ro mất dấu giao dịch khi
+service bị sập).
+Apache Kafka
+Lưu trữ sự kiện bền vững.
+Hỗ trợ Event Replay giúp phục hồi dữ liệu
+khi Saga Choreography hoặc API gặp sự
+cố.
+Lưu trữ dữ liệu
+Cơ sở dữ liệu tập trung (RDBMS)
+Quản trị đơn giản tại một nơi.
+Có thể gây lỗi deadlock; truy vấn
+chậm khi dữ liệu phân loại phình to.
+Lưu trữ đa nguyên (Polyglot Persistence)
+PostgreSQL: Đảm bảo ACID tuyệt đối cho
+sản phẩm, đơn hàng, khuyến mãi.
+MongoDB: Lưu dữ liệu phi cấu trúc (Log
+AI).
+Redis: Cache giảm 60% tải truy vấn đọc.
+17
+4.2. Lựa chọn giải pháp
+
+=== PAGE 18 ===
+5. THIẾT KẾ HỆ THỐNG
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+18
+
+=== PAGE 19 ===
+5.1. Lược đồ use-case cho hệ thống
+19
+Module quản lý
+người dùng
+1
+Module quản lý sản
+phẩm và khuyến mãi
+3
+Module tư vấn mua
+sắm qua chatbot AI
+2
+Module phân tích kinh
+doanh và quản trị hệ thống
+Module quản lý đơn 5
+hàng và vận chuyển
+4
+
+=== PAGE 20 ===
+5.1. Lược đồ use-case cho hệ thống
+20
+
+=== PAGE 21 ===
+5.1. Lược đồ use-case cho hệ thống
+21
+
+=== PAGE 22 ===
+5.1. Lược đồ use-case cho hệ thống
+22
+
+=== PAGE 23 ===
+5.1. Lược đồ use-case cho hệ thống
+23
+
+=== PAGE 24 ===
+5.1. Lược đồ use-case cho hệ thống
+24
+
+=== PAGE 25 ===
+5.2. Cơ sở dữ liệu của hệ thống
+25
+
+=== PAGE 26 ===
+5.2. Thiết kế kiến trúc của hệ thống
+26
+
+=== PAGE 27 ===
+5.3. Saga Choregraphy (luồng đặt hàng)
+27
+
+=== PAGE 28 ===
+5.3. Saga Choregraphy (luồng đặt hàng)
+28
+
+=== PAGE 29 ===
+5.4. Saga Choregraphy (luồng trả hàng)
+29
+
+=== PAGE 30 ===
+5.4. Saga Choregraphy (luồng trả hàng)
+30
+
+=== PAGE 31 ===
+6. HIỆN THỰC & DEMO
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+31
+
+=== PAGE 32 ===
+6.1. Hạ tầng và chi phí triển khai
+32
+
+=== PAGE 33 ===
+33
+6.1. Hạ tầng và chi phí triển khai
+
+=== PAGE 34 ===
+6.2. Tối ưu hóa giao diện và trải nghiệm
+người dùng
+34
+Khám phá sản phẩm chuyên sâu
+(Chuẩn mô hình Hasaki)
+Thanh toán & Theo dõi đơn hàng
+tối giản (Chuẩn luồng Shopee)
+
+=== PAGE 35 ===
+6.2. Tối ưu hóa giao diện và trải nghiệm
+người dùng
+35
+Tích hợp các API bên thứ 3
+(Sepay và GHN)
+Tích hợp chatbot AI hỗ trợ tư vấn
+sản phẩm
+
+=== PAGE 36 ===
+6.2. Tối ưu hóa giao diện và trải nghiệm
+người dùng
+36
+Hỗ trợ cho kích thước
+website và mobile đầy đủ
+Hỗ trợ chuyển đổi ngôn ngữ giữa
+tiếng Anh-tiếng Việt
+
+=== PAGE 37 ===
+37
+
+=== PAGE 38 ===
+7. ĐÁNH GIÁ HỆ THỐNG
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+38
+
+=== PAGE 39 ===
+7.1. Kiểm thử đơn vị và tích hợp
+39
+Cô lập phụ thuộc: Test độc
+lập logic đồng bộ giỏ hàng,
+tính toán voucher và luồng
+hoàn tiền.
+Khả năng chịu lỗi: Bao phủ
+kịch bản lỗi Webhook SePay,
+WebClient timeout, AI tự
+phục hồi khi Redis/Kafka
+sập.
+Tầng Web & Dữ liệu: Kiểm
+chứng HTTP Endpoints, cấu
+trúc JSON trả về và các câu
+lệnh truy vấn thống kê dữ liệu
+phân loại sản phẩm phức tạp.
+Cách ly hạ tầng: Cấu hình tắt
+tự động kết nối Eureka/Kafka
+để chạy test độc lập cục bộ.
+Giả lập sự kiện Kafka:
+Kiểm chứng chuỗi giao
+dịch hoàn thành khép kín.
+Kiểm chứng giao dịch bù
+trừ: Xác minh hệ thống tự
+động rollback cơ sở dữ liệu
+cục bộ, hủy đơn, hoàn trả
+số lượng tồn kho và khôi
+phục voucher khi nhận sự
+kiện thất bại từ dịch vụ.
+Kiểm thử đơn vị
+(Unit Test - JUnit 5 & Mockito)
+Kiểm thử tích hợp
+(Integration Test -H2 Database)
+Kiểm thử luồng Saga
+(Choreography Validation)
+
+=== PAGE 40 ===
+7.1. Kiểm thử đơn vị và tích hợp
+40
+Authentication Service User Service Product Service
+
+=== PAGE 41 ===
+7.1. Kiểm thử đơn vị và tích hợp
+41
+Order Service Payment Service Shipping Service
+
+=== PAGE 42 ===
+7.1. Kiểm thử đơn vị và tích hợp
+42
+Promotion Service Review Service Chatbot Service
+
+=== PAGE 43 ===
+7.2. Kiểm thử hiệu năng
+43
+100 CCU (Người dùng đồng thời) thực hiện
+gọi api get product (có xử lý việc tính giá tự
+động):
+Thời gian phản hồi trung bình khoảng
+400ms (Nhờ hit Redis Cache).
+Độ tin cậy: Tỷ lệ lỗi (Error Rate): 0%.
+
+=== PAGE 44 ===
+7.3. Hiệu năng phía Client
+44
+Google PageSpeed Insights
+Điểm đánh giá toàn diện:
+Hiệu suất: 84
+Hỗ trợ tiếp cận: 92
+Phương pháp hay nhất: 100
+SEO: 100
+First Contentful Paint: 0.9 giây
+(Ngưỡng an toàn của Google: < 1.8s).
+Largest Contentful Paint: 1.6 giây
+(Ngưỡng an toàn của Google: < 2.5s).
+Total Blocking Time: 210 ms |
+Speed Index: 1.7 giây.
+Cumulative Layout Shift: 0 (Bố cục
+trang ổn định tuyệt đối).
+
+=== PAGE 45 ===
+8. LỢI ÍCH THỰC TẾ VÀ
+TỔNG KẾT
+TRƯỜNG ĐẠI HỌC BÁCH KHOA
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+45
+
+=== PAGE 46 ===
+8.1. Kết quả đạt được
+46
+Kiến trúc phân tán vững chắc (SaaS-ready):
+Vận hành ổn định 10 services container cốt lõi qua Application Load Balancer.
+Tích hợp máy chủ định danh Keycloak, sẵn sàng cho lộ trình thương mại hóa.
+Giao dịch nhất quán, an toàn:
+Đồng bộ luồng đơn và giao dịch bù trừ tự động bằng Saga Choreography qua Apache Kafka.
+Bảo toàn tài chính, triệt tiêu rủi ro sai lệch dòng tiền nhờ Snapshot Pattern và giải thuật phân bổ
+voucher.
+Tự động hóa luồng vận hành khép kín:
+Tích hợp thời gian thực với SePay Webhook (< 2 giây) và đối tác vận chuyển GHN API.
+Giảm thiểu 90% thao tác vận hành thủ công cho doanh nghiệp vừa và nhỏ (SME).
+Trải nghiệm bổ trợ thông minh:
+Container hóa cô lập hoàn toàn service Chatbot AI tư vấn thông qua Gemini API.
+Tăng khả năng giữ chân khách hàng mà không đe dọa đến hiệu năng giao dịch lõi.
+
+=== PAGE 47 ===
+8.2. Tổng kết & Hướng phát triển
+47
+Ưu điểm:
+Cô lập lỗi: Tách biệt hoàn toàn các service với nhau để không ảnh hưởng các luồng khác như thanh
+toán cốt lõi.
+Kiểm soát chặt chẽ: Quản lý danh mục hàng hóa đa thuộc tính và hệ thống phân loại sản phẩm
+nghiêm ngặt.
+Tối ưu chi phí: 100% công nghệ mã nguồn mở, không tốn chi phí bản quyền.
+Thách thức:
+Độ phức tạp cao trong giám sát hạ tầng phân tán.
+Phụ thuộc tính sẵn sàng của API bên thứ ba.
+Lộ trình nâng cấp & Thương mại hóa:
+Kiến trúc SaaS Multi-tenant: Áp dụng mô hình Database-per-Tenant trên hạ tầng dùng chung;
+định tuyến kết nối động dựa trên subdomain của từng cửa hàng.
+Kiến trúc RAG cho Chatbot: Số hóa dữ liệu thành Vector Embeddings, lưu trữ qua MongoDB
+Vector Search; loại bỏ hiện tượng chatbot tự bịa thông tin sai lệch, tối ưu chi phí API.
+
+=== PAGE 48 ===
+Tài liệu tham khảo
+1. Báo cáo thị trường & Chiến lược Retail
+Cục Thương mại điện tử và Kinh tế số (iDEA)-Bộ Công Thương (2023): Sách trắng Thương mại điện tử Việt
+Nam năm 2023.
+MarkNtel Advisors (2025): Vietnam Cosmetics Market Research Report: Forecast (2025-2030).
+McKinsey & Company (2024): The End of ERP as We Know It? Five Ways AI and Microservices Are
+Disrupting Retail Core Architectures.
+2. Kiến trúc hạ tầng & Giao dịch phân tán
+Garcia-Molina, H. & Salem, K. (1987): Sagas. Proceedings of the 1987 ACM SIGMOD International
+Conference on Management of Data.
+Newman, S. (2015): Building Microservices. O'Reilly Media, Inc.
+Kreps, J., Narkhede, N., & Rao, J. (2011): Kafka: A Distributed Messaging System for Log Processing. NetDB.
+3. Cơ sở lý thuyết thuật toán & Trí tuệ nhân tạo
+Lewis, P. et al. (2020): Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in
+Information Processing Systems.
+Linden, G., Smith, B., & York, J. (2003): Amazon.com Recommendations: Item-to-Item Collaborative
+Filtering. IEEE Internet Computing.
+48
+
+=== PAGE 49 ===
+Thank You
+49

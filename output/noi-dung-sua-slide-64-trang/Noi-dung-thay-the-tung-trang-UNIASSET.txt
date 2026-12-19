@@ -1,0 +1,514 @@
+﻿NỘI DUNG THAY THẾ CHO 64 TRANG SLIDE UNIASSET
+
+Số trang là thứ tự trang PDF nguồn, không phải số in ở góc slide. Chỉ sao chép tiêu đề, gạch đầu dòng và bảng. Hướng dẫn thay ảnh nằm trong tệp Word đi kèm.
+
+TRANG PDF 01 — UNIASSET
+PHẦN: Bìa
+• HỆ THỐNG QUẢN LÝ TÀI SẢN VÀ MUA SẮM TÍCH HỢP CHO TRƯỜNG ĐẠI HỌC
+• Đồ án tốt nghiệp — Ngành Khoa học Máy tính
+• GVHD: ThS. Nguyễn Thanh Tùng
+• Chắng Quang Minh — 2212019
+• Hoàng Minh Hiếu — 2210986
+• Lê Nguyễn Tường Linh — 2211850
+• TP. Hồ Chí Minh, tháng 12 năm 2026
+
+
+TRANG PDF 02 — NỘI DUNG
+PHẦN: Mục lục
+• 1. Tổng quan đề tài
+• 2. Khảo sát hệ thống liên quan
+• 3. Phân tích yêu cầu
+• 4. Công nghệ sử dụng
+• 5. Thiết kế hệ thống
+• 6. Hiện thực và demo
+• 7. Đánh giá hệ thống
+• 8. Lợi ích thực tế & tổng kết
+
+
+TRANG PDF 03 — TỔNG QUAN ĐỀ TÀI
+PHẦN: 1. Tổng quan đề tài
+• 1. TỔNG QUAN ĐỀ TÀI
+
+
+TRANG PDF 04 — BỐI CẢNH VÀ BÀI TOÁN
+PHẦN: 1. Tổng quan đề tài
+• Thiết bị được sử dụng tại nhiều khoa, phòng và địa điểm.
+• Hồ sơ mua sắm đi qua nhiều bộ phận và cấp phê duyệt.
+• Cần liên kết nhu cầu, hợp đồng, tiếp nhận và từng thiết bị.
+• Cán bộ cần tra cứu vị trí, tình trạng và lịch sử tài sản.
+
+
+TRANG PDF 05 — NHỮNG KHÓ KHĂN CẦN GIẢI QUYẾT
+PHẦN: 1. Tổng quan đề tài
+• Hồ sơ phân tán: thông tin lưu trên nhiều bảng tính và giấy tờ, khó tổng hợp.
+• Khó đối chiếu: nhu cầu, nguồn vốn, hợp đồng và hàng đã nhận thiếu liên kết.
+• Khó truy vết: chưa thuận tiện tra cứu lịch sử xử lý và nguồn hình thành thiết bị.
+
+
+TRANG PDF 06 — SẢN PHẨM VÀ TÀI SẢN CÁ BIỆT
+PHẦN: 1. Tổng quan đề tài
+• Sản phẩm: loại thiết bị trong danh mục.
+• Tài sản: từng thiết bị thực tế có mã quản lý riêng.
+• Ví dụ minh họa: một dòng PO đặt 10 máy tính cùng loại.
+• Sau khi nhập đủ phần đạt: quản lý 10 tài sản riêng, cùng liên kết về hồ sơ nguồn.
+
+
+TRANG PDF 07 — PHẠM VI VÀ GIỚI HẠN
+PHẦN: 1. Tổng quan đề tài
+• Trọng tâm: thiết bị có mã riêng và hồ sơ mua sắm liên quan.
+• Đấu thầu: theo dõi gói thầu, ghi nhận kết quả thực hiện bên ngoài.
+• Thanh toán: ghi lịch và khoản thực trả theo hợp đồng giấy.
+• Không thực hiện chuyển tiền, hạch toán hoặc phát hành hóa đơn điện tử.
+• Báo mất, xử lý tài sản và mở rộng kiểm kê là hướng phát triển.
+
+
+TRANG PDF 08 — MỤC TIÊU TỔNG QUÁT
+PHẦN: 1. Tổng quan đề tài
+• Xây dựng ứng dụng web liên kết hồ sơ mua sắm với quản lý từng thiết bị trong trường đại học.
+• Tập trung hồ sơ — Theo dõi tiến độ — Truy vết tài sản
+
+
+TRANG PDF 09 — CÁC NHÓM CHỨC NĂNG TRỌNG TÂM
+PHẦN: 1. Tổng quan đề tài
+• Nguồn vốn và kế hoạch: ghi nhận nguồn kinh phí, tổng hợp nhu cầu và phê duyệt kế hoạch.
+• Mua sắm và hợp đồng: theo dõi gói thầu, kết quả bên ngoài, hợp đồng và PO.
+• Tiếp nhận và tài sản: nghiệm thu, nhập phần đạt, cấp phát và theo dõi từng thiết bị.
+
+
+TRANG PDF 10 — GIẢI PHÁP UNIASSET
+PHẦN: 1. Tổng quan đề tài
+• Hai cổng dùng chung dữ liệu: nội bộ và nhà cung cấp.
+• Hồ sơ bước sau liên kết với dữ liệu nguồn ở bước trước.
+• Thao tác được kiểm soát theo vai trò, đơn vị và nhiệm vụ.
+• Thiết bị được theo dõi bằng mã định danh và lịch sử riêng.
+
+
+TRANG PDF 11 — KHẢO SÁT HỆ THỐNG LIÊN QUAN
+PHẦN: 2. Khảo sát hệ thống liên quan
+• 2. KHẢO SÁT HỆ THỐNG LIÊN QUAN
+
+
+TRANG PDF 12 — GAMSPRO VÀ MISA QLTS
+PHẦN: 2. Khảo sát hệ thống liên quan
+• gAMSPro 4.0: tham khảo cách liên kết hoạt động mua sắm và quản lý tài sản.
+• MISA QLTS: tham khảo cách tổ chức hồ sơ và báo cáo tài sản công.
+• Bài học: dữ liệu cần liên kết và có trạng thái xử lý rõ ràng.
+• Nguồn khảo sát: tài liệu công khai của nhà cung cấp.
+
+
+TRANG PDF 13 — SINNOVA EAM VÀ SAP S/4HANA
+PHẦN: 2. Khảo sát hệ thống liên quan
+• SINNOVA EAM: tham khảo quản lý vòng đời tài sản và bảo trì.
+• SAP S/4HANA: tham khảo cách tích hợp mua sắm và quản trị doanh nghiệp.
+• UNIASSET lựa chọn các nghiệp vụ phù hợp phạm vi đồ án.
+• Nhóm chưa có đủ dữ liệu để so sánh định lượng chi phí và hiệu năng.
+
+
+TRANG PDF 14 — ĐẶC ĐIỂM NGHIỆP VỤ TRONG TRƯỜNG ĐẠI HỌC
+PHẦN: 2. Khảo sát hệ thống liên quan
+• Phân cấp sử dụng: thiết bị nằm ở nhiều khoa, phòng và phòng thí nghiệm.
+• Nhiều bên phối hợp: đơn vị sử dụng, quản lý tài sản, Tài chính và Ban Giám hiệu.
+• Tiếp nhận từng phần: cần theo dõi số lượng thực nhận, nghiệm thu đạt và đã nhập.
+• Sau mua sắm: tiếp tục cấp phát, thu hồi, điều chuyển và sửa chữa.
+
+
+TRANG PDF 15 — TỔNG HỢP KẾT QUẢ KHẢO SÁT
+PHẦN: 2. Khảo sát hệ thống liên quan
+Hệ thống | Trọng tâm tham khảo
+gAMSPro 4.0 | Mua sắm và tài sản
+MISA QLTS | Hồ sơ và báo cáo tài sản công
+SINNOVA EAM | Tài sản và bảo trì
+SAP S/4HANA | Quản trị doanh nghiệp tích hợp
+
+
+TRANG PDF 16 — BÀI HỌC TỪ KHẢO SÁT
+PHẦN: 2. Khảo sát hệ thống liên quan
+• Liên kết hồ sơ giữa các bước nghiệp vụ.
+• Phân định người lập, người thẩm định và người phê duyệt.
+• Thể hiện trạng thái, công việc còn lại và lịch sử xử lý.
+• Ưu tiên các chức năng có thể hiện thực và kiểm chứng trong đồ án.
+
+
+TRANG PDF 17 — ĐỊNH HƯỚNG XÂY DỰNG UNIASSET
+PHẦN: 2. Khảo sát hệ thống liên quan
+• Truy nguồn từ tài sản về phiếu nhập, PO, hợp đồng và hồ sơ mua sắm.
+• Phân quyền theo vai trò, đơn vị, doanh nghiệp và nhiệm vụ.
+• Theo dõi giao nhận từng phần và khoản trả theo hợp đồng giấy.
+• Xây dựng hai cổng phục vụ nhà trường và nhà cung cấp.
+
+
+TRANG PDF 18 — PHÂN TÍCH YÊU CẦU
+PHẦN: 3. Phân tích yêu cầu
+• 3. PHÂN TÍCH YÊU CẦU
+
+
+TRANG PDF 19 — NGƯỜI DÙNG NỘI BỘ
+PHẦN: 3. Phân tích yêu cầu
+Nhóm người dùng | Trách nhiệm
+Nhân viên và trưởng đơn vị | Lập và xem xét nhu cầu; tra cứu hồ sơ
+Cán bộ quản lý tài sản (QLTS) | Kế hoạch, hợp đồng, PO, tiếp nhận và tài sản
+Phòng Tài chính | Thẩm định theo cấp được giao
+Ban Giám hiệu | Phê duyệt cuối theo quy trình
+Quản trị hệ thống | Tài khoản, tổ chức và cấu hình
+
+
+TRANG PDF 20 — NGƯỜI DÙNG NHÀ CUNG CẤP
+PHẦN: 3. Phân tích yêu cầu
+• Đại diện doanh nghiệp: quản lý hồ sơ công ty và thành viên theo quyền.
+• Nhân viên doanh nghiệp: theo dõi hợp đồng, phản hồi PO và cập nhật giao nhận theo quyền.
+• Doanh nghiệp xem lịch và khoản thanh toán nhà trường đã ghi nhận.
+• Mọi tài khoản chỉ truy cập dữ liệu của công ty mình.
+
+
+TRANG PDF 21 — YÊU CẦU QUẢN LÝ SẢN PHẨM VÀ TÀI SẢN
+PHẦN: 3. Phân tích yêu cầu
+• Quản lý danh mục sản phẩm dùng chung.
+• Mỗi thiết bị thực tế có mã định danh, vị trí và tình trạng riêng.
+• Liên kết các lần cấp phát, thu hồi, điều chuyển, sửa chữa và đánh giá.
+• Tra cứu được nguồn hình thành từ hồ sơ nhập kho.
+
+
+TRANG PDF 22 — YÊU CẦU QUẢN LÝ NHÀ CUNG CẤP
+PHẦN: 3. Phân tích yêu cầu
+• Hồ sơ doanh nghiệp: thông tin pháp nhân, liên hệ và tài liệu.
+• Tài khoản: đăng ký, xét duyệt và quản lý thành viên theo quyền.
+• Nhóm hàng: đăng ký và theo dõi kết quả xét duyệt.
+• Tương tác: hợp đồng, PO, giao nhận và khoản thanh toán đã ghi nhận.
+
+
+TRANG PDF 23 — YÊU CẦU NGUỒN VỐN VÀ KẾ HOẠCH
+PHẦN: 3. Phân tích yêu cầu
+• Ghi nhận nguồn kinh phí và liên kết với hồ sơ mua sắm.
+• Tổng hợp các nhu cầu đủ điều kiện thành kế hoạch.
+• QLTS chuẩn bị → Tài chính thẩm định → Ban Giám hiệu phê duyệt.
+• Lưu trạng thái, ý kiến và lịch sử xử lý.
+
+
+TRANG PDF 24 — QUY TRÌNH MUA SẮM VÀ TIẾP NHẬN
+PHẦN: 3. Phân tích yêu cầu
+• Nhu cầu → Kế hoạch được duyệt.
+• Theo dõi gói thầu và ghi nhận kết quả bên ngoài.
+• Phê duyệt kết quả → Hợp đồng nháp → Hoàn thiện hợp đồng.
+• PO → Đợt giao → Tiếp nhận → Nghiệm thu → Nhập phần đạt.
+• Tài sản → Cấp phát và quản lý trong sử dụng.
+
+
+TRANG PDF 25 — YÊU CẦU PHI CHỨC NĂNG
+PHẦN: 3. Phân tích yêu cầu
+Tiêu chí | Yêu cầu
+Phân quyền | Đúng vai trò, đơn vị và nhiệm vụ
+Nhất quán dữ liệu | Đúng số lượng và liên kết hồ sơ nguồn
+Chống ghi trùng | Kiểm soát yêu cầu gửi lại
+Dễ sử dụng | Trạng thái và thao tác tiếp theo rõ ràng
+Dễ bảo trì | Tổ chức chức năng theo mô-đun
+
+
+TRANG PDF 26 — CÔNG NGHỆ SỬ DỤNG
+PHẦN: 4. Công nghệ sử dụng
+• 4. CÔNG NGHỆ SỬ DỤNG
+
+
+TRANG PDF 27 — CÔNG NGHỆ VÀ VAI TRÒ
+PHẦN: 4. Công nghệ sử dụng
+Thành phần | Công nghệ | Vai trò
+Frontend | React, TypeScript, Vite, Ant Design | Giao diện và biểu mẫu
+Điều hướng và dữ liệu FE | TanStack Router, TanStack Query, Axios | Tuyến trang và giao tiếp API
+Backend | Node.js, Express, TypeScript | API và nghiệp vụ
+Dữ liệu | PostgreSQL, Sequelize, GenDB | Lưu trữ và truy cập dữ liệu
+Hỗ trợ | Redis, MinIO, Mailpit | Phiên, tệp và thư thử nghiệm
+
+
+TRANG PDF 28 — HIỆN THỰC FRONTEND
+PHẦN: 4. Công nghệ sử dụng
+• React và TypeScript xây dựng ứng dụng trên trình duyệt.
+• Ant Design cung cấp thành phần giao diện quản trị.
+• TanStack Router quản lý tuyến trang; TanStack Query và Axios hỗ trợ dữ liệu API.
+• Hai cổng: cán bộ nội bộ và nhà cung cấp.
+• Menu và thao tác hiển thị theo quyền; backend kiểm tra lại quyền khi xử lý.
+
+
+TRANG PDF 29 — HIỆN THỰC BACKEND
+PHẦN: 4. Công nghệ sử dụng
+• Node.js và Express tiếp nhận yêu cầu API.
+• Xác thực, kiểm tra quyền và dữ liệu đầu vào.
+• Mô-đun nghiệp vụ xử lý hồ sơ theo trạng thái.
+• Sequelize và các hàm SQL truy cập PostgreSQL.
+• Các thành phần dùng chung hỗ trợ phiên, tệp và thông báo.
+
+
+TRANG PDF 30 — DỮ LIỆU VÀ DỊCH VỤ HỖ TRỢ
+PHẦN: 4. Công nghệ sử dụng
+Thành phần | Vai trò trong UNIASSET
+PostgreSQL | Hồ sơ, trạng thái và quan hệ nghiệp vụ
+Sequelize và GenDB | Ánh xạ và sinh model theo Database-first
+Redis | Phiên đăng nhập và các cơ chế phối hợp
+MinIO | Lưu tệp đính kèm và chứng từ
+Mailpit | Tiếp nhận thư thử nghiệm
+Docker Compose và Nginx | Triển khai dịch vụ và truy cập HTTPS
+
+
+TRANG PDF 31 — THIẾT KẾ HỆ THỐNG
+PHẦN: 5. Thiết kế hệ thống
+• 5. THIẾT KẾ HỆ THỐNG
+
+
+TRANG PDF 32 — KIẾN TRÚC TỔNG THỂ
+PHẦN: 5. Thiết kế hệ thống
+• Hai cổng giao diện kết nối cùng backend qua API.
+• Backend tổ chức theo Modular Monolith.
+• Các mô-đun dùng chung PostgreSQL và thành phần hạ tầng.
+• Lựa chọn phù hợp với dữ liệu liên quan chặt chẽ và nguồn lực vận hành của đồ án.
+
+
+TRANG PDF 33 — THIẾT KẾ DỮ LIỆU VÀ TRUY NGUỒN
+PHẦN: 5. Thiết kế hệ thống
+• Danh mục sản phẩm khác với tài sản cá biệt.
+• Nhu cầu và kế hoạch liên kết với nguồn vốn và hồ sơ mua sắm.
+• Hợp đồng → PO → Đợt giao → Nghiệm thu → Phiếu nhập → Tài sản.
+• Hồ sơ sử dụng và sửa chữa tham chiếu cùng mã tài sản.
+
+
+TRANG PDF 34 — THIẾT KẾ PHÂN QUYỀN VÀ PHÊ DUYỆT
+PHẦN: 5. Thiết kế hệ thống
+• Kế hoạch và kết quả: QLTS chuẩn bị → Tài chính thẩm định → Ban Giám hiệu phê duyệt.
+• Quyền xử lý phụ thuộc vai trò, đơn vị, nhiệm vụ và trạng thái hồ sơ.
+• Nghiệm thu yêu cầu phân công còn hiệu lực.
+• Nhà cung cấp chỉ truy cập dữ liệu công ty mình.
+• Quyền quản trị kỹ thuật không tự thay thế quyền quyết định nghiệp vụ.
+
+
+TRANG PDF 35 — HIỆN THỰC VÀ DEMO
+PHẦN: 6. Hiện thực và demo
+• 6. HIỆN THỰC VÀ DEMO
+
+
+TRANG PDF 36 — KẾT QUẢ HIỆN THỰC THEO PHÂN HỆ
+PHẦN: 6. Hiện thực và demo
+Phân hệ | Nội dung đã hiện thực
+Danh mục và tài khoản | Sản phẩm, đơn vị, vị trí và người dùng
+Nhà cung cấp | Hồ sơ, thành viên và nhóm hàng
+Nguồn vốn và kế hoạch | Ghi nhận nguồn, tổng hợp nhu cầu và duyệt
+Hợp đồng và PO | Hoàn thiện, phát hành và theo dõi
+Tiếp nhận | Thực nhận, nghiệm thu, nhập phần đạt
+Tài sản | Tra cứu và hồ sơ sử dụng theo mã
+
+
+TRANG PDF 37 — DANH MỤC VÀ NHÀ CUNG CẤP
+PHẦN: 6. Hiện thực và demo
+• Danh mục: nhóm hàng, sản phẩm và đơn vị tính dùng chung.
+• Sản phẩm được tham chiếu từ hồ sơ mua sắm đến nhập kho.
+• Nhà cung cấp: hồ sơ công ty, tài liệu và thông tin liên hệ.
+• Tài khoản doanh nghiệp và đăng ký nhóm hàng được quản lý theo quyền.
+
+
+TRANG PDF 38 — NGUỒN VỐN VÀ KẾ HOẠCH MUA SẮM
+PHẦN: 6. Hiện thực và demo
+• Nguồn kinh phí được ghi nhận để theo dõi và truy nguồn hồ sơ mua sắm.
+• Cán bộ chọn các nhu cầu đủ điều kiện để tổng hợp kế hoạch.
+• Tài chính thẩm định trước khi Ban Giám hiệu phê duyệt.
+• Liên kết về nhu cầu ban đầu và lịch sử xử lý được lưu lại.
+
+
+TRANG PDF 39 — HỢP ĐỒNG PO VÀ TIẾP NHẬN
+PHẦN: 6. Hiện thực và demo
+• Hợp đồng và PO: hoàn thiện bảng hàng, giá và ngày ký theo hợp đồng giấy; lập đơn hàng từ dữ liệu nguồn.
+• Giao nhận: lưu riêng thực nhận, nghiệm thu đạt và đã nhập chính thức.
+• Tài sản: chỉ tạo từ phần hàng đạt được nhập kho.
+• Đóng thiếu: giữ số lượng đặt ban đầu, lưu phần hủy, lý do và chứng từ.
+• Thanh toán: theo dõi riêng lịch và khoản thực trả; mốc cuối vẫn kiểm tra hoàn tất bàn giao.
+
+
+TRANG PDF 40 — TRIỂN KHAI HỆ THỐNG
+PHẦN: 6. Hiện thực và demo
+• VPS ứng dụng: frontend, backend, PostgreSQL và Redis.
+• Nginx phục vụ frontend và chuyển tiếp API qua HTTPS.
+• Máy chủ phụ trợ: MinIO và Mailpit chạy bằng Docker.
+• Cổng nội bộ: uniasset.info.vn.
+• Cổng nhà cung cấp: supplier.uniasset.info.vn.
+
+
+TRANG PDF 41 — PHÁT HÀNH VÀ VẬN HÀNH
+PHẦN: 6. Hiện thực và demo
+• Chọn phiên bản và chuẩn bị cấu hình.
+• Build frontend, biên dịch backend trên máy cá nhân.
+• Chuyển gói lên VPS và cập nhật dịch vụ.
+• Kiểm tra đăng nhập, API, tệp và thư thử nghiệm.
+• Chuẩn bị sao lưu khi có migration và phương án rollback.
+
+
+TRANG PDF 42 — GHI DỮ LIỆU VÀ XỬ LÝ LỖI
+PHẦN: 6. Hiện thực và demo
+Tình huống | Cơ chế xử lý
+Lỗi khi nhập kho | Transaction ghi phiếu, tài sản và nguồn; rollback khi lỗi
+Yêu cầu gửi lại | Đối chiếu mã yêu cầu và nội dung
+Số lượng đã được xử lý | Kiểm tra lượng còn lại trước khi ghi
+Thao tác ngoài quyền | Kiểm tra vai trò và phạm vi tại backend
+Lỗi gửi thư | Theo dõi kết quả hàng đợi riêng với hồ sơ nghiệp vụ
+
+
+TRANG PDF 43 — GIAO DIỆN HỆ THỐNG
+PHẦN: 6. Hiện thực và demo
+• GIAO DIỆN HỆ THỐNG
+• Cổng nội bộ và cổng nhà cung cấp
+
+
+TRANG PDF 44 — ĐĂNG NHẬP THEO LOẠI TÀI KHOẢN
+PHẦN: 6. Hiện thực và demo
+• Hai loại tài khoản: nội bộ và doanh nghiệp.
+• Sau đăng nhập, người dùng mở đúng cổng và menu theo quyền.
+• Làm mới phiên khi còn đủ điều kiện.
+
+
+TRANG PDF 45 — ĐĂNG KÝ NHÀ CUNG CẤP
+PHẦN: 6. Hiện thực và demo
+• Bước 1: thông tin doanh nghiệp.
+• Bước 2: thông tin người đại diện.
+• Bước 3: thông tin tài khoản đăng nhập.
+• Hồ sơ được gửi để nhà trường xét duyệt trước khi cấp quyền sử dụng.
+
+
+TRANG PDF 46 — CỔNG QUẢN TRỊ NỘI BỘ
+PHẦN: 6. Hiện thực và demo
+• Các nhóm công việc được tổ chức theo nghiệp vụ và quyền.
+• Từ danh sách, cán bộ mở hồ sơ để theo dõi trạng thái và thao tác tiếp theo.
+• Menu tập hợp kế hoạch, hợp đồng, PO, nhập kho và tài sản.
+
+
+TRANG PDF 47 — NHU CẦU VÀ KẾ HOẠCH MUA SẮM
+PHẦN: 6. Hiện thực và demo
+• Đơn vị lập nhu cầu theo mặt hàng và số lượng.
+• QLTS tổng hợp kế hoạch và đối chiếu hồ sơ nguồn.
+• Trạng thái và lịch sử thể hiện bước thẩm định, phê duyệt.
+
+
+TRANG PDF 48 — HỢP ĐỒNG VÀ ĐƠN ĐẶT HÀNG
+PHẦN: 6. Hiện thực và demo
+• Hợp đồng tập hợp bảng hàng, giá, ngày ký và hạn giao.
+• PO thể hiện số lượng đặt và các đợt thực hiện.
+• Tiến độ giao nhận và khoản thực trả được hiển thị riêng.
+
+
+TRANG PDF 49 — TIẾP NHẬN NGHIỆM THU VÀ NHẬP KHO
+PHẦN: 6. Hiện thực và demo
+• Theo dõi từng đợt giao từ PO.
+• Phân biệt thực nhận, đạt nghiệm thu và đã nhập.
+• Chỉ nhập phần đạt còn lại; liên kết phiếu nhập với tài sản.
+
+
+TRANG PDF 50 — TRA CỨU TÀI SẢN VÀ LỊCH SỬ
+PHẦN: 6. Hiện thực và demo
+• Tìm thiết bị theo mã, danh mục và vị trí.
+• Xem tình trạng và hồ sơ sử dụng liên quan.
+• Truy về phiếu nhập và hồ sơ mua sắm nguồn.
+
+
+TRANG PDF 51 — CỔNG NHÀ CUNG CẤP
+PHẦN: 6. Hiện thực và demo
+• Điểm truy cập: supplier.uniasset.info.vn.
+• Doanh nghiệp theo dõi hợp đồng và PO của công ty mình.
+• Thông tin giao nhận và khoản trả phản ánh dữ liệu đã được ghi nhận.
+
+
+TRANG PDF 52 — HỒ SƠ DOANH NGHIỆP VÀ NHÓM HÀNG
+PHẦN: 6. Hiện thực và demo
+• Thông tin công ty và tài liệu liên quan.
+• Thành viên doanh nghiệp thao tác theo quyền.
+• Đăng ký nhóm hàng và tra cứu kết quả xét duyệt.
+
+
+TRANG PDF 53 — THEO DÕI NGUỒN VỐN
+PHẦN: 6. Hiện thực và demo
+• Ghi nhận tên nguồn kinh phí, mô tả và thông tin liên quan.
+• Liên kết nguồn vốn với hồ sơ mua sắm.
+• Phục vụ tra cứu và đối chiếu dữ liệu đã ghi nhận.
+
+
+TRANG PDF 54 — DEMO QUY TRÌNH NGHIỆP VỤ
+PHẦN: 6. Hiện thực và demo
+• Gói thầu và kết quả bên ngoài đã được ghi nhận.
+• Mở hợp đồng và PO liên quan.
+• Đối chiếu đợt giao, nghiệm thu và phiếu nhập.
+• Mở tài sản, xem nguồn và hồ sơ cấp phát.
+• Đổi sang cổng nhà cung cấp để xem hợp đồng và tiến độ.
+
+
+TRANG PDF 55 — ĐÁNH GIÁ HỆ THỐNG
+PHẦN: 7. Đánh giá hệ thống
+• 7. ĐÁNH GIÁ HỆ THỐNG
+
+
+TRANG PDF 56 — KẾT QUẢ KIỂM THỬ
+PHẦN: 7. Đánh giá hệ thống
+Bộ kiểm thử | Kết quả | Phạm vi
+Đơn vị backend | 273/273 đạt | 20 bộ; phụ thuộc giả lập
+Frontend Vitest | 103/103 đạt | Logic, nạp trang, thành phần giao diện
+Tích hợp PostgreSQL | 12 nhóm có mã đạt | Luồng tài sản và trạng thái dữ liệu
+E2E tài sản | 10/10 đạt; 36,5 giây | Đọc, điều hướng và đăng nhập
+E2E mua sắm đến cấp phát | 1/1 đạt; 16,4 giây | Hồ sơ mẫu; tạo và hủy phiếu nháp
+• Số liệu theo bộ minh chứng chi tiết của Chương 7.
+
+
+TRANG PDF 57 — ĐỘ BAO PHỦ MÃ VÀ PHẠM VI ĐO
+PHẦN: 7. Đánh giá hệ thống
+Phạm vi đo | Dòng/lệnh | Nhánh | Hàm
+asset-movement và mô hình liên quan | 62,21% | 54,20% | 75,80%
+Toàn bộ md_asset | 37,71% | 53,79% | 67,74%
+• Hai tỷ lệ được tính trên hai tập tệp khác nhau.
+• Độ bao phủ phản ánh phần mã đã chạy, không thay thế kiểm tra kết quả nghiệp vụ.
+
+
+TRANG PDF 58 — PHẠM VI ĐÃ KIỂM CHỨNG
+PHẦN: 7. Đánh giá hệ thống
+• Kiểm thử đơn vị xác nhận các quy tắc trong phạm vi giả lập.
+• Kiểm thử tích hợp đối chiếu trạng thái và dữ liệu trên PostgreSQL.
+• E2E mua sắm dùng chuỗi hồ sơ có sẵn, chưa tạo mới toàn bộ quy trình.
+• Chưa có số đo tải hoặc diễn tập phục hồi đầy đủ.
+
+
+TRANG PDF 59 — ĐỐI CHIẾU KẾT QUẢ VỚI YÊU CẦU
+PHẦN: 7. Đánh giá hệ thống
+Nội dung | Kết quả và phần còn lại
+Liên kết hồ sơ | Đã đối chiếu chuỗi hồ sơ trên dữ liệu mẫu
+Phân quyền | Đã thử các tình huống được chọn; cần mở rộng quyền ghi
+Tiếp nhận và tạo tài sản | Có thiết kế và kiểm soát nghiệp vụ; cần thử toàn chuỗi và tranh chấp nhập
+Vận hành | Đã triển khai bản demo; cần đo tải và thử phục hồi
+
+
+TRANG PDF 60 — LỢI ÍCH THỰC TẾ VÀ TỔNG KẾT
+PHẦN: 8. Lợi ích thực tế & tổng kết
+• 8. LỢI ÍCH THỰC TẾ & TỔNG KẾT
+
+
+TRANG PDF 61 — LỢI ÍCH CỦA UNIASSET
+PHẦN: 8. Lợi ích thực tế & tổng kết
+• Tập trung hồ sơ và thông tin trạng thái trên cùng hệ thống.
+• Tra cứu nguồn hình thành và lịch sử của từng thiết bị.
+• Phân định trách nhiệm giữa các đơn vị và nhà cung cấp.
+• Theo dõi riêng hàng hóa và khoản tiền đã trả theo chứng từ.
+
+
+TRANG PDF 62 — HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN
+PHẦN: 8. Lợi ích thực tế & tổng kết
+Hạn chế hiện tại | Hướng hoàn thiện
+E2E chủ yếu dựa vào hồ sơ mẫu | Tạo mới toàn chuỗi với nhiều vai trò
+Chưa có phép đo tải đại diện | Đo hiệu năng và xử lý đồng thời
+Chưa diễn tập phục hồi đầy đủ | Sao lưu, thử khôi phục và giám sát
+Vòng đời tài sản còn phần mở rộng | Báo mất, xử lý tài sản và kiểm kê bằng mã
+
+
+TRANG PDF 63 — TÀI LIỆU THAM KHẢO
+PHẦN: 8. Lợi ích thực tế & tổng kết
+• Tài liệu giới thiệu gAMSPro 4.0, MISA QLTS, SINNOVA EAM và SAP S/4HANA.
+• React Documentation; Express Documentation.
+• PostgreSQL Documentation; Sequelize Documentation.
+• TanStack Router, TanStack Query và tài liệu công cụ kiểm thử.
+• Danh mục trích dẫn đầy đủ được trình bày trong báo cáo đồ án.
+
+
+TRANG PDF 64 — CẢM ƠN
+PHẦN: 8. Lợi ích thực tế & tổng kết
+• NHÓM XIN CẢM ƠN QUÝ THẦY CÔ
+• Xin lắng nghe câu hỏi và góp ý.
+• uniasset.info.vn
+• supplier.uniasset.info.vn
+

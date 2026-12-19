@@ -443,7 +443,7 @@ Những ưu điểm mong đợi của công nghệ dữ liệu gồm hỗ trợ 
 \subsection{Thành phần hỗ trợ: Redis, MinIO và dịch vụ thông báo}
 \label{subsec:chuong2-support}
 
-Redis được dùng cho các nhu cầu lưu session và cache. MinIO cung cấp khả năng lưu trữ đối tượng phục vụ tệp đính kèm, tài liệu và hình ảnh. Các cơ chế SMTP, Socket.IO hoặc Firebase Cloud Messaging có thể được sử dụng tùy theo kênh thông báo mà hệ thống triển khai (xem Mục~\ref{subsec:chuong2-infra}).
+Redis được dùng cho các nhu cầu lưu session và cache. MinIO cung cấp khả năng lưu trữ đối tượng phục vụ tệp đính kèm, tài liệu và hình ảnh. Các cơ chế SMTP hoặc Socket.IO (có thể mở rộng sang dịch vụ thông báo đẩy bên ngoài) được sử dụng tùy theo kênh thông báo mà hệ thống triển khai (xem Mục~\ref{subsec:chuong2-infra}).
 
 Việc tích hợp các thành phần hỗ trợ cần thống nhất cấu hình kết nối, bảo vệ thông tin xác thực, kiểm soát quyền truy cập và xử lý lỗi. Khả năng hoạt động của từng dịch vụ được đánh giá thông qua kiểm thử trên môi trường triển khai tương ứng.
 

@@ -1,0 +1,11 @@
+﻿BỘ NỘI DUNG THUYẾT TRÌNH UNIASSET
+
+1. Tệp DOCX: 20 slide chính và 5 slide dự phòng, kèm thời gian, lời nói, bố cục, căn cứ và kịch bản demo.
+2. Tệp TXT: chỉ nội dung trên 20 slide chính để sao chép vào Canva.
+3. Tệp MD: bản đầy đủ dễ chỉnh sửa dưới dạng văn bản.
+4. Thư mục hinh-tu-bao-cao: 5 ảnh giao diện và 1 logo trích từ PDF báo cáo; nguon-anh.txt ghi nguồn và gợi ý sử dụng.
+
+Tổng thời lượng: 19 phút 05 giây gồm demo 5 phút, còn 55 giây dự phòng.
+Phạm vi đấu thầu: theo dõi gói thầu và ghi nhận kết quả thực hiện bên ngoài, theo xác nhận ngày 15/12/2026.
+
+Đây là nội dung để đưa vào thiết kế Canva hiện có, không phải tệp thiết kế Canva đã chỉnh sửa. Báo cáo LaTeX và các tệp PDF nguồn được giữ nguyên.

@@ -318,6 +318,7 @@ Nội dung tệp được lưu trên dịch vụ lưu trữ đối tượng; cơ
 Việc lưu tệp được phối hợp với thao tác ghi hồ sơ. Nếu ghi nhận nghiệp vụ thất bại, tệp mới tải lên cần được xử lý theo cơ chế thu hồi hoặc dọn dẹp phù hợp. Hồ sơ chỉ được xác nhận thành công khi đáp ứng đầy đủ yêu cầu về chứng từ của thao tác.
 
 \subsection{Hàng đợi và tiến trình gửi thông báo}
+\label{subsec:ch4-notification-worker}
 
 Yêu cầu gửi thông báo được lưu vào hàng đợi trong cùng giao dịch với quyết định nghiệp vụ. Sau khi giao dịch hoàn tất, tiến trình gửi thông báo nhận sự kiện, thực hiện gửi email và cập nhật kết quả. Cơ chế khóa khi nhận sự kiện hỗ trợ phối hợp giữa nhiều tiến trình cùng xử lý hàng đợi.
 

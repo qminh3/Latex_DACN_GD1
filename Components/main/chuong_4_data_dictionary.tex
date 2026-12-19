@@ -9,45 +9,14 @@ UUID được sử dụng cho mã định danh; VARCHAR và TEXT lưu chuỗi; N
 Nhóm dữ liệu này quản lý tài khoản nội bộ, vai trò và cơ cấu đơn vị. Mỗi tài khoản có thể được gắn với vai trò và đơn vị công tác; đơn vị được tổ chức theo quan hệ cha--con khi cần phân cấp. Các thông tin này là căn cứ xác định quyền chức năng và phạm vi dữ liệu của người sử dụng.
 
 \begin{table}[H]\centering\small
-\caption{Vai trò (\texttt{roles})}
-\label{tab:db-roles}
+\caption{Các bảng tổ chức và phân quyền}
+\label{tab:db-org-roles}
 \renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{role_key} & VARCHAR(100) & Có & Mã vai trò dùng để xác định nhóm quyền. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên vai trò. \\ \hline
-\path{is_active} & BOOLEAN & Có & Tình trạng hoạt động. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Tài khoản nội bộ (\texttt{users})}
-\label{tab:db-users}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{username} & VARCHAR(100) & Có & Tên đăng nhập nội bộ. \\ \hline
-\path{role_id} & UUID & Không & FK đến \path{roles.id}. Vai trò được gán cho tài khoản. \\ \hline
-\path{department_id} & UUID & Không & FK đến \path{departments.id}. Đơn vị công tác của người dùng. \\ \hline
-\path{first_name} & VARCHAR(100) & Không & Tên của người dùng. \\ \hline
-\path{last_name} & VARCHAR(100) & Không & Họ của người dùng. \\ \hline
-\path{active} & BOOLEAN & Có & Trạng thái hoạt động của tài khoản. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Đơn vị (\texttt{departments})}
-\label{tab:db-departments}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{parent_id} & UUID & Không & FK đến \path{departments.id}. Đơn vị cha khi có phân cấp. \\ \hline
-\path{code} & VARCHAR(50) & Không & Mã đơn vị. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên đơn vị. \\ \hline
-\path{is_active} & BOOLEAN & Có & Tình trạng hoạt động. \\ \hline
+\begin{tabularx}{\textwidth}{|p{2.5cm}|p{3.8cm}|X|}\hline
+\textbf{Bảng} & \textbf{Khóa chính / ngoại} & \textbf{Thuộc tính chính và ý nghĩa} \\ \hline
+\path{roles} & PK: \path{id} & \path{role_key} (mã vai trò), \path{name} (tên vai trò), \path{is_active} (trạng thái). \\ \hline
+\path{users} & PK: \path{id}; FK: \path{role_id}, \path{department_id} & \path{username} (tên đăng nhập), \path{first_name}, \path{last_name}, \path{active} (trạng thái tài khoản). \\ \hline
+\path{departments} & PK: \path{id}; FK: \path{parent_id} (tự tham chiếu) & \path{code} (mã đơn vị), \path{name} (tên đơn vị), \path{is_active} (tình trạng hoạt động). \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -55,80 +24,20 @@ Nhóm dữ liệu này quản lý tài khoản nội bộ, vai trò và cơ cấ
 Cơ sở, tòa nhà và phòng được tổ chức thành các bảng riêng để mô tả địa điểm sử dụng tài sản. Phòng có thể gắn với đơn vị quản lý; kho lưu thông tin cơ sở, đơn vị phụ trách và loại kho. Nhiều tài sản có thể cùng tham chiếu một vị trí.
 
 \begin{table}[H]\centering\small
-\caption{Cơ sở (\texttt{facilities})}
-\label{tab:db-facilities}
+\caption{Các bảng cơ sở và vị trí lưu giữ}
+\label{tab:db-locations}
 \renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{code} & VARCHAR(50) & Không & Mã cơ sở. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên cơ sở. \\ \hline
-\path{address} & VARCHAR(500) & Không & Địa chỉ. \\ \hline
-\path{managed_by} & UUID & Không & FK đến \path{users.id}. Người phụ trách. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Tòa nhà (\texttt{buildings})}
-\label{tab:db-buildings}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{facility_id} & UUID & Có & FK đến \path{facilities.id}. Cơ sở liên quan. \\ \hline
-\path{code} & VARCHAR(50) & Không & Mã tòa nhà. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên tòa nhà. \\ \hline
-\path{status} & VARCHAR(30) & Có & Trạng thái sử dụng tòa nhà. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Phòng (\texttt{rooms})}
-\label{tab:db-rooms}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{building_id} & UUID & Có & FK đến \path{buildings.id}. Tòa nhà chứa phòng. \\ \hline
-\path{department_id} & UUID & Không & FK đến \path{departments.id}. Đơn vị liên quan đến hồ sơ. \\ \hline
-\path{code} & VARCHAR(50) & Không & Mã phòng. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên phòng. \\ \hline
-\path{status} & VARCHAR(30) & Có & Trạng thái sử dụng phòng. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Kho (\texttt{warehouses})}
-\label{tab:db-warehouses}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{facility_id} & UUID & Không & FK đến \path{facilities.id}. Cơ sở liên quan. \\ \hline
-\path{department_id} & UUID & Không & FK đến \path{departments.id}. Đơn vị phụ trách kho. \\ \hline
-\path{parent_warehouse_id} & UUID & Không & FK đến \path{warehouses.id}. Kho cha nếu có nhiều cấp. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên kho. \\ \hline
-\path{warehouse_type} & VARCHAR(20) & Có & Loại kho phục vụ nghiệp vụ. \\ \hline
-\path{status} & VARCHAR(30) & Có & Trạng thái hoạt động của kho. \\ \hline
+\begin{tabularx}{\textwidth}{|p{2.5cm}|p{4.0cm}|X|}\hline
+\textbf{Bảng} & \textbf{Khóa chính / ngoại} & \textbf{Thuộc tính chính và ý nghĩa} \\ \hline
+\path{facilities} & PK: \path{id}; FK: \path{managed_by} (\path{users.id}) & \path{code}, \path{name}, \path{address} (mã, tên và địa chỉ cơ sở). \\ \hline
+\path{buildings} & PK: \path{id}; FK: \path{facility_id} & \path{code}, \path{name}, \path{status} (mã, tên và trạng thái sử dụng tòa nhà). \\ \hline
+\path{rooms} & PK: \path{id}; FK: \path{building_id}, \path{department_id} & \path{code}, \path{name}, \path{status} (mã, tên và trạng thái sử dụng phòng). \\ \hline
+\path{warehouses} & PK: \path{id}; FK: \path{facility_id}, \path{department_id}, \path{parent_warehouse_id} & \path{name}, \path{warehouse_type} (loại kho), \path{status} (trạng thái kho). \\ \hline
 \end{tabularx}
 \end{table}
 
 \subsubsection{Danh mục sản phẩm và tài sản}
-Bảng \texttt{categories} phân loại sản phẩm, còn \texttt{products} mô tả thông tin dùng chung của từng mẫu thiết bị. Bảng \texttt{items} quản lý từng tài sản vật lý, liên kết với sản phẩm, vị trí hiện tại và phiếu nhập nguồn. Việc phân tách này cho phép nhiều thiết bị cùng mẫu có tình trạng và lịch sử sử dụng khác nhau.
-
-\begin{table}[H]\centering\small
-\caption{Loại sản phẩm (\texttt{categories})}
-\label{tab:db-categories}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{group_category_id} & UUID & Có & FK đến \path{group_categories.id}. Nhóm loại sản phẩm. \\ \hline
-\path{code} & VARCHAR(50) & Không & Mã nghiệp vụ. \\ \hline
-\path{name} & VARCHAR(255) & Có & Tên loại sản phẩm. \\ \hline
-\path{status} & VARCHAR(30) & Có & Trạng thái sử dụng loại sản phẩm. \\ \hline
-\end{tabularx}
-\end{table}
+Bảng \texttt{categories} (gồm \path{id}, \path{group_category_id} tham chiếu \path{group_categories.id}, \path{code}, \path{name} và \path{status}) phân loại sản phẩm theo nhóm, còn \texttt{products} mô tả thông tin dùng chung của từng mẫu thiết bị. Bảng \texttt{items} quản lý từng tài sản vật lý, liên kết với sản phẩm, vị trí hiện tại và phiếu nhập nguồn. Việc phân tách này cho phép nhiều thiết bị cùng mẫu có tình trạng và lịch sử sử dụng khác nhau.
 
 \begin{table}[H]\centering\small
 \caption{Sản phẩm (\texttt{products})}
@@ -184,22 +93,6 @@ Bảng \texttt{categories} phân loại sản phẩm, còn \texttt{products} mô
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Dòng đề xuất mua sắm (\texttt{proposal\_items})}
-\label{tab:db-proposal-items}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{proposal_id} & UUID & Có & FK đến \path{purchase_request_forms.id}. Đề xuất mua sắm được tham chiếu. \\ \hline
-\path{product_id} & UUID & Có & FK đến \path{products.id}. Sản phẩm hoặc mẫu thiết bị được tham chiếu. \\ \hline
-\path{proposed_quantity} & INTEGER & Có & Số lượng đề nghị. \\ \hline
-\path{approved_quantity} & INTEGER & Không & Số lượng đã được chấp thuận. \\ \hline
-\path{allocated_quantity} & INTEGER & Có & Số lượng đã được phân bổ để đáp ứng nhu cầu. \\ \hline
-\path{fulfilled_quantity} & INTEGER & Có & Số lượng nhu cầu đã được đáp ứng. \\ \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering\small
 \caption{Kế hoạch mua sắm (\texttt{procurement\_plans})}
 \label{tab:db-procurement-plans}
 \renewcommand{\arraystretch}{1.10}
@@ -217,18 +110,13 @@ Bảng \texttt{categories} phân loại sản phẩm, còn \texttt{products} mô
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Dòng kế hoạch mua sắm (\texttt{procurement\_plan\_items})}
-\label{tab:db-procurement-plan-items}
+\caption{Các bảng dòng hàng đề xuất và kế hoạch mua sắm}
+\label{tab:db-proposal-procurement-items}
 \renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{plan_id} & UUID & Có & FK đến \path{procurement_plans.id}. Kế hoạch mua sắm được tham chiếu. \\ \hline
-\path{product_id} & UUID & Có & FK đến \path{products.id}. Sản phẩm hoặc mẫu thiết bị được tham chiếu. \\ \hline
-\path{quantity} & NUMERIC & Có & Số lượng của dòng. \\ \hline
-\path{estimated_unit_price} & NUMERIC & Có & Đơn giá dự kiến. \\ \hline
-\path{estimated_total} & NUMERIC & Có & Giá trị dự toán. \\ \hline
-\path{source_prf_ids} & JSONB & Không & Danh sách mã đề xuất nguồn phục vụ tổng hợp kế hoạch. \\ \hline
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{3.2cm}|X|}\hline
+\textbf{Bảng} & \textbf{Khóa chính / ngoại} & \textbf{Các thuộc tính nghiệp vụ chính} \\ \hline
+\path{proposal_items} & PK: \path{id}; FK: \path{proposal_id}, \path{product_id} & \path{proposed_quantity}, \path{approved_quantity}, \path{allocated_quantity}, \path{fulfilled_quantity} (theo dõi số lượng đề nghị, duyệt, phân bổ và đáp ứng). \\ \hline
+\path{procurement_plan_items} & PK: \path{id}; FK: \path{plan_id}, \path{product_id} & \path{quantity}, \path{estimated_unit_price}, \path{estimated_total}, \path{source_prf_ids} (JSONB lưu danh sách mã đề xuất nguồn khi tổng hợp). \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -418,21 +306,7 @@ Nhu cầu cấp phát ghi nhận thiết bị mà đơn vị đề nghị đư�
 \end{tabularx}
 \end{table}
 
-\begin{table}[H]\centering\small
-\caption{Dòng tài sản bàn giao (\texttt{item\_requests})}
-\label{tab:db-item-requests}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.35cm}|p{1.2cm}|X|}\hline
-\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Bắt buộc} & \textbf{Mô tả} \\ \hline
-\path{id} & UUID & Có & PK. Khóa chính định danh bản ghi. \\ \hline
-\path{request_group_id} & UUID & Không & FK đến \path{transfer_request_groups.id}. Hồ sơ cấp phát hoặc điều chuyển chứa dòng tài sản. \\ \hline
-\path{item_id} & UUID & Có & FK đến \path{items.id}. Tài sản được theo dõi hoặc xử lý. \\ \hline
-\path{target_room_id} & UUID & Không & FK đến \path{rooms.id}. Phòng nhận khi có. \\ \hline
-\path{target_warehouse_id} & UUID & Không & FK đến \path{warehouses.id}. Kho nhận khi có. \\ \hline
-\path{line_status} & VARCHAR(20) & Có & Trạng thái xử lý riêng của dòng. \\ \hline
-\path{received_at} & Ngày giờ & Không & Thời điểm nhận thực tế. \\ \hline
-\end{tabularx}
-\end{table}
+Trong mỗi hồ sơ bàn giao, bảng chi tiết \path{item_requests} lưu từng dòng tài sản được xử lý thông qua khóa chính \path{id}, khóa ngoại \path{request_group_id} (tham chiếu \path{transfer_request_groups.id}), \path{item_id} (tham chiếu \path{items.id}), vị trí đích (\path{target_room_id}, \path{target_warehouse_id}), trạng thái dòng (\path{line_status}) và thời điểm nhận thực tế (\path{received_at}).
 
 \subsubsection{Đánh giá, sửa chữa và bảo trì}
 Kết quả đánh giá, yêu cầu sửa chữa và công việc bảo trì được liên kết với từng tài sản. Một tài sản có thể có nhiều hồ sơ trong quá trình sử dụng. Yêu cầu sửa chữa có thể tham chiếu kết quả đánh giá làm căn cứ và được tiếp tục theo dõi bằng hồ sơ thực hiện bảo trì.
